@@ -1,0 +1,23 @@
+$primaryColor: #fe6601;
+$secondaryColor: #fbb040;
+
+// Common CSS
+html{
+    scroll-behavior: smooth;
+}
+
+// Dashicon
+.dashicons{
+    font-family: dashicons !important;
+}
+
+// Chart
+.wp-block-cb-chart{
+    .cbChart{
+        display: inline-block;
+
+        canvas{
+            padding: 10px 15px;
+        }
+    }
+}
