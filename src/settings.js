@@ -212,7 +212,7 @@ const Settings = ({ settings }) => {
                 <ToggleControl label={__('Show Subtitle', 'chart-block')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
             </PanelBody>
 
-            {isTitle || isSubtitle && <PanelBody className='bPlPanelBody' title={__('Title & Subtitle', 'chart-block')} initialOpen={false}>
+            {(isTitle || isSubtitle) && <PanelBody className='bPlPanelBody' title={__('Title & Subtitle', 'chart-block')} initialOpen={false}>
                 {isTitle && <>
                     <PanelRow>
                         <Title mt='0' mb='0'>{__('Title:', 'chart-block')}</Title>
