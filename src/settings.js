@@ -151,7 +151,7 @@ const Settings = ({ settings }) => {
                         <TextControl value={dataset.label} onChange={val => updateData('datasets', datasetIndex, val, 'label')} />
                     </PanelRow>
 
-                    {data.labels.map((label, labelIndex) => <PanelRow key={labelIndex} className='cbChartDatasetEdit'>
+                    {data.labels.map((label, labelIndex) => <PanelRow key={labelIndex} className='bChartDatasetEdit'>
                         <Title mt='0' mb='0'>{__(`${label}:`, 'chart-block')}</Title>
 
                         <NumberControl className='chartDataValue' value={dataset.data[labelIndex]} onChange={val => updateData('datasets', datasetIndex, val, 'data', labelIndex)} />

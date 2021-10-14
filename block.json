@@ -1,6 +1,6 @@
 {
     "apiVersion": "1",
-    "name": "cb/chart",
+    "name": "b-chart/chart",
     "title": "Chart",
     "description": "Graphical representation for data visualization.",
     "category": "widgets",

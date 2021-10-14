@@ -2,14 +2,14 @@
 import './style.scss';
 
 // Chart
-const allChart = document.querySelectorAll('.wp-block-cb-chart');
+const allChart = document.querySelectorAll('.wp-block-b-chart-chart');
 
 Object.values(allChart).map(chart => {
     const chartEl = document.getElementById(chart.id);
 
     const { data, type, textColor, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor } = JSON.parse(chartEl.dataset.chart);
 
-    const chartCtx = document.querySelector(`#${chart.id} .cbChart canvas`);
+    const chartCtx = document.querySelector(`#${chart.id} .bChart canvas`);
     new Chart(chartCtx, {
         type,
         data,
@@ -73,4 +73,6 @@ Object.values(allChart).map(chart => {
             }
         }
     });
+
+    chartEl.removeAttribute('data-chart');
 });

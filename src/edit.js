@@ -12,7 +12,7 @@ const Edit = props => {
         chartCtxWrap.current.innerHTML = '';
         chartCtxWrap.current.innerHTML = `<canvas>Your browser does not support the canvas element.</canvas>`;
 
-        const chartCtx = document.querySelector(`#cbChart-${clientId} .cbChart canvas`);
+        const chartCtx = document.querySelector(`#bChart-${clientId} .bChart canvas`);
 
         chartCtx && new Chart(chartCtx, {
             type,
@@ -83,21 +83,21 @@ const Edit = props => {
         <Settings settings={props} />
 
 
-        <div className={className} id={`cbChart-${clientId}`}>
+        <div className={className} id={`bChart-${clientId}`}>
             <style dangerouslySetInnerHTML={{
                 __html: `
-                #cbChart-${clientId}{
+                #bChart-${clientId}{
                     text-align: ${alignment};
                 }
-                #cbChart-${clientId} .cbChart{
+                #bChart-${clientId} .bChart{
                     width: ${width};
                 }
-                #cbChart-${clientId} .cbChart canvas{
+                #bChart-${clientId} .bChart canvas{
                     ${background?.styles || 'background-color: #0000;'};
                 }
             `}} />
 
-            <div className='cbChart' ref={chartCtxWrap}>
+            <div className='bChart' ref={chartCtxWrap}>
                 <canvas>Your browser does not support the canvas element.</canvas>
             </div>
         </div>

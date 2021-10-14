@@ -14,11 +14,11 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'CB_PLUGIN_VERSION', 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.0' );
-define( 'CB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
+define( 'BCHART_PLUGIN_VERSION', 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.0' );
+define( 'BCHART_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
 
 // Generate Styles
-class CBStyleGenerator {
+class BChartStyleGenerator {
     public static $styles = [];
     public static function addStyle($selector, $styles){
         if(array_key_exists($selector, self::$styles)){
@@ -39,7 +39,7 @@ class CBStyleGenerator {
 }
 
 // Chart Block
-class CBChartBlock{
+class BChartBlock{
     protected static $_instance = null;
 
     function __construct(){
@@ -54,23 +54,23 @@ class CBChartBlock{
         return self::$_instance;
     }
 
-    function enqueue_block_assets(){ wp_enqueue_script( 'chart-js', CB_ASSETS_DIR . 'js/chart.min.js', array(), '3.5.1', true ); }
+    function enqueue_block_assets(){ wp_enqueue_script( 'chart-js', BCHART_ASSETS_DIR . 'js/chart.min.js', array(), '3.5.1', true ); }
 
     function register() {
-        wp_register_script( 'cb_editor_script', plugins_url( 'dist/editor.js', __FILE__ ), array( 'wp-blob', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-element', 'wp-html-entities', 'wp-i18n', 'wp-rich-text', 'chart-js' ), CB_PLUGIN_VERSION, false ); // Backend Script
-        wp_register_style( 'cb_editor_style', plugins_url( 'dist/editor.css', __FILE__ ), array( 'wp-edit-blocks' ), CB_PLUGIN_VERSION ); // Backend Style
-        wp_register_script( 'cb_script', plugins_url( 'dist/script.js', __FILE__ ), array( 'chart-js' ), CB_PLUGIN_VERSION, true ); // Frontend Script
-        wp_register_style( 'cb_style', plugins_url( 'dist/style.css', __FILE__ ), array( 'wp-editor' ), CB_PLUGIN_VERSION ); // Frontend Style
+        wp_register_script( 'b_chart_editor_script', plugins_url( 'dist/editor.js', __FILE__ ), array( 'wp-blob', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-element', 'wp-html-entities', 'wp-i18n', 'wp-rich-text', 'chart-js' ), BCHART_PLUGIN_VERSION, false ); // Backend Script
+        wp_register_style( 'b_chart_editor_style', plugins_url( 'dist/editor.css', __FILE__ ), array( 'wp-edit-blocks' ), BCHART_PLUGIN_VERSION ); // Backend Style
+        wp_register_script( 'b_chart_script', plugins_url( 'dist/script.js', __FILE__ ), array( 'chart-js' ), BCHART_PLUGIN_VERSION, true ); // Frontend Script
+        wp_register_style( 'b_chart_style', plugins_url( 'dist/style.css', __FILE__ ), array( 'wp-editor' ), BCHART_PLUGIN_VERSION ); // Frontend Style
 
-        register_block_type( 'cb/chart', array(
-            'editor_script' => 'cb_editor_script',
-            'editor_style'  => 'cb_editor_style',
-            'script'        => 'cb_script',
-            'style'         => 'cb_style',
+        register_block_type( 'b-chart/chart', array(
+            'editor_script' => 'b_chart_editor_script',
+            'editor_style'  => 'b_chart_editor_style',
+            'script'        => 'b_chart_script',
+            'style'         => 'b_chart_style',
             'render_callback' => [$this, 'render']
         ) ); // Register Block
         
-        wp_set_script_translations( 'cb_editor_script', 'chart-block', plugin_dir_path( __FILE__ ) . 'languages' ); // Translate
+        wp_set_script_translations( 'b_chart_editor_script', 'chart-block', plugin_dir_path( __FILE__ ) . 'languages' ); // Translate
     }
 
     function render($attributes){
@@ -104,24 +104,24 @@ class CBChartBlock{
         $background = $background ?? array( 'color' => '#0000' );
         $alignment = $alignment ?? 'center';
 
-        $chartStyle = new CBStyleGenerator(); // Generate Styles
-        $chartStyle::addStyle("#cbChart-$cId", array(
+        $chartStyle = new BChartStyleGenerator(); // Generate Styles
+        $chartStyle::addStyle("#bChart-$cId", array(
             'text-align' => $alignment
         ) );
-        $chartStyle::addStyle("#cbChart-$cId .cbChart", array(
+        $chartStyle::addStyle("#bChart-$cId .bChart", array(
             'width' => $width
         ) );
-        $chartStyle::addStyle("#cbChart-$cId .cbChart canvas", array(
+        $chartStyle::addStyle("#bChart-$cId .bChart canvas", array(
             $background['styles'] ?? 'background-color: #0000;' => ''
         ) );
 
         $jsonData = json_encode( array( 'data' => $data, 'type' => $type ?? 'line', 'textColor' => $textColor ?? '#666', 'gridLineColor' => $gridLineColor ?? '#0000001a', 'isTitle' => $isTitle ?? true, 'title' => $title ?? 'Chart Title', 'titleFontSize' => $titleFontSize ?? 22, 'titleColor' => $titleColor ?? '#fe6601', 'isSubtitle' => $isSubtitle ?? false, 'subtitle' => $subtitle ?? 'Chart Subtitle', 'subtitleFontSize' => $subtitleFontSize ?? 13, 'subtitleColor' => $subtitleColor ?? '#fbb040' ) );
 
         ob_start(); ?>
-        <div class='wp-block-cb-chart <?php echo 'align' . esc_attr( $align ); ?>' id='cbChart-<?php echo esc_attr($cId) ?>' data-chart='<?php echo esc_attr($jsonData); ?>'>
+        <div class='wp-block-b-chart-chart <?php echo 'align' . esc_attr( $align ); ?>' id='bChart-<?php echo esc_attr($cId) ?>' data-chart='<?php echo esc_attr($jsonData); ?>'>
             <style><?php echo wp_kses($chartStyle::renderStyle(), []) ?></style>
 
-            <div class='cbChart'>
+            <div class='bChart'>
                 <canvas>Your browser does not support the canvas element.</canvas>
             </div>
         </div>
@@ -130,4 +130,4 @@ class CBChartBlock{
         return ob_get_clean();
     } // Render
 }
-CBChartBlock::instance();
+BChartBlock::instance();
