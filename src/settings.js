@@ -165,10 +165,16 @@ const Settings = ({ settings }) => {
                         </Tooltip>
                     </PanelRow>)}
 
-                    <Title>{__('Border Width:', 'chart-block')}</Title>
-                    <RangeControl value={dataset.borderWidth} onChange={val => updateData('datasets', datasetIndex, val, 'borderWidth')} min={0} max={10} step={1} allowReset={true} resetFallbackValue={2} initialPosition={2} />
+                    <NumberControl className='mt-20p' label={__('Border Width:')} labelPosition='left' value={dataset.borderWidth} onChange={val => {
+                        updateData('datasets', datasetIndex, val, 'borderWidth');
+                        updateData('datasets', datasetIndex, val, 'hoverBorderWidth');
+                    }} />
 
-                    <PanelRow>
+                    <NumberControl className='mt-20p' label={__('Point Size:')} labelPosition='left' value={dataset.pointRadius} onChange={val => updateData('datasets', datasetIndex, val, 'pointRadius')} />
+
+                    <NumberControl className='mt-20p' label={__('Point Hover Size:')} labelPosition='left' value={dataset.pointHoverRadius} onChange={val => updateData('datasets', datasetIndex, val, 'pointHoverRadius')} />
+
+                    <PanelRow className='mt-20p'>
                         <Title mt='0' mb='0'>{__('Point Style:', 'chart-block')}</Title>
                         <SelectControl value={dataset.pointStyle} onChange={val => updateData('datasets', datasetIndex, val, 'pointStyle')} options={pointStyles} />
                     </PanelRow>
