@@ -45,10 +45,13 @@ const Settings = ({ settings }) => {
             newDatasets.push({
                 label: data.datasets[i].label,
                 data: [...data.datasets[i].data, Math.ceil(Math.random() * 20)],
-                backgroundColor: [...data.datasets[i].backgroundColor, '#fe660133'],
-                borderColor: [...data.datasets[i].borderColor, '#fe6601'],
-                borderWidth: data.datasets[i].borderWidth,
+                backgroundColor: [...data.datasets[i].backgroundColor, '#4527a433'],
+                borderColor: [...data.datasets[i].borderColor, '#4527a4'],
                 tension: data.datasets[i].tension,
+                borderWidth: data.datasets[i].borderWidth,
+                hoverBorderWidth: data.datasets[i].hoverBorderWidth,
+                pointRadius: data.datasets[i].pointRadius,
+                pointHoverRadius: data.datasets[i].pointHoverRadius,
                 pointStyle: data.datasets[i].pointStyle
             })
         }
@@ -68,8 +71,11 @@ const Settings = ({ settings }) => {
                 data: [...data.datasets[i].data.slice(0, index), ...data.datasets[i].data.slice(index + 1)],
                 backgroundColor: [...data.datasets[i].backgroundColor.slice(0, index), ...data.datasets[i].backgroundColor.slice(index + 1)],
                 borderColor: [...data.datasets[i].borderColor.slice(0, index), ...data.datasets[i].borderColor.slice(index + 1)],
-                borderWidth: data.datasets[i].borderWidth,
                 tension: data.datasets[i].tension,
+                borderWidth: data.datasets[i].borderWidth,
+                hoverBorderWidth: data.datasets[i].hoverBorderWidth,
+                pointRadius: data.datasets[i].pointRadius,
+                pointHoverRadius: data.datasets[i].pointHoverRadius,
                 pointStyle: data.datasets[i].pointStyle
             })
         }
@@ -102,8 +108,11 @@ const Settings = ({ settings }) => {
                     data: newData,
                     backgroundColor: newBackgroundColor,
                     borderColor: newBorderColor,
-                    borderWidth: 2,
                     tension: 0.4,
+                    borderWidth: 2,
+                    hoverBorderWidth: 2,
+                    pointRadius: 3,
+                    pointHoverRadius: 4,
                     pointStyle: 'rectRounded'
                 }]
             }
@@ -165,16 +174,16 @@ const Settings = ({ settings }) => {
                         </Tooltip>
                     </PanelRow>)}
 
-                    <NumberControl className='mt-20p' label={__('Border Width:')} labelPosition='left' value={dataset.borderWidth} onChange={val => {
+                    <NumberControl className='mt20' label={__('Border Width:')} labelPosition='left' value={dataset.borderWidth} onChange={val => {
                         updateData('datasets', datasetIndex, val, 'borderWidth');
                         updateData('datasets', datasetIndex, val, 'hoverBorderWidth');
                     }} />
 
-                    <NumberControl className='mt-20p' label={__('Point Size:')} labelPosition='left' value={dataset.pointRadius} onChange={val => updateData('datasets', datasetIndex, val, 'pointRadius')} />
+                    <NumberControl className='mt15' label={__('Point Size:')} labelPosition='left' value={dataset.pointRadius} onChange={val => updateData('datasets', datasetIndex, val, 'pointRadius')} />
 
-                    <NumberControl className='mt-20p' label={__('Point Hover Size:')} labelPosition='left' value={dataset.pointHoverRadius} onChange={val => updateData('datasets', datasetIndex, val, 'pointHoverRadius')} />
+                    <NumberControl className='mt15' label={__('Point Hover Size:')} labelPosition='left' value={dataset.pointHoverRadius} onChange={val => updateData('datasets', datasetIndex, val, 'pointHoverRadius')} />
 
-                    <PanelRow className='mt-20p'>
+                    <PanelRow className='mt10'>
                         <Title mt='0' mb='0'>{__('Point Style:', 'chart-block')}</Title>
                         <SelectControl value={dataset.pointStyle} onChange={val => updateData('datasets', datasetIndex, val, 'pointStyle')} options={pointStyles} />
                     </PanelRow>
@@ -205,15 +214,15 @@ const Settings = ({ settings }) => {
                 </PanelRow>
                 <small>{__(`Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'`, 'chart-block')}</small>
 
-                <UnitControl className='mt-20p' label={__('Width:', 'chart-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit, perUnit, emUnit]} />
+                <UnitControl className='mt20' label={__('Width:', 'chart-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit, perUnit, emUnit]} />
 
-                <Background className='mt-20p' label={__('Background:', 'chart-block')} background={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
+                <Background className='mt20' label={__('Background:', 'chart-block')} background={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 
                 <BColor label={__('Text Color:', 'chart-block')} value={textColor} onChange={val => setAttributes({ textColor: val })} defaultColor='#666' />
 
                 <BColor label={__('Grid Line Color:', 'chart-block')} value={gridLineColor} onChange={val => setAttributes({ gridLineColor: val })} defaultColor='#0000001a' />
 
-                <ToggleControl className='mt-20p' label={__('Show Title', 'chart-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
+                <ToggleControl className='mt20' label={__('Show Title', 'chart-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
 
                 <ToggleControl label={__('Show Subtitle', 'chart-block')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
             </PanelBody>
@@ -228,11 +237,11 @@ const Settings = ({ settings }) => {
                     <Title>{__('Title Font Size:', 'chart-block')}</Title>
                     <RangeControl value={titleFontSize} onChange={val => setAttributes({ titleFontSize: val })} min={0} max={80} step={1} allowReset={true} resetFallbackValue={22} initialPosition={22} />
 
-                    <BColor label={__('Title Color:', 'chart-block')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} defaultColor='#fe6601' />
+                    <BColor label={__('Title Color:', 'chart-block')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} defaultColor='#4527a4' />
                 </>}
 
                 {isSubtitle && <>
-                    <PanelRow className='mt-20p'>
+                    <PanelRow className='mt35'>
                         <Title mt='0' mb='0'>{__('Subtitle:', 'chart-block')}</Title>
                         <TextControl value={subtitle} onChange={val => setAttributes({ subtitle: val })} />
                     </PanelRow>
@@ -240,7 +249,7 @@ const Settings = ({ settings }) => {
                     <Title>{__('Subtitle Font Size:', 'chart-block')}</Title>
                     <RangeControl value={subtitleFontSize} onChange={val => setAttributes({ subtitleFontSize: val })} min={0} max={80} step={1} allowReset={true} resetFallbackValue={13} initialPosition={13} />
 
-                    <BColor label={__('Subtitle Color:', 'chart-block')} value={subtitleColor} onChange={val => setAttributes({ subtitleColor: val })} defaultColor='#fbb040' />
+                    <BColor label={__('Subtitle Color:', 'chart-block')} value={subtitleColor} onChange={val => setAttributes({ subtitleColor: val })} defaultColor='#8344c5' />
                 </>}
             </PanelBody>}
         </InspectorControls>

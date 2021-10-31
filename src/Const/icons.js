@@ -1,4 +1,4 @@
-const iconColor = '#fe6601';
+const iconColor = '#4527a4';
 const icons = {
     chart: <svg xmlns='http://www.w3.org/2000/svg' width={24} height={24} viewBox='0 0 256 256'    >
         <g transform='translate(128 128) scale(0.72 0.72)'>
