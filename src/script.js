@@ -102,5 +102,5 @@ Object.values(allChart).map(chart => {
         }
     });
 
-    chartEl.removeAttribute('data-chart');
+    chartEl?.removeAttribute('data-chart');
 });
