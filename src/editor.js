@@ -1,8 +1,7 @@
 import { registerBlockType } from '@wordpress/blocks';
 
+// Import Files
 import Edit from './edit';
-
-// Import Sass
 import './editor.scss';
 
 // Icons
@@ -16,7 +15,7 @@ const { name, title, description, category, keywords, supports, attributes, exam
 registerBlockType(name, {
     title, description, icon, category, keywords, supports, attributes, example,
 
-    // Build In Functions
+    // Build in Functions
     edit: Edit,
 
     save: () => null

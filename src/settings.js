@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { AlignmentToolbar, BlockControls, InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, ToggleControl, __experimentalUnitControl as UnitControl, SelectControl, PanelRow, TextControl, __experimentalNumberControl as NumberControl, Button, Dashicon, Tooltip, RangeControl } from '@wordpress/components';
+import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
+import { PanelBody, PanelRow, TextControl, ToggleControl, RangeControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl, Tooltip, Button, Dashicon } from '@wordpress/components';
 
 // Variables
 import Title from '../../Components/Title';
@@ -9,11 +9,10 @@ import BColor from '../../Components/BColor';
 import options from './Const/options';
 const { types, pointStyles, pxUnit, perUnit, emUnit } = options;
 
-// Icons
 import icons from './Const/icons';
 
-const Settings = ({ settings }) => {
-    const { attributes: { data, type, background, textColor, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor }, setAttributes } = settings;
+const Settings = ({ attributes, setAttributes }) => {
+    const { data, type, background, textColor, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
 
     const getRandomColor = () => {
         const letters = '0123456789abcdef';
@@ -130,7 +129,7 @@ const Settings = ({ settings }) => {
         setAttributes({
             data: {
                 labels: [...data.labels],
-                datasets: [...data.datasets, data.datasets[index]]
+                datasets: [...data.datasets, { ...data.datasets[index] }]
             }
         });
     }
@@ -252,6 +251,10 @@ const Settings = ({ settings }) => {
                     <BColor label={__('Subtitle Color:', 'chart-block')} value={subtitleColor} onChange={val => setAttributes({ subtitleColor: val })} defaultColor='#8344c5' />
                 </>}
             </PanelBody>}
+
+            <PanelBody className='bPlPanelBody' title={__('Download Settings', 'chart-block')} initialOpen={false}>
+                <ToggleControl label={__('Download Button', 'chart-block')} checked={isDownload} onChange={val => setAttributes({ isDownload: val })} />
+            </PanelBody>
         </InspectorControls>
 
         <BlockControls>

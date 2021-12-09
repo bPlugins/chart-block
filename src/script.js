@@ -7,10 +7,10 @@ const allChart = document.querySelectorAll('.wp-block-b-chart-chart');
 Object.values(allChart).map(chart => {
     const chartEl = document.getElementById(chart.id);
 
-    const { data, type, textColor, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor } = JSON.parse(chartEl.dataset.chart);
+    const { data, type, textColor, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = JSON.parse(chartEl.dataset.chart);
 
     const chartCtx = document.querySelector(`#${chart.id} .bChart canvas`);
-    new Chart(chartCtx, {
+    const bChart = new Chart(chartCtx, {
         type,
         data: data || {
             labels: ['January', 'February', 'March', 'April', 'May', 'June'],
@@ -100,6 +100,13 @@ Object.values(allChart).map(chart => {
                 }
             }
         }
+    });
+
+    isDownload && document.querySelector(`#${chart.id} .downloadArea .downloadChart`).addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = bChart.toBase64Image();
+        a.download = 'b-chart.png';
+        a.click();
     });
 
     chartEl?.removeAttribute('data-chart');
