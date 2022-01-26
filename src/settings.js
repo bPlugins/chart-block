@@ -12,7 +12,7 @@ const { types, pointStyles, pxUnit, perUnit, emUnit } = options;
 import icons from './Const/icons';
 
 const Settings = ({ attributes, setAttributes }) => {
-    const { data, type, background, textColor, isGridLineX, isGridLineY, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
+    const { data, type, background, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
 
     const getRandomColor = () => {
         const letters = '0123456789abcdef';
@@ -219,18 +219,19 @@ const Settings = ({ attributes, setAttributes }) => {
 
                 <BColor label={__('Text Color:', 'chart-block')} value={textColor} onChange={val => setAttributes({ textColor: val })} defaultColor='#666' />
 
-                <ToggleControl className='mt20' label={__('Show Grid Line X', 'chart-block')} checked={isGridLineX} onChange={val => setAttributes({ isGridLineX: val })} />
+                <ToggleControl className='mt20' label={__('Show X Scale', 'chart-block')} checked={isXScale} onChange={val => setAttributes({ isXScale: val })} />
 
-                <ToggleControl label={__('Show Grid Line Y', 'chart-block')} checked={isGridLineY} onChange={val => setAttributes({ isGridLineY: val })} />
+                {isXScale && <ToggleControl label={__('Show X Grid Line', 'chart-block')} checked={isXGridLine} onChange={val => setAttributes({ isXGridLine: val })} />}
 
-                {(isGridLineX || isGridLineY) && <BColor label={__('Grid Line Color:', 'chart-block')} value={gridLineColor} onChange={val => setAttributes({ gridLineColor: val })} defaultColor='#0000001a' />}
+                <ToggleControl className='mt20' label={__('Show Y Scale', 'chart-block')} checked={isYScale} onChange={val => setAttributes({ isYScale: val })} />
 
-                <ToggleControl className='mt20' label={__('Show Title', 'chart-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
+                {isYScale && <ToggleControl label={__('Show Y Grid Line', 'chart-block')} checked={isYGridLine} onChange={val => setAttributes({ isYGridLine: val })} />}
 
-                <ToggleControl label={__('Show Subtitle', 'chart-block')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
+                {(isXGridLine || isYGridLine) && <BColor label={__('Grid Line Color:', 'chart-block')} value={gridLineColor} onChange={val => setAttributes({ gridLineColor: val })} defaultColor='#0000001a' />}
             </PanelBody>
 
             {(isTitle || isSubtitle) && <PanelBody className='bPlPanelBody' title={__('Title & Subtitle', 'chart-block')} initialOpen={false}>
+                <ToggleControl label={__('Show Title', 'chart-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
                 {isTitle && <>
                     <PanelRow>
                         <Title mt='0' mb='0'>{__('Title:', 'chart-block')}</Title>
@@ -243,6 +244,7 @@ const Settings = ({ attributes, setAttributes }) => {
                     <BColor label={__('Title Color:', 'chart-block')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} defaultColor='#4527a4' />
                 </>}
 
+                <ToggleControl className='mt20' label={__('Show Subtitle', 'chart-block')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
                 {isSubtitle && <>
                     <PanelRow className='mt35'>
                         <Title mt='0' mb='0'>{__('Subtitle:', 'chart-block')}</Title>

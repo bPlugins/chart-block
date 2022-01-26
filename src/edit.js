@@ -3,7 +3,7 @@ import { useEffect, useRef } from '@wordpress/element';
 import Settings from './settings';
 
 const Edit = props => {
-    const { className, attributes: { data, type, background, textColor, isGridLineX, isGridLineY, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload }, setAttributes, clientId } = props;
+    const { className, attributes: { data, type, background, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload }, setAttributes, clientId } = props;
 
     useEffect(() => { clientId && setAttributes({ cId: clientId }); }, [clientId]); // Set & Update clientId to cId
 
@@ -60,21 +60,23 @@ const Edit = props => {
                 },
                 scales: {
                     x: {
+                        display: isXScale,
                         ticks: {
                             color: textColor
                         },
                         grid: {
-                            display: isGridLineX,
+                            display: isXGridLine,
                             color: gridLineColor
                         }
                     },
                     y: {
+                        display: isYScale,
                         beginAtZero: true,
                         ticks: {
                             color: textColor
                         },
                         grid: {
-                            display: isGridLineY,
+                            display: isYGridLine,
                             color: gridLineColor
                         }
                     }
@@ -88,7 +90,7 @@ const Edit = props => {
             a.download = 'b-chart.png';
             a.click();
         });
-    }, [data, type, textColor, isGridLineX, isGridLineY, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload]);
+    }, [data, type, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload]);
 
     return <>
         <Settings attributes={props.attributes} setAttributes={setAttributes} />

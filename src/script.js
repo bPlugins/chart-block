@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     Object.values(allChart).map(chart => {
         const chartEl = document.getElementById(chart.id);
 
-        const { data, type, textColor, gridLineColor, isTitle, title, titleFontSize, titleColor, isGridLineX, isGridLineY, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = JSON.parse(chartEl.dataset.chart);
+        const { data, type, textColor, gridLineColor, isTitle, title, titleFontSize, titleColor, isXScale, isXGridLine, isYScale, isYGridLine, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = JSON.parse(chartEl.dataset.chart);
 
         const chartCtx = document.querySelector(`#${chart.id} .bChart canvas`);
         const bChart = new Chart(chartCtx, {
@@ -55,21 +55,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 scales: {
                     x: {
+                        display: isXScale,
                         ticks: {
                             color: textColor
                         },
                         grid: {
-                            display: isGridLineX,
+                            display: isXGridLine,
                             color: gridLineColor
                         }
                     },
                     y: {
+                        display: isYScale,
                         beginAtZero: true,
                         ticks: {
                             color: textColor
                         },
                         grid: {
-                            display: isGridLineY,
+                            display: isYGridLine,
                             color: gridLineColor
                         }
                     }
