@@ -3,7 +3,7 @@ import { useEffect, useRef } from '@wordpress/element';
 import Settings from './settings';
 
 const Edit = props => {
-    const { className, attributes: { data, type, background, textColor, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload }, setAttributes, clientId } = props;
+    const { className, attributes: { data, type, background, textColor, isGridLineX, isGridLineY, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload }, setAttributes, clientId } = props;
 
     useEffect(() => { clientId && setAttributes({ cId: clientId }); }, [clientId]); // Set & Update clientId to cId
 
@@ -64,6 +64,7 @@ const Edit = props => {
                             color: textColor
                         },
                         grid: {
+                            display: isGridLineX,
                             color: gridLineColor
                         }
                     },
@@ -73,6 +74,7 @@ const Edit = props => {
                             color: textColor
                         },
                         grid: {
+                            display: isGridLineY,
                             color: gridLineColor
                         }
                     }
@@ -86,7 +88,7 @@ const Edit = props => {
             a.download = 'b-chart.png';
             a.click();
         });
-    }, [data, type, textColor, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload]);
+    }, [data, type, textColor, isGridLineX, isGridLineY, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload]);
 
     return <>
         <Settings attributes={props.attributes} setAttributes={setAttributes} />

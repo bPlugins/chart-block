@@ -6,14 +6,12 @@ import './editor.scss';
 
 // Icons
 import icons from './Const/icons';
-const icon = icons.chart;
 
 // Metadata
 import metadata from '../block.json';
-const { name, title, description, category, keywords, supports, attributes, example } = metadata;
 
-registerBlockType(name, {
-    title, description, icon, category, keywords, supports, attributes, example,
+registerBlockType(metadata, {
+    icon: icons.chart,
 
     // Build in Functions
     edit: Edit,

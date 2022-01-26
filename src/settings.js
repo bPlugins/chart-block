@@ -12,7 +12,7 @@ const { types, pointStyles, pxUnit, perUnit, emUnit } = options;
 import icons from './Const/icons';
 
 const Settings = ({ attributes, setAttributes }) => {
-    const { data, type, background, textColor, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
+    const { data, type, background, textColor, isGridLineX, isGridLineY, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
 
     const getRandomColor = () => {
         const letters = '0123456789abcdef';
@@ -219,7 +219,11 @@ const Settings = ({ attributes, setAttributes }) => {
 
                 <BColor label={__('Text Color:', 'chart-block')} value={textColor} onChange={val => setAttributes({ textColor: val })} defaultColor='#666' />
 
-                <BColor label={__('Grid Line Color:', 'chart-block')} value={gridLineColor} onChange={val => setAttributes({ gridLineColor: val })} defaultColor='#0000001a' />
+                <ToggleControl className='mt20' label={__('Show Grid Line X', 'chart-block')} checked={isGridLineX} onChange={val => setAttributes({ isGridLineX: val })} />
+
+                <ToggleControl label={__('Show Grid Line Y', 'chart-block')} checked={isGridLineY} onChange={val => setAttributes({ isGridLineY: val })} />
+
+                {(isGridLineX || isGridLineY) && <BColor label={__('Grid Line Color:', 'chart-block')} value={gridLineColor} onChange={val => setAttributes({ gridLineColor: val })} defaultColor='#0000001a' />}
 
                 <ToggleControl className='mt20' label={__('Show Title', 'chart-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
 

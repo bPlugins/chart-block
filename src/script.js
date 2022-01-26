@@ -1,113 +1,89 @@
 // import Sass
 import './style.scss';
 
+
 // Chart
-const allChart = document.querySelectorAll('.wp-block-b-chart-chart');
+document.addEventListener('DOMContentLoaded', () => {
+    const allChart = document.querySelectorAll('.wp-block-b-chart-chart');
+    Object.values(allChart).map(chart => {
+        const chartEl = document.getElementById(chart.id);
 
-Object.values(allChart).map(chart => {
-    const chartEl = document.getElementById(chart.id);
+        const { data, type, textColor, gridLineColor, isTitle, title, titleFontSize, titleColor, isGridLineX, isGridLineY, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = JSON.parse(chartEl.dataset.chart);
 
-    const { data, type, textColor, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = JSON.parse(chartEl.dataset.chart);
+        const chartCtx = document.querySelector(`#${chart.id} .bChart canvas`);
+        const bChart = new Chart(chartCtx, {
+            type,
+            data,
+            options: {
+                plugins: {
+                    legend: {
+                        position: 'top',
 
-    const chartCtx = document.querySelector(`#${chart.id} .bChart canvas`);
-    const bChart = new Chart(chartCtx, {
-        type,
-        data: data || {
-            labels: ['January', 'February', 'March', 'April', 'May', 'June'],
-            datasets: [
-                {
-                    label: 'T-Shirts Sell 2021',
-                    data: [3, 9, 10, 16, 14, 16],
-                    backgroundColor: ['#ff638433', '#36a28733', '#ffce5633', '#4bc0c033', '#9966ff33', '#ff9f4033'],
-                    borderColor: ['#ff6384', '#36a287', '#ffce56', '#4bc0c0', '#9966ff', '#ff9f40'],
-                    tension: 0.3,
-                    borderWidth: 2,
-                    hoverBorderWidth: 2,
-                    pointRadius: 3,
-                    pointHoverRadius: 4,
-                    pointStyle: 'triangle'
-                },
-                {
-                    label: 'Shoes Sell 2021',
-                    data: [5, 7, 12, 14, 13, 17],
-                    backgroundColor: ['#ff638433', '#36a28733', '#ffce5633', '#4bc0c033', '#9966ff33', '#ff9f4033'],
-                    borderColor: ['#ff6384', '#36a287', '#ffce56', '#4bc0c0', '#9966ff', '#ff9f40'],
-                    tension: 0.3,
-                    borderWidth: 2,
-                    hoverBorderWidth: 2,
-                    pointRadius: 3,
-                    pointHoverRadius: 4,
-                    pointStyle: 'circle'
-                }
-            ]
-        },
-        options: {
-            plugins: {
-                legend: {
-                    position: 'top',
-
-                    labels: {
-                        usePointStyle: true,
-                        color: textColor
+                        labels: {
+                            usePointStyle: true,
+                            color: textColor
+                        }
+                    },
+                    title: {
+                        display: isTitle,
+                        text: title,
+                        color: titleColor,
+                        font: {
+                            size: titleFontSize,
+                            family: 'Roboto',
+                        },
+                        padding: {
+                            bottom: 10
+                        }
+                    },
+                    subtitle: {
+                        display: isSubtitle,
+                        text: subtitle || 'Chart Subtitle',
+                        color: subtitleColor,
+                        font: {
+                            size: subtitleFontSize,
+                            family: 'Roboto',
+                        },
+                        padding: {
+                            bottom: 15
+                        }
+                    },
+                    tooltip: {
+                        position: 'nearest',
+                        usePointStyle: true
                     }
                 },
-                title: {
-                    display: isTitle,
-                    text: title,
-                    color: titleColor,
-                    font: {
-                        size: titleFontSize,
-                        family: 'Roboto',
+                scales: {
+                    x: {
+                        ticks: {
+                            color: textColor
+                        },
+                        grid: {
+                            display: isGridLineX,
+                            color: gridLineColor
+                        }
                     },
-                    padding: {
-                        bottom: 10
-                    }
-                },
-                subtitle: {
-                    display: isSubtitle,
-                    text: subtitle || 'Chart Subtitle',
-                    color: subtitleColor,
-                    font: {
-                        size: subtitleFontSize,
-                        family: 'Roboto',
-                    },
-                    padding: {
-                        bottom: 15
-                    }
-                },
-                tooltip: {
-                    position: 'nearest',
-                    usePointStyle: true
-                }
-            },
-            scales: {
-                x: {
-                    ticks: {
-                        color: textColor
-                    },
-                    grid: {
-                        color: gridLineColor
-                    }
-                },
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        color: textColor
-                    },
-                    grid: {
-                        color: gridLineColor
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: textColor
+                        },
+                        grid: {
+                            display: isGridLineY,
+                            color: gridLineColor
+                        }
                     }
                 }
             }
-        }
-    });
+        });
 
-    isDownload && document.querySelector(`#${chart.id} .downloadArea .downloadChart`).addEventListener('click', () => {
-        const a = document.createElement('a');
-        a.href = bChart.toBase64Image();
-        a.download = 'b-chart.png';
-        a.click();
-    });
+        isDownload && document.querySelector(`#${chart.id} .downloadArea .downloadChart`).addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.href = bChart.toBase64Image();
+            a.download = 'b-chart.png';
+            a.click();
+        });
 
-    chartEl?.removeAttribute('data-chart');
+        chartEl?.removeAttribute('data-chart');
+    });
 });
