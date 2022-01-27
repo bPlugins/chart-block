@@ -230,7 +230,7 @@ const Settings = ({ attributes, setAttributes }) => {
                 {(isXGridLine || isYGridLine) && <BColor label={__('Grid Line Color:', 'chart-block')} value={gridLineColor} onChange={val => setAttributes({ gridLineColor: val })} defaultColor='#0000001a' />}
             </PanelBody>
 
-            {(isTitle || isSubtitle) && <PanelBody className='bPlPanelBody' title={__('Title & Subtitle', 'chart-block')} initialOpen={false}>
+            <PanelBody className='bPlPanelBody' title={__('Title & Subtitle', 'chart-block')} initialOpen={false}>
                 <ToggleControl label={__('Show Title', 'chart-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
                 {isTitle && <>
                     <PanelRow>
@@ -246,7 +246,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
                 <ToggleControl className='mt20' label={__('Show Subtitle', 'chart-block')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
                 {isSubtitle && <>
-                    <PanelRow className='mt35'>
+                    <PanelRow>
                         <Title mt='0' mb='0'>{__('Subtitle:', 'chart-block')}</Title>
                         <TextControl value={subtitle} onChange={val => setAttributes({ subtitle: val })} />
                     </PanelRow>
@@ -256,7 +256,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
                     <BColor label={__('Subtitle Color:', 'chart-block')} value={subtitleColor} onChange={val => setAttributes({ subtitleColor: val })} defaultColor='#8344c5' />
                 </>}
-            </PanelBody>}
+            </PanelBody>
 
             <PanelBody className='bPlPanelBody' title={__('Download Settings', 'chart-block')} initialOpen={false}>
                 <ToggleControl label={__('Download Button', 'chart-block')} checked={isDownload} onChange={val => setAttributes({ isDownload: val })} />
