@@ -3,7 +3,7 @@ import { useEffect, useRef } from '@wordpress/element';
 import Settings from './settings';
 
 const Edit = props => {
-    const { className, attributes: { data, type, background, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload }, setAttributes, clientId } = props;
+    const { className, attributes: { data, type, background, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, width, height, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload }, setAttributes, clientId } = props;
 
     useEffect(() => { clientId && setAttributes({ cId: clientId }); }, [clientId]); // Set & Update clientId to cId
 
@@ -20,6 +20,7 @@ const Edit = props => {
             type,
             data,
             options: {
+                maintainAspectRatio: false,
                 plugins: {
                     legend: {
                         position: 'top',
@@ -103,6 +104,7 @@ const Edit = props => {
                 }
                 #bChart-${clientId} .bChart, #bChart-${clientId} .downloadArea{
                     width: ${width};
+                    height: ${height};
                 }
                 #bChart-${clientId} .bChart canvas{
                     ${background?.styles || 'background-color: #0000;'};

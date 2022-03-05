@@ -12,7 +12,7 @@ const { types, pointStyles, pxUnit, perUnit, emUnit } = options;
 import icons from './Const/icons';
 
 const Settings = ({ attributes, setAttributes }) => {
-    const { data, type, background, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, width, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
+    const { data, type, background, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, width, height, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
 
     const getRandomColor = () => {
         const letters = '0123456789abcdef';
@@ -214,6 +214,8 @@ const Settings = ({ attributes, setAttributes }) => {
                 <small>{__(`Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'`, 'chart-block')}</small>
 
                 <UnitControl className='mt20' label={__('Width:', 'chart-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit, perUnit, emUnit]} />
+
+                <UnitControl className='mt20' label={__('Height:', 'chart-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit, perUnit, emUnit]} />
 
                 <Background className='mt20' label={__('Background:', 'chart-block')} background={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 

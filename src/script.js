@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
             type,
             data,
             options: {
+                maintainAspectRatio: false,
                 plugins: {
                     legend: {
                         position: 'top',
