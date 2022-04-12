@@ -1,75 +1,80 @@
 $primaryColor: #4527a4;
 
-.bPlPanelBody{
-    .bChartDatasetEdit{
-        .chartDataValue{
-            width: 60px;
-        }
+.bPlPanelBody {
+	.bChartDatasetEdit {
+		.chartDataValue {
+			width: 60px;
+		}
 
-        .components-panel__row{
-            margin-top: 0;
-        }
+		.components-panel__row {
+			margin-top: 0;
+		}
 
-        .chartBGColor{
-            margin: 0 5px;
-        }
-    }
+		.chartBGColor {
+			margin: 0 5px;
+		}
+	}
 
-    &.addRemoveDatasets{
-        .removeDataset{
-            padding: 0 5px;
-            color: red;
-        }
+	&.addRemoveDatasets {
+		.removeDataset {
+			padding: 0 5px;
+			color: red;
+		}
 
-        .valueAction{
-            .removeValue, .duplicateValue{
-                color: #fff;
-                font-size: 14px;
-                font-weight: 700;
-                padding: 5px 10px;
-                
-                .dashicon, svg{
-                    margin-right: 5px;
-                }
-            }
+		.valueAction {
 
-            .removeValue{
-                background-color: red;
-            }
+			.removeValue,
+			.duplicateValue {
+				color: #fff;
+				font-size: 14px;
+				font-weight: 700;
+				padding: 5px 10px;
 
-            .duplicateValue{
-                background-color: $primaryColor;
-            }
-        }
+				.dashicon,
+				svg {
+					margin-right: 5px;
+				}
+			}
 
-        .addDataset, .addValue{
-            text-align: center;
-            background: $primaryColor;
+			.removeValue {
+				background-color: red;
+			}
 
-            button{
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: #fff;
-                font-size: 15px;
-                font-weight: 700;
+			.duplicateValue {
+				background-color: $primaryColor;
+			}
+		}
 
-                &:focus{
-                    box-shadow: none;
-                }
-                &:active{
-                    color: #fff;
-                }
+		.addDataset,
+		.addValue {
+			text-align: center;
+			background: $primaryColor;
 
-                .dashicon{
-                    margin: 4px 5px 0 0;
-                }
-            }
-        }
+			button {
+				width: 100%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #fff;
+				font-size: 15px;
+				font-weight: 700;
 
-        .addDataset{
-            margin: 10px 0 15px 0;
-        }
-    }
+				&:focus {
+					box-shadow: none;
+				}
+
+				&:active {
+					color: #fff;
+				}
+
+				.dashicon {
+					margin: 4px 5px 0 0;
+				}
+			}
+		}
+
+		.addDataset {
+			margin: 10px 0 15px 0;
+		}
+	}
 }
