@@ -138,16 +138,17 @@ const Settings = ({ attributes, setAttributes }) => {
 		<InspectorControls>
 			<PanelBody className='bPlPanelBody help' title={__('Help', 'chart-block')}>
 				<div className='helpItem'>
-					<a href='https://bblockswp.com/docs/chart-block/' target='_blank' rel='noreferrer'><Dashicon icon='book' size={23} />{__('Read Documentation', 'chart-block')}</a>
+					<a href='https://bblockswp.com/docs/chart-block/' target='_blank' rel='noreferrer'><Dashicon icon='book' />{__('Read Documentation', 'chart-block')}</a>
 				</div>
 
 				<div className='helpItem rateUs'>
 					<a href='https://wordpress.org/support/plugin/chart-block/reviews/#new-post' target='_blank' rel='noreferrer'>
-						<span><Dashicon icon='star-filled' size={23} />{__('Would you please rate us?', 'chart-block')}</span>
+						<span><Dashicon icon='star-filled' />{__('Would you please rate us?', 'chart-block')}</span>
 						<span>{__('We are new and we need your help to grow!🙏', 'chart-block')}</span>
 					</a>
 				</div>
 			</PanelBody>
+
 
 			<PanelBody className='bPlPanelBody addRemoveDatasets' title={__('Add or Remove Datasets', 'chart-block')}>
 				{data.labels.map((label, labelIndex) => <PanelRow key={labelIndex}>
@@ -158,12 +159,12 @@ const Settings = ({ attributes, setAttributes }) => {
 						<Button className='removeDataset' onClick={e => {
 							e.preventDefault();
 							removeDataset(labelIndex);
-						}} ><Dashicon icon='no' size={20} /></Button>
+						}} ><Dashicon icon='no' /></Button>
 					</Tooltip>
 				</PanelRow>)}
 
 				<div className='addDataset'>
-					<Button label={__('Add New Dataset', 'chart-block')} onClick={addDataset} ><Dashicon icon='plus' size={20} />{__('Add New Dataset', 'chart-block')}</Button>
+					<Button label={__('Add New Dataset', 'chart-block')} onClick={addDataset} ><Dashicon icon='plus' />{__('Add New Dataset', 'chart-block')}</Button>
 				</div>
 
 				{data.datasets.map((dataset, datasetIndex) => <PanelBody key={datasetIndex} className='bPlPanelBody editItem' title={__(`Dataset Value ${datasetIndex + 1}:`, 'chart-block')} initialOpen={0 !== datasetIndex ? false : true}>
@@ -204,7 +205,7 @@ const Settings = ({ attributes, setAttributes }) => {
 						<Button className='removeValue' label={__('Remove', 'chart-block')} onClick={e => {
 							e.preventDefault();
 							removeDatasetValue(datasetIndex);
-						}} ><Dashicon icon='no' size={18} />{__('Remove', 'chart-block')}</Button>
+						}} ><Dashicon icon='no' />{__('Remove', 'chart-block')}</Button>
 
 						<Button className='duplicateValue' label={__('Duplicate', 'chart-block')} onClick={e => {
 							e.preventDefault();
@@ -214,7 +215,7 @@ const Settings = ({ attributes, setAttributes }) => {
 				</PanelBody>)}
 
 				<div className='addValue'>
-					<Button label={__('Add Dataset Value', 'chart-block')} onClick={addDatasetValue} ><Dashicon icon='plus' size={20} />{__('Add Dataset Value', 'chart-block')}</Button>
+					<Button label={__('Add Dataset Value', 'chart-block')} onClick={addDatasetValue} ><Dashicon icon='plus' />{__('Add Dataset Value', 'chart-block')}</Button>
 				</div>
 			</PanelBody>
 
@@ -245,7 +246,9 @@ const Settings = ({ attributes, setAttributes }) => {
 				{(isXGridLine || isYGridLine) && <BColor label={__('Grid Line Color:', 'chart-block')} value={gridLineColor} onChange={val => setAttributes({ gridLineColor: val })} defaultColor='#0000001a' />}
 			</PanelBody>
 
-			<PanelBody className='bPlPanelBody' title={__('Title & Subtitle', 'chart-block')} initialOpen={false}>
+
+			<PanelBody className='bPlPanelBody' title={__('Title & Subtitle Settings', 'chart-block')} initialOpen={false}>
+				{/* Title Settings */}
 				<ToggleControl label={__('Show Title', 'chart-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
 				{isTitle && <>
 					<PanelRow>
@@ -259,6 +262,7 @@ const Settings = ({ attributes, setAttributes }) => {
 					<BColor label={__('Title Color:', 'chart-block')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} defaultColor='#4527a4' />
 				</>}
 
+				{/* Subtitle Settings */}
 				<ToggleControl className='mt20' label={__('Show Subtitle', 'chart-block')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
 				{isSubtitle && <>
 					<PanelRow>
@@ -273,10 +277,12 @@ const Settings = ({ attributes, setAttributes }) => {
 				</>}
 			</PanelBody>
 
+
 			<PanelBody className='bPlPanelBody' title={__('Download Settings', 'chart-block')} initialOpen={false}>
 				<ToggleControl label={__('Download Button', 'chart-block')} checked={isDownload} onChange={val => setAttributes({ isDownload: val })} />
 			</PanelBody>
 		</InspectorControls>
+
 
 		<BlockControls>
 			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Chart Alignment')} alignmentControls={[

@@ -1,8 +1,8 @@
 import { useEffect } from '@wordpress/element';
-import RenderChart from './RenderChart';
 
 import Settings from './Settings';
 import Style from './Style';
+import RenderChart from './RenderChart';
 
 const Edit = props => {
 	const { className, attributes, setAttributes, clientId } = props;

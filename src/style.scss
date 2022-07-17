@@ -13,7 +13,12 @@ html {
 
 // Chart
 .wp-block-b-chart-chart {
+	* {
+		box-sizing: border-box;
+	}
+
 	.bChart {
+		max-width: 100%;
 		display: inline-block;
 
 		canvas {
@@ -22,6 +27,7 @@ html {
 	}
 
 	.downloadArea {
+		max-width: 100%;
 		position: relative;
 		display: inline-block;
 		padding: 10px 15px;

@@ -1,10 +1,10 @@
-=== Chart Block - Represent your data by symbols. ===
+=== Chart Block - Represent your data by chart ===
 Contributors: abuhayat, charlescormier
 Donate link: https://gum.co/wpdonate/
 Tags: block, chart, charts, chart block, Gutenberg block
 Requires at least: 5.0+
-Tested up to: 5.9.3
-Stable tag: 1.1.3
+Tested up to: 6.0.1
+Stable tag: 1.1.4
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -109,6 +109,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.1.4 =
+* Add translate feature
+
 = 1.1.3 =
 * Reduce PHP Code
 * Performance Improvement
@@ -143,6 +146,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.1.4 =
+* Add translate feature
 
 = 1.1.3 =
 * Reduce PHP Code
