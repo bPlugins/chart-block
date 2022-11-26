@@ -152,7 +152,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 			<PanelBody className='bPlPanelBody addRemoveDatasets' title={__('Add or Remove Datasets', 'chart-block')}>
 				{data.labels.map((label, labelIndex) => <PanelRow key={labelIndex}>
-					<Title mt='0' mb='0'>{__(`Label ${labelIndex + 1}:`, 'chart-block')}</Title>
+					<Title className=''>{__(`Label ${labelIndex + 1}:`, 'chart-block')}</Title>
 					<TextControl value={label} onChange={val => updateData('labels', labelIndex, val)} />
 
 					<Tooltip text={__('Remove this Dataset', 'chart-block')} position='top center'>
@@ -169,12 +169,12 @@ const Settings = ({ attributes, setAttributes }) => {
 
 				{data.datasets.map((dataset, datasetIndex) => <PanelBody key={datasetIndex} className='bPlPanelBody editItem' title={__(`Dataset Value ${datasetIndex + 1}:`, 'chart-block')} initialOpen={0 !== datasetIndex ? false : true}>
 					<PanelRow>
-						<Title mt='0' mb='0'>{__('Label:', 'chart-block')}</Title>
+						<Title className=''>{__('Label:', 'chart-block')}</Title>
 						<TextControl value={dataset.label} onChange={val => updateData('datasets', datasetIndex, val, 'label')} />
 					</PanelRow>
 
 					{data.labels.map((label, labelIndex) => <PanelRow key={labelIndex} className='bChartDatasetEdit'>
-						<Title mt='0' mb='0'>{__(`${label}:`, 'chart-block')}</Title>
+						<Title className=''>{__(`${label}:`, 'chart-block')}</Title>
 
 						<NumberControl className='chartDataValue' value={dataset.data[labelIndex]} onChange={val => updateData('datasets', datasetIndex, val, 'data', labelIndex)} />
 
@@ -197,7 +197,7 @@ const Settings = ({ attributes, setAttributes }) => {
 					<NumberControl className='mt15' label={__('Point Hover Size:')} labelPosition='left' value={dataset.pointHoverRadius} onChange={val => updateData('datasets', datasetIndex, val, 'pointHoverRadius')} />
 
 					<PanelRow className='mt10'>
-						<Title mt='0' mb='0'>{__('Point Style:', 'chart-block')}</Title>
+						<Title className=''>{__('Point Style:', 'chart-block')}</Title>
 						<SelectControl value={dataset.pointStyle} onChange={val => updateData('datasets', datasetIndex, val, 'pointStyle')} options={pointStyles} />
 					</PanelRow>
 
@@ -222,7 +222,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 			<PanelBody className='bPlPanelBody' title={__('Chart Settings', 'chart-block')} initialOpen={false}>
 				<PanelRow>
-					<Title mt='0' mb='0'>{__('Type:', 'chart-block')}</Title>
+					<Title className=''>{__('Type:', 'chart-block')}</Title>
 					<SelectControl value={type} onChange={val => setAttributes({ type: val })} options={types} />
 				</PanelRow>
 				<small>{__(`Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'`, 'chart-block')}</small>
@@ -252,7 +252,7 @@ const Settings = ({ attributes, setAttributes }) => {
 				<ToggleControl label={__('Show Title', 'chart-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
 				{isTitle && <>
 					<PanelRow>
-						<Title mt='0' mb='0'>{__('Title:', 'chart-block')}</Title>
+						<Title className=''>{__('Title:', 'chart-block')}</Title>
 						<TextControl value={title} onChange={val => setAttributes({ title: val })} />
 					</PanelRow>
 
@@ -266,7 +266,7 @@ const Settings = ({ attributes, setAttributes }) => {
 				<ToggleControl className='mt20' label={__('Show Subtitle', 'chart-block')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
 				{isSubtitle && <>
 					<PanelRow>
-						<Title mt='0' mb='0'>{__('Subtitle:', 'chart-block')}</Title>
+						<Title className=''>{__('Subtitle:', 'chart-block')}</Title>
 						<TextControl value={subtitle} onChange={val => setAttributes({ subtitle: val })} />
 					</PanelRow>
 
