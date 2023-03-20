@@ -1,4 +1,4 @@
-# Copyright (C) 2022 bPlugins LLC
+# Copyright (C) 2023 bPlugins LLC
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-07-17T05:08:16+00:00\n"
+"POT-Creation-Date: 2023-03-20T17:04:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: chart-block\n"
@@ -31,280 +31,280 @@ msgid "http://bplugins.com"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:434
-#: dist/editor.js:447
+#: dist/editor.js:413
+#: dist/editor.js:426
 msgid "Line"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:435
+#: dist/editor.js:414
 msgid "Bar"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:436
+#: dist/editor.js:415
 msgid "Pie"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:437
+#: dist/editor.js:416
 msgid "Radar"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:438
+#: dist/editor.js:417
 msgid "Doughnut"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:439
+#: dist/editor.js:418
 msgid "Polar Area"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:443
+#: dist/editor.js:422
 msgid "Circle"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:444
+#: dist/editor.js:423
 msgid "Cross"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:445
+#: dist/editor.js:424
 msgid "Cross Rot"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:446
+#: dist/editor.js:425
 msgid "Dash"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:448
+#: dist/editor.js:427
 msgid "Rect"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:449
+#: dist/editor.js:428
 msgid "Rect Rounded"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:450
+#: dist/editor.js:429
 msgid "Rect Rot"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:451
+#: dist/editor.js:430
 msgid "Star"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:452
+#: dist/editor.js:431
 msgid "Triangle"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:601
+#: dist/editor.js:573
 msgid "Help"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:603
+#: dist/editor.js:575
 msgid "Read Documentation"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:608
+#: dist/editor.js:580
 msgid "Would you please rate us?"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:609
+#: dist/editor.js:581
 msgid "We are new and we need your help to grow!🙏"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:615
+#: dist/editor.js:587
 msgid "Add or Remove Datasets"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:620
+#: dist/editor.js:592
 msgid "Remove this Dataset"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:629
+#: dist/editor.js:601
 msgid "Add New Dataset"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:634
+#: dist/editor.js:606
 msgid "Label:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:643
+#: dist/editor.js:615
 msgid "Dataset Background Color"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:647
+#: dist/editor.js:619
 msgid "Dataset Border Color"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:662
+#: dist/editor.js:634
 msgid "Point Style:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:667
-#: dist/editor.js:670
+#: dist/editor.js:639
+#: dist/editor.js:642
 msgid "Remove"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:672
-#: dist/editor.js:675
+#: dist/editor.js:644
+#: dist/editor.js:647
 msgid "Duplicate"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:680
+#: dist/editor.js:652
 msgid "Add Dataset Value"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:685
+#: dist/editor.js:657
 msgid "Chart Settings"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:687
+#: dist/editor.js:659
 msgid "Type:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:690
+#: dist/editor.js:662
 msgid "Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:692
+#: dist/editor.js:664
 msgid "Width:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:694
+#: dist/editor.js:666
 msgid "Height:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:696
+#: dist/editor.js:668
 msgid "Background:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:698
+#: dist/editor.js:670
 msgid "Text Color:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:700
+#: dist/editor.js:672
 msgid "Show X Scale"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:702
+#: dist/editor.js:674
 msgid "Show X Grid Line"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:704
+#: dist/editor.js:676
 msgid "Show Y Scale"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:706
+#: dist/editor.js:678
 msgid "Show Y Grid Line"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:708
+#: dist/editor.js:680
 msgid "Grid Line Color:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:712
+#: dist/editor.js:684
 msgid "Title & Subtitle Settings"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:714
+#: dist/editor.js:686
 msgid "Show Title"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:717
+#: dist/editor.js:689
 msgid "Title:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:721
+#: dist/editor.js:693
 msgid "Title Font Size:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:724
+#: dist/editor.js:696
 msgid "Title Color:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:728
+#: dist/editor.js:700
 msgid "Show Subtitle"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:731
+#: dist/editor.js:703
 msgid "Subtitle:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:735
+#: dist/editor.js:707
 msgid "Subtitle Font Size:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:738
+#: dist/editor.js:710
 msgid "Subtitle Color:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:743
+#: dist/editor.js:715
 msgid "Download Settings"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:744
+#: dist/editor.js:716
 msgid "Download Button"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:751
+#: dist/editor.js:723
 msgid "Chart in left"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:752
+#: dist/editor.js:724
 msgid "Chart in center"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:753
+#: dist/editor.js:725
 msgid "Chart in right"
 msgstr ""
 

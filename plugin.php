@@ -27,8 +27,8 @@ class BChartBlock{
 	function enqueueBlockAssets(){ wp_enqueue_script( 'chartJS', BCHART_ASSETS_DIR . 'js/chart.min.js', [], '3.5.1', true ); }
 
 	function onInit() {
-		wp_register_style( 'b-chart-chart-editor-style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'wp-edit-blocks' ], BCHART_PLUGIN_VERSION ); // Backend Style
-		wp_register_style( 'b-chart-chart-style', plugins_url( 'dist/style.css', __FILE__ ), [], BCHART_PLUGIN_VERSION ); // Frontend Style
+		wp_register_style( 'b-chart-chart-editor-style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'b-chart-chart-style' ], BCHART_PLUGIN_VERSION ); // Backend Style
+		wp_register_style( 'b-chart-chart-style', plugins_url( 'dist/style.css', __FILE__ ), [], BCHART_PLUGIN_VERSION ); // Style
 
 		register_block_type( __DIR__, [
 			'editor_style'		=> 'b-chart-chart-editor-style',
@@ -43,10 +43,10 @@ class BChartBlock{
 		extract( $attributes );
 
 		$className = $className ?? '';
-		$bChartBlockClassName = 'wp-block-b-chart-chart ' . $className . ' align' . $align;
+		$blockClassName = 'wp-block-b-chart-chart ' . $className . ' align' . $align;
 
 		ob_start(); ?>
-		<div class='<?php echo esc_attr( $bChartBlockClassName ); ?>' id='bChart-<?php echo esc_attr( $cId ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'></div>
+		<div class='<?php echo esc_attr( $blockClassName ); ?>' id='bChart-<?php echo esc_attr( $cId ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'></div>
 
 		<?php return ob_get_clean();
 	} // Render

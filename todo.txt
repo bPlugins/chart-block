@@ -1,0 +1,4 @@
+Show/Hide Chart by dropdown https://wordpress.org/support/topic/multiple-charts-at-once
+Legend font size https://wordpress.org/support/topic/font-size-in-chart-block/
+
+responsive kread@cpsns.ns.ca // next version change height of the chart

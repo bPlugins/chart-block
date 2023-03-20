@@ -6,10 +6,10 @@ import { PanelBody, PanelRow, TextControl, ToggleControl, RangeControl, SelectCo
 import Title from '../../Components/Title';
 import Background from '../../Components/Background';
 import BColor from '../../Components/BColor';
+import { gearIcon } from '../../Components/Helper/icons';
+import { pxUnit, perUnit, emUnit } from '../../Components/Helper/options';
 
-import icons from './Const/icons';
-import options from './Const/options';
-const { types, pointStyles, pxUnit, perUnit, emUnit } = options;
+import { types, pointStyles } from './utils/options';
 
 const Settings = ({ attributes, setAttributes }) => {
 	const { data, type, background, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, width, height, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
@@ -117,6 +117,7 @@ const Settings = ({ attributes, setAttributes }) => {
 			}
 		});
 	}
+
 	const removeDatasetValue = (index) => {
 		setAttributes({
 			data: {
@@ -125,6 +126,7 @@ const Settings = ({ attributes, setAttributes }) => {
 			}
 		});
 	}
+
 	const duplicateDatasetValue = (index) => {
 		setAttributes({
 			data: {
@@ -136,7 +138,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 	return <>
 		<InspectorControls>
-			<PanelBody className='bPlPanelBody help' title={__('Help', 'chart-block')}>
+			<PanelBody className='bPlPanelBody help' title={__('Help', 'chart-block')} initialOpen={false}>
 				<div className='helpItem'>
 					<a href='https://bblockswp.com/docs/chart-block/' target='_blank' rel='noreferrer'><Dashicon icon='book' />{__('Read Documentation', 'chart-block')}</a>
 				</div>
@@ -176,7 +178,7 @@ const Settings = ({ attributes, setAttributes }) => {
 					{data.labels.map((label, labelIndex) => <PanelRow key={labelIndex} className='bChartDatasetEdit'>
 						<Title className=''>{__(`${label}:`, 'chart-block')}</Title>
 
-						<NumberControl className='chartDataValue' value={dataset.data[labelIndex]} onChange={val => updateData('datasets', datasetIndex, val, 'data', labelIndex)} />
+						<NumberControl className='chartDataValue' value={dataset.data[labelIndex]} onChange={val => updateData('datasets', datasetIndex, parseFloat(val), 'data', labelIndex)} />
 
 						<Tooltip text={__('Dataset Background Color', 'chart-block')} position='top center'>
 							<BColor className='chartBGColor' label='' value={dataset.backgroundColor[labelIndex]} onChange={val => updateData('datasets', datasetIndex, val, 'backgroundColor', labelIndex)} />
@@ -188,13 +190,13 @@ const Settings = ({ attributes, setAttributes }) => {
 					</PanelRow>)}
 
 					<NumberControl className='mt20' label={__('Border Width:')} labelPosition='left' value={dataset.borderWidth} onChange={val => {
-						updateData('datasets', datasetIndex, val, 'borderWidth');
-						updateData('datasets', datasetIndex, val, 'hoverBorderWidth');
+						updateData('datasets', datasetIndex, parseFloat(val), 'borderWidth');
+						updateData('datasets', datasetIndex, parseFloat(val), 'hoverBorderWidth');
 					}} />
 
-					<NumberControl className='mt15' label={__('Point Size:')} labelPosition='left' value={dataset.pointRadius} onChange={val => updateData('datasets', datasetIndex, val, 'pointRadius')} />
+					<NumberControl className='mt15' label={__('Point Size:')} labelPosition='left' value={dataset.pointRadius} onChange={val => updateData('datasets', datasetIndex, parseFloat(val), 'pointRadius')} />
 
-					<NumberControl className='mt15' label={__('Point Hover Size:')} labelPosition='left' value={dataset.pointHoverRadius} onChange={val => updateData('datasets', datasetIndex, val, 'pointHoverRadius')} />
+					<NumberControl className='mt15' label={__('Point Hover Size:')} labelPosition='left' value={dataset.pointHoverRadius} onChange={val => updateData('datasets', datasetIndex, parseFloat(val), 'pointHoverRadius')} />
 
 					<PanelRow className='mt10'>
 						<Title className=''>{__('Point Style:', 'chart-block')}</Title>
@@ -210,7 +212,7 @@ const Settings = ({ attributes, setAttributes }) => {
 						<Button className='duplicateValue' label={__('Duplicate', 'chart-block')} onClick={e => {
 							e.preventDefault();
 							duplicateDatasetValue(datasetIndex);
-						}} >{icons.gearSettings}{__('Duplicate', 'chart-block')}</Button>
+						}} >{gearIcon}{__('Duplicate', 'chart-block')}</Button>
 					</PanelRow>
 				</PanelBody>)}
 
@@ -227,11 +229,11 @@ const Settings = ({ attributes, setAttributes }) => {
 				</PanelRow>
 				<small>{__(`Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'`, 'chart-block')}</small>
 
-				<UnitControl className='mt20' label={__('Width:', 'chart-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit, perUnit, emUnit]} />
+				<UnitControl className='mt20' label={__('Width:', 'chart-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-				<UnitControl className='mt20' label={__('Height:', 'chart-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit, perUnit, emUnit]} />
+				<UnitControl className='mt20' label={__('Height:', 'chart-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-				<Background className='mt20' label={__('Background:', 'chart-block')} background={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
+				<Background className='mt20' label={__('Background:', 'chart-block')} value={background} onChange={val => setAttributes({ background: val })} defaults={{ color: '#0000' }} />
 
 				<BColor label={__('Text Color:', 'chart-block')} value={textColor} onChange={val => setAttributes({ textColor: val })} defaultColor='#666' />
 

@@ -1,3 +1,5 @@
+import { getBackgroundCSS } from '../../Components/Helper/getCSS';
+
 const Style = ({ attributes, clientId }) => {
 	const { background, width, height, alignment } = attributes;
 
@@ -9,11 +11,12 @@ const Style = ({ attributes, clientId }) => {
 		#bChart-${clientId} .bChart{
 			height: ${height};
 		}
-		#bChart-${clientId} .bChart, #bChart-${clientId} .downloadArea{
+		#bChart-${clientId} .bChart,
+		#bChart-${clientId} .downloadArea{
 			width: ${width};
 		}
 		#bChart-${clientId} .bChart canvas{
-			${background?.styles || 'background-color: #0000;'};
+			${getBackgroundCSS(background)};
 		}
 		`.replace(/\s+/g, ' ')
 	}} />

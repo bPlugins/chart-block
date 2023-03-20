@@ -1,17 +1,13 @@
-import { useEffect } from '@wordpress/element';
-
-import { tabController } from '../../Components/Helper/functions';
+import { useEffect } from 'react';
 
 import Settings from './Settings';
 import Style from './Style';
 import RenderChart from './RenderChart';
 
 const Edit = props => {
-	const { className, attributes, setAttributes, clientId, isSelected } = props;
+	const { className, attributes, setAttributes, clientId } = props;
 
 	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
-
-	useEffect(() => tabController(), [isSelected]);
 
 	return <>
 		<Settings attributes={attributes} setAttributes={setAttributes} />
