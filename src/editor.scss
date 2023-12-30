@@ -1,5 +1,14 @@
 $primaryColor: #4527a4;
 
+.bChartInspectorInfo {
+	padding: 6px;
+
+	a {
+		text-decoration: none;
+		font-weight: bold;
+	}
+}
+
 .bPlPanelBody {
 	.bChartDatasetEdit {
 		.chartDataValue {

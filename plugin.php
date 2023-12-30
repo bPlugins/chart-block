@@ -24,26 +24,30 @@ class BChartBlock{
 		add_action( 'init', [$this, 'onInit'] );
 	}
 
-	function enqueueBlockAssets(){ wp_enqueue_script( 'chartJS', BCHART_ASSETS_DIR . 'js/chart.min.js', [], '3.5.1', true ); }
+	function enqueueBlockAssets(){
+		wp_register_script( 'chartJS', BCHART_ASSETS_DIR . 'js/chart.min.js', [], '3.5.1', true );
+	}
 
-	function onInit() {
-		wp_register_style( 'b-chart-chart-editor-style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'b-chart-chart-style' ], BCHART_PLUGIN_VERSION ); // Backend Style
+	function onInit(){
 		wp_register_style( 'b-chart-chart-style', plugins_url( 'dist/style.css', __FILE__ ), [], BCHART_PLUGIN_VERSION ); // Style
+		wp_register_style( 'b-chart-chart-editor-style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'b-chart-chart-style' ], BCHART_PLUGIN_VERSION ); // Backend Style
 
 		register_block_type( __DIR__, [
 			'editor_style'		=> 'b-chart-chart-editor-style',
 			'style'				=> 'b-chart-chart-style',
 			'render_callback'	=> [$this, 'render']
 		] ); // Register Block
-		
-		wp_set_script_translations( 'b-chart-chart-editor-script', 'chart-block', plugin_dir_path( __FILE__ ) . 'languages' ); // Translate
+
+		wp_set_script_translations( 'b-chart-chart-editor-script', 'chart-block', plugin_dir_path( __FILE__ ) . 'languages' );
 	}
 
 	function render( $attributes ){
 		extract( $attributes );
 
+		wp_set_script_translations( 'b-chart-chart-editor-script', 'chart-block', plugin_dir_path( __FILE__ ) . 'languages' );
+
 		$className = $className ?? '';
-		$blockClassName = 'wp-block-b-chart-chart ' . $className . ' align' . $align;
+		$blockClassName = "wp-block-b-chart-chart $className align$align";
 
 		ob_start(); ?>
 		<div class='<?php echo esc_attr( $blockClassName ); ?>' id='bChart-<?php echo esc_attr( $cId ) ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'></div>

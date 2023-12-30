@@ -2,8 +2,8 @@
 Contributors: abuhayat, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, chart, charts, chart block, Gutenberg block
-Requires at least: 5.3+
-Tested up to: 6.2
+Requires at least: 6.2+
+Tested up to: 6.4.2
 Stable tag: 1.1.4
 Requires PHP: 7.1
 License: GPLv3 or later
@@ -25,16 +25,16 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 
 
 = How to use =
-- First install the Chart Block plugin
-- Add the Chart Block from the block category called "Widgets" in Gutenberg editor.
-- You can change block settings from the right side settings sidebar.
+- First, install the Chart Block plugin
+- Add the Chart Block from the block category called "Widgets" in the Gutenberg editor.
+- You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
 * For Installation help click on Installation Tab
 
 
 = Feedback =
-- Liked that plugin? Hate it? Want a new feature? [Send me some feedback](mailto:support@bplugins.com 'Send feedback')
+- Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us]hare your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
 
 = ⭐ Check out the Parent Plugin of this plugin- =
@@ -126,10 +126,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Add option for show hide X or Y scales
 
 = 1.0.5 =
-* Add option for show hide grid lines
+* Add option for showing hide grid lines
 
 = 1.0.4 =
-* Add Download option for the chart
+* Add the download option for the chart
 
 = 1.0.3 =
 * Performance upgrade
@@ -138,8 +138,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Update theme and Colors
 
 = 1.0.1 =
-* Add option to change point size
-* Fix border size when hover
+* Add an option to change the point size
+* Fix border size when hovering
 
 = 1.0.0 =
 * Initial Release
@@ -164,10 +164,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Add option for show hide X or Y scales
 
 = 1.0.5 =
-* Add option for show hide grid lines
+* Add option for showing hide grid lines
 
 = 1.0.4 =
-* Add Download option for the chart
+* Add the download option for the chart
 
 = 1.0.3 =
 * Performance upgrade
@@ -176,8 +176,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Update theme and Colors
 
 = 1.0.1 =
-* Add option to change point size
-* Fix border size when hover
+* Add an option to change the point size
+* Fix border size when hovering
 
 = 1.0.0 =
 * Initial Release

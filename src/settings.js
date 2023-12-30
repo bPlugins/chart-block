@@ -1,13 +1,12 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
 import { PanelBody, PanelRow, TextControl, ToggleControl, RangeControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl, Tooltip, Button, Dashicon } from '@wordpress/components';
+import { produce } from 'immer';
 
 // Settings Components
-import Title from '../../Components/Title';
-import Background from '../../Components/Background';
-import BColor from '../../Components/BColor';
-import { gearIcon } from '../../Components/Helper/icons';
-import { pxUnit, perUnit, emUnit } from '../../Components/Helper/options';
+import { Label, Background, BColor, HelpPanel } from '../../Components';
+import { gearIcon } from '../../Components/utils/icons';
+import { pxUnit, perUnit, emUnit } from '../../Components/utils/options';
 
 import { types, pointStyles } from './utils/options';
 
@@ -24,18 +23,16 @@ const Settings = ({ attributes, setAttributes }) => {
 	}
 
 	const updateData = (type, index, val, otherType = false, otherIndex = false) => {
-		const newData = { ...data };
-
-		if (false !== otherIndex && otherType) {
-			newData[type][index][otherType][otherIndex] = val;
-			setAttributes({ data: newData });
-		} else if (otherType) {
-			newData[type][index][otherType] = val;
-			setAttributes({ data: newData });
-		} else {
-			newData[type][index] = val;
-			setAttributes({ data: newData });
-		}
+		const newData = produce(data, draft => {
+			if (false !== otherIndex && otherType) {
+				draft[type][index][otherType][otherIndex] = val;
+			} else if (otherType) {
+				draft[type][index][otherType] = val;
+			} else {
+				draft[type][index] = val;
+			}
+		});
+		setAttributes({ data: newData });
 	}
 
 	const addDataset = () => {
@@ -138,26 +135,19 @@ const Settings = ({ attributes, setAttributes }) => {
 
 	return <>
 		<InspectorControls>
-			<PanelBody className='bPlPanelBody help' title={__('Help', 'chart-block')} initialOpen={false}>
-				<div className='helpItem'>
-					<a href='https://bblockswp.com/docs/chart-block/' target='_blank' rel='noreferrer'><Dashicon icon='book' />{__('Read Documentation', 'chart-block')}</a>
-				</div>
+			<div className='bChartInspectorInfo'>
+				Need more block like this? Checkout the bundle ➡ <a href='https://wordpress.org/plugins/b-blocks' target='_blank' rel='noopener noreferrer'>B Blocks</a>
+			</div>
 
-				<div className='helpItem rateUs'>
-					<a href='https://wordpress.org/support/plugin/chart-block/reviews/#new-post' target='_blank' rel='noreferrer'>
-						<span><Dashicon icon='star-filled' />{__('Would you please rate us?', 'chart-block')}</span>
-						<span>{__('We are new and we need your help to grow!🙏', 'chart-block')}</span>
-					</a>
-				</div>
-			</PanelBody>
+			<HelpPanel slug='chart-block' docsLink='https://bblockswp.com/docs/chart-block' />
 
 
 			<PanelBody className='bPlPanelBody addRemoveDatasets' title={__('Add or Remove Datasets', 'chart-block')}>
 				{data.labels.map((label, labelIndex) => <PanelRow key={labelIndex}>
-					<Title className=''>{__(`Label ${labelIndex + 1}:`, 'chart-block')}</Title>
+					<Label className=''>{__(`Label ${labelIndex + 1}:`, 'chart-block')}</Label>
 					<TextControl value={label} onChange={val => updateData('labels', labelIndex, val)} />
 
-					<Tooltip text={__('Remove this Dataset', 'chart-block')} position='top center'>
+					<Tooltip text={__('Remove this Dataset', 'chart-block')} placement='top' position='top'>
 						<Button className='removeDataset' onClick={e => {
 							e.preventDefault();
 							removeDataset(labelIndex);
@@ -171,27 +161,30 @@ const Settings = ({ attributes, setAttributes }) => {
 
 				{data.datasets.map((dataset, datasetIndex) => <PanelBody key={datasetIndex} className='bPlPanelBody editItem' title={__(`Dataset Value ${datasetIndex + 1}:`, 'chart-block')} initialOpen={0 !== datasetIndex ? false : true}>
 					<PanelRow>
-						<Title className=''>{__('Label:', 'chart-block')}</Title>
+						<Label className=''>{__('Label:', 'chart-block')}</Label>
 						<TextControl value={dataset.label} onChange={val => updateData('datasets', datasetIndex, val, 'label')} />
 					</PanelRow>
 
 					{data.labels.map((label, labelIndex) => <PanelRow key={labelIndex} className='bChartDatasetEdit'>
-						<Title className=''>{__(`${label}:`, 'chart-block')}</Title>
+						<Label className=''>{__(`${label}:`, 'chart-block')}</Label>
 
 						<NumberControl className='chartDataValue' value={dataset.data[labelIndex]} onChange={val => updateData('datasets', datasetIndex, parseFloat(val), 'data', labelIndex)} />
 
-						<Tooltip text={__('Dataset Background Color', 'chart-block')} position='top center'>
+						<Tooltip text={__('Dataset Background Color', 'chart-block')} placement='top' position='top'>
 							<BColor className='chartBGColor' label='' value={dataset.backgroundColor[labelIndex]} onChange={val => updateData('datasets', datasetIndex, val, 'backgroundColor', labelIndex)} />
 						</Tooltip>
 
-						<Tooltip text={__('Dataset Border Color', 'chart-block')} position='top center'>
+						<Tooltip text={__('Dataset Border Color', 'chart-block')} placement='top' position='top'>
 							<BColor label='' value={dataset.borderColor[labelIndex]} onChange={val => updateData('datasets', datasetIndex, val, 'borderColor', labelIndex)} />
 						</Tooltip>
 					</PanelRow>)}
 
 					<NumberControl className='mt20' label={__('Border Width:')} labelPosition='left' value={dataset.borderWidth} onChange={val => {
-						updateData('datasets', datasetIndex, parseFloat(val), 'borderWidth');
-						updateData('datasets', datasetIndex, parseFloat(val), 'hoverBorderWidth');
+						const newData = produce(data, draft => {
+							draft['datasets'][datasetIndex]['borderWidth'] = parseFloat(val);
+							draft['datasets'][datasetIndex]['hoverBorderWidth'] = parseFloat(val);
+						});
+						setAttributes({ data: newData });
 					}} />
 
 					<NumberControl className='mt15' label={__('Point Size:')} labelPosition='left' value={dataset.pointRadius} onChange={val => updateData('datasets', datasetIndex, parseFloat(val), 'pointRadius')} />
@@ -199,7 +192,7 @@ const Settings = ({ attributes, setAttributes }) => {
 					<NumberControl className='mt15' label={__('Point Hover Size:')} labelPosition='left' value={dataset.pointHoverRadius} onChange={val => updateData('datasets', datasetIndex, parseFloat(val), 'pointHoverRadius')} />
 
 					<PanelRow className='mt10'>
-						<Title className=''>{__('Point Style:', 'chart-block')}</Title>
+						<Label className=''>{__('Point Style:', 'chart-block')}</Label>
 						<SelectControl value={dataset.pointStyle} onChange={val => updateData('datasets', datasetIndex, val, 'pointStyle')} options={pointStyles} />
 					</PanelRow>
 
@@ -224,7 +217,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 			<PanelBody className='bPlPanelBody' title={__('Chart Settings', 'chart-block')} initialOpen={false}>
 				<PanelRow>
-					<Title className=''>{__('Type:', 'chart-block')}</Title>
+					<Label className=''>{__('Type:', 'chart-block')}</Label>
 					<SelectControl value={type} onChange={val => setAttributes({ type: val })} options={types} />
 				</PanelRow>
 				<small>{__(`Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'`, 'chart-block')}</small>
@@ -254,11 +247,11 @@ const Settings = ({ attributes, setAttributes }) => {
 				<ToggleControl label={__('Show Title', 'chart-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
 				{isTitle && <>
 					<PanelRow>
-						<Title className=''>{__('Title:', 'chart-block')}</Title>
+						<Label className=''>{__('Title:', 'chart-block')}</Label>
 						<TextControl value={title} onChange={val => setAttributes({ title: val })} />
 					</PanelRow>
 
-					<Title>{__('Title Font Size:', 'chart-block')}</Title>
+					<Label>{__('Title Font Size:', 'chart-block')}</Label>
 					<RangeControl value={titleFontSize} onChange={val => setAttributes({ titleFontSize: val })} min={0} max={80} step={1} allowReset={true} resetFallbackValue={22} initialPosition={22} />
 
 					<BColor label={__('Title Color:', 'chart-block')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} defaultColor='#4527a4' />
@@ -268,11 +261,11 @@ const Settings = ({ attributes, setAttributes }) => {
 				<ToggleControl className='mt20' label={__('Show Subtitle', 'chart-block')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
 				{isSubtitle && <>
 					<PanelRow>
-						<Title className=''>{__('Subtitle:', 'chart-block')}</Title>
+						<Label className=''>{__('Subtitle:', 'chart-block')}</Label>
 						<TextControl value={subtitle} onChange={val => setAttributes({ subtitle: val })} />
 					</PanelRow>
 
-					<Title>{__('Subtitle Font Size:', 'chart-block')}</Title>
+					<Label>{__('Subtitle Font Size:', 'chart-block')}</Label>
 					<RangeControl value={subtitleFontSize} onChange={val => setAttributes({ subtitleFontSize: val })} min={0} max={80} step={1} allowReset={true} resetFallbackValue={13} initialPosition={13} />
 
 					<BColor label={__('Subtitle Color:', 'chart-block')} value={subtitleColor} onChange={val => setAttributes({ subtitleColor: val })} defaultColor='#8344c5' />

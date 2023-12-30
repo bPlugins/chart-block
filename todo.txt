@@ -2,3 +2,5 @@ Show/Hide Chart by dropdown https://wordpress.org/support/topic/multiple-charts-
 Legend font size https://wordpress.org/support/topic/font-size-in-chart-block/
 
 responsive kread@cpsns.ns.ca // next version change height of the chart
+
+y axis should not start from 0 msmith@cescu.com
