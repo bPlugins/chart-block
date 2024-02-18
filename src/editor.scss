@@ -11,6 +11,10 @@ $primaryColor: #4527a4;
 
 .bPlPanelBody {
 	.bChartDatasetEdit {
+		label {
+			flex: 1;
+		}
+
 		.chartDataValue {
 			width: 60px;
 		}

@@ -4,11 +4,11 @@ import { PanelBody, PanelRow, TextControl, ToggleControl, RangeControl, SelectCo
 import { produce } from 'immer';
 
 // Settings Components
-import { Label, Background, BColor, HelpPanel } from '../../Components';
-import { gearIcon } from '../../Components/utils/icons';
-import { pxUnit, perUnit, emUnit } from '../../Components/utils/options';
+import { Label, Background, BColor, HelpPanel } from '../../../../../Components/index';
+import { gearIcon } from '../../../../../Components/utils/icons';
+import { pxUnit, perUnit, emUnit } from '../../../../../Components/utils/options';
 
-import { types, pointStyles } from './utils/options';
+import { types, pointStyles } from '../../../utils/options';
 
 const Settings = ({ attributes, setAttributes }) => {
 	const { data, type, background, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, width, height, alignment, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
@@ -23,17 +23,28 @@ const Settings = ({ attributes, setAttributes }) => {
 	}
 
 	const updateData = (type, index, val, otherType = false, otherIndex = false) => {
-		const newData = produce(data, draft => {
-			if (false !== otherIndex && otherType) {
-				draft[type][index][otherType][otherIndex] = val;
-			} else if (otherType) {
-				draft[type][index][otherType] = val;
-			} else {
-				draft[type][index] = val;
-			}
-		});
+		const newData = { ...data }
+		if (false !== otherIndex && otherType) {
+			newData[type][index][otherType][otherIndex] = val;
+		} else if (otherType) {
+			newData[type][index][otherType] = val;
+		} else {
+			newData[type][index] = val;
+		}
 		setAttributes({ data: newData });
 	}
+	// const updateData = (type, index, val, otherType = false, otherIndex = false) => {
+	// 	const newData = produce(data, draft => {
+	// 		if (false !== otherIndex && otherType) {
+	// 			draft[type][index][otherType][otherIndex] = val;
+	// 		} else if (otherType) {
+	// 			draft[type][index][otherType] = val;
+	// 		} else {
+	// 			draft[type][index] = val;
+	// 		}
+	// 	});
+	// 	setAttributes({ data: newData });
+	// }
 
 	const addDataset = () => {
 		let newDatasets = [];
