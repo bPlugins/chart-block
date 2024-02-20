@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Chart Block
  * Description: Represent your data by symbols, such as bars, lines, or pie charts.
- * Version: 1.1.5
+ * Version: 1.1.6
  * Author: bPlugins LLC
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -14,7 +14,7 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'BCHART_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.1.5' );
+define( 'BCHART_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.1.6' );
 define( 'BCHART_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BCHART_DIR_PATH', plugin_dir_path( __FILE__ ) );
 

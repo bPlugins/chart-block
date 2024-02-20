@@ -3,19 +3,22 @@ import { getBackgroundCSS } from '../../../../Components/utils/getCSS';
 const Style = ({ attributes, clientId }) => {
 	const { background, width, height, alignment } = attributes;
 
+	const mainSl = `#bChart-${clientId}`;
+	const chartSl = `${mainSl} .bChart`;
+
 	return <style dangerouslySetInnerHTML={{
 		__html: `
-		#bChart-${clientId}{
+		${mainSl}{
 			text-align: ${alignment};
 		}
-		#bChart-${clientId} .bChart{
+		${chartSl}{
 			height: ${height};
 		}
-		#bChart-${clientId} .bChart,
-		#bChart-${clientId} .downloadArea{
+		${chartSl},
+		${mainSl} .downloadArea{
 			width: ${width};
 		}
-		#bChart-${clientId} .bChart canvas{
+		${chartSl} canvas{
 			${getBackgroundCSS(background)};
 		}
 		`.replace(/\s+/g, ' ')

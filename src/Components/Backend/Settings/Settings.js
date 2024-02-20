@@ -1,10 +1,9 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
 import { PanelBody, PanelRow, TextControl, ToggleControl, RangeControl, SelectControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl, Tooltip, Button, Dashicon } from '@wordpress/components';
-import { produce } from 'immer';
 
 // Settings Components
-import { Label, Background, BColor, HelpPanel } from '../../../../../Components/index';
+import { Label, Background, BColor, HelpPanel } from '../../../../../Components';
 import { gearIcon } from '../../../../../Components/utils/icons';
 import { pxUnit, perUnit, emUnit } from '../../../../../Components/utils/options';
 
@@ -22,25 +21,25 @@ const Settings = ({ attributes, setAttributes }) => {
 		return color;
 	}
 
-	const updateData = (type, index, val, otherType = false, otherIndex = false) => {
+	const updateData = (property, index, val, childProp = false, childI = false) => {
 		const newData = { ...data }
-		if (false !== otherIndex && otherType) {
-			newData[type][index][otherType][otherIndex] = val;
-		} else if (otherType) {
-			newData[type][index][otherType] = val;
+		if (false !== childI && childProp) {
+			newData[property][index][childProp][childI] = val;
+		} else if (childProp) {
+			newData[property][index][childProp] = val;
 		} else {
-			newData[type][index] = val;
+			newData[property][index] = val;
 		}
 		setAttributes({ data: newData });
 	}
-	// const updateData = (type, index, val, otherType = false, otherIndex = false) => {
+	// const updateData = (property, index, val, childProp = false, childI = false) => {
 	// 	const newData = produce(data, draft => {
-	// 		if (false !== otherIndex && otherType) {
-	// 			draft[type][index][otherType][otherIndex] = val;
-	// 		} else if (otherType) {
-	// 			draft[type][index][otherType] = val;
+	// 		if (childProp && false !== childI) {
+	// 			draft[property][index][childProp][childI] = val;
+	// 		} else if (childProp) {
+	// 			draft[property][index][childProp] = val;
 	// 		} else {
-	// 			draft[type][index] = val;
+	// 			draft[property][index] = val;
 	// 		}
 	// 	});
 	// 	setAttributes({ data: newData });
@@ -166,7 +165,7 @@ const Settings = ({ attributes, setAttributes }) => {
 					</Tooltip>
 				</PanelRow>)}
 
-				<div className='addDataset'>
+				<div className='addItem mt10 mb10'>
 					<Button label={__('Add New Dataset', 'chart-block')} onClick={addDataset} ><Dashicon icon='plus' />{__('Add New Dataset', 'chart-block')}</Button>
 				</div>
 
@@ -191,10 +190,13 @@ const Settings = ({ attributes, setAttributes }) => {
 					</PanelRow>)}
 
 					<NumberControl className='mt20' label={__('Border Width:')} labelPosition='left' value={dataset.borderWidth} onChange={val => {
-						const newData = produce(data, draft => {
-							draft['datasets'][datasetIndex]['borderWidth'] = parseFloat(val);
-							draft['datasets'][datasetIndex]['hoverBorderWidth'] = parseFloat(val);
-						});
+						// const newData = produce(data, draft => {
+						// 	draft['datasets'][datasetIndex]['borderWidth'] = parseFloat(val);
+						// 	draft['datasets'][datasetIndex]['hoverBorderWidth'] = parseFloat(val);
+						// });
+						const newData = { ...data }
+						newData['datasets'][datasetIndex]['borderWidth'] = parseFloat(val);
+						newData['datasets'][datasetIndex]['hoverBorderWidth'] = parseFloat(val);
 						setAttributes({ data: newData });
 					}} />
 
@@ -207,20 +209,20 @@ const Settings = ({ attributes, setAttributes }) => {
 						<SelectControl value={dataset.pointStyle} onChange={val => updateData('datasets', datasetIndex, val, 'pointStyle')} options={pointStyles} />
 					</PanelRow>
 
-					<PanelRow className='valueAction'>
-						<Button className='removeValue' label={__('Remove', 'chart-block')} onClick={e => {
+					<PanelRow className='itemAction'>
+						<Button className='removeItem' label={__('Remove', 'chart-block')} onClick={e => {
 							e.preventDefault();
 							removeDatasetValue(datasetIndex);
 						}} ><Dashicon icon='no' />{__('Remove', 'chart-block')}</Button>
 
-						<Button className='duplicateValue' label={__('Duplicate', 'chart-block')} onClick={e => {
+						<Button className='duplicateItem' label={__('Duplicate', 'chart-block')} onClick={e => {
 							e.preventDefault();
 							duplicateDatasetValue(datasetIndex);
 						}} >{gearIcon}{__('Duplicate', 'chart-block')}</Button>
 					</PanelRow>
 				</PanelBody>)}
 
-				<div className='addValue'>
+				<div className='addItem'>
 					<Button label={__('Add Dataset Value', 'chart-block')} onClick={addDatasetValue} ><Dashicon icon='plus' />{__('Add Dataset Value', 'chart-block')}</Button>
 				</div>
 			</PanelBody>
@@ -254,7 +256,6 @@ const Settings = ({ attributes, setAttributes }) => {
 
 
 			<PanelBody className='bPlPanelBody' title={__('Title & Subtitle Settings', 'chart-block')} initialOpen={false}>
-				{/* Title Settings */}
 				<ToggleControl label={__('Show Title', 'chart-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
 				{isTitle && <>
 					<PanelRow>
@@ -268,7 +269,6 @@ const Settings = ({ attributes, setAttributes }) => {
 					<BColor label={__('Title Color:', 'chart-block')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} defaultColor='#4527a4' />
 				</>}
 
-				{/* Subtitle Settings */}
 				<ToggleControl className='mt20' label={__('Show Subtitle', 'chart-block')} checked={isSubtitle} onChange={val => setAttributes({ isSubtitle: val })} />
 				{isSubtitle && <>
 					<PanelRow>
