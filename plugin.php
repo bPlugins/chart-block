@@ -3,8 +3,8 @@
  * Plugin Name: Chart Block
  * Description: Represent your data by symbols, such as bars, lines, or pie charts.
  * Version: 1.1.6
- * Author: bPlugins LLC
- * Author URI: http://bplugins.com
+ * Author: bPlugins
+ * Author URI: https://bplugins.com
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: chart-block
