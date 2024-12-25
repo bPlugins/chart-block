@@ -146,7 +146,7 @@ const Settings = ({ attributes, setAttributes }) => {
 	return <>
 		<InspectorControls>
 			<div className='bPlInspectorInfo'>
-				Need more block like this? Checkout the bundle ➡ <a href='https://wordpress.org/plugins/b-blocks' target='_blank' rel='noopener noreferrer'>B Blocks</a>
+				<BBlocksAds />
 			</div>
 
 			<HelpPanel slug='chart-block' docsLink='https://bblockswp.com/docs/chart-block' />
