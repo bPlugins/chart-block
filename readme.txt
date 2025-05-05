@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, chart, charts, chart block, Gutenberg block
 Requires at least: 6.5+
-Tested up to: 6.7.2
+Tested up to: 6.8.1
 Stable tag: 1.1.6
 Requires PHP: 7.1
 License: GPLv3 or later
