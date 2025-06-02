@@ -10,9 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
 		const attributes = JSON.parse(chartEl.dataset.attributes);
 
 		createRoot(chartEl).render(<>
-			<Style attributes={attributes} clientId={attributes.cId} />
+			<Style attributes={attributes} id={chartEl.id} />
 
-			<RenderChart attributes={attributes} clientId={attributes.cId} />
+			<RenderChart attributes={attributes} id={chartEl.id} />
 		</>);
 
 		chartEl?.removeAttribute('data-attributes');

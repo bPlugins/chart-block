@@ -1,16 +1,15 @@
 import { useState, useEffect } from 'react';
+import { useBlockProps } from '@wordpress/block-editor';
 
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import RenderChart from '../Common/RenderChart';
 
 const Edit = props => {
-	const { className, attributes, setAttributes, clientId } = props;
+	const { attributes, setAttributes, clientId } = props;
 	const { data } = attributes;
 
 	const [summary, setSummary] = useState({});
-
-	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
 
 	useEffect(() => {
 		let total = 0;
@@ -33,13 +32,15 @@ const Edit = props => {
 
 	window['bchart'] = summary;
 
+	const id = `block-${clientId}`;
+
 	return <>
 		<Settings attributes={attributes} setAttributes={setAttributes} />
 
-		<div className={className} id={`bChart-${clientId}`}>
-			<Style attributes={attributes} clientId={clientId} />
+		<div {...useBlockProps()}>
+			<Style attributes={attributes} id={id} />
 
-			<RenderChart attributes={attributes} clientId={clientId} isBackend={true} />
+			<RenderChart attributes={attributes} id={id} isBackend={true} />
 		</div>
 	</>;
 };

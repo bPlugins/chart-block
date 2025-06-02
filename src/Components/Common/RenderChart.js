@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 import { chartConfig } from '../../utils/config';
+import { prefix } from '../../utils/data';
 
-const RenderChart = ({ attributes, clientId, isBackend = false }) => {
+const RenderChart = ({ attributes, id, isBackend = false }) => {
 	const { data, type, textColor, isXScale, isXGridLine, isYScale, isYGridLine, gridLineColor, isTitle, title, titleFontSize, titleColor, isSubtitle, subtitle, subtitleFontSize, subtitleColor, isDownload } = attributes;
 
 	const chartCtxWrap = useRef(null);
@@ -16,7 +17,7 @@ const RenderChart = ({ attributes, clientId, isBackend = false }) => {
 			chartCtxWrap.current.innerHTML = `<canvas>Your browser does not support the canvas element.</canvas>`;
 		}
 
-		const chartCtx = document.querySelector(`#bChart-${clientId} .bChart canvas`);
+		const chartCtx = document.querySelector(`#${id} .${prefix} canvas`);
 
 		const bChart = chartCtx && new Chart(chartCtx, chartConfig(attributes));
 
@@ -33,7 +34,7 @@ const RenderChart = ({ attributes, clientId, isBackend = false }) => {
 			<div className='downloadChart' ref={downloadChart}>Download Chart</div>
 		</div>}
 
-		<div className='bChart' ref={chartCtxWrap}>
+		<div className={prefix} ref={chartCtxWrap}>
 			<canvas>Your browser does not support the canvas element.</canvas>
 		</div>
 	</>

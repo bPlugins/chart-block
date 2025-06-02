@@ -1,16 +1,8 @@
 import gulp from 'gulp';
 import zip from 'gulp-zip';
 import { deleteAsync } from 'del';
-import browserSync from 'browser-sync';
 
-gulp.task('browser-sync', () => {
-	browserSync.init({
-		proxy: 'localhost/development'
-	});
-	gulp.watch(['src/*.js', 'src/*.scss']).on('change', () => browserSync.reload());
-});
-
-gulp.task('clean', async () => await deleteAsync(['languages', 'bundled']));
+gulp.task('clean', async () => await deleteAsync(['languages/*', 'bundled']));
 
 export const bundle = () => gulp.src([
 	'**/*',
