@@ -1,4 +1,4 @@
-=== Chart Block - Represent your data by chart ===
+=== Chart Block – Visualize Data with Bar, Line, Pie Charts ===
 Contributors: bplugins, abuhayat, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, chart, charts, chart block, Gutenberg block
