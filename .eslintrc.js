@@ -17,10 +17,8 @@ module.exports = {
 	globals: {
 		wp: 'readonly',
 		jQuery: 'readonly',
-		Swiper: 'readonly',
-		LottieInteractivity: 'readonly',
-		Plyr: 'readonly',
-		Chart: 'readonly'
+		wpApiSettings: 'readonly',
+		prefixpipecheck: 'readonly'
 	},
 	parserOptions: {
 		ecmaFeatures: {
@@ -35,7 +33,7 @@ module.exports = {
 	rules: {
 		'func-names': 'off',
 		'no-console': 'warn',
-		'no-unused-vars': ['warn', { 'argsIgnorePattern': '^__' }],
+		'no-unused-vars': ['warn', { 'argsIgnorePattern': '^_' }],
 		'react/jsx-filename-extension': [
 			1, { 'extensions': ['.js', '.jsx'] }
 		],

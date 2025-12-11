@@ -6,7 +6,6 @@
 	"license": "ISC",
 	"main": "build/index.js",
 	"scripts": {
-		"packages-update": "wp-scripts packages-update",
 		"lint": "eslint src",
 		"lint:css": "wp-scripts lint-style",
 		"lint:js": "wp-scripts lint-js",
@@ -18,21 +17,8 @@
 		"i18n-mo": "wp i18n make-mo languages/",
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"bundle": "gulp clean && npm run lint && npm run build && npm run i18n && gulp bundle"
-	},
-	"dependencies": {
-		"immer": "^10.1.1"
-	},
-	"devDependencies": {
-		"@wordpress/block-editor": "^14.0.0",
-		"@wordpress/blocks": "^13.5.0",
-		"@wordpress/components": "^28.5.0",
-		"@wordpress/compose": "^7.5.0",
-		"@wordpress/data": "^10.5.0",
-		"@wordpress/i18n": "^5.5.0",
-		"@wordpress/scripts": "^27.9.0",
-		"eslint-webpack-plugin": "^4.2.0",
-		"gulp": "^5.0.0",
-		"gulp-freemius-deploy": "^1.0.11"
+		"zip": "zip -r chart-block.zip build includes languages public vendor index.php plugin.php readme.txt",
+		"bundle": "gulp clean && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip",
+		"fs-deploy": "gulp freemius-deploy"
 	}
 }

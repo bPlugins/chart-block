@@ -14,7 +14,7 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'BCHART_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.1.6' );
+define( 'BCHART_VERSION', isset( $_SERVER['HTTP_HOST'] ) && ( 'localhost' === $_SERVER['HTTP_HOST'] || 'plugins.local' === $_SERVER['HTTP_HOST'] )'] || 'plugins.local' === $_SERVER['HTTP_HOST'] ) ? time() : '1.1.6' );
 define( 'BCHART_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BCHART_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
