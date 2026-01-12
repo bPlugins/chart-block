@@ -147,7 +147,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.0.1 =
 * Add an option to change the point size
-* Fix border size when hovering
+* Fix border size when hovering.
 
 = 1.0.0 =
 * Initial Release.
