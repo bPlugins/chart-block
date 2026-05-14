@@ -38,7 +38,7 @@ export const dashboardInfo = (info) => {
     changelogs: [
       {
         type: 'new',
-        version: '1.0.2 - 11 May, 2026',
+        version: '1.1.7 - 16 May, 2026',
         list: ['Added nine new chart types: Bar, Pie, Line, Grouped Bar, Funnel, Stacked, Heatmap, Candle Stick, and Radar Chart.', 'Added ShortCode and Admin Dashboard.'],
       },
       {

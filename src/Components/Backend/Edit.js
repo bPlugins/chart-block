@@ -1,23 +1,17 @@
 import { useState, useEffect } from 'react';
 import { useBlockProps } from '@wordpress/block-editor';
-import { withSelect } from "@wordpress/data";
-
+import { withSelect } from '@wordpress/data';
+import Theme from '../Common/theme/Theme';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
-import RenderChart from '../Common/RenderChart';
-import ClipBoard from '../../admin/ClipBoard/shortCodeUI/ClipBoard';
-const Edit = props => {
-  const {
-    attributes,
-    setAttributes,
-    clientId,
-    currentPostId,
-    bpivbType,
 
-  } = props; //
+import ClipBoard from '../../admin/ClipBoard/shortCodeUI/ClipBoard';
+const Edit = (props) => {
+  const { attributes, setAttributes, clientId, currentPostId, bpivbType, device } = props; //
   const { data } = attributes;
 
   const [summary, setSummary] = useState({});
+const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     let total = 0;
@@ -27,7 +21,7 @@ const Edit = props => {
         data.datasets
           .map((d) => d.data[i])
           ?.reduce((a, c) => a + c, 0)
-          ?.toFixed(2),
+          ?.toFixed(2)
       );
 
       return { [l]: sum };
@@ -48,28 +42,29 @@ const Edit = props => {
     }));
   }, [data]);
 
-  window["bchart"] = summary;
+  window['bchart'] = summary;
   const isBlockEditor = window?.wp?.blockEditor;
   const id = `block-${clientId}`;
 
   return (
     <>
-      <Settings attributes={attributes} setAttributes={setAttributes} />
+      <Settings attributes={attributes} setAttributes={setAttributes} activeIndex={activeIndex} setActiveIndex={setActiveIndex} device={device} />
 
       <div {...useBlockProps({ id })}>
         <Style attributes={attributes} id={id} />
-        {isBlockEditor && bpivbType === "chart_block" && (
-          <ClipBoard shortCode={`[chart_block id=${currentPostId}]`} />
-        )}
-        <RenderChart attributes={attributes} isBackend={true} />
+        {isBlockEditor && bpivbType === 'chart_block' && <ClipBoard shortCode={`[chart_block id=${currentPostId}]`} />}
+        {/* <RenderChart attributes={attributes} isBackend={true} /> */}
+        <div className="bp-bchart-block">
+          <Theme {...{ attributes, setAttributes, device, isBackend: true }} />
+        </div>
       </div>
     </>
   );
 };
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
-  const currentPostId = select("core/editor").getCurrentPostId();
-  const bpivbType = select("core/editor").getCurrentPostType?.();
+  const { getDeviceType } = select('core/editor');
+  const currentPostId = select('core/editor').getCurrentPostId();
+  const bpivbType = select('core/editor').getCurrentPostType?.();
   return {
     device: getDeviceType()?.toLowerCase(),
     currentPostId,

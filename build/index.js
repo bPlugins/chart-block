@@ -70517,9 +70517,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _Settings_Settings__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Settings/Settings */ "./src/Components/Backend/Settings/Settings.js");
-/* harmony import */ var _Common_Style__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Common/Style */ "./src/Components/Common/Style.js");
-/* harmony import */ var _Common_RenderChart__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Common/RenderChart */ "./src/Components/Common/RenderChart.js");
+/* harmony import */ var _Common_theme_Theme__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../Common/theme/Theme */ "./src/Components/Common/theme/Theme.js");
+/* harmony import */ var _Settings_Settings__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Settings/Settings */ "./src/Components/Backend/Settings/Settings.js");
+/* harmony import */ var _Common_Style__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Common/Style */ "./src/Components/Common/Style.js");
 /* harmony import */ var _admin_ClipBoard_shortCodeUI_ClipBoard__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../admin/ClipBoard/shortCodeUI/ClipBoard */ "./src/admin/ClipBoard/shortCodeUI/ClipBoard.js");
 
 
@@ -70535,12 +70535,14 @@ const Edit = props => {
     setAttributes,
     clientId,
     currentPostId,
-    bpivbType
+    bpivbType,
+    device
   } = props; //
   const {
     data
   } = attributes;
   const [summary, setSummary] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({});
+  const [activeIndex, setActiveIndex] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     let total = 0;
     const labels = data.labels.map((l, i) => {
@@ -70563,32 +70565,39 @@ const Edit = props => {
       total: parseFloat(total.toFixed(2))
     }));
   }, [data]);
-  window["bchart"] = summary;
+  window['bchart'] = summary;
   const isBlockEditor = window?.wp?.blockEditor;
   const id = `block-${clientId}`;
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Settings_Settings__WEBPACK_IMPORTED_MODULE_3__["default"], {
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Settings_Settings__WEBPACK_IMPORTED_MODULE_4__["default"], {
     attributes: attributes,
-    setAttributes: setAttributes
+    setAttributes: setAttributes,
+    activeIndex: activeIndex,
+    setActiveIndex: setActiveIndex,
+    device: device
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     ...(0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.useBlockProps)({
       id
     })
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_Style__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_Style__WEBPACK_IMPORTED_MODULE_5__["default"], {
     attributes: attributes,
     id: id
-  }), isBlockEditor && bpivbType === "chart_block" && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_admin_ClipBoard_shortCodeUI_ClipBoard__WEBPACK_IMPORTED_MODULE_6__["default"], {
+  }), isBlockEditor && bpivbType === 'chart_block' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_admin_ClipBoard_shortCodeUI_ClipBoard__WEBPACK_IMPORTED_MODULE_6__["default"], {
     shortCode: `[chart_block id=${currentPostId}]`
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_RenderChart__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    attributes: attributes,
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bp-bchart-block"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_theme_Theme__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    attributes,
+    setAttributes,
+    device,
     isBackend: true
-  })));
+  }))));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)(select => {
   const {
     getDeviceType
-  } = select("core/editor");
-  const currentPostId = select("core/editor").getCurrentPostId();
-  const bpivbType = select("core/editor").getCurrentPostType?.();
+  } = select('core/editor');
+  const currentPostId = select('core/editor').getCurrentPostId();
+  const bpivbType = select('core/editor').getCurrentPostType?.();
   return {
     device: getDeviceType()?.toLowerCase(),
     currentPostId,
@@ -70598,10 +70607,79 @@ const Edit = props => {
 
 /***/ },
 
-/***/ "./src/Components/Backend/Settings/Settings.js"
-/*!*****************************************************!*\
-  !*** ./src/Components/Backend/Settings/Settings.js ***!
-  \*****************************************************/
+/***/ "./src/Components/Backend/Settings/BlockPreview/BplBlockPreview.js"
+/*!*************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/BlockPreview/BplBlockPreview.js ***!
+  \*************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "./src/Components/Backend/Settings/BlockPreview/style.scss");
+
+
+
+const BplBlockPreview = ({
+  options,
+  value,
+  onChange,
+  premiumProps
+}) => {
+  const {
+    isPremium
+  } = premiumProps || {};
+
+  //pro theme value array
+  const proValues = [
+    // 'themeOne',
+    // 'themeTwo',
+    // 'themeThree',
+    // 'themeFour',
+    // 'themeFive',
+    // 'themeSix',
+    // 'themeSeven',
+    // 'themeEight',
+    // 'themeNine',
+  ];
+  const handleButtonClick = blockValue => {
+    onChange(blockValue);
+    handleBlockReplace(blockValue);
+  };
+  const handleMouseInteraction = () => {};
+  const handleBlockReplace = blockContent => {
+    onChange(blockContent);
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bPlBlockPreviewWrapper"
+  }, options?.map((theme, idx) => {
+    const isPro = proValues.includes(theme.value);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+      key: idx
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+      className: `bPl-previewBtn ${value === theme.value ? 'bPl-activeBtn' : ''}`,
+      onClick: () => handleButtonClick(theme.value, idx, theme.content),
+      onMouseEnter: () => handleMouseInteraction(idx, true),
+      onMouseLeave: () => handleMouseInteraction(idx, false)
+    }, theme.label, isPro && !isPremium && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+      className: `${value === theme.value ? 'labelProActive' : 'labelPro'}`
+    }, "Pro"))));
+  }));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BplBlockPreview);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/BarChartGeneral/BarChartGeneral.js"
+/*!************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/BarChartGeneral/BarChartGeneral.js ***!
+  \************************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -70613,15 +70691,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
-/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
-/* harmony import */ var _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/icons */ "../bpl-tools/utils/icons.js");
-/* harmony import */ var _bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/options */ "../bpl-tools/utils/options.js");
-/* harmony import */ var _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/data */ "../bpl-tools/utils/data.js");
-/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../Panelitems/Panelitems */ "./src/Components/Panelitems/Panelitems.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/options */ "../bpl-tools/utils/options.js");
+/* harmony import */ var _Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../Common/FileUploadUtility */ "./src/Components/Common/FileUploadUtility.js");
+/* harmony import */ var _utils_validation_themeSevenJSON__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../utils/validation/themeSevenJSON */ "./src/utils/validation/themeSevenJSON.js");
+/* harmony import */ var _utils_validation_validateThemeSevenCSV__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../../utils/validation/validateThemeSevenCSV */ "./src/utils/validation/validateThemeSevenCSV.js");
+/* harmony import */ var _utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../../utils/download/DownloadButton */ "./src/utils/download/DownloadButton.js");
 
 
 
@@ -70631,7 +70711,3541 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-const Settings = ({
+
+
+
+const BarChartGeneral = ({
+  attributes,
+  setAttributes,
+  activeIndex,
+  device
+}) => {
+  const {
+    options,
+    columnBarData,
+    themeStyle
+  } = attributes;
+  const handleDataUpdate = data => {
+    setAttributes({
+      ...attributes,
+      columnBarData: data
+    });
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bar Chart Type', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    className: "help",
+    value: options?.chartType,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_3__.barChartType,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'chartType')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), options?.chartType === 'column' && options?.orientation === 'vertical' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_6__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Width :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_6__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
+    value: options?.barChartWidth[device],
+    min: 0,
+    units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_7__.perUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_7__.pxUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_7__.vhUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_7__.remUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_7__.vwUnit)()],
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'barChartWidth', device)
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_6__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Height(Px) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_6__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: options?.barChartHeight[device],
+    min: 200,
+    max: 1400,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'barChartHeight', device)
+    }),
+    __next40pxDefaultSize: true
+  }))), options?.chartType === 'column' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bar Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Choose Orientation', 'b-chart'),
+    className: "help",
+    value: options?.orientation,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_3__.barChartOptions,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'orientation')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart Title Show/Hide', 'b-chart'),
+    checked: options?.chartTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'chartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart Title :', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Name :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: "Sub Title Show/Hide",
+    checked: options?.groupSubTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axios Show/Hide', 'b-chart'),
+    checked: options?.chartLabelShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'chartLabelShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: options?.orientation === 'vertical' ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('X Axis Label :', 'b-chart') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Y Axis Label :', 'b-chart'),
+    value: options?.xAxisLabel,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'xAxisLabel')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: options?.orientation === 'vertical' ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Y Axis Label :', 'b-chart') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('X Axis Label :', 'b-chart'),
+    value: options?.yAxisLabel,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'yAxisLabel')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_6__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bar Chart Data', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpbcb-uploadAndDownloadButton"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_8__["default"], {
+    onDataUpdate: handleDataUpdate,
+    validateJSON: _utils_validation_themeSevenJSON__WEBPACK_IMPORTED_MODULE_9__.themeSevenJSON,
+    validateCSV: text => (0,_utils_validation_validateThemeSevenCSV__WEBPACK_IMPORTED_MODULE_10__.validateThemeSevenCSV)(text),
+    errorExampleMessage: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'b-chart')
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_11__["default"], {
+    columnBarData: columnBarData,
+    themeStyle: themeStyle,
+    options: options
+    //error ta jeno na de just tarjonno na dileo pblm nai
+    ,
+    categories: [],
+    series: [],
+    dataPoints: []
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_6__.Notice, {
+    status: "info"
+  }, "You can edit the sample file and re upload above.")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_6__.ItemsPanel, {
+    attributes,
+    setAttributes,
+    arrKey: "columnBarData",
+    newItem: {
+      label: 'New Product ',
+      value: 50,
+      color: '#f63b95ff'
+    },
+    ItemSettings: _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_4__["default"],
+    activeIndex: activeIndex,
+    itemLabel: "Bar",
+    design: "sortable"
+  }))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BarChartGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/BarChartGeneral/GroupChartGeneral.js"
+/*!**************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/BarChartGeneral/GroupChartGeneral.js ***!
+  \**************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _CommonData_CommonData__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../CommonData/CommonData */ "./src/Components/Backend/Settings/General/CommonData/CommonData.js");
+
+
+
+
+
+
+const GroupChartGeneral = ({
+  attributes,
+  setAttributes,
+  device
+}) => {
+  const {
+    options = {}
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_CommonData_CommonData__WEBPACK_IMPORTED_MODULE_5__["default"], {
+    attributes,
+    setAttributes,
+    device
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Group Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Width(%) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: options?.groupChartWidth[device],
+    min: 0,
+    max: 100,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupChartWidth', device)
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Height(Px) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: options?.groupChartHeight[device],
+    min: 0,
+    max: 2000,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupChartHeight', device)
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Name :', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, value, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: "Title Show/Hide",
+    checked: options?.groupChartTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupChartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Name :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: "Sub Title Show/Hide",
+    checked: options?.groupSubTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart'))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GroupChartGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/BarChartGeneral/StackChartGeneral.js"
+/*!**************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/BarChartGeneral/StackChartGeneral.js ***!
+  \**************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _CommonData_CommonData__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../CommonData/CommonData */ "./src/Components/Backend/Settings/General/CommonData/CommonData.js");
+
+
+
+
+
+
+const StackChartGeneral = ({
+  attributes,
+  setAttributes,
+  device
+}) => {
+  const {
+    options = {}
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_CommonData_CommonData__WEBPACK_IMPORTED_MODULE_5__["default"], {
+    attributes,
+    setAttributes,
+    device
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stack Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Width(%) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: options?.groupChartWidth[device],
+    min: 0,
+    max: 100,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupChartWidth', device)
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Height(Px) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: options?.groupChartHeight[device],
+    min: 0,
+    max: 2000,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupChartHeight', device)
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Name :', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, value, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: "Title Show/Hide",
+    checked: options?.groupChartTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupChartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Name :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: "Sub Title Show/Hide",
+    checked: options?.groupSubTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stack Space Show/Hide, Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (StackChartGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/CandlestickChartGeneral/CandlestickChartGeneral.js"
+/*!****************************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/CandlestickChartGeneral/CandlestickChartGeneral.js ***!
+  \****************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/options */ "../bpl-tools/utils/options.js");
+/* harmony import */ var _Panelitems_CandlestickPanelItems__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../Panelitems/CandlestickPanelItems */ "./src/Components/Panelitems/CandlestickPanelItems.js");
+/* harmony import */ var _Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../Common/FileUploadUtility */ "./src/Components/Common/FileUploadUtility.js");
+/* harmony import */ var _utils_validation_themeNineJSON__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../utils/validation/themeNineJSON */ "./src/utils/validation/themeNineJSON.js");
+/* harmony import */ var _utils_validation_validateThemeNineCSV__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../utils/validation/validateThemeNineCSV */ "./src/utils/validation/validateThemeNineCSV.js");
+/* harmony import */ var _utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../../utils/download/DownloadButton */ "./src/utils/download/DownloadButton.js");
+
+
+
+
+
+
+
+
+
+
+
+const CandlestickChartGeneral = ({
+  attributes,
+  setAttributes,
+  device,
+  activeIndex
+}) => {
+  const {
+    options,
+    candlestickData,
+    themeStyle
+  } = attributes;
+  const handleDataUpdate = data => {
+    setAttributes({
+      ...attributes,
+      candlestickData: data
+    });
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Candlestick Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart Type', 'b-chart'),
+    value: options?.candlestickChartType || 'candlestick',
+    options: [{
+      label: 'Candlestick',
+      value: 'candlestick'
+    }, {
+      label: 'Hollow',
+      value: 'hollow'
+    }, {
+      label: 'OHLC',
+      value: 'ohlc'
+    }, {
+      label: 'Heikin-Ashi',
+      value: 'heikinashi'
+    }, {
+      label: 'HLC',
+      value: 'hlc'
+    }, {
+      label: 'Line',
+      value: 'line'
+    }, {
+      label: 'Area',
+      value: 'area'
+    }],
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, value, 'candlestickChartType')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Name :', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, value, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: "Title Show/Hide",
+    checked: options?.groupChartTitleShow !== false,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'groupChartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Name :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: "Sub Title Show/Hide",
+    checked: options?.groupSubTitleShow !== false,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: "Show Axis Labels",
+    checked: options?.chartLabelShow !== false,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'chartLabelShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Up Candle Color :', 'b-chart'),
+    value: options?.upColor || '#16a34a',
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'upColor')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Down Candle Color :', 'b-chart'),
+    value: options?.downColor || '#dc2626',
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'downColor')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", {
+    className: "bPlHr"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Width (%):', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
+    value: options?.candlestickChartWidth?.[device],
+    units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.vhUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.vwUnit)()],
+    onChange: val => {
+      setAttributes({
+        options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val !== undefined ? val : '', 'candlestickChartWidth', device)
+      });
+    },
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Height (Px):', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: options?.candlestickChartHeight?.[device] !== '' && options?.candlestickChartHeight?.[device] !== undefined ? Number(options?.candlestickChartHeight?.[device]) : device === 'mobile' ? 300 : device === 'tablet' ? 400 : 500,
+    onChange: val => {
+      setAttributes({
+        options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val !== undefined ? val : '', 'candlestickChartHeight', device)
+      });
+    },
+    min: 200,
+    max: 1200,
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Stats, Show Grids, Currency Symbol, Show Download Button are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Candlestick Chart Data', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpbcb-uploadAndDownloadButton"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    onDataUpdate: handleDataUpdate,
+    validateJSON: _utils_validation_themeNineJSON__WEBPACK_IMPORTED_MODULE_8__.themeNineJSON,
+    validateCSV: text => (0,_utils_validation_validateThemeNineCSV__WEBPACK_IMPORTED_MODULE_9__.validateThemeNineCSV)(text),
+    errorExampleMessage: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`❌ Missing data in file:\nExample fields: d, o, h, l, c\n2026-03-01, 150, 155, 148, 152`, 'b-chart')
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_10__["default"], {
+    candlestickData: candlestickData,
+    themeStyle: themeStyle
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "info"
+  }, "You can edit the sample file and re upload above.")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ItemsPanel, {
+    attributes,
+    setAttributes,
+    arrKey: "candlestickData",
+    newItem: {
+      d: new Date().toISOString().split('T')[0],
+      o: 100,
+      h: 110,
+      l: 95,
+      c: 105
+    },
+    ItemSettings: _Panelitems_CandlestickPanelItems__WEBPACK_IMPORTED_MODULE_6__["default"],
+    activeIndex: activeIndex,
+    itemLabel: "Candle",
+    design: "sortable"
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CandlestickChartGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/CommonData/CommonData.js"
+/*!**************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/CommonData/CommonData.js ***!
+  \**************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/icons */ "../bpl-tools/utils/icons.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../Common/FileUploadUtility */ "./src/Components/Common/FileUploadUtility.js");
+/* harmony import */ var _utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../utils/download/DownloadButton */ "./src/utils/download/DownloadButton.js");
+
+
+
+
+
+
+
+
+const DEFAULT_SERIES_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+const smartSplit = line => {
+  const result = [];
+  let current = '';
+  let insideQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    if (char === '"') {
+      insideQuotes = !insideQuotes;
+    }
+    if (char === ',' && !insideQuotes) {
+      result.push(current.trim().replace(/^"|"$/g, ''));
+      current = '';
+      continue;
+    }
+    current += char;
+  }
+  result.push(current.trim().replace(/^"|"$/g, ''));
+  return result;
+};
+const CommonData = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    themeStyle,
+    categories = [],
+    series = [],
+    dataPoints = [],
+    options = {}
+  } = attributes;
+  const addNewCategory = () => {
+    const newId = 'category-' + Date.now();
+    const newOrder = categories.length + 1;
+    const newCategories = [...categories, {
+      id: newId,
+      name: 'New Label',
+      order: newOrder
+    }];
+
+    // Add data points for all series for the new category with default value of 0
+    const newDataPoints = [...dataPoints];
+    series?.forEach((ser, index) => {
+      newDataPoints.push({
+        category_id: newId,
+        series_id: ser.id,
+        // value: 0,
+        value: (index + 1) * 10
+      });
+    });
+    setAttributes({
+      categories: newCategories,
+      dataPoints: newDataPoints
+    });
+  };
+  const updateCategory = (index, field, value) => {
+    const newCategories = [...categories];
+    newCategories[index] = {
+      ...newCategories[index],
+      [field]: value
+    };
+    setAttributes({
+      categories: newCategories
+    });
+  };
+  const removeCategory = categoryId => {
+    // Remove the category
+    const newCategories = categories.filter(c => c.id !== categoryId);
+
+    // Remove all data points for this category
+    const newDataPoints = dataPoints.filter(d => d.category_id !== categoryId);
+    setAttributes({
+      categories: newCategories,
+      dataPoints: newDataPoints
+    });
+  };
+  const duplicateCategory = categoryId => {
+    const index = categories.findIndex(c => c.id === categoryId);
+    if (index === -1) return;
+    const categoryToDuplicate = categories[index];
+    const newId = 'category-' + Date.now();
+
+    // insert just after the original
+    const newCategories = [...categories.slice(0, index + 1), {
+      id: newId,
+      name: categoryToDuplicate.name,
+      order: categoryToDuplicate.order + 1
+    }, ...categories.slice(index + 1)].map((cat, i) => ({
+      ...cat,
+      order: i + 1
+    }));
+
+    // Duplicate data points
+    const newDataPoints = [...dataPoints];
+    series.forEach(ser => {
+      const originalValue = getDataPointValue(categoryId, ser.id);
+      newDataPoints.push({
+        category_id: newId,
+        series_id: ser.id,
+        value: originalValue
+      });
+    });
+    setAttributes({
+      categories: newCategories,
+      dataPoints: newDataPoints
+    });
+  };
+  const sortedCategories = [...categories].sort((a, b) => a.order - b.order);
+  const sortedSeries = [...series].sort((a, b) => a.order - b.order);
+  const getDataPointValue = (c, s) => dataPoints.find(d => d.category_id === c && d.series_id === s)?.value || 0;
+  const updateDataPoint = (categoryId, seriesId, value) => {
+    const newDataPoints = [...dataPoints];
+    const index = newDataPoints.findIndex(d => d.category_id === categoryId && d.series_id === seriesId);
+    if (index !== -1) {
+      newDataPoints[index] = {
+        ...newDataPoints[index],
+        value: parseInt(value) || 0
+      };
+      setAttributes({
+        dataPoints: newDataPoints
+      });
+    }
+  };
+  const updateSeries = (index, field, value) => {
+    const newSeries = [...series];
+    newSeries[index] = {
+      ...newSeries[index],
+      [field]: value
+    };
+    setAttributes({
+      series: newSeries
+    });
+  };
+  const addNewSeries = () => {
+    const newId = 'series-' + Date.now();
+    const newOrder = series.length + 1;
+    const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+    const newColor = colors[series.length % colors.length];
+    const newSeries = [...series, {
+      id: newId,
+      name: 'New Series',
+      color: newColor,
+      order: newOrder
+    }];
+
+    // Add data points for all categories for the new series with default value of 0
+    const newDataPoints = [...dataPoints];
+    categories.forEach(cat => {
+      newDataPoints.push({
+        category_id: cat.id,
+        series_id: newId,
+        // value: 0,
+        value: 35
+      });
+    });
+    setAttributes({
+      series: newSeries,
+      dataPoints: newDataPoints
+    });
+  };
+  const removeSeries = seriesId => {
+    // Remove the series
+    const newSeries = series.filter(s => s.id !== seriesId);
+
+    // Remove all data points for this series
+    const newDataPoints = dataPoints.filter(d => d.series_id !== seriesId);
+    setAttributes({
+      series: newSeries,
+      dataPoints: newDataPoints
+    });
+  };
+  const duplicateSeries = seriesId => {
+    const index = series.findIndex(s => s.id === seriesId);
+    if (index === -1) return;
+    const seriesToDuplicate = series[index];
+    const newId = 'series-' + Date.now();
+
+    // insert just after original series
+    const newSeries = [...series.slice(0, index + 1), {
+      id: newId,
+      name: seriesToDuplicate.name,
+      color: seriesToDuplicate.color,
+      order: seriesToDuplicate.order + 1
+    }, ...series.slice(index + 1)].map((ser, i) => ({
+      ...ser,
+      order: i + 1 // ✅ normalize order
+    }));
+
+    // Duplicate data points for this series
+    const newDataPoints = [...dataPoints];
+    categories.forEach(cat => {
+      const originalValue = getDataPointValue(cat.id, seriesId);
+      newDataPoints.push({
+        category_id: cat.id,
+        series_id: newId,
+        value: originalValue
+      });
+    });
+    setAttributes({
+      series: newSeries,
+      dataPoints: newDataPoints
+    });
+  };
+
+  //-----Upload funtion Start-------
+
+  const isValidCssColor = color => {
+    const s = new Option().style;
+    s.color = color;
+    return s.color !== '';
+  };
+  const makeSafeId = (text, prefix, usedMap) => {
+    const base = String(text).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || `${prefix}-item`;
+    let candidate = `${prefix}-${base}`;
+    let index = 2;
+    while (usedMap[candidate]) {
+      candidate = `${prefix}-${base}-${index}`;
+      index++;
+    }
+    usedMap[candidate] = true;
+    return candidate;
+  };
+  const convertRowsToChartData = (rows = []) => {
+    const categoryIdMap = {};
+    const seriesIdMap = {};
+    const usedCategoryIds = {};
+    const usedSeriesIds = {};
+    const categoriesOut = [];
+    const seriesOut = [];
+    const dataPointsOut = [];
+    rows.forEach(row => {
+      var _ref, _row$category, _ref2, _row$series, _row$value, _ref3, _row$color;
+      const categoryName = String((_ref = (_row$category = row.category) !== null && _row$category !== void 0 ? _row$category : row.Category) !== null && _ref !== void 0 ? _ref : '').trim();
+      const seriesName = String((_ref2 = (_row$series = row.series) !== null && _row$series !== void 0 ? _row$series : row.Series) !== null && _ref2 !== void 0 ? _ref2 : '').trim();
+      const value = Number((_row$value = row.value) !== null && _row$value !== void 0 ? _row$value : row.Value);
+      const rowColor = String((_ref3 = (_row$color = row.color) !== null && _row$color !== void 0 ? _row$color : row.Color) !== null && _ref3 !== void 0 ? _ref3 : '').trim();
+      if (!categoryName || !seriesName || Number.isNaN(value)) {
+        return;
+      }
+      if (!categoryIdMap[categoryName]) {
+        const categoryId = makeSafeId(categoryName, 'category', usedCategoryIds);
+        categoryIdMap[categoryName] = categoryId;
+        categoriesOut.push({
+          id: categoryId,
+          name: categoryName,
+          order: categoriesOut.length + 1
+        });
+      }
+      if (!seriesIdMap[seriesName]) {
+        const seriesId = makeSafeId(seriesName, 'series', usedSeriesIds);
+        seriesIdMap[seriesName] = seriesId;
+        seriesOut.push({
+          id: seriesId,
+          name: seriesName,
+          color: rowColor && isValidCssColor(rowColor) ? rowColor : DEFAULT_SERIES_COLORS[seriesOut.length % DEFAULT_SERIES_COLORS.length],
+          order: seriesOut.length + 1
+        });
+      }
+      dataPointsOut.push({
+        category_id: categoryIdMap[categoryName],
+        series_id: seriesIdMap[seriesName],
+        value
+      });
+    });
+    return {
+      categories: categoriesOut,
+      series: seriesOut,
+      dataPoints: dataPointsOut
+    };
+  };
+  const handleDataUpdate = data => {
+    if (data && typeof data === 'object' && !Array.isArray(data) && Array.isArray(data.categories) && Array.isArray(data.series) && Array.isArray(data.dataPoints)) {
+      setAttributes({
+        categories: data.categories,
+        series: data.series,
+        dataPoints: data.dataPoints
+      });
+      return;
+    }
+    if (Array.isArray(data)) {
+      const converted = convertRowsToChartData(data);
+      setAttributes(converted);
+    }
+  };
+  const validateCommonCSV = text => {
+    const lines = text.split('\n').map(line => line.trim()).filter(Boolean);
+    if (!lines.length) {
+      return {
+        data: {
+          categories: [],
+          series: [],
+          dataPoints: []
+        },
+        errors: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('CSV is empty', 'b-chart')],
+        skippedCount: 0,
+        totalRows: 0,
+        successCount: 0
+      };
+    }
+    const headers = smartSplit(lines[0]).map(h => h.toLowerCase().trim());
+    const categoryIndex = headers.indexOf('category');
+    const seriesIndex = headers.indexOf('series');
+    const valueIndex = headers.indexOf('value');
+    const colorIndex = headers.indexOf('color');
+    if (categoryIndex === -1 || seriesIndex === -1 || valueIndex === -1) {
+      return {
+        data: {
+          categories: [],
+          series: [],
+          dataPoints: []
+        },
+        errors: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Missing required columns. Use: category, series, value, color', 'b-chart')],
+        skippedCount: 0,
+        totalRows: lines.length - 1,
+        successCount: 0
+      };
+    }
+    const errors = [];
+    let skippedCount = 0;
+    const parsedRows = [];
+    lines.slice(1).forEach((line, idx) => {
+      const rowNumber = idx + 2;
+      const cols = smartSplit(line);
+      const category = (cols[categoryIndex] || '').trim();
+      const seriesName = (cols[seriesIndex] || '').trim();
+      const rawValue = (cols[valueIndex] || '').trim();
+      const color = (cols[colorIndex] || '').trim();
+      const value = Number(rawValue);
+      if (!category) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Row ${rowNumber}: category is required`, 'b-chart'));
+        skippedCount++;
+        return;
+      }
+      if (!seriesName) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Row ${rowNumber}: series is required`, 'b-chart'));
+        skippedCount++;
+        return;
+      }
+      if (rawValue === '' || Number.isNaN(value)) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Row ${rowNumber}: value must be a number`, 'b-chart'));
+        skippedCount++;
+        return;
+      }
+      if (color && !isValidCssColor(color)) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Row ${rowNumber}: color must be a valid CSS color`, 'b-chart'));
+        skippedCount++;
+        return;
+      }
+      parsedRows.push({
+        category,
+        series: seriesName,
+        value,
+        color
+      });
+    });
+    const converted = convertRowsToChartData(parsedRows);
+    return {
+      data: converted,
+      errors,
+      skippedCount,
+      totalRows: lines.length - 1,
+      successCount: parsedRows.length
+    };
+  };
+  const validateCommonJSON = json => {
+    const errors = [];
+    const isObjectRoot = json && typeof json === 'object' && !Array.isArray(json);
+    const hasRowShape = Array.isArray(json);
+    const hasStructuredShape = isObjectRoot && Array.isArray(json.categories) && Array.isArray(json.series) && Array.isArray(json.dataPoints);
+    if (!hasStructuredShape && !hasRowShape) {
+      if (isObjectRoot) {
+        const missingOrInvalid = ['categories', 'series', 'dataPoints'].filter(key => !Array.isArray(json[key]));
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Invalid JSON object format.', 'b-chart'));
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Use object format: { categories: [], series: [], dataPoints: [] }', 'b-chart'));
+        if (missingOrInvalid.length) {
+          errors.push(`Missing or invalid array key(s): ${missingOrInvalid.join(', ')}`);
+        }
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Or use row-array format: [{ "category":"January", "series":"Electronics", "value":30, "color":"#3b82f6" }]', 'b-chart'));
+        return errors;
+      }
+      return [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Invalid JSON root. Use an object or an array.', 'b-chart')];
+    }
+    if (hasStructuredShape) {
+      if (json.categories.length === 0) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('categories array should not be empty.', 'b-chart'));
+      }
+      if (json.series.length === 0) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('series array should not be empty.', 'b-chart'));
+      }
+      json.categories.forEach((cat, index) => {
+        var _cat$name;
+        if (!cat || typeof cat !== 'object') {
+          errors.push(`categories[${index}] must be an object.`);
+          return;
+        }
+        if (typeof cat.id !== 'string' || !cat.id.trim()) {
+          errors.push(`categories[${index}].id must be text (string), number is not allowed.`);
+        }
+        if (!String((_cat$name = cat.name) !== null && _cat$name !== void 0 ? _cat$name : '').trim()) {
+          errors.push(`categories[${index}].name is required.`);
+        }
+      });
+      json.series.forEach((ser, index) => {
+        var _ser$id, _ser$name, _ser$color;
+        if (!ser || typeof ser !== 'object') {
+          errors.push(`series[${index}] must be an object.`);
+          return;
+        }
+        if (typeof ser.id !== 'string' || !String((_ser$id = ser.id) !== null && _ser$id !== void 0 ? _ser$id : '').trim()) {
+          errors.push(`series[${index}].id must be text (string), number is not allowed.`);
+        }
+        if (!String((_ser$name = ser.name) !== null && _ser$name !== void 0 ? _ser$name : '').trim()) {
+          errors.push(`series[${index}].name is required.`);
+        }
+        const color = String((_ser$color = ser.color) !== null && _ser$color !== void 0 ? _ser$color : '').trim();
+        if (color && !isValidCssColor(color)) {
+          errors.push(`series[${index}].color must be a valid CSS color.`);
+        }
+      });
+      json.dataPoints.forEach((point, index) => {
+        var _point$category_id, _point$series_id;
+        if (!point || typeof point !== 'object') {
+          errors.push(`dataPoints[${index}] must be an object.`);
+          return;
+        }
+        if (!String((_point$category_id = point.category_id) !== null && _point$category_id !== void 0 ? _point$category_id : '').trim()) {
+          errors.push(`dataPoints[${index}].category_id is required.`);
+        }
+        if (!String((_point$series_id = point.series_id) !== null && _point$series_id !== void 0 ? _point$series_id : '').trim()) {
+          errors.push(`dataPoints[${index}].series_id is required.`);
+        }
+        if (Number.isNaN(Number(point.value))) {
+          errors.push(`dataPoints[${index}].value must be a number.`);
+        }
+      });
+    }
+    if (hasRowShape) {
+      if (json.length === 0) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('JSON row array is empty.', 'b-chart'));
+      }
+      json.forEach((row, index) => {
+        var _row$category2, _row$series2, _row$color2;
+        const rowNumber = index + 1;
+        if (!row || typeof row !== 'object') {
+          errors.push(`Row ${rowNumber}: each item must be an object.`);
+          return;
+        }
+        const category = String((_row$category2 = row.category) !== null && _row$category2 !== void 0 ? _row$category2 : '').trim();
+        const seriesName = String((_row$series2 = row.series) !== null && _row$series2 !== void 0 ? _row$series2 : '').trim();
+        const rawValue = row.value;
+        const color = String((_row$color2 = row.color) !== null && _row$color2 !== void 0 ? _row$color2 : '').trim();
+        if (!category) {
+          errors.push(`Row ${rowNumber}: category is required.`);
+        }
+        if (!seriesName) {
+          errors.push(`Row ${rowNumber}: series is required.`);
+        }
+        if (rawValue === '' || rawValue === undefined || Number.isNaN(Number(rawValue))) {
+          errors.push(`Row ${rowNumber}: value must be a number.`);
+        }
+        if (color && !isValidCssColor(color)) {
+          errors.push(`Row ${rowNumber}: color must be a valid CSS color.`);
+        }
+      });
+    }
+    return errors;
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody addRemoveDatasets",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add or Remove Datasets', 'grouped-bar-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpbcb-uploadAndDownloadButton"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    onDataUpdate: handleDataUpdate,
+    validateJSON: validateCommonJSON,
+    validateCSV: text => validateCommonCSV(text),
+    errorExampleMessage: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Missing data in file. Example columns: category, series, value, color. Example row: January, Electronics, 30, #3b82f6', 'b-chart')
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    categories: categories,
+    series: series,
+    dataPoints: dataPoints,
+    themeStyle: themeStyle,
+    options: options
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.Notice, {
+    status: "info"
+  }, "You can edit the sample file and re upload above.")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), categories.map((cat, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
+    key: index,
+    "components-panel__row": true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.Label, {
+    className: "chart-bpl-label"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Label ${index + 1} :`, 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    value: cat.name,
+    onChange: value => updateCategory(index, 'name', value),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
+    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove this Dataset', 'b-chart'),
+    placement: "top",
+    position: "top"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    className: "removeDataset",
+    onClick: () => removeCategory(cat.id)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
+    icon: "no"
+  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
+    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate this Dataset', 'b-chart'),
+    placement: "top",
+    position: "top"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    icon: _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_3__.copyIcon,
+    onClick: () => duplicateCategory(cat.id),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate Category', 'b-chart'),
+    className: "category-duplicate-button"
+  }))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "addItem mt10 mb10"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Dataset', 'b-chart'),
+    onClick: addNewCategory
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
+    icon: "plus"
+  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Dataset', 'b-chart'))), sortedCategories.map((cat, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: cat.id,
+    style: {
+      marginBottom: '20px'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody editItem ",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`${cat.name} ${index + 1}:`, 'b-chart'),
+    initialOpen: false
+  }, sortedSeries.map(ser => {
+    const value = getDataPointValue(cat.id, ser.id);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+      key: `${cat.id}-${ser.id}`,
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`${ser.name} :`, 'b-chart'),
+      value: value,
+      onChange: val => updateDataPoint(cat.id, ser.id, val),
+      type: "number",
+      __next40pxDefaultSize: true,
+      __nextHasNoMarginBottom: true
+    });
+  }))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody editItem",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(themeStyle === 'themeThree' ? 'Series (Lines)' : 'Series (Bars)', 'b-chart'),
+    initialOpen: false
+  }, series?.map((ser, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: ser?.id,
+    className: "series-control-item"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Series Name :', 'b-chart'),
+    value: ser.name,
+    onChange: value => updateSeries(index, 'name', value),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color :', 'b-chart'),
+    value: ser?.color,
+    onChange: vl => setAttributes({
+      series: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(series, vl, index, 'color')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
+    className: "itemAction"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    className: "removeItem",
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove', 'b-chart'),
+    onClick: e => {
+      e.preventDefault();
+      removeSeries(ser.id);
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
+    icon: "no"
+  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    className: "duplicateItem",
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate', 'b-chart'),
+    onClick: e => {
+      e.preventDefault();
+      duplicateSeries(ser.id);
+    }
+  }, _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_3__.copyIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "addItem mt10 mb10"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Dataset', 'b-chart'),
+    onClick: addNewSeries
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
+    icon: "plus"
+  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Series', 'b-chart')))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CommonData);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/FunnelChartGeneral/FunnelChartGeneral.js"
+/*!******************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/FunnelChartGeneral/FunnelChartGeneral.js ***!
+  \******************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../Panelitems/Panelitems */ "./src/Components/Panelitems/Panelitems.js");
+/* harmony import */ var _Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../Common/FileUploadUtility */ "./src/Components/Common/FileUploadUtility.js");
+/* harmony import */ var _utils_validation_themeSevenJSON__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../utils/validation/themeSevenJSON */ "./src/utils/validation/themeSevenJSON.js");
+/* harmony import */ var _utils_validation_validateThemeSevenCSV__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../utils/validation/validateThemeSevenCSV */ "./src/utils/validation/validateThemeSevenCSV.js");
+/* harmony import */ var _utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../utils/download/DownloadButton */ "./src/utils/download/DownloadButton.js");
+
+
+
+
+
+
+
+
+
+
+const FunnelChartGeneral = ({
+  attributes,
+  setAttributes,
+  activeIndex,
+  device
+}) => {
+  const {
+    options = {},
+    columnBarData,
+    themeStyle
+  } = attributes;
+  const handleDataUpdate = data => {
+    setAttributes({
+      ...attributes,
+      columnBarData: data
+    });
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Funnel Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Name :', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, value, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Show/Hide', 'b-chart'),
+    checked: options?.groupChartTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'groupChartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Name :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Show/Hide', 'b-chart'),
+    checked: options?.groupSubTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Funnel Down Text', 'b-chart'),
+    value: options?.funnelDownText,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, value, 'funnelDownText')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Width(%) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: options?.multiChartWidth[device],
+    min: 0,
+    max: 100,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'multiChartWidth', device)
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Height(Px) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: options?.multChartHeight[device],
+    min: 300,
+    max: 2000,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'multChartHeight', device)
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Orientation', 'b-chart'),
+    value: options?.funnelOrientation,
+    options: [{
+      label: 'Vertical',
+      value: 'vertical'
+    }, {
+      label: 'Horizantal',
+      value: 'horizontal'
+    }],
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'funnelOrientation')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Labels, Show Percentages, Funnel Gap, Neck Width(%), Show Download Button are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Funnel Chart Stages', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpbcb-uploadAndDownloadButton"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    onDataUpdate: handleDataUpdate,
+    validateJSON: _utils_validation_themeSevenJSON__WEBPACK_IMPORTED_MODULE_7__.themeSevenJSON,
+    validateCSV: text => (0,_utils_validation_validateThemeSevenCSV__WEBPACK_IMPORTED_MODULE_8__.validateThemeSevenCSV)(text),
+    errorExampleMessage: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'b-chart')
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_9__["default"], {
+    columnBarData: columnBarData,
+    themeStyle: themeStyle,
+    options: options
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "info"
+  }, "You can edit the sample file and re upload above.")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ItemsPanel, {
+    attributes,
+    setAttributes,
+    arrKey: "columnBarData",
+    newItem: {
+      label: 'New Product ',
+      value: 50,
+      color: '#f63b95ff'
+    },
+    ItemSettings: _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_5__["default"],
+    activeIndex: activeIndex,
+    itemLabel: "Stages",
+    design: "sortable"
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FunnelChartGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/GaugeChartGeneral/GaugeGeneral.js"
+/*!***********************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/GaugeChartGeneral/GaugeGeneral.js ***!
+  \***********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../Panelitems/Panelitems */ "./src/Components/Panelitems/Panelitems.js");
+/* harmony import */ var _utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../utils/download/DownloadButton */ "./src/utils/download/DownloadButton.js");
+
+/* eslint-disable no-console */
+
+
+
+
+
+
+
+
+const MAX_ERRORS = 3;
+const isValidCssColor = color => {
+  const style = new Option().style;
+  style.color = color;
+  return style.color !== '';
+};
+const isValidGaugeColor = color => {
+  const trimmed = (color !== null && color !== void 0 ? color : '').trim();
+  const hexRegex = /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/;
+  const rgbRegex = /^rgba?\(/;
+  return !!trimmed && (hexRegex.test(trimmed) || rgbRegex.test(trimmed) || isValidCssColor(trimmed));
+};
+const validateGaugeJSON = jsonData => {
+  const errors = [];
+  const requiredKeys = ['min', 'max', 'color', 'label'];
+  if (!Array.isArray(jsonData)) {
+    return [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('JSON data must be an array', 'b-chart')];
+  }
+  jsonData.forEach((item, index) => {
+    const rowLabel = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Row %d', 'b-chart'), index + 1);
+    const keys = Object.keys(item || {});
+    if (keys.length !== requiredKeys.length || !requiredKeys.every(key => keys.includes(key))) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s: Properties must be exactly [%s]', 'b-chart'), rowLabel, requiredKeys.join(', ')));
+      return;
+    }
+    if (!Number.isFinite(Number(item.min))) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s: "min" must be a valid number', 'b-chart'), rowLabel));
+    }
+    if (!Number.isFinite(Number(item.max))) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s: "max" must be a valid number', 'b-chart'), rowLabel));
+    }
+    if (!item.label || !/[a-zA-Z]/.test(String(item.label))) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s: "label" must contain text', 'b-chart'), rowLabel));
+    }
+    if (!isValidGaugeColor(item.color)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s: "color" must be a valid hex, rgb/rgba, or named color', 'b-chart'), rowLabel));
+    }
+  });
+  return errors;
+};
+const parseGaugeCSV = text => {
+  const lines = text.split('\n').filter(line => line.trim() !== '');
+  if (!lines.length) {
+    return {
+      data: [],
+      errors: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('CSV file is empty', 'b-chart')],
+      successCount: 0
+    };
+  }
+  const headers = lines[0].split(',').map(header => header.trim().replace(/\r/g, '').toLowerCase());
+  const requiredHeaders = ['label', 'min', 'max', 'color'];
+  const isExactMatch = headers.length === requiredHeaders.length && headers.every((header, index) => header === requiredHeaders[index]);
+  if (!isExactMatch) {
+    return {
+      data: [],
+      errors: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('CSV header column(s) must be exactly:\n%s', 'b-chart'), requiredHeaders.join(','))],
+      successCount: 0
+    };
+  }
+  const errors = [];
+  const data = [];
+  lines.slice(1).forEach((line, index) => {
+    const values = line.split(',').map(value => value.trim().replace(/\r/g, ''));
+    const rowNumber = index + 1;
+    if (values.length !== requiredHeaders.length) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Row %d: Column count mismatch. Expected %d values but got %d', 'b-chart'), rowNumber, requiredHeaders.length, values.length));
+      return;
+    }
+    const [label, min, max, color] = values;
+    if (!label || !/[a-zA-Z]/.test(label)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Row %d: "label" must contain text', 'b-chart'), rowNumber));
+      return;
+    }
+    if (!Number.isFinite(Number(min))) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Row %d: "min" must be a valid number', 'b-chart'), rowNumber));
+      return;
+    }
+    if (!Number.isFinite(Number(max))) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Row %d: "max" must be a valid number', 'b-chart'), rowNumber));
+      return;
+    }
+    if (!isValidGaugeColor(color)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Row %d: "color" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color', 'b-chart'), rowNumber));
+      return;
+    }
+    data.push({
+      label,
+      min: Number(min),
+      max: Number(max),
+      color
+    });
+  });
+  return {
+    data,
+    errors,
+    successCount: data.length
+  };
+};
+const GaugeGeneral = ({
+  attributes,
+  setAttributes,
+  device,
+  activeIndex
+}) => {
+  var _gaugeChartOptions$ga;
+  const {
+    gaugeChartOptions,
+    options,
+    gaugeChartData,
+    themeStyle
+  } = attributes;
+  const [validationMessage, setValidationMessage] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const handleFileUpload = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = event => {
+      const text = event.target.result;
+      try {
+        if (file.name.endsWith('.json')) {
+          const parsed = JSON.parse(text);
+          const errors = validateGaugeJSON(parsed);
+          if (errors.length > 0) {
+            let message = errors.slice(0, MAX_ERRORS).join('\n');
+            if (errors.length > MAX_ERRORS) {
+              message += (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('\n...and %d more error(s)', 'b-chart'), errors.length - MAX_ERRORS);
+            }
+            setValidationMessage({
+              type: 'error',
+              message
+            });
+            setTimeout(() => setValidationMessage(null), 15000);
+            return;
+          }
+          setAttributes({
+            ...attributes,
+            gaugeChartData: parsed
+          });
+          setValidationMessage({
+            type: 'success',
+            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('JSON file successfully upload', 'b-chart')
+          });
+          setTimeout(() => setValidationMessage(null), 4000);
+        } else if (file.name.endsWith('.csv')) {
+          const result = parseGaugeCSV(text);
+          const messages = [];
+          if (result.errors.length > 0) {
+            messages.push(...result.errors.slice(0, MAX_ERRORS));
+            if (result.errors.length > MAX_ERRORS) {
+              messages.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('...and %d more error(s)', 'b-chart'), result.errors.length - MAX_ERRORS));
+            }
+          }
+          if (result.successCount === 0) {
+            messages.unshift((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No valid data found. All rows were skipped.', 'b-chart'));
+          }
+          if (result.successCount > 0) {
+            setAttributes({
+              ...attributes,
+              gaugeChartData: result.data
+            });
+          }
+          setValidationMessage({
+            type: result.successCount === 0 ? 'error' : result.errors.length > 0 ? 'warning' : 'success',
+            message: messages.join('\n') || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('CSV file loaded successfully', 'b-chart')
+          });
+          const delay = result.successCount === 0 || result.errors.length > 0 ? 15000 : 4000;
+          setTimeout(() => setValidationMessage(null), delay);
+        } else {
+          setValidationMessage({
+            type: 'error',
+            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload CSV or JSON files only', 'b-chart')
+          });
+          setTimeout(() => setValidationMessage(null), 4000);
+        }
+      } catch (err) {
+        console.error('Upload error:', err);
+        setValidationMessage({
+          type: 'error',
+          message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Missing data in file:\nExample column: min, max, color, label\n0, 30, #ef4444, Low', 'b-chart')
+        });
+        setTimeout(() => setValidationMessage(null), 7000);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gauge Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Size :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: (_gaugeChartOptions$ga = gaugeChartOptions?.gaugeChartSize?.[device]) !== null && _gaugeChartOptions$ga !== void 0 ? _gaugeChartOptions$ga : gaugeChartOptions?.gaugeChartSize?.desktop,
+    onChange: val => setAttributes({
+      gaugeChartOptions: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(gaugeChartOptions || {}, Number(val), 'gaugeChartSize', device)
+    }),
+    min: 300,
+    max: 800,
+    step: 10
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Name :', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, value, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Show/Hide', 'b-chart'),
+    checked: options?.groupChartTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupChartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Name :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Show/Hide', 'b-chart'),
+    checked: options?.groupSubTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gauge Type:', 'b-chart'),
+    value: gaugeChartOptions?.gaugeType,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_5__.gaugeChartType,
+    onChange: val => setAttributes({
+      gaugeChartOptions: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(gaugeChartOptions || {}, val, 'gaugeType')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Needle Style:', 'b-chart'),
+    value: gaugeChartOptions?.needleStyle,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_5__.needleStyle,
+    onChange: val => setAttributes({
+      gaugeChartOptions: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(gaugeChartOptions || {}, val, 'needleStyle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('MinValue:', 'b-chart'),
+    value: gaugeChartOptions?.minValue,
+    onChange: val => setAttributes({
+      gaugeChartOptions: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(gaugeChartOptions || {}, Number(val), 'minValue')
+    }),
+    min: 0,
+    step: 1
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('MaxValue:', 'b-chart'),
+    value: gaugeChartOptions?.maxValue,
+    onChange: val => setAttributes({
+      gaugeChartOptions: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(gaugeChartOptions || {}, Number(val), 'maxValue')
+    }),
+    min: 0,
+    step: 1
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Animate Needle/Value, Actual Value, Value Format, Show Value, Show Download Button are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gauge Chart Data', 'b-chart'),
+    initialOpen: false
+  }, validationMessage && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpl-error",
+    style: {
+      backgroundColor: validationMessage.type === 'success' ? '#d4edda' : validationMessage.type === 'warning' ? '#fff3cd' : '#f8d7da',
+      color: validationMessage.type === 'success' ? '#155724' : validationMessage.type === 'warning' ? '#856404' : '#721c24',
+      border: `1px solid ${validationMessage.type === 'success' ? '#c3e6cb' : validationMessage.type === 'warning' ? '#ffeaa7' : '#f5c6cb'}`
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpl-errorText"
+  }, validationMessage.message)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpbcb-uploadAndDownloadButton"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpchart-upload-section"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("label", {
+    className: "bpchart-upload-section"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('📁 Upload Data (CSV OR JSON):', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
+    className: "bpinput-section",
+    type: "file",
+    accept: ".csv,.json",
+    onChange: handleFileUpload
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    gaugeChartData: gaugeChartData,
+    themeStyle: themeStyle
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "info"
+  }, "You can edit the sample file and re upload above.")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ItemsPanel, {
+    attributes,
+    setAttributes,
+    arrKey: "gaugeChartData",
+    newItem: {
+      min: 0,
+      max: 0,
+      color: '#cccccc',
+      label: 'New Threshold'
+    },
+    ItemSettings: _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_6__["default"],
+    activeIndex: activeIndex,
+    itemLabel: "Threshold",
+    design: "all"
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GaugeGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/General.js"
+/*!************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/General.js ***!
+  \************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _utils_themeStyle__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../utils/themeStyle */ "./src/utils/themeStyle.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _BarChartGeneral_BarChartGeneral__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./BarChartGeneral/BarChartGeneral */ "./src/Components/Backend/Settings/General/BarChartGeneral/BarChartGeneral.js");
+/* harmony import */ var _BarChartGeneral_GroupChartGeneral__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./BarChartGeneral/GroupChartGeneral */ "./src/Components/Backend/Settings/General/BarChartGeneral/GroupChartGeneral.js");
+/* harmony import */ var _BarChartGeneral_StackChartGeneral__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./BarChartGeneral/StackChartGeneral */ "./src/Components/Backend/Settings/General/BarChartGeneral/StackChartGeneral.js");
+/* harmony import */ var _chartJSGeneral_ChartGeneral__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./chartJSGeneral/ChartGeneral */ "./src/Components/Backend/Settings/General/chartJSGeneral/ChartGeneral.js");
+/* harmony import */ var _PieChartGeneral_PieChartGeneral__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./PieChartGeneral/PieChartGeneral */ "./src/Components/Backend/Settings/General/PieChartGeneral/PieChartGeneral.js");
+/* harmony import */ var _LineChartGeneral_MultGeneral__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./LineChartGeneral/MultGeneral */ "./src/Components/Backend/Settings/General/LineChartGeneral/MultGeneral.js");
+/* harmony import */ var _LineChartGeneral_SimpleGeneral__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./LineChartGeneral/SimpleGeneral */ "./src/Components/Backend/Settings/General/LineChartGeneral/SimpleGeneral.js");
+/* harmony import */ var _ScatterChartGeneral_ScatterGeneral__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./ScatterChartGeneral/ScatterGeneral */ "./src/Components/Backend/Settings/General/ScatterChartGeneral/ScatterGeneral.js");
+/* harmony import */ var _RaderChartGeneral_RadarChartGeneral__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./RaderChartGeneral/RadarChartGeneral */ "./src/Components/Backend/Settings/General/RaderChartGeneral/RadarChartGeneral.js");
+/* harmony import */ var _GaugeChartGeneral_GaugeGeneral__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./GaugeChartGeneral/GaugeGeneral */ "./src/Components/Backend/Settings/General/GaugeChartGeneral/GaugeGeneral.js");
+/* harmony import */ var _FunnelChartGeneral_FunnelChartGeneral__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./FunnelChartGeneral/FunnelChartGeneral */ "./src/Components/Backend/Settings/General/FunnelChartGeneral/FunnelChartGeneral.js");
+/* harmony import */ var _HeatmapGeneral_HeatmapGeneral__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./HeatmapGeneral/HeatmapGeneral */ "./src/Components/Backend/Settings/General/HeatmapGeneral/HeatmapGeneral.js");
+/* harmony import */ var _CandlestickChartGeneral_CandlestickChartGeneral__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./CandlestickChartGeneral/CandlestickChartGeneral */ "./src/Components/Backend/Settings/General/CandlestickChartGeneral/CandlestickChartGeneral.js");
+
+
+
+
+
+
+
+// import { allStyles } from '../../../../utils/style';
+// import { updateStyle } from '../../../../utils/functions';
+// import BarChartGeneral from './BarChartGeneral/BarChartGeneral';
+// import { themeOptions } from '../../../../utils/options';
+// import PieChartGeneral from './PieChartGeneral/PieChartGeneral';
+
+
+
+
+
+
+
+
+
+
+
+
+
+const General = ({
+  attributes,
+  setAttributes,
+  device,
+  activeIndex
+}) => {
+  const {
+    themeStyle,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart Type', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    className: "help",
+    value: themeStyle,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_3__.themeOptions,
+    onChange: newStyle => (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateStyle)(newStyle, attributes, setAttributes, _utils_themeStyle__WEBPACK_IMPORTED_MODULE_5__.allStyles),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_6__.Notice, {
+    status: "warning"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('If you change a style/text and save it, then switch to another style, and then switch back to that style, you may temporarily revert to the default style/text state. However, these saved changes are not lost and will be restored when the page is reloaded.', 'b-chart'))), themeStyle === 'themeOne' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BarChartGeneral_BarChartGeneral__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }), themeStyle === 'themeOne' && options?.chartType === 'grouped' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BarChartGeneral_GroupChartGeneral__WEBPACK_IMPORTED_MODULE_8__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }), themeStyle === 'themeOne' && options?.chartType === 'stacked' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BarChartGeneral_StackChartGeneral__WEBPACK_IMPORTED_MODULE_9__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }), themeStyle === 'themeTwo' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_PieChartGeneral_PieChartGeneral__WEBPACK_IMPORTED_MODULE_11__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }), themeStyle === 'themeThree' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, options?.lineChartType === 'multi' ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_LineChartGeneral_MultGeneral__WEBPACK_IMPORTED_MODULE_12__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_LineChartGeneral_SimpleGeneral__WEBPACK_IMPORTED_MODULE_13__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  })), themeStyle === 'themeFour' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ScatterChartGeneral_ScatterGeneral__WEBPACK_IMPORTED_MODULE_14__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }), themeStyle === 'themeFive' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_RaderChartGeneral_RadarChartGeneral__WEBPACK_IMPORTED_MODULE_15__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }), themeStyle === 'themeSix' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_GaugeChartGeneral_GaugeGeneral__WEBPACK_IMPORTED_MODULE_16__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }), themeStyle === 'themeSeven' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_FunnelChartGeneral_FunnelChartGeneral__WEBPACK_IMPORTED_MODULE_17__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }), themeStyle === 'themeEight' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_HeatmapGeneral_HeatmapGeneral__WEBPACK_IMPORTED_MODULE_18__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }), themeStyle === 'themeNine' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_CandlestickChartGeneral_CandlestickChartGeneral__WEBPACK_IMPORTED_MODULE_19__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }), themeStyle === 'themeTen' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_chartJSGeneral_ChartGeneral__WEBPACK_IMPORTED_MODULE_10__["default"], {
+    attributes: attributes,
+    setAttributes: setAttributes,
+    activeIndex: activeIndex,
+    device: device
+  }));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (General);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/HeatmapGeneral/HeatmapGeneral.js"
+/*!**********************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/HeatmapGeneral/HeatmapGeneral.js ***!
+  \**********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/options */ "../bpl-tools/utils/options.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../Panelitems/Panelitems */ "./src/Components/Panelitems/Panelitems.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../Common/FileUploadUtility */ "./src/Components/Common/FileUploadUtility.js");
+/* harmony import */ var _utils_validation_themeEightJSON__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../utils/validation/themeEightJSON */ "./src/utils/validation/themeEightJSON.js");
+/* harmony import */ var _utils_validation_validateThemeEightCSV__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../../utils/validation/validateThemeEightCSV */ "./src/utils/validation/validateThemeEightCSV.js");
+/* harmony import */ var _utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../../utils/download/DownloadButton */ "./src/utils/download/DownloadButton.js");
+
+
+
+
+
+
+
+
+
+
+
+
+const HeatmapGeneral = ({
+  attributes,
+  setAttributes,
+  activeIndex,
+  device
+}) => {
+  var _options$cellSpacing;
+  const {
+    options = {},
+    columnBarData,
+    themeStyle
+  } = attributes;
+
+  // const updateHeatmapColor = (color, index) => {
+  //   let newColors = [...(options?.heatmapColors || ['#3b82f6', '#8EF527', '#ef4444'])];
+  //   // Ensure array has at least 3 elements
+  //   while (newColors.length < 3) newColors.push('#cccccc');
+  //   newColors[index] = color;
+
+  //   setAttributes({
+  //     options: updateData(options, newColors, 'heatmapColors'),
+  //   });
+  // };
+
+  const handleDataUpdate = data => {
+    // If the imported JSON is an object with columnBarData array (exported format), extract it
+    if (data && typeof data === 'object' && !Array.isArray(data) && Array.isArray(data.columnBarData)) {
+      setAttributes({
+        ...attributes,
+        columnBarData: data.columnBarData
+      });
+    } else {
+      setAttributes({
+        ...attributes,
+        columnBarData: data
+      });
+    }
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Heatmap Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Title Name :', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, value, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Title Show/Hide', 'b-chart'),
+    checked: options?.groupChartTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'groupChartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Sub Title Name :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Sub Title Show/Hide', 'b-chart'),
+    checked: options?.groupSubTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", {
+    className: "bPlHr"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Cell Shape', 'b-chart'),
+    value: options?.cellShape || 'square',
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_7__.cellShape,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'cellShape')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Cell Spacing', 'b-chart'),
+    value: (_options$cellSpacing = options?.cellSpacing) !== null && _options$cellSpacing !== void 0 ? _options$cellSpacing : 2,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'cellSpacing')
+    }),
+    min: 0,
+    max: 20,
+    step: 1
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", {
+    className: "bPlHr"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Show X Axis', 'b-chart'),
+    checked: options?.showXAxis !== false,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'showXAxis')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Show Y Axis', 'b-chart'),
+    checked: options?.showYAxis !== false,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'showYAxis')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Animate Cells', 'b-chart'),
+    checked: options?.animation !== false,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'animation')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Width(%) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalUnitControl, {
+    value: options?.heatmapWidth?.[device],
+    units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_4__.perUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_4__.pxUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_4__.vhUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_4__.remUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_4__.vwUnit)()],
+    onChange: val => {
+      setAttributes({
+        options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'heatmapWidth', device)
+      });
+    },
+    min: 0
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Height(Px) :', 'b-chart'),
+    value: parseInt(options?.heatmapHeight?.[device]) || (device === 'mobile' ? 320 : device === 'tablet' ? 450 : 600),
+    onChange: val => {
+      setAttributes({
+        options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'heatmapHeight', device)
+      });
+    },
+    min: 300,
+    max: 1200
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Show Values, Value Format, Show Legend, Color Scale, Show Download Button are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Heatmap Data', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpbcb-uploadAndDownloadButton"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_8__["default"], {
+    onDataUpdate: handleDataUpdate,
+    validateJSON: _utils_validation_themeEightJSON__WEBPACK_IMPORTED_MODULE_9__.themeEightJSON,
+    validateCSV: text => (0,_utils_validation_validateThemeEightCSV__WEBPACK_IMPORTED_MODULE_10__.validateThemeEightCSV)(text),
+    errorExampleMessage: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(`❌ Missing data in file:\nExample fields: label, group, value\nMon, Jan, 12`, 'b-chart')
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_11__["default"], {
+    columnBarData: columnBarData,
+    themeStyle: themeStyle,
+    options: options
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "info"
+  }, "You can edit the sample file and re upload above.")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ItemsPanel, {
+    attributes,
+    setAttributes,
+    arrKey: "columnBarData",
+    newItem: {
+      label: 'new',
+      group: 'group',
+      value: 20
+    },
+    ItemSettings: _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_6__["default"],
+    activeIndex: activeIndex,
+    itemLabel: "Cells",
+    design: "sortable"
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (HeatmapGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/LineChartGeneral/MultGeneral.js"
+/*!*********************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/LineChartGeneral/MultGeneral.js ***!
+  \*********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _CommonData_CommonData__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../CommonData/CommonData */ "./src/Components/Backend/Settings/General/CommonData/CommonData.js");
+
+
+
+
+
+
+
+
+const MultGeneral = ({
+  attributes,
+  setAttributes,
+  activeIndex,
+  device
+}) => {
+  const {
+    options = {}
+  } = attributes;
+
+  // Filter options
+  // const fillAreaOptions = useMemo(() => {
+  //   if (options?.curveType === 'smooth') {
+  //     return fillAreaType.filter((opt) => opt.value !== 'between');
+  //   }
+  //   return fillAreaType;
+  // }, [options?.curveType]);
+
+  // Force reset Invalid value
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (options?.curveType === 'smooth' && options?.fillArea === 'between') {
+      setAttributes({
+        options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, 'none', 'fillArea')
+      });
+    }
+  }, [options?.curveType, options?.fillArea]);
+
+  // const safeFillArea = fillAreaOptions.some((opt) => opt.value === options?.fillArea) ? options?.fillArea : 'none';
+
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Line Chart Type', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
+    className: "help",
+    value: options?.lineChartType,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_5__.lineChartType,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'lineChartType')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Title Name :', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, value, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ToggleControl, {
+    label: "Title Show/Hide",
+    checked: options?.groupChartTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupChartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Sub Title Name :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ToggleControl, {
+    label: "Sub Title Show/Hide",
+    checked: options?.groupSubTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Mult Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Width(%) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
+    value: options?.multiChartWidth[device],
+    min: 0,
+    max: 100,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'multiChartWidth', device)
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Height(Px) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
+    value: options?.multChartHeight[device],
+    min: 300,
+    max: 2000,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'multChartHeight', device)
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Line Style :', 'b-chart'),
+    value: options?.lineChartStyle,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_5__.lineChartStyle,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'lineChartStyle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Line Width :', 'b-chart'),
+    value: options?.lineWidth,
+    min: 1,
+    max: 10,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'lineWidth')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Curve Type :', 'b-chart'),
+    value: options?.curveType,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_5__.curveType,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'curveType')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.curveType === 'smooth' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Tension :', 'b-chart'),
+    value: options?.tension,
+    min: 0,
+    max: 1,
+    step: 0.1,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'tension')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Point Style, Point Size, Fill Area are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_CommonData_CommonData__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    attributes,
+    setAttributes,
+    activeIndex,
+    device
+  }));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (MultGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/LineChartGeneral/SimpleGeneral.js"
+/*!***********************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/LineChartGeneral/SimpleGeneral.js ***!
+  \***********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../Panelitems/Panelitems */ "./src/Components/Panelitems/Panelitems.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../utils/download/DownloadButton */ "./src/utils/download/DownloadButton.js");
+/* harmony import */ var _Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../Common/FileUploadUtility */ "./src/Components/Common/FileUploadUtility.js");
+/* harmony import */ var _utils_validation_themeSevenJSON__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../utils/validation/themeSevenJSON */ "./src/utils/validation/themeSevenJSON.js");
+/* harmony import */ var _utils_validation_validateThemeSevenCSV__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../../utils/validation/validateThemeSevenCSV */ "./src/utils/validation/validateThemeSevenCSV.js");
+
+
+
+
+
+
+
+
+
+
+
+const SimpleGeneral = ({
+  attributes,
+  setAttributes,
+  activeIndex,
+  device
+}) => {
+  const {
+    options = {},
+    columnBarData = [],
+    themeStyle
+  } = attributes;
+  const handleDataUpdate = data => {
+    setAttributes({
+      ...attributes,
+      columnBarData: data
+    });
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Simple Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Width(%) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
+    value: options?.multiChartWidth[device],
+    min: 0,
+    max: 100,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'multiChartWidth', device)
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Height(Px) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
+    value: options?.multChartHeight[device],
+    min: 300,
+    max: 2000,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'multChartHeight', device)
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Line Style :', 'b-chart'),
+    value: options?.lineChartStyle,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_6__.lineChartStyle,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'lineChartStyle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Line Width :', 'b-chart'),
+    value: options?.lineWidth,
+    min: 1,
+    max: 10,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(options, val, 'lineWidth')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Line Color, Curve Type, Point Style, Point Size, Fill Area are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Single Chart Data', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_8__["default"], {
+    onDataUpdate: handleDataUpdate,
+    validateJSON: _utils_validation_themeSevenJSON__WEBPACK_IMPORTED_MODULE_9__.themeSevenJSON,
+    validateCSV: text => (0,_utils_validation_validateThemeSevenCSV__WEBPACK_IMPORTED_MODULE_10__.validateThemeSevenCSV)(text),
+    errorExampleMessage: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'b-chart')
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    columnBarData: columnBarData,
+    themeStyle: themeStyle,
+    options: options
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ItemsPanel, {
+    attributes,
+    setAttributes,
+    arrKey: "columnBarData",
+    newItem: {
+      label: 'New Product ',
+      value: 50,
+      color: '#f63b95ff'
+    },
+    ItemSettings: _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_4__["default"],
+    activeIndex: activeIndex,
+    itemLabel: "Bar",
+    design: "sortable"
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SimpleGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/PieChartGeneral/PieChartGeneral.js"
+/*!************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/PieChartGeneral/PieChartGeneral.js ***!
+  \************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/options */ "../bpl-tools/utils/options.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../Panelitems/Panelitems */ "./src/Components/Panelitems/Panelitems.js");
+/* harmony import */ var _Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../Common/FileUploadUtility */ "./src/Components/Common/FileUploadUtility.js");
+/* harmony import */ var _utils_validation_themeSevenJSON__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../utils/validation/themeSevenJSON */ "./src/utils/validation/themeSevenJSON.js");
+/* harmony import */ var _utils_validation_validateThemeSevenCSV__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../../utils/validation/validateThemeSevenCSV */ "./src/utils/validation/validateThemeSevenCSV.js");
+/* harmony import */ var _utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../../utils/download/DownloadButton */ "./src/utils/download/DownloadButton.js");
+
+
+
+
+
+
+
+
+
+
+
+
+const PieChartGeneral = ({
+  attributes,
+  setAttributes,
+  activeIndex,
+  device
+}) => {
+  const {
+    options = {},
+    columnBarData = [],
+    themeStyle
+  } = attributes;
+  const handleDataUpdate = data => {
+    setAttributes({
+      ...attributes,
+      columnBarData: data
+    });
+  };
+
+  // const totalItems = columnBarData?.length || 0;
+
+  // const showLabelToggle = options?.labelPosition === 'outside' || (options?.labelPosition === 'inside' && totalItems <= 5);
+
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Pie Chart Header', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart Title Show/Hide', 'b-chart'),
+    checked: options?.chartTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'chartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart Title :', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: "Sub Title Show/Hide",
+    checked: options?.groupSubTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Name :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Pie Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Size', 'b-chart'),
+    value: options?.pieChartSize,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'pieChartSize')
+    }),
+    min: 200,
+    max: 600
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Width :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
+    value: options?.pieWidth[device],
+    min: 0,
+    units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.vhUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.vwUnit)()],
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'pieWidth', device)
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), !options?.isSemiCircle && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Start Angle :', 'b-chart'),
+    value: options?.startAngle,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'startAngle')
+    }),
+    min: 0,
+    max: 360
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Border Spacing :', 'b-chart'),
+    value: options?.borderSpacing,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'borderSpacing')
+    }),
+    min: 0,
+    max: 10
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    className: "help",
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label Position :', 'b-chart'),
+    value: options?.labelPosition,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_6__.pieChartValueFormat,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'labelPosition')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Segments Separate :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), columnBarData?.map((item, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.CheckboxControl, {
+    key: index,
+    label: item.label,
+    checked: options?.explodedSegments?.includes(index),
+    onChange: checked => {
+      const current = options?.explodedSegments || [];
+      const updated = checked ? [...current, index] : current.filter(i => i !== index);
+      setAttributes({
+        options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, updated, 'explodedSegments')
+      });
+    },
+    __nextHasNoMarginBottom: true
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.explodedSegments?.length > 0 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Distance :', 'b-chart'),
+    value: options?.explodeDistance,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'explodeDistance')
+    }),
+    min: 0,
+    max: 50
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Show/Hide, Value Format, Semi Circle Mode, Legend Show/Hide, Donut Mode Show/Hide Show Download Button are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Pie Chart Data', 'image-viewer'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpbcb-uploadAndDownloadButton"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_FileUploadUtility__WEBPACK_IMPORTED_MODULE_8__["default"], {
+    onDataUpdate: handleDataUpdate,
+    validateJSON: _utils_validation_themeSevenJSON__WEBPACK_IMPORTED_MODULE_9__.themeSevenJSON,
+    validateCSV: text => (0,_utils_validation_validateThemeSevenCSV__WEBPACK_IMPORTED_MODULE_10__.validateThemeSevenCSV)(text),
+    errorExampleMessage: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'b-chart')
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_11__["default"], {
+    columnBarData: columnBarData,
+    themeStyle: themeStyle
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "info"
+  }, "You can edit the sample file and re upload above.")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ItemsPanel, {
+    attributes,
+    setAttributes,
+    arrKey: "columnBarData",
+    newItem: {
+      label: 'New Product ',
+      value: 50,
+      color: '#f63b95ff'
+    },
+    ItemSettings: _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_7__["default"],
+    activeIndex: activeIndex,
+    itemLabel: "Pie",
+    design: "sortable"
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PieChartGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/RaderChartGeneral/RadarChartGeneral.js"
+/*!****************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/RaderChartGeneral/RadarChartGeneral.js ***!
+  \****************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   convertRadarData: () => (/* binding */ convertRadarData),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../Panelitems/Panelitems */ "./src/Components/Panelitems/Panelitems.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _utils_validation_validateThemeFiveCSV___WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../utils/validation/validateThemeFiveCSV  */ "./src/utils/validation/validateThemeFiveCSV .js");
+/* harmony import */ var _utils_validation_themeFiveJSON__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../utils/validation/themeFiveJSON */ "./src/utils/validation/themeFiveJSON.js");
+/* harmony import */ var _utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../utils/download/DownloadButton */ "./src/utils/download/DownloadButton.js");
+
+
+
+
+
+
+
+
+
+
+
+const convertRadarData = (radarLabelsData, radarSeriesData) => {
+  const colors = ['#3b82f6', '#22c55e', '#ef4444', '#f59e0b'];
+  return radarSeriesData.map((s, si) => ({
+    name: s.name,
+    color: colors[si % colors.length],
+    data: radarLabelsData.map((label, i) => {
+      var _s$data$i;
+      return {
+        axis: label,
+        value: (_s$data$i = s.data[i]) !== null && _s$data$i !== void 0 ? _s$data$i : 0
+      };
+    })
+  }));
+};
+const RadarChartGeneral = ({
+  attributes,
+  setAttributes,
+  device,
+  activeIndex
+}) => {
+  var _options$radarChartSi, _options$radarRotatio;
+  const {
+    options = {},
+    scatterData = [],
+    themeStyle = ''
+  } = attributes;
+
+  //upload function Start
+  const [validationMessage, setValidationMessage] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const MAX_ERRORS = 3;
+  // CSVFile Upload Handler
+  const handleFileUpload = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = event => {
+      const text = event.target.result;
+      try {
+        //todo JSON Funtion
+        if (file.name.endsWith('.json')) {
+          const parsed = JSON.parse(text);
+          const errors = (0,_utils_validation_themeFiveJSON__WEBPACK_IMPORTED_MODULE_8__.themeFiveJSON)(parsed);
+          // console.log(errors,"errors");
+
+          if (errors.length > 0) {
+            const MAX_ERRORS = 3;
+            let message = errors.slice(0, MAX_ERRORS).join('\n');
+            if (errors.length > MAX_ERRORS) {
+              message += `\n...and ${errors.length - MAX_ERRORS} more error(s)`;
+            }
+            setValidationMessage({
+              type: 'error',
+              message
+            });
+            setTimeout(() => setValidationMessage(null), 15000);
+            return;
+          }
+          if (errors.length === 0) {
+            setValidationMessage({
+              type: 'success',
+              message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('✅JSON file successfully upload', 'b-chart')
+            });
+          }
+          setAttributes({
+            ...attributes,
+            scatterData: parsed
+          });
+          setTimeout(() => setValidationMessage(null), 4000);
+        }
+        //todo CSV function
+        else if (file.name.endsWith('.csv')) {
+          const result = (0,_utils_validation_validateThemeFiveCSV___WEBPACK_IMPORTED_MODULE_7__.validateThemeFiveCSV)(text, scatterData);
+          let messages = [];
+          if (result.errors.length > 0) {
+            messages.push(...result.errors.slice(0, MAX_ERRORS));
+            if (result.errors.length > MAX_ERRORS) {
+              messages.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('...and %d more error(s)', 'b-chart'), result.errors.length - MAX_ERRORS));
+            }
+          }
+          if (result.successCount === 0) {
+            messages.unshift((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('❌ No valid data found. All rows were skipped.', 'b-chart'));
+          }
+
+          // Set scatterData only if there is valid data
+          if (result.successCount > 0) {
+            setAttributes({
+              ...attributes,
+              scatterData: result.data
+            });
+          }
+
+          // Prepare final message
+          const finalMessage = messages.join('\n');
+          setValidationMessage({
+            type: result.successCount === 0 ? 'error' : result.errors.length > 0 ? 'warning' : 'success',
+            message: finalMessage || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('✅ CSV file loaded successfully', 'b-chart')
+          });
+          const delay = result.successCount === 0 || result.errors.length > 0 ? 15000 : 4000;
+          setTimeout(() => setValidationMessage(null), delay);
+        } else {
+          setValidationMessage({
+            type: 'error',
+            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`❌ Upload CSV or JSON files only`)
+          });
+          setTimeout(() => setValidationMessage(null), 4000);
+        }
+      } catch (err) {
+        setValidationMessage({
+          type: 'error',
+          message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`❌ Missing data in file:\nExample column: name, color, axiosData, value \nNew Team A, #3b82f6,Battery,80 `)
+        });
+        setTimeout(() => {
+          setValidationMessage(null);
+        }, 7000);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+  //upload function End
+
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Radar Chart Header', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title:', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, value, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Show/Hide', 'b-chart'),
+    checked: options?.groupChartTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupChartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title  :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Show/Hide', 'b-chart'),
+    checked: options?.groupSubTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Download Button are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Radar Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Size :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: (_options$radarChartSi = options?.radarChartSize[device]) !== null && _options$radarChartSi !== void 0 ? _options$radarChartSi : undefined,
+    initialPosition: 0,
+    max: 1000,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'radarChartSize', device)
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Point Style :', 'b-chart'),
+    value: options?.pointStyle,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_6__.radarPointStyle,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'pointStyle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Point Size :', 'b-chart'),
+    value: options?.pointSize,
+    min: 2,
+    max: 10,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'pointSize')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Rotation (Deg) :', 'b-chart'),
+    value: (_options$radarRotatio = options?.radarRotation) !== null && _options$radarRotatio !== void 0 ? _options$radarRotatio : 0,
+    min: 0,
+    max: 180,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'radarRotation')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Polygon Fill', 'b-chart'),
+    checked: options?.polygonFill,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'polygonFill')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Angular Grid Lines, Radial Grid Lines, Grid Lines are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('RadarChart Data', 'b-chart'),
+    initialOpen: false
+  }, validationMessage && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpl-error",
+    style: {
+      backgroundColor: validationMessage.type === 'success' ? '#d4edda' : validationMessage.type === 'warning' ? '#fff3cd' : '#f8d7da',
+      color: validationMessage.type === 'success' ? '#155724' : validationMessage.type === 'warning' ? '#856404' : '#721c24',
+      border: `1px solid ${validationMessage.type === 'success' ? '#c3e6cb' : validationMessage.type === 'warning' ? '#ffeaa7' : '#f5c6cb'}`
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpl-errorText"
+  }, validationMessage.message)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpbcb-uploadAndDownloadButton"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpchart-upload-section"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("label", {
+    className: "bpchart-upload-section"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('📁 Upload Data (CSV OR JSON):', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
+    className: "bpinput-section",
+    type: "file",
+    accept: ".csv,.json",
+    onChange: handleFileUpload
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_9__["default"], {
+    scatterData: scatterData,
+    themeStyle: themeStyle
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "info"
+  }, "You can edit the sample file and re upload above.")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ItemsPanel, {
+    attributes,
+    setAttributes,
+    arrKey: "scatterData",
+    newItem: {
+      name: 'New Team ',
+      color: `#${Math.floor(Math.random() * 16777215).toString(16)}`,
+      axiosData: [{
+        axis: 'Capacitor'
+      }, {
+        axis: 'Laptop'
+      }, {
+        axis: 'Radio'
+      }, {
+        axis: 'Camera'
+      }, {
+        axis: 'Fan'
+      }, {
+        axis: 'Speaker'
+      }],
+      data: [{
+        value: Math.floor(Math.random() * 60)
+      }, {
+        value: Math.floor(Math.random() * 60)
+      }, {
+        value: Math.floor(Math.random() * 60)
+      }, {
+        value: Math.floor(Math.random() * 60)
+      }, {
+        value: Math.floor(Math.random() * 60)
+      }, {
+        value: Math.floor(Math.random() * 60)
+      }]
+    },
+    ItemSettings: _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_5__["default"],
+    activeIndex: activeIndex,
+    itemLabel: "Feature",
+    design: "sortable"
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (RadarChartGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/ScatterChartGeneral/ScatterGeneral.js"
+/*!***************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/ScatterChartGeneral/ScatterGeneral.js ***!
+  \***************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../Panelitems/Panelitems */ "./src/Components/Panelitems/Panelitems.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _utils_validation_validateCSVFile__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../utils/validation/validateCSVFile */ "./src/utils/validation/validateCSVFile.js");
+/* harmony import */ var _utils_validation_validateJSONFile__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../utils/validation/validateJSONFile */ "./src/utils/validation/validateJSONFile.js");
+/* harmony import */ var _utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../utils/download/DownloadButton */ "./src/utils/download/DownloadButton.js");
+
+
+
+
+
+
+
+
+
+
+
+const ScatterGeneral = ({
+  attributes,
+  setAttributes,
+  activeIndex,
+  device
+}) => {
+  const {
+    options = {},
+    scatterData = [],
+    themeStyle = ''
+  } = attributes;
+  //todo upload
+  const [validationMessage, setValidationMessage] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const MAX_ERRORS = 3;
+
+  // CSVFile Upload Handler
+  const handleFileUpload = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = event => {
+      const text = event.target.result;
+      try {
+        //todo JSON Funtion
+        if (file.name.endsWith('.json')) {
+          const parsed = JSON.parse(text);
+          const errors = (0,_utils_validation_validateJSONFile__WEBPACK_IMPORTED_MODULE_8__.validateJSONFile)(parsed);
+          if (errors.length > 0) {
+            const MAX_ERRORS = 3;
+            let message = errors.slice(0, MAX_ERRORS).join('\n');
+            if (errors.length > MAX_ERRORS) {
+              message += `\n...and ${errors.length - MAX_ERRORS} more error(s)`;
+            }
+            setValidationMessage({
+              type: 'error',
+              message
+            });
+            setTimeout(() => setValidationMessage(null), 15000);
+            return;
+          }
+          if (errors.length === 0) {
+            setValidationMessage({
+              type: 'success',
+              // message: "✅ JSON validated successfully.",
+              message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('✅JSON file successfully upload', 'b-chart')
+            });
+          }
+          setAttributes({
+            ...attributes,
+            scatterData: parsed
+          });
+          setTimeout(() => setValidationMessage(null), 4000);
+        }
+        //todo CSV function
+        else if (file.name.endsWith('.csv')) {
+          const result = (0,_utils_validation_validateCSVFile__WEBPACK_IMPORTED_MODULE_7__.validateCSVFile)(text);
+          if (result.successCount === 0) {
+            let message = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('❌ No valid data found. All rows were skipped.', 'b-chart');
+            if (result.errors.length > 0) {
+              message += '\n' + result.errors.join('\n');
+              if (result.totalErrorCount > MAX_ERRORS) {
+                message += (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('\n...and %d more error(s)', 'b-chart'), result.totalErrorCount - MAX_ERRORS);
+              }
+            }
+            setValidationMessage({
+              type: 'error',
+              message
+            });
+            setTimeout(() => setValidationMessage(null), 15000);
+            return;
+          }
+          setAttributes({
+            ...attributes,
+            scatterData: result.data
+          });
+
+          // Show success message with warning if any rows were skipped
+          let msg = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('✅ CSV file loaded successfully\n %d valid rows have been imported\n', 'b-chart'), result.successCount); //%d → number inject korbe
+
+          if (result.skippedCount > 0) {
+            const skippedPart = result.errors.slice(0, 3).join('\n');
+            msg += (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('⚠️ %d rows were skipped.\n%s', 'b-chart'), result.skippedCount, skippedPart);
+            if (result.errors.length > 3) {
+              msg += (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('\n...and %d more error(s)', 'b-chart'), result.errors.length - 3);
+            }
+          }
+          setValidationMessage({
+            type: result.skippedCount > 0 ? 'warning' : 'success',
+            message: msg
+          });
+          const delay = result.skippedCount > 0 ? 33000 : 4000;
+          setTimeout(() => setValidationMessage(null), delay);
+        } else {
+          setValidationMessage({
+            type: 'error',
+            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`❌ Upload CSV or JSON files only`)
+          });
+          setTimeout(() => setValidationMessage(null), 4000);
+        }
+      } catch (err) {
+        setValidationMessage({
+          type: 'error',
+          message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`❌ Missing data in file:\nExample column: name, color, x, y, size, label, singleColor \nProduct A, #3b82f6,23, 45, 1.5, iPhone, red `)
+        });
+        setTimeout(() => {
+          setValidationMessage(null);
+        }, 7000);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Scatter Chart Header', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Width(%) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: options?.multiChartWidth[device],
+    min: 0,
+    max: 100,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'multiChartWidth', device)
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Height(Px) :', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Device, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    value: options?.multChartHeight[device],
+    min: 300,
+    max: 2000,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'multChartHeight', device)
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Name :', 'b-chart'),
+    value: options?.chartTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, value, 'chartTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Show/Hide', 'b-chart'),
+    checked: options?.groupChartTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'groupChartTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Name :', 'b-chart'),
+    value: options?.chartSubTitle,
+    onChange: value => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, value, 'chartSubTitle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Show/Hide', 'b-chart'),
+    checked: options?.groupSubTitleShow,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'groupSubTitleShow')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Y Axis Label, X Axis Label, Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Scatter Chart Settings', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Point Style :', 'b-chart'),
+    value: options?.pointStyle,
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_6__.scatterPointStyle,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'pointStyle')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.pointStyle && options?.bubbleMode === false && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Point Size :', 'b-chart'),
+    value: options?.pointSize,
+    min: 3,
+    max: 10,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'pointSize')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "premium",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Line, Grid Line (Y), Grid Line(x) are available in Premium Version.', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Single Chart Data', 'b-chart'),
+    initialOpen: false
+  }, validationMessage && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpl-error",
+    style: {
+      backgroundColor: validationMessage.type === 'success' ? '#d4edda' : validationMessage.type === 'warning' ? '#fff3cd' : '#f8d7da',
+      color: validationMessage.type === 'success' ? '#155724' : validationMessage.type === 'warning' ? '#856404' : '#721c24',
+      border: `1px solid ${validationMessage.type === 'success' ? '#c3e6cb' : validationMessage.type === 'warning' ? '#ffeaa7' : '#f5c6cb'}`
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpl-errorText"
+  }, validationMessage.message)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpbcb-uploadAndDownloadButton"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpchart-upload-section"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("label", {
+    className: "bpchart-upload-section"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('📁 Upload Data (CSV OR JSON):', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
+    className: "bpinput-section",
+    type: "file",
+    accept: ".csv,.json",
+    onChange: handleFileUpload
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_download_DownloadButton__WEBPACK_IMPORTED_MODULE_9__["default"], {
+    scatterData: scatterData,
+    themeStyle: themeStyle
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Notice, {
+    status: "info"
+  }, "You can edit the sample file and re upload above.")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ItemsPanel, {
+    attributes,
+    setAttributes,
+    arrKey: "scatterData",
+    newItem: {
+      name: 'New Product',
+      color: '#2412e8',
+      // data: [{ x: 50, y: 80, size: 3.4, label: "MacBook" }],
+      // color:`#${Math.floor(Math.random() * 16777215).toString(16)}`,
+      data: [{
+        x: Math.floor(Math.random() * 60),
+        y: Math.floor(Math.random() * 60),
+        size: 3.4,
+        label: 'MacBook',
+        color: 'red'
+      }, {
+        x: Math.floor(Math.random() * 60),
+        y: Math.floor(Math.random() * 60),
+        size: 3.4,
+        label: 'iPhone',
+        color: 'green'
+      }]
+    },
+    ItemSettings: _Panelitems_Panelitems__WEBPACK_IMPORTED_MODULE_5__["default"],
+    activeIndex: activeIndex,
+    itemLabel: "Scatter",
+    design: "sortable"
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ScatterGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/General/chartJSGeneral/ChartGeneral.js"
+/*!********************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/General/chartJSGeneral/ChartGeneral.js ***!
+  \********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/data */ "../bpl-tools/utils/data.js");
+/* harmony import */ var _bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/options */ "../bpl-tools/utils/options.js");
+/* harmony import */ var _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/icons */ "../bpl-tools/utils/icons.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+
+
+
+
+
+
+
+
+const ChartGeneral = ({
   attributes,
   setAttributes
 }) => {
@@ -70647,7 +74261,6 @@ const Settings = ({
     gridLineColor,
     width,
     height,
-    alignment,
     isTitle,
     title,
     titleFontSize,
@@ -70700,8 +74313,8 @@ const Settings = ({
       newDatasets.push({
         label: data.datasets[i].label,
         data: [...data.datasets[i].data, Math.ceil(Math.random() * 20)],
-        backgroundColor: [...data.datasets[i].backgroundColor, _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_7__.primaryColor300],
-        borderColor: [...data.datasets[i].borderColor, _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_7__.primaryColor],
+        backgroundColor: [...data.datasets[i].backgroundColor, _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_4__.primaryColor300],
+        borderColor: [...data.datasets[i].borderColor, _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_4__.primaryColor],
         tension: data.datasets[i].tension,
         borderWidth: data.datasets[i].borderWidth,
         hoverBorderWidth: data.datasets[i].hoverBorderWidth,
@@ -70786,77 +74399,72 @@ const Settings = ({
       }
     });
   };
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "bPlInspectorInfo"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.BBlocksAds, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.HelpPanel, {
-    slug: "chart-block",
-    docsLink: "https://bblockswp.com/docs/chart-block"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody addRemoveDatasets",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add or Remove Datasets', 'chart-block')
-  }, data.labels.map((label, labelIndex) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, {
+  }, data?.labels?.map((label, labelIndex) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
     key: labelIndex
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.Label, {
     className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Label ${labelIndex + 1}:`, 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextControl, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Label ${labelIndex + 1}:`, 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
     value: label,
     onChange: val => updateData('labels', labelIndex, val)
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Tooltip, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
     text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove this Dataset', 'chart-block'),
     placement: "top",
     position: "top"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
     className: "removeDataset",
     onClick: e => {
       e.preventDefault();
       removeDataset(labelIndex);
     }
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Dashicon, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
     icon: "no"
   }))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "addItem mt10 mb10"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Dataset', 'chart-block'),
     onClick: addDataset
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Dashicon, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
     icon: "plus"
-  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Dataset', 'chart-block'))), data.datasets.map((dataset, datasetIndex) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Dataset', 'chart-block'))), data?.datasets?.map((dataset, datasetIndex) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     key: datasetIndex,
     className: "bPlPanelBody editItem",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Dataset Value ${datasetIndex + 1}:`, 'chart-block'),
     initialOpen: 0 !== datasetIndex ? false : true
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.Label, {
     className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextControl, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
     value: dataset.label,
     onChange: val => updateData('datasets', datasetIndex, val, 'label')
-  })), data.labels.map((label, labelIndex) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, {
+  })), data?.labels?.map((label, labelIndex) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
     key: labelIndex,
     className: "bChartDatasetEdit"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.Label, {
     className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`${label}:`, 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalNumberControl, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`${label}:`, 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
     className: "chartDataValue",
     value: dataset.data[labelIndex],
     onChange: val => updateData('datasets', datasetIndex, parseFloat(val), 'data', labelIndex)
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Tooltip, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
     text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Dataset Background Color', 'chart-block'),
     placement: "top",
     position: "top"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
     className: "chartBGColor",
     label: "",
     value: dataset.backgroundColor[labelIndex],
     onChange: val => updateData('datasets', datasetIndex, val, 'backgroundColor', labelIndex)
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Tooltip, {
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
     text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Dataset Border Color', 'chart-block'),
     placement: "top",
     position: "top"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
     label: "",
     value: dataset.borderColor[labelIndex],
     onChange: val => updateData('datasets', datasetIndex, val, 'borderColor', labelIndex)
-  })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalNumberControl, {
+  })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
     className: "mt20",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Border Width:'),
     labelPosition: "left",
@@ -70875,64 +74483,64 @@ const Settings = ({
         data: newData
       });
     }
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalNumberControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
     className: "mt15",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Point Size:'),
     labelPosition: "left",
     value: dataset.pointRadius,
     onChange: val => updateData('datasets', datasetIndex, parseFloat(val), 'pointRadius')
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalNumberControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
     className: "mt15",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Point Hover Size:'),
     labelPosition: "left",
     value: dataset.pointHoverRadius,
     onChange: val => updateData('datasets', datasetIndex, parseFloat(val), 'pointHoverRadius')
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
     className: "mt10"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.Label, {
     className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Point Style:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Point Style:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
     value: dataset.pointStyle,
     onChange: val => updateData('datasets', datasetIndex, val, 'pointStyle'),
-    options: _utils_options__WEBPACK_IMPORTED_MODULE_8__.pointStyles
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, {
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_3__.pointStyles
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
     className: "itemAction"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
     className: "removeItem",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove', 'chart-block'),
     onClick: e => {
       e.preventDefault();
       removeDatasetValue(datasetIndex);
     }
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Dashicon, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
     icon: "no"
-  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
     className: "duplicateItem",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate', 'chart-block'),
     onClick: e => {
       e.preventDefault();
       duplicateDatasetValue(datasetIndex);
     }
-  }, _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_5__.gearIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate', 'chart-block'))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  }, _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_6__.gearIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate', 'chart-block'))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "addItem"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Dataset Value', 'chart-block'),
     onClick: addDatasetValue
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Dashicon, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
     icon: "plus"
-  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Dataset Value', 'chart-block')))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add Dataset Value', 'chart-block')))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart Settings', 'chart-block'),
     initialOpen: false
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.Label, {
     className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Type:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Type:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
     value: type,
     onChange: val => setAttributes({
       type: val
     }),
-    options: _utils_options__WEBPACK_IMPORTED_MODULE_8__.types
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("small", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'`, 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalUnitControl, {
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_3__.types
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("small", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'`, 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
     className: "mt20",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Width:', 'chart-block'),
     labelPosition: "left",
@@ -70940,8 +74548,8 @@ const Settings = ({
     onChange: val => setAttributes({
       width: val
     }),
-    units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__.pxUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__.perUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__.emUnit)()]
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalUnitControl, {
+    units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)()]
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
     className: "mt20",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Height:', 'chart-block'),
     labelPosition: "left",
@@ -70949,8 +74557,8 @@ const Settings = ({
     onChange: val => setAttributes({
       height: val
     }),
-    units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__.pxUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__.perUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_6__.emUnit)()]
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Background, {
+    units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)()]
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.Background, {
     className: "mt20",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background:', 'chart-block'),
     value: background,
@@ -70960,64 +74568,64 @@ const Settings = ({
     defaults: {
       color: '#0000'
     }
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Color:', 'chart-block'),
     value: textColor,
     onChange: val => setAttributes({
       textColor: val
     }),
     defaultColor: "#666"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
     className: "mt20",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show X Scale', 'chart-block'),
     checked: isXScale,
     onChange: val => setAttributes({
       isXScale: val
     })
-  }), isXScale && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+  }), isXScale && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show X Grid Line', 'chart-block'),
     checked: isXGridLine,
     onChange: val => setAttributes({
       isXGridLine: val
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
     className: "mt20",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Y Scale', 'chart-block'),
     checked: isYScale,
     onChange: val => setAttributes({
       isYScale: val
     })
-  }), isYScale && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+  }), isYScale && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Y Grid Line', 'chart-block'),
     checked: isYGridLine,
     onChange: val => setAttributes({
       isYGridLine: val
     })
-  }), (isXGridLine || isYGridLine) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+  }), (isXGridLine || isYGridLine) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Grid Line Color:', 'chart-block'),
     value: gridLineColor,
     onChange: val => setAttributes({
       gridLineColor: val
     }),
     defaultColor: "#0000001a"
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title & Subtitle Settings', 'chart-block'),
     initialOpen: false
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Title', 'chart-block'),
     checked: isTitle,
     onChange: val => setAttributes({
       isTitle: val
     })
-  }), isTitle && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+  }), isTitle && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.Label, {
     className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextControl, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
     value: title,
     onChange: val => setAttributes({
       title: val
     })
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Font Size:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.RangeControl, {
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.Label, null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Font Size:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
     value: titleFontSize,
     onChange: val => setAttributes({
       titleFontSize: val
@@ -71028,28 +74636,28 @@ const Settings = ({
     allowReset: true,
     resetFallbackValue: 22,
     initialPosition: 22
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color:', 'chart-block'),
     value: titleColor,
     onChange: val => setAttributes({
       titleColor: val
     }),
-    defaultColor: _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_7__.primaryColor
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+    defaultColor: _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_4__.primaryColor
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
     className: "mt20",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Subtitle', 'chart-block'),
     checked: isSubtitle,
     onChange: val => setAttributes({
       isSubtitle: val
     })
-  }), isSubtitle && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, {
+  }), isSubtitle && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.Label, {
     className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Subtitle:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextControl, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Subtitle:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
     value: subtitle,
     onChange: val => setAttributes({
       subtitle: val
     })
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Label, null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Subtitle Font Size:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.RangeControl, {
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.Label, null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Subtitle Font Size:', 'chart-block')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
     value: subtitleFontSize,
     onChange: val => setAttributes({
       subtitleFontSize: val
@@ -71060,45 +74668,2606 @@ const Settings = ({
     allowReset: true,
     resetFallbackValue: 13,
     initialPosition: 13
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Subtitle Color:', 'chart-block'),
     value: subtitleColor,
     onChange: val => setAttributes({
       subtitleColor: val
     }),
-    defaultColor: _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_7__.secondaryColor
-  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+    defaultColor: _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_4__.secondaryColor
+  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Download Settings', 'chart-block'),
     initialOpen: false
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Download Button', 'chart-block'),
     checked: isDownload,
     onChange: val => setAttributes({
       isDownload: val
     })
-  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.BlockControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.AlignmentToolbar, {
-    value: alignment,
-    onChange: val => setAttributes({
-      alignment: val
-    }),
-    describedBy: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart Alignment'),
-    alignmentControls: [{
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart in left', 'chart-block'),
-      align: 'left',
-      icon: 'align-left'
-    }, {
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart in center', 'chart-block'),
-      align: 'center',
-      icon: 'align-center'
-    }, {
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chart in right', 'chart-block'),
-      align: 'right',
-      icon: 'align-right'
-    }]
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ChartGeneral);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Settings.js"
+/*!*****************************************************!*\
+  !*** ./src/Components/Backend/Settings/Settings.js ***!
+  \*****************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+/* harmony import */ var _General_General__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./General/General */ "./src/Components/Backend/Settings/General/General.js");
+/* harmony import */ var _Style_Style__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Style/Style */ "./src/Components/Backend/Settings/Style/Style.js");
+/* harmony import */ var _Backend_Settings_BlockPreview_BplBlockPreview__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../Backend/Settings/BlockPreview/BplBlockPreview */ "./src/Components/Backend/Settings/BlockPreview/BplBlockPreview.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _utils_themeStyle__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../utils/themeStyle */ "./src/utils/themeStyle.js");
+
+
+
+
+
+
+
+
+
+
+
+const Settings = ({
+  attributes,
+  setAttributes,
+  activeIndex,
+  device
+}) => {
+  const {
+    themeStyle
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.InspectorControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bPlInspectorInfo"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.BBlocksAds, null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.HelpPanel, {
+    slug: "chart-block",
+    docsLink: "https://bblockswp.com/docs/chart-block"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TabPanel, {
+    className: "bPlTabPanel wp-block-bpbcb-b-chart",
+    activeClass: "activeTab",
+    tabs: _utils_options__WEBPACK_IMPORTED_MODULE_4__.generalStyleTabs,
+    onSelect: _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__.tabController
+  }, tab => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, 'general' === tab.name && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_General_General__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    attributes: attributes,
+    setAttributes: setAttributes,
+    activeIndex: activeIndex,
+    device: device
+  }), 'style' === tab.name && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Style_Style__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    attributes: attributes,
+    setAttributes: setAttributes,
+    device: device
+  })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.BlockControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Backend_Settings_BlockPreview_BplBlockPreview__WEBPACK_IMPORTED_MODULE_8__["default"], {
+    options: _utils_options__WEBPACK_IMPORTED_MODULE_4__.themePreview,
+    value: themeStyle,
+    onChange: val => (0,_utils_functions__WEBPACK_IMPORTED_MODULE_9__.updateStyle)(val, attributes, setAttributes, _utils_themeStyle__WEBPACK_IMPORTED_MODULE_10__.allStyles)
   })));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Settings);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/BarChartStyle/BarChartStyle.js"
+/*!******************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/BarChartStyle/BarChartStyle.js ***!
+  \******************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+
+
+
+
+
+const BarChartStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bar Chart Styles', 'b-chart'),
+    initialOpen: false
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.chartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Heading Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Heading Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 20,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Grid Line Color :', 'b-chart'),
+    value: styles?.gridColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'gridColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis line Color :', 'b-chart'),
+    value: styles?.axisLineColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'axisLineColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Color :', 'b-chart'),
+    value: styles?.valueColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'valueColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 14,
+        tablet: 14,
+        mobile: 12
+      }
+    },
+    value: styles?.valueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'valueTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Color :', 'b-chart'),
+    value: styles?.textColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'textColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 14,
+        tablet: 14,
+        mobile: 14
+      }
+    },
+    value: styles?.textTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'textTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Radius :', 'b-chart'),
+    value: options?.borderRadius || 0,
+    min: 0,
+    max: 100,
+    onChange: val => setAttributes({
+      options: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'borderRadius')
+    }),
+    __next40pxDefaultSize: true
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BarChartStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/BarChartStyle/GroupChartStyle.js"
+/*!********************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/BarChartStyle/GroupChartStyle.js ***!
+  \********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+
+
+
+
+
+const GroupChartStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Group Chart Styles', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label Color :', 'b-chart'),
+    value: styles?.gridLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'gridLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.gridLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'gridLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Line Color :', 'b-chart'),
+    value: styles?.groupAxisLineColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupAxisLineColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Grid Line Color :', 'b-chart'),
+    value: styles?.groupGridLineColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupGridLineColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Radius :', 'b-chart'),
+    value: options?.groupBorderRadius,
+    min: 0,
+    max: 100,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(options, val, 'groupBorderRadius')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GroupChartStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/BarChartStyle/StackedChartStyle.js"
+/*!**********************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/BarChartStyle/StackedChartStyle.js ***!
+  \**********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+
+
+
+
+
+const StackedChartStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stack Chart Styles', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label Color :', 'b-chart'),
+    value: styles?.gridLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'gridLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.gridLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, vl, 'gridLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Line Color :', 'b-chart'),
+    value: styles?.groupAxisLineColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'groupAxisLineColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Grid Line Color :', 'b-chart'),
+    value: styles?.groupGridLineColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'groupGridLineColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Radius :', 'b-chart'),
+    value: options?.stackBorderRadius || 0,
+    min: 0,
+    max: 100,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'stackBorderRadius')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (StackedChartStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/CandlestickChartStyle/CandlestickChartStyle.js"
+/*!**********************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/CandlestickChartStyle/CandlestickChartStyle.js ***!
+  \**********************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+
+
+
+
+
+const CandlestickChartStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Candlestick Style', 'b-chart')
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Grid Line Color :', 'b-chart'),
+    value: styles?.gridColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'gridColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Text Color :', 'b-chart'),
+    value: styles?.candlestickLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'candlestickLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stat Bg Color :', 'b-chart'),
+    value: styles?.statBgColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'statBgColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stat Text Color :', 'b-chart'),
+    value: styles?.statTextColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'statTextColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stat Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 14,
+        tablet: 14,
+        mobile: 14
+      }
+    },
+    value: styles?.statTextTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'statTextTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Stat Value Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 15,
+        mobile: 15
+      }
+    },
+    value: styles?.statValueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'statValueTypo')
+    })
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CandlestickChartStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/FunnelChart/FunnelChartStyle.js"
+/*!*******************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/FunnelChart/FunnelChartStyle.js ***!
+  \*******************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+
+
+
+
+
+const FunnelChartStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Funnel Chart Styles', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Color :', 'b-chart'),
+    value: styles?.legendLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'legendLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.legendLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, vl, 'legendLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Value Color :', 'b-chart'),
+    value: styles?.legendValueColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'legendValueColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Value Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.legendValueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, vl, 'legendValueTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Drop Rate Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 14,
+        tablet: 14,
+        mobile: 12
+      }
+    },
+    value: styles?.valueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, vl, 'valueTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Drop Rate Color :', 'b-chart'),
+    value: styles?.valueColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(styles, bg, 'valueColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FunnelChartStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/GaugeChartStyle/GaugeChartStyle.js"
+/*!**********************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/GaugeChartStyle/GaugeChartStyle.js ***!
+  \**********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+
+
+
+
+
+const GaugeChartStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Gauge Chart Styles', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Value Color :', 'b-chart'),
+    value: styles?.legendValueColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'legendValueColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Value Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.legendValueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'legendValueTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Color :', 'b-chart'),
+    value: styles?.legendLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'legendLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.legendLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'legendLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Actual Value Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 14,
+        tablet: 14,
+        mobile: 12
+      }
+    },
+    value: styles?.valueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'valueTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Actual Value Color :', 'b-chart'),
+    value: styles?.valueColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'valueColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GaugeChartStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/HeatmapChartStyle/HeatmapChartStyle.js"
+/*!**************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/HeatmapChartStyle/HeatmapChartStyle.js ***!
+  \**************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+
+
+
+
+
+const HeatmapChartStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Heatmap Chart Styles', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: vl => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: vl => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 14,
+        mobile: 13
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Label Color :', 'b-chart'),
+    value: styles?.legendLabelColor,
+    onChange: vl => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'legendLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Label Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 14,
+        tablet: 14,
+        mobile: 12
+      }
+    },
+    value: styles?.legendLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'legendLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Cell Value Color :', 'b-chart'),
+    value: styles?.valueColor,
+    onChange: vl => {
+      setAttributes({
+        styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'valueColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Cell Value Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 13,
+        tablet: 13,
+        mobile: 12
+      }
+    },
+    value: styles?.valueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'valueTypo')
+    })
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (HeatmapChartStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/LineChartStyle/MultiStyle.js"
+/*!****************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/LineChartStyle/MultiStyle.js ***!
+  \****************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+
+
+
+
+
+const MultiStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles = {},
+    options = {}
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Mult Chart Styles', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Color :', 'b-chart'),
+    value: styles?.legendLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'legendLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.legendLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'legendLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Line Color :', 'b-chart'),
+    value: styles?.groupAxisLineColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupAxisLineColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label Color :', 'b-chart'),
+    value: styles?.gridLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'gridLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.gridLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'gridLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('ToolsTip Line Color :', 'b-chart'),
+    value: styles?.toolTipLineColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'toolTipLineColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
+    status: "info",
+    isIcon: true
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Please check the frontend to view the output.', 'b-chart')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (MultiStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/LineChartStyle/SimpleStyle.js"
+/*!*****************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/LineChartStyle/SimpleStyle.js ***!
+  \*****************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+
+
+
+
+
+const SimpleStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Simple Chart Styles', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Color :', 'b-chart'),
+    value: styles?.legendLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'legendLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.legendLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'legendLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis line Color :', 'b-chart'),
+    value: styles?.axisLineColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'axisLineColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Color :', 'b-chart'),
+    value: styles?.valueColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'valueColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 14,
+        tablet: 14,
+        mobile: 12
+      }
+    },
+    value: styles?.valueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'valueTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SimpleStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/PieChartStyle/PieChartStyle.js"
+/*!******************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/PieChartStyle/PieChartStyle.js ***!
+  \******************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+
+
+
+
+
+const PieChartStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Pie Chart Styles', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Color :', 'b-chart'),
+    value: styles?.pieLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'pieLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 16,
+        tablet: 16,
+        mobile: 14
+      }
+    },
+    value: styles?.pieLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'pieLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Value Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 700,
+      fontSize: {
+        desktop: 13,
+        tablet: 12,
+        mobile: 12
+      }
+    },
+    value: styles?.pieValueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'pieValueTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.chartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label Color :', 'b-chart'),
+    value: styles?.gridLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'gridLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 14,
+        tablet: 14,
+        mobile: 12
+      }
+    },
+    value: styles?.gridLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'gridLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PieChartStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/RaderChartStyle/RaderChartStyle.js"
+/*!**********************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/RaderChartStyle/RaderChartStyle.js ***!
+  \**********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+
+
+
+
+
+const RaderChartStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Radar Chart Styles', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Color :', 'b-chart'),
+    value: styles?.legendLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'legendLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.legendLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'legendLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Grid Color :', 'b-chart'),
+    value: styles?.axisLineColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'axisLineColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Color :', 'b-chart'),
+    value: styles?.valueColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'valueColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 14,
+        tablet: 14,
+        mobile: 12
+      }
+    },
+    value: styles?.valueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'valueTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (RaderChartStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/ScatterChartStyle/ScatterChartStyle.js"
+/*!**************************************************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/ScatterChartStyle/ScatterChartStyle.js ***!
+  \**************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../utils/functions */ "./src/utils/functions.js");
+
+
+
+
+
+const ScatterChartStyle = ({
+  attributes,
+  setAttributes
+}) => {
+  const {
+    styles = {},
+    options = {}
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Scatter Chart Styles', 'b-chart'),
+    initialOpen: true
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.SolidBackground, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bg Color :', 'b-chart'),
+    value: styles?.backgroundColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'backgroundColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Color :', 'b-chart'),
+    value: styles?.titleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'titleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 600,
+      fontSize: {
+        desktop: 32,
+        tablet: 18,
+        mobile: 16
+      }
+    },
+    value: styles?.titleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'titleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Color :', 'b-chart'),
+    value: styles?.groupSubTitleColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'groupSubTitleColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sub Title Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.groupSubTitleTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'groupSubTitleTypo')
+    })
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Color :', 'b-chart'),
+    value: styles?.legendLabelColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'legendLabelColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Legend Text Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 15,
+        tablet: 16,
+        mobile: 17
+      }
+    },
+    value: styles?.legendLabelTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'legendLabelTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Grid Color :', 'b-chart'),
+    value: styles?.axisLineColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'axisLineColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Color :', 'b-chart'),
+    value: styles?.valueColor,
+    onChange: bg => {
+      setAttributes({
+        styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, bg, 'valueColor')
+      });
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Typography, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Typography :', 'b-chart'),
+    defaults: {
+      fontFamily: 'Manrope',
+      fontCategory: 'sans-serif',
+      fontWeight: 400,
+      fontSize: {
+        desktop: 14,
+        tablet: 14,
+        mobile: 12
+      }
+    },
+    value: styles?.valueTypo,
+    onChange: vl => setAttributes({
+      styles: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(styles, vl, 'valueTypo')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ScatterChartStyle);
+
+/***/ },
+
+/***/ "./src/Components/Backend/Settings/Style/Style.js"
+/*!********************************************************!*\
+  !*** ./src/Components/Backend/Settings/Style/Style.js ***!
+  \********************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _BarChartStyle_BarChartStyle__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BarChartStyle/BarChartStyle */ "./src/Components/Backend/Settings/Style/BarChartStyle/BarChartStyle.js");
+/* harmony import */ var _BarChartStyle_GroupChartStyle__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./BarChartStyle/GroupChartStyle */ "./src/Components/Backend/Settings/Style/BarChartStyle/GroupChartStyle.js");
+/* harmony import */ var _BarChartStyle_StackedChartStyle__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./BarChartStyle/StackedChartStyle */ "./src/Components/Backend/Settings/Style/BarChartStyle/StackedChartStyle.js");
+/* harmony import */ var _CandlestickChartStyle_CandlestickChartStyle__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./CandlestickChartStyle/CandlestickChartStyle */ "./src/Components/Backend/Settings/Style/CandlestickChartStyle/CandlestickChartStyle.js");
+/* harmony import */ var _FunnelChart_FunnelChartStyle__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./FunnelChart/FunnelChartStyle */ "./src/Components/Backend/Settings/Style/FunnelChart/FunnelChartStyle.js");
+/* harmony import */ var _GaugeChartStyle_GaugeChartStyle__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./GaugeChartStyle/GaugeChartStyle */ "./src/Components/Backend/Settings/Style/GaugeChartStyle/GaugeChartStyle.js");
+/* harmony import */ var _HeatmapChartStyle_HeatmapChartStyle__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./HeatmapChartStyle/HeatmapChartStyle */ "./src/Components/Backend/Settings/Style/HeatmapChartStyle/HeatmapChartStyle.js");
+/* harmony import */ var _LineChartStyle_MultiStyle__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./LineChartStyle/MultiStyle */ "./src/Components/Backend/Settings/Style/LineChartStyle/MultiStyle.js");
+/* harmony import */ var _LineChartStyle_SimpleStyle__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./LineChartStyle/SimpleStyle */ "./src/Components/Backend/Settings/Style/LineChartStyle/SimpleStyle.js");
+/* harmony import */ var _PieChartStyle_PieChartStyle__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./PieChartStyle/PieChartStyle */ "./src/Components/Backend/Settings/Style/PieChartStyle/PieChartStyle.js");
+/* harmony import */ var _RaderChartStyle_RaderChartStyle__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./RaderChartStyle/RaderChartStyle */ "./src/Components/Backend/Settings/Style/RaderChartStyle/RaderChartStyle.js");
+/* harmony import */ var _ScatterChartStyle_ScatterChartStyle__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./ScatterChartStyle/ScatterChartStyle */ "./src/Components/Backend/Settings/Style/ScatterChartStyle/ScatterChartStyle.js");
+
+
+
+
+
+
+
+
+
+
+
+
+
+const Style = ({
+  attributes,
+  setAttributes,
+  device,
+  premiumProps
+}) => {
+  const {
+    themeStyle,
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, themeStyle === 'themeOne' && options?.chartType === 'column' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BarChartStyle_BarChartStyle__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  })), themeStyle === 'themeOne' && options?.chartType === 'grouped' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BarChartStyle_GroupChartStyle__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  })), themeStyle === 'themeOne' && options?.chartType === 'stacked' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BarChartStyle_StackedChartStyle__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  })), themeStyle === 'themeTwo' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_PieChartStyle_PieChartStyle__WEBPACK_IMPORTED_MODULE_10__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  })), themeStyle === 'themeThree' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, options?.lineChartType === 'multi' ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_LineChartStyle_MultiStyle__WEBPACK_IMPORTED_MODULE_8__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_LineChartStyle_SimpleStyle__WEBPACK_IMPORTED_MODULE_9__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  })), themeStyle === 'themeFour' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ScatterChartStyle_ScatterChartStyle__WEBPACK_IMPORTED_MODULE_12__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  })), themeStyle === 'themeFive' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_RaderChartStyle_RaderChartStyle__WEBPACK_IMPORTED_MODULE_11__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  })), themeStyle === 'themeSix' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_GaugeChartStyle_GaugeChartStyle__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  })), themeStyle === 'themeSeven' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_FunnelChart_FunnelChartStyle__WEBPACK_IMPORTED_MODULE_5__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  })), themeStyle === 'themeEight' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_HeatmapChartStyle_HeatmapChartStyle__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps
+  })), themeStyle === 'themeNine' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_CandlestickChartStyle_CandlestickChartStyle__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    attributes,
+    setAttributes,
+    premiumProps,
+    device
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Style);
+
+/***/ },
+
+/***/ "./src/Components/Common/FileUploadUtility.js"
+/*!****************************************************!*\
+  !*** ./src/Components/Common/FileUploadUtility.js ***!
+  \****************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+
+
+
+const FileUploadUtility = ({
+  onDataUpdate,
+  validateJSON,
+  validateCSV,
+  errorExampleMessage = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`❌ Missing data in file`, 'b-chart'),
+  accept = '.csv,.json',
+  label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('📁 Upload Data (CSV OR JSON):', 'b-chart')
+}) => {
+  const [validationMessage, setValidationMessage] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const MAX_ERRORS = 3;
+  const handleFileUpload = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = event => {
+      const text = event.target.result;
+      try {
+        if (file.name.endsWith('.json')) {
+          const parsed = JSON.parse(text);
+          if (typeof validateJSON === 'function') {
+            const errors = validateJSON(parsed);
+            if (errors && errors.length > 0) {
+              let message = errors.slice(0, MAX_ERRORS).join('\n');
+              if (errors.length > MAX_ERRORS) {
+                message += (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('\n...and %d more error(s)', 'b-chart'), errors.length - MAX_ERRORS);
+              }
+              setValidationMessage({
+                type: 'error',
+                message
+              });
+              setTimeout(() => setValidationMessage(null), 15000);
+              return;
+            }
+          }
+          setValidationMessage({
+            type: 'success',
+            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('✅ JSON file successfully uploaded', 'b-chart')
+          });
+          onDataUpdate(parsed);
+          setTimeout(() => setValidationMessage(null), 4000);
+        } else if (file.name.endsWith('.csv')) {
+          if (typeof validateCSV === 'function') {
+            const result = validateCSV(text);
+            if (result.successCount === 0) {
+              let message = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('❌ No valid data found. All rows were skipped.', 'b-chart');
+              if (result.errors && result.errors.length > 0) {
+                message += '\n' + result.errors.slice(0, MAX_ERRORS).join('\n');
+                if (result.errors.length > MAX_ERRORS) {
+                  message += (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('\n...and %d more error(s)', 'b-chart'), result.errors.length - MAX_ERRORS);
+                }
+              }
+              setValidationMessage({
+                type: 'error',
+                message
+              });
+              setTimeout(() => setValidationMessage(null), 15000);
+              return;
+            }
+            onDataUpdate(result.data);
+            let msg = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('✅ CSV file loaded successfully\n %d valid rows have been imported\n', 'b-chart'), result.successCount);
+            if (result.skippedCount > 0) {
+              const skippedPart = result.errors.slice(0, MAX_ERRORS).join('\n');
+              msg += (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('⚠️ %d rows were skipped.\n%s', 'b-chart'), result.skippedCount, skippedPart);
+              if (result.errors.length > MAX_ERRORS) {
+                msg += (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('\n...and %d more error(s)', 'b-chart'), result.errors.length - MAX_ERRORS);
+              }
+            }
+            setValidationMessage({
+              type: result.skippedCount > 0 ? 'warning' : 'success',
+              message: msg
+            });
+            const delay = result.skippedCount > 0 ? 33000 : 4000;
+            setTimeout(() => setValidationMessage(null), delay);
+          } else {
+            // If no validator provided, just pass raw text back
+            onDataUpdate(text);
+          }
+        } else {
+          setValidationMessage({
+            type: 'error',
+            message: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`❌ Upload CSV or JSON files only`, 'b-chart')
+          });
+          setTimeout(() => setValidationMessage(null), 4000);
+        }
+      } catch (err) {
+        setValidationMessage({
+          type: 'error',
+          message: errorExampleMessage
+        });
+        setTimeout(() => setValidationMessage(null), 7000);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, validationMessage && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpl-error",
+    style: {
+      backgroundColor: validationMessage.type === 'success' ? '#d4edda' : validationMessage.type === 'warning' ? '#fff3cd' : '#f8d7da',
+      color: validationMessage.type === 'success' ? '#155724' : validationMessage.type === 'warning' ? '#856404' : '#721c24',
+      border: `1px solid ${validationMessage.type === 'success' ? '#c3e6cb' : validationMessage.type === 'warning' ? '#ffeaa7' : '#f5c6cb'}`
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpl-errorText"
+  }, validationMessage.message)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpchart-upload-section"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("label", {
+    className: "bpchart-upload-section"
+  }, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
+    className: "bpinput-section",
+    type: "file",
+    accept: accept,
+    onChange: handleFileUpload
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FileUploadUtility);
 
 /***/ },
 
@@ -71186,7 +77355,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../bpl-tools/utils/getCSS */ "../bpl-tools/utils/getCSS.js");
+/* harmony import */ var _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../bpl-tools/utils/data */ "../bpl-tools/utils/data.js");
+/* harmony import */ var _bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/utils/getCSS */ "../bpl-tools/utils/getCSS.js");
+
 
 
 const Style = ({
@@ -71197,13 +77368,316 @@ const Style = ({
     background,
     width,
     height,
-    alignment
+    alignment,
+    styles,
+    options
   } = attributes;
   const mainSl = `#${id}`;
   const chartSl = `${mainSl} .bChart`;
+  const blockSl = `${mainSl} .bp-bchart-block`;
+  const bplVerticalWapper = `${blockSl} .bpl-vertical-wapper`;
+  const barchatTitle = `${bplVerticalWapper} .bpbc-barchat-title`;
+  const barChartSubtitleH3 = `${bplVerticalWapper} .bar-subtitle-h3`;
+  const bplChartWidth = `${bplVerticalWapper} .bpl-chart-Width`;
+  const barchartLabel = `${bplChartWidth} .barchartLabel`;
+  const gridValue = `${bplChartWidth} .grid-value`;
+  const columnLegend = `${bplVerticalWapper} .column-legend`;
+  const columnLegendItem = `${columnLegend} .column-legend-item`;
+  const columnLegendText = `${columnLegendItem} .column-legend-text`;
+  const bpbcYAxisLabel = `${bplVerticalWapper} .bpbc-barchat-y-axis-label`;
+  const bpbcXAxisLabel = `${bplVerticalWapper} .bpbc-barchat-x-axis-label`;
+
+  //group
+  const groupTwoWrapper = `${blockSl} .group-two-wrapper`;
+  const chartContainer = `${groupTwoWrapper} .chart-container`;
+  const groupSvgWrapper = `${chartContainer} .group-svg-wrapper`;
+  const chartHeader = `${chartContainer} .chart-header`;
+  const chartH2 = `${chartHeader} .chart-h2`;
+  const chartSubtitleH3 = `${chartHeader} .chart-subtitle-h3`;
+  const legend = `${chartHeader} .legend`;
+  const legendItem = `${legend} .legend-item`;
+  const legendSeriesName = `${legendItem} .legend-series-name`;
+  const yLabel = `${groupSvgWrapper} .y-label`;
+  const categoryLabel = `${groupSvgWrapper} .category-label`;
+  const groupValue = `${groupSvgWrapper} .group-value`;
+  const axisLine = `${groupSvgWrapper} .axis-line`;
+  const gridLine = `${groupSvgWrapper} .grid-line`;
+  const bchartStackedMainWapper = `${blockSl} .bchart-stacked-main-wapper`;
+  const stackedChartTitle = `${bchartStackedMainWapper} .stacked-chart-title`;
+  const stackedSubtitleH3 = `${bchartStackedMainWapper} .stacked-subtitle-h3`;
+  const stackedChartLegend = `${bchartStackedMainWapper} .stacked-chart-legend`;
+  const stackedChartLegendItem = `${stackedChartLegend} .stacked-chart-legend-item`;
+  const stackedChartLegendLabel = `${stackedChartLegendItem} .stacked-chart-legend-label`;
+  const stackSvgWapper = `${bchartStackedMainWapper} .stack-svg-wapper`;
+  const stackAxios = `${stackSvgWapper} .stack-axios`;
+  const stackLabel = `${stackSvgWapper} .stack-label`;
+  const stackValue = `${stackSvgWapper} .stack-value`;
+  const stackAxiosLine = `${stackSvgWapper} .stack-axios-line`;
+  const stackGridLine = `${stackSvgWapper} .stack-grid-line`;
+
+  //Pie Chat ClassName
+  const bcPieChartswrapper = `${blockSl} .bc-PieChartswrapper`;
+  const pieChartSection = `${bcPieChartswrapper} .pieChartSection`;
+  const pieChartSvg = `${pieChartSection} .pieChartSvg`;
+  const bcLegendLabel = `${pieChartSvg} .bc-legend-label`;
+  const tspanValue = `${bcLegendLabel} .tspanValue`;
+  const bclegendlabeltext = `${bcLegendLabel} .bc-legend-label-text`;
+  const bcPieChartsLegend = `${bcPieChartswrapper} .bc-PieChartsLegend`;
+  const bcPieChartsLegendHeader = `${bcPieChartsLegend} .bc-PieChartsLegendHeader`;
+  const bcPieChartsLegendH2 = `${bcPieChartsLegendHeader} .bc-PieChartsLegendH2`;
+  const bcPieChartsLegendSub = `${bcPieChartsLegendHeader} .bc-PieChartsLegendSub`;
+  const bcPieChartsLegendScroll = `${bcPieChartsLegend} .bc-PieChartsLegendScroll`;
+  const bcPieChartsLegendlist = `${bcPieChartsLegendScroll} .bc-PieChartsLegendlist`;
+  const bcLegendSection = `${bcPieChartsLegendlist} .bc-legendSection`;
+  const bcLegendSectionLabel = `${bcLegendSection} .bc-legendSectionLabel`;
+  const bcLegendSectionValue = `${bcPieChartsLegendlist} .bc-legendSectionValue`;
+
+  //line Chart Mult Css
+  const bclineChartMinWapper = `${blockSl} .bclineChartMinWapper`;
+  const lineChartHeader = `${bclineChartMinWapper} .line-chart-header`;
+  const lineChartH2 = `${lineChartHeader} .line-chart-h2`;
+  const lineChartSubtitleH3 = `${lineChartHeader} .line-chart-subtitle-h3`;
+  const lineColumnLegend = `${bclineChartMinWapper} .line-column-legend`;
+  const lineColumnLegendItem = `${lineColumnLegend} .column-legend-item`;
+  const lineColumnLegendText = `${lineColumnLegendItem} .column-legend-text`;
+  const lineChartSvgWapper = `${bclineChartMinWapper} .lineChartSvgWapper`;
+  const lineChartSvg = `${lineChartSvgWapper} .lineChartSvg`;
+  const lineChartAxios = `${lineChartSvg} .lineChartAxios`;
+  const lineChartAxisText = `${lineChartSvg} .lineChartAxisText`;
+
+  //line Chart Simple Css
+  const bcSingleLineChartwapper = `${blockSl} .bcSingleLineChartwapper`;
+  const singleLineChartHeader = `${bcSingleLineChartwapper} .line-chart-header`;
+  const singleLineChartH2 = `${singleLineChartHeader} .line-chart-h2`;
+  const singleLineChartSubtitleH3 = `${singleLineChartHeader} .line-chart-subtitle-h3`;
+  const singleLineColumnLegend = `${bcSingleLineChartwapper} .line-column-legend`;
+  const singleLineColumnLegendItem = `${singleLineColumnLegend} .column-legend-item`;
+  const singleLineColumnLegendText = `${singleLineColumnLegendItem} .column-legend-text`;
+  //svg css
+  const bcSingleSvgWapper = `${bcSingleLineChartwapper} .bcSingleSvgWapper`;
+  const bcSingleValue = `${bcSingleSvgWapper} .bcSingleValue`;
+
+  //Scatter Chat Css
+  const bcScatterChartMainWapper = `${blockSl} .bcScatterChartMainWapper`;
+  const bcSvgScatterMainWapper = `${bcScatterChartMainWapper} .bcSvgScatterMainWapper`;
+  const bcSvgSection = `${bcSvgScatterMainWapper} .bcSvgSection`;
+  const bcScatterGridLine = `${bcSvgSection} .bcScatterGridLine`;
+  const bcScatterLabelText = `${bcSvgSection} .bcScatterLabelText`;
+  const scatterChartHeader = `${bcScatterChartMainWapper} .scatter-chart-header`;
+  const scatterLineChartH2 = `${scatterChartHeader} .line-chart-h2`;
+  const scatterLineChartSubtitleH3 = `${scatterChartHeader} .line-chart-subtitle-h3`;
+  const bcScatterColumnlegend = `${bcScatterChartMainWapper} .bcScatterColumnlegend`;
+  const scatterColumnLegendItem = `${bcScatterColumnlegend} .column-legend-item`;
+  const scatterColumnLegendText = `${scatterColumnLegendItem} .column-legend-text`;
+
+  //Radar Chat CSS
+  const bcRadarChartMainWapper = `${blockSl} .bcRadarChartMainWapper`;
+  const bcSVGMainWapper = `${bcRadarChartMainWapper} .bcSVGMainWapper`;
+  //Header
+  const radarScatterChartHeader = `${bcSVGMainWapper} .radarScatter-chart-header`;
+  const radarLineChartH2 = `${radarScatterChartHeader} .line-chart-h2`;
+  const radarLineChartSubtitleh3 = `${radarScatterChartHeader} .line-chart-subtitle-h3`;
+  //SVG
+  const bcSVGRanderMainWapper = `${bcSVGMainWapper} .bcSVGRanderMainWapper`;
+  const bcAxiosLabelName = `${bcSVGRanderMainWapper} .bcAxiosLabelName`;
+  //Legend
+  const bcLegendMainWapper = `${bcSVGMainWapper} .bcLegendMainWapper`;
+  const bcLegendNameText = `${bcLegendMainWapper} .bcLegendNameText`;
+  const bcLegendText = `${bcLegendNameText} .bcLegendText`;
+
+  //GaugeChartClassname
+  const bcGaugeChartWapper = `${blockSl} .bcGaugeChartWapper`;
+  const bpbcGaugeChatTitle = `${bcGaugeChartWapper} .bpbcGaugeChatTitle`;
+  const bpbcGaugeChatSubtitleH3 = `${bcGaugeChartWapper} .bpbcGaugeChatSubtitleH3`;
+  const bcGaugeChartlegend = `${bcGaugeChartWapper} .bcGaugeChartlegend`;
+  const bcGaugeChartlegendWapper = `${bcGaugeChartlegend} .bcGaugeChartlegendWapper`;
+  const bcGaugeChartlegendLabel = `${bcGaugeChartlegendWapper} .bcGaugeChartlegendLabel`;
+  const bcGaugeChartAnimated = `${bcGaugeChartWapper} .bcGaugeChartAnimated`;
+  const bcGaugeChartlegendAnimated = `${bcGaugeChartAnimated} .bcGaugeChartlegendAnimated`;
+  const bcGaugeChartSvg = `${bcGaugeChartWapper} .bcGaugeChartSvg`;
+  const bcActualValue = `${bcGaugeChartSvg} .bcActualValue`;
+  const bcGaugeChartlegendText = `${bcGaugeChartSvg} .bcGaugeChartlegendText`;
+
+  //Funnel Chart CSS
+  const bcFunnelChartWapper = `${blockSl} .bcFunnelChartWapper`;
+  const funnelChartHeader = `${bcFunnelChartWapper} .chart-header`;
+  const funnelChartH2 = `${funnelChartHeader} .chart-h2`;
+  const funnelChartSubtitleH3 = `${funnelChartHeader} .chart-subtitle-h3`;
+  const funnelChartSvg = `${bcFunnelChartWapper} .funnel-chart-svg`;
+  const funnelChartLabel = `${funnelChartSvg} .funnel-label`;
+  const funnelChartValue = `${funnelChartSvg} .funnel-value`;
+  const funnelDropRate = `${funnelChartSvg} .funnel-drop-rate`;
+
+  //Heatmap Chart CSS
+  const bcHeatmapChartWapper = `${blockSl} .bcHeatmapChartWapper`;
+  const heatmapChartHeader = `${bcHeatmapChartWapper} .chart-header`;
+  const heatmapChartH2 = `${heatmapChartHeader} .chart-h2`;
+  const heatmapChartSubtitleH3 = `${heatmapChartHeader} .chart-subtitle-h3`;
+  const heatmapChartSvg = `${bcHeatmapChartWapper} .heatmap-chart-svg`;
+  const heatmapXLabel = `${heatmapChartSvg} .heatmap-x-label`;
+  const heatmapYLabel = `${heatmapChartSvg} .heatmap-y-label`;
+  const heatmapCellValue = `${heatmapChartSvg} .heatmap-cell-value`;
+
+  //Candlestick Chart CSS
+  const bcCandlestickWapper = `${blockSl} .chart-candlestick-wrap`;
+  const bcCandlestickChartHeader = `${bcCandlestickWapper} .chart-header`;
+  const bcCandlestickChartH2 = `${bcCandlestickChartHeader} .chart-h2`;
+  const bcCandlestickChartSubtitleH3 = `${bcCandlestickChartHeader} .chart-subtitle-h3`;
+
+  // const bcCandlestickChartSvg = `${bcCandlestickWapper} .candlestick-chart-svg`;
+  // const bcCandlestickChartLabel = `${bcCandlestickChartSvg} .candlestick-label`;
+  // const bcCandlestickChartValue = `${bcCandlestickChartSvg} .candlestick-value`;
+  // const bcCandlestickChartDropRate = `${bcCandlestickChartSvg} .candlestick-drop-rate`;
+
+  // const bcChartArea = `${bcCandlestickWapper} .chart-area`;
+
+  const bcChartStats = `${bcCandlestickWapper} .stats`;
+  const bcChartStat = `${bcChartStats} .stat`;
+  const bcChartStatLabel = `${bcChartStat} .stat-label`;
+  const bcChartStatVal = `${bcChartStat} .stat-val`;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("style", {
     dangerouslySetInnerHTML: {
       __html: `
+${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.titleTypo)?.googleFontLink}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.groupSubTitleTypo)?.googleFontLink}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.valueTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.valueTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.textTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.textTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.textTypo)?.styles}
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.titleTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.groupSubTitleTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.gridLabelTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.gridLabelTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.gridLabelTypo)?.styles}
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.titleTypo)?.googleFontLink}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.groupSubTitleTypo)?.googleFontLink}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.gridLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.gridLabelTypo)?.styles}
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.pieLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.pieValueTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.titleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.groupSubTitleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.gridLabelTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.gridLabelTypo)?.styles}
+
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.titleTypo)?.googleFontLink}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.groupSubTitleTypo)?.googleFontLink}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.legendLabelTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.gridLabelTypo)?.styles}
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.titleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.groupSubTitleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.legendLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.valueTypo)?.styles}
+
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.titleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.groupSubTitleTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.legendLabelTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.valueTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.legendValueTypo)?.styles}
+
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.statTextTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)('', styles?.statValueTypo)?.styles}
+
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(barchatTitle, styles?.titleTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(barChartSubtitleH3, styles?.groupSubTitleTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(barchartLabel, styles?.valueTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(gridValue, styles?.valueTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(columnLegendText, styles?.valueTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bpbcYAxisLabel, styles?.textTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bpbcXAxisLabel, styles?.textTypo)?.styles}
+
+
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(chartH2, styles?.titleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(chartSubtitleH3, styles?.groupSubTitleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(yLabel, styles?.gridLabelTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(categoryLabel, styles?.gridLabelTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(legendSeriesName, styles?.gridLabelTypo)?.styles}
+
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(stackedChartTitle, styles?.titleTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(stackedSubtitleH3, styles?.groupSubTitleTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(stackAxios, styles?.gridLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(stackLabel, styles?.gridLabelTypo)?.styles}
+
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bclegendlabeltext, styles?.pieLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(tspanValue, styles?.pieValueTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcPieChartsLegendH2, styles?.titleTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcPieChartsLegendSub, styles?.groupSubTitleTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcLegendSectionLabel, styles?.gridLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcLegendSectionValue, styles?.gridLabelTypo)?.styles}
+
+
+
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(lineChartH2, styles?.titleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(lineChartSubtitleH3, styles?.groupSubTitleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(lineColumnLegendText, styles?.legendLabelTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(lineChartAxisText, styles?.gridLabelTypo)?.styles}
+
+
+
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(singleLineChartH2, styles?.titleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(singleLineChartSubtitleH3, styles?.groupSubTitleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(singleLineColumnLegendText, styles?.legendLabelTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcSingleValue, styles?.valueTypo)?.styles}
+
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(scatterLineChartH2, styles?.titleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(scatterLineChartSubtitleH3, styles?.groupSubTitleTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(scatterColumnLegendText, styles?.legendLabelTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcScatterLabelText, styles?.valueTypo)?.styles}
+
+
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(radarLineChartH2, styles?.titleTypo)?.styles}
+	  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(radarLineChartSubtitleh3, styles?.groupSubTitleTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcLegendText, styles?.legendLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcAxiosLabelName, styles?.valueTypo)?.styles}
+
+
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bpbcGaugeChatTitle, styles?.titleTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bpbcGaugeChatSubtitleH3, styles?.groupSubTitleTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcGaugeChartlegend, styles?.legendLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcGaugeChartlegendText, styles?.legendValueTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcGaugeChartlegendAnimated, styles?.valueTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcActualValue, styles?.valueTypo)?.styles}
+
+
+
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(funnelChartH2, styles?.titleTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(funnelChartSubtitleH3, styles?.groupSubTitleTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(funnelChartLabel, styles?.legendLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(funnelChartValue, styles?.legendValueTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(funnelDropRate, styles?.valueTypo)?.styles}
+
+
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(heatmapChartH2, styles?.titleTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(heatmapChartSubtitleH3, styles?.groupSubTitleTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(heatmapXLabel, styles?.legendLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(heatmapYLabel, styles?.legendLabelTypo)?.styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(heatmapCellValue, styles?.valueTypo)?.styles}
+	
+
+
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcCandlestickChartH2, styles?.titleTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcCandlestickChartSubtitleH3, styles?.groupSubTitleTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcChartStat, styles?.statTextTypo)?.styles}
+    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(bcChartStatVal, styles?.statValueTypo)?.styles}
+
+
+
+
+
 		${mainSl}{
 			text-align: ${alignment};
 		}
@@ -71215,13 +77689,7030 @@ const Style = ({
 			width: ${width};
 		}
 		${chartSl} canvas{
-			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(background)};
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(background)};
 		}
+
+
+    ${bplVerticalWapper}{
+		  background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+		${bplChartWidth}{
+		  width: ${options?.barChartWidth?.desktop};
+		}
+		${barchatTitle}{
+			color:${styles?.titleColor};
+		}
+		${barChartSubtitleH3}{
+			color:${styles?.groupSubTitleColor};
+		}
+		${columnLegendText}{
+			color:${styles?.valueColor};
+		}
+
+
+    ${groupTwoWrapper}{
+		  background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+    ${groupSvgWrapper}{
+		  width: ${options?.groupChartWidth?.desktop}%;
+		}
+    ${chartH2}{
+      color:${styles?.titleColor};
+		}
+    ${chartSubtitleH3}{
+		  color:${styles?.groupSubTitleColor};
+		}
+    ${legendSeriesName}{
+      color:${styles?.gridLabelColor};
+		}
+    ${yLabel}{
+      fill:${styles?.gridLabelColor};
+		}
+    ${categoryLabel}{
+      fill:${styles?.gridLabelColor};
+		}
+    ${groupValue}{
+			fill:${styles?.gridLabelColor};
+		}
+		${axisLine}{
+      stroke:${styles?.groupAxisLineColor};
+		}
+    ${gridLine}{
+		  stroke:${styles?.groupGridLineColor};
+		}
+
+
+
+		${bchartStackedMainWapper}{
+		  background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+    ${stackedChartTitle}{
+		  color:${styles?.titleColor};
+	  }
+		${stackedSubtitleH3}{
+		  color:${styles?.groupSubTitleColor};
+		}
+		${stackedChartLegendLabel}{
+		  color:${styles?.gridLabelColor};
+		}
+		${stackAxios}{
+		  fill:${styles?.gridLabelColor};
+		}
+		${stackLabel}{
+		  fill:${styles?.gridLabelColor};
+		}
+		${stackValue}{
+		  fill:${styles?.gridLabelColor};
+		}
+	  ${stackAxiosLine}{
+		  stroke:${styles?.groupAxisLineColor};
+		}
+		${stackGridLine}{
+		  stroke:${styles?.groupGridLineColor};
+		}
+
+
+
+    ${bcPieChartswrapper}{
+		  max-width:${options?.pieWidth?.desktop};
+		}
+		${bcPieChartsLegendH2}{
+		  color:${styles?.titleColor};
+		}
+		${bcPieChartsLegendSub}{
+		  color:${styles?.groupSubTitleColor};
+		}
+    ${bcPieChartsLegendlist}{
+		  background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+		${bcLegendSectionLabel}{
+		  color:${styles?.gridLabelColor};
+		}
+		${bcLegendSectionValue}{
+		  color:${styles?.gridLabelColor};
+		}
+
+
+
+		${bclineChartMinWapper}{
+				background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+		${lineChartH2}{
+			color:${styles?.titleColor};
+		}
+		${lineChartSubtitleH3}{
+			color:${styles?.groupSubTitleColor};
+		}
+		${lineColumnLegendText}{
+			color:${styles?.legendLabelColor};
+		}
+		${lineChartSvgWapper}{
+		  width:${options?.multiChartWidth?.desktop}%;
+		}
+    ${lineChartAxios}{
+		 stroke:${styles?.groupAxisLineColor};
+		}
+    ${lineChartAxisText}{
+		 fill:${styles?.gridLabelColor};
+		}
+
+
+
+    ${bcSingleLineChartwapper}{
+		  width:${options?.multiChartWidth?.desktop}%;
+			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+		${singleLineChartH2}{
+			color:${styles?.titleColor};
+		}
+		${singleLineChartSubtitleH3}{
+			color:${styles?.groupSubTitleColor};
+		}
+		${singleLineColumnLegendText}{
+			color:${styles?.legendLabelColor};
+		}
+    ${bcSingleValue}{
+		  fill:${styles?.valueColor};
+		}
+
+    ${bcScatterChartMainWapper}{
+			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+
+    ${bcSvgScatterMainWapper}{
+		  width:${options?.multiChartWidth?.desktop}%;
+		}
+		${scatterLineChartH2}{
+     color:${styles?.titleColor};
+		}
+    ${scatterLineChartSubtitleH3}{
+		 color:${styles?.groupSubTitleColor};
+		}
+		${scatterColumnLegendText}{
+		  color:${styles?.legendLabelColor};
+		}
+    ${bcScatterGridLine}{
+		 stroke: ${styles?.axisLineColor};
+		}
+		${bcScatterLabelText}{
+		 fill:${styles?.valueColor};
+		}
+
+
+
+		${bcSVGMainWapper}{
+			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+    ${radarLineChartH2}{
+		 color:${styles?.titleColor};
+		}
+		${radarLineChartSubtitleh3}{
+		  color:${styles?.groupSubTitleColor};
+		}
+
+    ${bcLegendText}{
+		  color:${styles?.legendLabelColor};
+		}
+    ${bcAxiosLabelName}{
+		 fill: ${styles?.valueColor};
+		}
+
+		${bcGaugeChartWapper}{
+			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+    ${bpbcGaugeChatTitle}{
+		 color:${styles?.titleColor};
+		}
+    ${bpbcGaugeChatSubtitleH3}{
+		 color:${styles?.groupSubTitleColor};
+		}
+    ${bcGaugeChartlegendLabel}{
+		  color:${styles?.legendLabelColor};
+		}
+    ${bcGaugeChartlegendAnimated}{
+		 color: ${styles?.valueColor};
+		}
+    ${bcActualValue}{
+		 fill: ${styles?.valueColor};
+		}
+
+    ${bcGaugeChartlegendText}{
+		 fill:${styles?.legendValueColor};
+		}
+
+
+
+		${bcFunnelChartWapper}{
+			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+	
+		${funnelChartH2}{
+			color:${styles?.titleColor};
+		}
+		${funnelChartSubtitleH3}{
+			color:${styles?.groupSubTitleColor};
+		}
+    ${funnelChartLabel}{
+      fill:${styles?.legendLabelColor};
+    }
+    ${funnelChartValue}{
+      fill:${styles?.legendValueColor};
+    }
+    ${funnelDropRate}{
+      fill:${styles?.valueColor};
+    }
+
+
+		${bcHeatmapChartWapper}{
+			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+		${heatmapChartH2}{
+			color:${styles?.titleColor};
+		}
+		${heatmapChartSubtitleH3}{
+			color:${styles?.groupSubTitleColor};
+		}
+		${heatmapXLabel}{
+			fill:${styles?.gridLabelColor};
+		}
+		${heatmapYLabel}{
+			fill:${styles?.gridLabelColor};
+		}
+		${heatmapCellValue}{
+			font-size:${styles?.valueTypo?.fontSize?.desktop}px;
+		}
+
+
+    ${bcCandlestickWapper}{
+			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		}
+
+		${bcCandlestickChartH2}{
+			color:${styles?.titleColor};
+		}
+		${bcCandlestickChartSubtitleH3}{
+			color:${styles?.groupSubTitleColor};
+		}
+
+		${bcChartStat}{
+			background: ${styles?.statBgColor?.includes('gradient') ? styles?.statBgColor : `${styles?.statBgColor}`};
+		}
+		
+
+
+		${bcChartStatLabel}{
+			color: ${styles?.statTextColor};
+		}
+		${bcChartStatVal}{
+			color: ${styles?.statTextColor};
+		}
+
+
+
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{
+
+			${groupSvgWrapper}{
+				width: ${options?.groupChartWidth?.tablet}%;
+			}
+
+			${bplChartWidth}{
+				width: ${options?.barChartWidth?.tablet};
+			}
+
+			${bcPieChartswrapper}{
+		    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)('max-width', options?.pieWidth?.tablet)};
+		  }
+			${lineChartSvgWapper}{
+			  width:${options?.multiChartWidth?.tablet}%;
+			}
+			${bcSingleLineChartwapper}{
+				width:${options?.multiChartWidth?.tablet}%;
+			}
+
+		  ${bcSvgScatterMainWapper}{
+		    width:${options?.multiChartWidth?.tablet}%;
+		  }
+		}
+
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{
+			${groupSvgWrapper}{
+				width: ${options?.groupChartWidth?.mobile}%;
+			}
+			${bplChartWidth}{
+ 			  width: ${options?.barChartWidth?.mobile};
+			}
+			${bcPieChartswrapper}{
+				${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)('max-width', options?.pieWidth?.mobile)};
+		  }
+			${lineChartSvgWapper}{
+			  width:${options?.multiChartWidth?.mobile}%;
+			}
+			${bcSingleLineChartwapper}{
+				width:${options?.multiChartWidth?.mobile}%;
+			}
+		  ${bcSvgScatterMainWapper}{
+		    width:${options?.multiChartWidth?.mobile}%;
+		  }
+		}
+
 		`.replace(/\s+/g, ' ')
     }
   });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Style);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/BarChartTheme/Condition.js"
+/*!****************************************************************!*\
+  !*** ./src/Components/Common/theme/BarChartTheme/Condition.js ***!
+  \****************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _StackedBarChart__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./StackedBarChart */ "./src/Components/Common/theme/BarChartTheme/StackedBarChart.js");
+/* harmony import */ var _HorizontalBarChart__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./HorizontalBarChart */ "./src/Components/Common/theme/BarChartTheme/HorizontalBarChart.js");
+/* harmony import */ var _GroupChart__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./GroupChart */ "./src/Components/Common/theme/BarChartTheme/GroupChart.js");
+/* harmony import */ var _VerticalBarChart__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./VerticalBarChart */ "./src/Components/Common/theme/BarChartTheme/VerticalBarChart.js");
+
+
+
+
+
+const Condition = ({
+  attributes,
+  device
+}) => {
+  const {
+    options
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, options?.chartType === 'column' && (options?.orientation === 'horizontal' ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_HorizontalBarChart__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    attributes: attributes,
+    device: device
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_VerticalBarChart__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    attributes: attributes,
+    device: device
+  })), options?.chartType === 'grouped' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_GroupChart__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    attributes: attributes,
+    device: device
+  })), options?.chartType === 'stacked' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_StackedBarChart__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    attributes: attributes,
+    device: device
+  }));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Condition);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/BarChartTheme/GroupChart.js"
+/*!*****************************************************************!*\
+  !*** ./src/Components/Common/theme/BarChartTheme/GroupChart.js ***!
+  \*****************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../utils/groupchartFunction */ "./src/utils/groupchartFunction.js");
+
+
+
+const GroupChart = ({
+  attributes,
+  device
+}) => {
+  var _ref, _options$groupChartHe;
+  const {
+    options,
+    categories = [],
+    series = [],
+    dataPoints = []
+  } = attributes;
+  const wrapperRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const tooltipRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+
+  /*SORT*/
+  const sortedCategories = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => [...categories].sort((a, b) => a.order - b.order), [categories]);
+  const sortedSeries = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => [...series].sort((a, b) => a.order - b.order), [series]);
+
+  /*  DOWNLOAD  */
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    if (downloadType === 'csv') (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_1__.downloadCSV)(sortedCategories, sortedSeries, dataPoints, 'group');
+    if (downloadType === 'png') (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_1__.downloadPNG)(svgRef.current, 'group');
+    if (downloadType === 'json') (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_1__.downloadJSON)({
+      categories,
+      series,
+      dataPoints
+    }, 'group');
+  };
+
+  /* DIMENSIONS  */
+  const currentDevice = (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_1__.useUnifiedDevice)(device);
+  const svgHeight = (_ref = (_options$groupChartHe = options?.groupChartHeight?.[currentDevice]) !== null && _options$groupChartHe !== void 0 ? _options$groupChartHe : options?.groupChartHeight?.desktop) !== null && _ref !== void 0 ? _ref : 500;
+  const [containerWidth, setContainerWidth] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(800);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!wrapperRef.current) return;
+    const ro = new ResizeObserver(([e]) => setContainerWidth(Math.floor(e.contentRect.width)));
+    ro.observe(wrapperRef.current);
+    return () => ro.disconnect();
+  }, []);
+  const padding = {
+    top: Math.max(20, svgHeight * 0.08),
+    right: 50,
+    bottom: Math.max(40, svgHeight * 0.16),
+    left: 50
+  };
+  const containerInnerWidth = containerWidth - padding.left - padding.right;
+  const innerHeight = svgHeight - padding.top - padding.bottom;
+
+  /* FIXED BAR CONFIG  */
+  const fixedBarWidth = 35;
+  const barGap = 12;
+  const barsPerCategory = sortedSeries.length;
+  const requiredInnerWidth = sortedCategories.length * (barsPerCategory * fixedBarWidth + barGap);
+  const isScrollable = requiredInnerWidth > containerInnerWidth;
+  const innerWidth = isScrollable ? requiredInnerWidth : containerInnerWidth;
+
+  /* SCALE */
+  const safeBarsPerCategory = Math.max(barsPerCategory || 0, 1);
+  const maxValue = dataPoints.length > 0 ? Math.max(...dataPoints.map(d => d.value)) : 100;
+  const tickStep = (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_1__.getNiceStep)(maxValue / 10);
+  const yAxisMax = maxValue === 0 ? tickStep : Math.ceil(maxValue / tickStep) * tickStep;
+  const yScale = v => innerHeight - v / yAxisMax * innerHeight;
+  const yTicks = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const t = [];
+    for (let v = 0; v <= yAxisMax; v += tickStep) t.push(v);
+    return t;
+  }, [yAxisMax, tickStep]);
+
+  /* DATA MAP */
+  const dataMap = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const map = {};
+    dataPoints.forEach(d => map[`${d.category_id}-${d.series_id}`] = d.value);
+    return map;
+  }, [dataPoints]);
+  const categoryTotals = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const totals = {};
+    dataPoints.forEach(d => {
+      totals[d.category_id] = (totals[d.category_id] || 0) + d.value;
+    });
+    return totals;
+  }, [dataPoints]);
+  const formatDisplayValue = (value, categoryId) => {
+    const mode = options?.valueDisplay || 'number';
+    if (mode === 'percent') {
+      const total = categoryTotals[categoryId] || 0;
+      return total === 0 ? '0%' : `${(value / total * 100).toFixed(1)}%`;
+    }
+    return value;
+  };
+
+  /* TOOLTIP  */
+  const [tooltip, setTooltip] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    visible: false,
+    x: 0,
+    y: 0
+  });
+  const onMove = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)((e, payload) => {
+    const wrapper = wrapperRef.current;
+    const tooltipEl = tooltipRef.current;
+    if (!wrapper) return;
+    const rect = wrapper.getBoundingClientRect();
+
+    // মাউসের লোকাল পজিশন (স্ক্রল সহ)
+    const mouseX = e.clientX - rect.left + wrapper.scrollLeft;
+    const mouseY = e.clientY - rect.top + wrapper.scrollTop;
+
+    // ডিফল্ট পজিশন: মাউস থেকে ডানে ১০px এবং উপরে ১০px
+    let x = mouseX + 10;
+    let y = mouseY - 10;
+    if (tooltipEl) {
+      const tooltipWidth = tooltipEl.offsetWidth;
+      const tooltipHeight = tooltipEl.offsetHeight;
+      const containerWidth = wrapper.clientWidth;
+      const containerHeight = wrapper.clientHeight;
+      const scrollL = wrapper.scrollLeft;
+      const scrollT = wrapper.scrollTop;
+
+      // ১. ডান পাশের লিমিট চেক (যদি ডানে জায়গা না থাকে, বামে সরান)
+      if (x + tooltipWidth > scrollL + containerWidth) {
+        x = mouseX - tooltipWidth - 10;
+      }
+
+      // ২. বাম পাশের লিমিট চেক (যদি বামেও জায়গা না থাকে, তবে একদম শুরুতে আটকে দিন)
+      if (x < scrollL) {
+        x = scrollL + 5;
+      }
+
+      // ৩. উপরের লিমিট চেক (মাউসের উপরে জায়গা না থাকলে মাউসের নিচে দেখান)
+      if (y < scrollT) {
+        y = mouseY + 20;
+      }
+      if (y + tooltipHeight > scrollT + containerHeight) {
+        y = mouseY - tooltipHeight - 10;
+      }
+
+      // Top clamp after bottom adjustment
+      if (y < scrollT) {
+        y = scrollT + 5;
+      }
+    }
+    setTooltip({
+      visible: true,
+      x,
+      y,
+      categoryId: payload.categoryId,
+      ...payload
+    });
+  }, []);
+  const onLeave = () => setTooltip({
+    visible: false
+  });
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "group-two-wrapper"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-container"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-header"
+  }, options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "chart-h2"
+  }, options?.chartTitle)), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "chart-subtitle-h3"
+  }, options?.chartSubTitle), options?.groupShowLegend && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "legend"
+  }, sortedSeries.map(series => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: series.id,
+    className: "legend-item"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "legend-color",
+    style: {
+      backgroundColor: series.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "legend-series-name"
+  }, series.name))))), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download"))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: wrapperRef,
+    className: "group-svg-wrapper",
+    style: {
+      height: svgHeight,
+      overflowX: isScrollable ? 'auto' : 'hidden',
+      overflowY: 'hidden',
+      position: 'relative'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    width: innerWidth + padding.left + padding.right,
+    height: svgHeight,
+    viewBox: `0 0 ${innerWidth + padding.left + padding.right} ${svgHeight}`,
+    preserveAspectRatio: "xMinYMin meet"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    transform: `translate(${padding.left},${padding.top})`
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    className: "axis-line",
+    x1: "0",
+    y1: innerHeight,
+    x2: innerWidth,
+    y2: innerHeight,
+    stroke: "#e5e7eb",
+    strokeWidth: "2"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    className: "axis-line",
+    x1: "0",
+    y1: "0",
+    x2: "0",
+    y2: innerHeight,
+    stroke: "#e5e7eb",
+    strokeWidth: "2"
+  }), yTicks.map(v => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    key: v
+  }, options?.groupGridShow && v !== 0 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    className: "grid-line",
+    x1: "0",
+    x2: innerWidth,
+    y1: yScale(v),
+    y2: yScale(v),
+    stroke: "#9da6b9",
+    strokeDasharray: "4 4",
+    opacity: "0.4",
+    strokeWidth: "1.5"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    className: "y-label",
+    x: -6,
+    y: yScale(v),
+    textAnchor: "end",
+    dominantBaseline: "middle",
+    fontSize: "12"
+  }, v))), sortedCategories.map((cat, ci) => {
+    const categoryWidth = isScrollable ? safeBarsPerCategory * fixedBarWidth + barGap : innerWidth / sortedCategories.length;
+    const barWidth = isScrollable ? fixedBarWidth : categoryWidth * 0.7 / safeBarsPerCategory;
+    const totalGroupWidth = barWidth * safeBarsPerCategory;
+    const groupOffset = (categoryWidth - totalGroupWidth) / 2;
+    const labelMaxLength = Math.max(4, Math.min(20, Math.floor(categoryWidth / 7)));
+    const labelText = String(cat.name || '');
+    const truncatedLabel = labelText.length > labelMaxLength ? `${labelText.slice(0, Math.max(1, labelMaxLength - 3))}...` : labelText;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: cat.id
+    }, sortedSeries.map((s, si) => {
+      var _dataMap;
+      const value = (_dataMap = dataMap[`${cat.id}-${s.id}`]) !== null && _dataMap !== void 0 ? _dataMap : 0;
+      const x = ci * categoryWidth + groupOffset + si * barWidth;
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+        key: s.id,
+        x: x,
+        y: yScale(value),
+        width: barWidth,
+        height: innerHeight - yScale(value),
+        fill: s.color,
+        style: {
+          cursor: 'pointer'
+        },
+        rx: options?.groupBorderRadius,
+        onMouseMove: e => onMove(e, {
+          category: cat.name,
+          categoryId: cat.id,
+          label: s.name,
+          value,
+          color: s.color
+        }),
+        onMouseLeave: onLeave
+      }), options?.groupValue && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+        className: "group-value",
+        x: x + barWidth / 2,
+        y: yScale(value) - 6,
+        textAnchor: "middle",
+        fontSize: "12",
+        fill: "#111",
+        fontWeight: "500",
+        pointerEvents: "none"
+      }, formatDisplayValue(value, cat.id)));
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      className: "category-label",
+      x: ci * categoryWidth + categoryWidth / 2,
+      y: innerHeight + 28,
+      textAnchor: "middle",
+      fontSize: "13"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("title", null, labelText), truncatedLabel));
+  }))), tooltip.visible && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: tooltipRef,
+    className: "group-tooltip",
+    style: {
+      position: 'absolute',
+      left: tooltip.x,
+      top: tooltip.y,
+      pointerEvents: 'none',
+      zIndex: 999
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "group-tools-wapper"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "group-tooltip-checkbox",
+    style: {
+      background: tooltip.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "group-tooltip-title"
+  }, tooltip.category)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "group-labelsValue"
+  }, tooltip.label, ": ", formatDisplayValue(tooltip.value, tooltip.categoryId))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GroupChart);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/BarChartTheme/HorizontalBarChart.js"
+/*!*************************************************************************!*\
+  !*** ./src/Components/Common/theme/BarChartTheme/HorizontalBarChart.js ***!
+  \*************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../utils/barchatFunction */ "./src/utils/barchatFunction.js");
+
+
+
+const HorizontalBarChart = ({
+  attributes
+}) => {
+  const {
+    columnBarData = [],
+    options = {},
+    styles = {},
+    themeStyle
+  } = attributes;
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const wrapperRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const tooltipRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const frontendDevice = (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.useFrontendDevice)();
+  const isMobile = frontendDevice === 'mobile';
+  const isTablet = frontendDevice === 'tablet';
+  const padding = {
+    top: 50,
+    right: isMobile ? 72 : isTablet ? 58 : 40,
+    bottom: isMobile ? 76 : 70,
+    left: isMobile ? 110 : isTablet ? 130 : 150
+  };
+  const [containerWidth, setContainerWidth] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!wrapperRef.current) return;
+    const ro = new ResizeObserver(([entry]) => {
+      setContainerWidth(entry.contentRect.width);
+    });
+    ro.observe(wrapperRef.current);
+    return () => ro.disconnect();
+  }, []);
+  const barThickness = 30;
+  const barGap = 16;
+  const maxValue = Math.max(...columnBarData.map(d => d.value), 0);
+  const safeMaxValue = maxValue || 1;
+  const minPlotWidth = isMobile ? 360 : isTablet ? 450 : 560;
+  const svgWidth = Math.max(containerWidth, padding.left + padding.right + minPlotWidth);
+  const usableWidth = Math.max(0, svgWidth - padding.left - padding.right);
+  const chartHeight = padding.top + columnBarData.length * (barThickness + barGap) + padding.bottom;
+  const centerY = padding.top + (chartHeight - padding.top - padding.bottom) / 2;
+  const gridCount = isMobile ? 4 : isTablet ? 6 : 10;
+  const axisTickFontSize = isMobile ? 10 : 11;
+  const categoryLabelMaxLength = isMobile ? 12 : isTablet ? 15 : 20;
+  //download
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    switch (downloadType) {
+      case 'csv':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadCSV)(columnBarData, themeStyle, 'bar');
+        break;
+      case 'json':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadJSON)(columnBarData, 'bar');
+        break;
+      case 'png':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadPNG)(svgRef, 'bar');
+        break;
+      default:
+        break;
+    }
+  };
+
+  //Tooltip Function
+  const [tooltip, setTooltip] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    visible: false,
+    x: 0,
+    y: 0,
+    label: '',
+    value: 0,
+    color: '#888'
+  });
+
+  // Mouse move handler for tooltip positioning
+  const handleMouseMove = (e, point) => {
+    const wrapper = wrapperRef.current;
+    const tooltipEl = tooltipRef.current;
+    if (!wrapper) return;
+    const rect = wrapper.getBoundingClientRect();
+    let x = e.clientX - rect.left + wrapper.scrollLeft + 12;
+    let y = e.clientY - rect.top + wrapper.scrollTop - 12;
+    let flipped = false;
+    if (tooltipEl) {
+      const tooltipWidth = tooltipEl.offsetWidth;
+      const tooltipHeight = tooltipEl.offsetHeight;
+      const maxX = wrapper.scrollLeft + wrapper.clientWidth - tooltipWidth - 8;
+      const minX = wrapper.scrollLeft + 8;
+      x = Math.max(minX, Math.min(x, maxX));
+      if (y - tooltipHeight < 8) {
+        y = e.clientY - rect.top + wrapper.scrollTop + 16;
+        flipped = true;
+      }
+    }
+    setTooltip({
+      visible: true,
+      x,
+      y,
+      flipped,
+      label: point.label,
+      value: point.value,
+      color: point.color
+    });
+  };
+  const handleMouseLeave = () => {
+    setTooltip(prev => ({
+      ...prev,
+      visible: false
+    }));
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpl-vertical-wapper"
+  }, options?.chartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "bpbc-barchat-title"
+  }, " ", options?.chartTitle), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "bar-subtitle-h3"
+  }, options?.chartSubTitle), options?.showLegend && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "column-legend"
+  }, columnBarData?.map((data, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: index,
+    className: "column-legend-item"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "column-legend-color",
+    style: {
+      backgroundColor: data.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "column-legend-text"
+  }, data.label)))), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: wrapperRef,
+    style: {
+      overflowX: 'auto',
+      position: 'relative',
+      margin: '0 auto'
+    },
+    className: "bpl-chart-Width"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    width: svgWidth,
+    height: chartHeight
+  }, Array.from({
+    length: gridCount + 1
+  }).map((_, i) => {
+    const value = safeMaxValue / gridCount * i;
+    const x = padding.left + value / safeMaxValue * usableWidth;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: i
+    }, options.showGrid && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+      x1: x,
+      y1: padding.top,
+      x2: x,
+      y2: chartHeight - padding.bottom,
+      stroke: styles?.gridColor,
+      opacity: "0.4",
+      strokeWidth: "1",
+      strokeDasharray: "4 4",
+      className: "barchartLabel"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: x,
+      y: chartHeight - padding.bottom + 18,
+      textAnchor: "middle",
+      fontSize: axisTickFontSize,
+      fill: styles?.valueColor,
+      className: "barchartLabel"
+    }, Math.round(value)));
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    x1: padding.left,
+    y1: padding.top,
+    x2: padding.left,
+    y2: chartHeight - padding.bottom,
+    stroke: styles?.axisLineColor,
+    strokeWidth: "2"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    x1: padding.left,
+    y1: chartHeight - padding.bottom,
+    x2: padding.left + usableWidth,
+    y2: chartHeight - padding.bottom,
+    stroke: styles?.axisLineColor,
+    strokeWidth: "2"
+  }), columnBarData.map((item, index) => {
+    var _item$label;
+    const barLength = maxValue === 0 ? 0 : Math.max(0, item.value / maxValue * usableWidth);
+    const y = padding.top + index * (barThickness + barGap);
+    const labelText = String((_item$label = item?.label) !== null && _item$label !== void 0 ? _item$label : '');
+    const categoryLabel = labelText.length > categoryLabelMaxLength ? `${labelText.slice(0, Math.max(1, categoryLabelMaxLength - 3))}...` : labelText;
+    const valueX = Math.min(padding.left + barLength + 8, padding.left + usableWidth - 6);
+    const valueAnchor = valueX >= padding.left + usableWidth - 6 ? 'end' : 'start';
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: index,
+      onMouseMove: e => handleMouseMove(e, item),
+      onMouseLeave: handleMouseLeave
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: padding.left - 10,
+      y: y + barThickness / 2,
+      textAnchor: "end",
+      dominantBaseline: "middle",
+      fontSize: "12",
+      fill: styles?.valueColor,
+      className: "barchartLabel"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("title", null, labelText), categoryLabel), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+      x: padding.left,
+      y: y,
+      width: barLength,
+      height: barThickness,
+      fill: item.color,
+      rx: Number(options?.borderRadius) || 0
+    }), options.showValues && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: valueX,
+      y: y + barThickness / 2,
+      textAnchor: valueAnchor,
+      dominantBaseline: "middle",
+      fontSize: "12",
+      fontWeight: "500",
+      className: "barchartLabel",
+      fill: styles?.valueColor
+    }, (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.formatValue)(item.value, maxValue, options.valueDisplay)));
+  }), options.chartLabelShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: padding.left + usableWidth / 2,
+    y: chartHeight - padding.top + 35,
+    textAnchor: "middle",
+    fill: styles.textColor,
+    className: "bpbc-barchat-x-axis-label"
+  }, options.xAxisLabel), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: padding.left - 110,
+    y: centerY,
+    textAnchor: "middle",
+    dominantBaseline: "middle",
+    transform: `rotate(-90 ${padding.left - 110} ${centerY})`,
+    fill: styles.textColor,
+    className: "bpbc-barchat-y-axis-label"
+  }, options.yAxisLabel))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: tooltipRef,
+    className: `tools-tip-wapper ${!tooltip.visible ? 'hiding' : ''}`,
+    style: {
+      left: tooltip.x,
+      top: tooltip.y,
+      transform: tooltip.flipped ? 'translate(-50%, 0)' : 'translate(-50%, -100%)'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tools-top-label"
+  }, tooltip.label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tools-top-value-section"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tools-top-value-checkBox",
+    style: {
+      backgroundColor: tooltip.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.formatValue)(tooltip?.value, maxValue, options?.valueDisplay))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (HorizontalBarChart);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/BarChartTheme/StackedBarChart.js"
+/*!**********************************************************************!*\
+  !*** ./src/Components/Common/theme/BarChartTheme/StackedBarChart.js ***!
+  \**********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../utils/stackedFunction */ "./src/utils/stackedFunction.js");
+/* harmony import */ var _utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../utils/groupchartFunction */ "./src/utils/groupchartFunction.js");
+
+
+
+
+const StackedBarChart = ({
+  attributes,
+  device
+}) => {
+  const {
+    categories = [],
+    series = [],
+    dataPoints = [],
+    options
+  } = attributes;
+  const wrapRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const tooltipRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const [width, setWidth] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(800);
+  const [tooltip, setTooltip] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+
+  //widght useEffect
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!wrapRef.current) return;
+    const ro = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)));
+    ro.observe(wrapRef.current);
+    return () => ro.disconnect();
+  }, []);
+  const data = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__.dedupeData)(dataPoints), [dataPoints]);
+  const valueMap = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const map = {};
+    data.forEach(d => {
+      map[`${d.category_id}_${d.series_id}`] = d.value; //output: "january_electronics": 40,
+    });
+    return map;
+  }, [data]);
+  const maxTotal = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const totals = {};
+    dataPoints.forEach(p => {
+      totals[p.category_id] = (totals[p.category_id] || 0) + (Number(p.value) || 0);
+    });
+    return Math.max(...Object.values(totals), 0);
+  }, [dataPoints]);
+  const stackPadding = {
+    top: 20,
+    right: 20,
+    bottom: 60,
+    left: 50
+  };
+  const currentDevice = device ? device.toLowerCase() : (0,_utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__.getFrontendDevice)();
+  const height = Number(options?.groupChartHeight?.[currentDevice]) || 360;
+  const chartWidthPercent = Number(options?.groupChartWidth?.[currentDevice]) || 100;
+  const innerHeight = height - stackPadding.top - stackPadding.bottom;
+  const minGroupW = 70;
+  const contentWidth = categories.length * minGroupW + 120;
+  const containerBasedWidth = width * chartWidthPercent / 100;
+  const svgWidth = Math.max(containerBasedWidth, contentWidth);
+  const innerWidth = svgWidth - stackPadding.left - stackPadding.right;
+  const safeCategoryCount = Math.max(categories.length, 1); //main.max use kar hoyche je categories na thakle error na dei
+  const stepX = innerWidth / safeCategoryCount;
+  const barWidth = stepX * 0.6;
+  const safeMaxTotal = maxTotal > 0 ? maxTotal : 1;
+  const scaleY = value => innerHeight - value / safeMaxTotal * innerHeight;
+  const gridCount = 5;
+
+  //stackBarGap
+  const GapStackBar = options?.stackBarSpace ? 2 : 0;
+
+  //download
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    switch (downloadType) {
+      case 'csv':
+        (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(categories, series, dataPoints, 'stack');
+        break;
+      case 'png':
+        (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_2__.downloadPNG)(svgRef.current, 'stack');
+        break;
+      case 'json':
+        (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)({
+          categories,
+          series,
+          dataPoints
+        }, 'stack');
+        break;
+      default:
+        break;
+    }
+    // reset dropdown after download
+    setDownloadType('');
+  };
+
+  //Toostip
+  const TOOLTIP_WIDTH = 180;
+  const TOOLTIP_HEIGHT = 120;
+  const handleTooltipMove = (e, category, series, valueMap) => {
+    if (!wrapRef.current) return;
+    const rect = wrapRef.current.getBoundingClientRect();
+    const scrollLeft = wrapRef.current.scrollLeft;
+
+    // মাউসের লোকাল পজিশন বের করা
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+
+    // টুলটিপ পজিশন: মাউস থেকে ১২ পিক্সেল ডানে
+    let x = mouseX + scrollLeft + 12;
+    let y = mouseY - TOOLTIP_HEIGHT - 12;
+
+    // স্ক্রিনের ডান পাশ দিয়ে টুলটিপ বের হয়ে যাচ্ছে কি না চেক করা
+    // scrollLeft + rect.width হলো বর্তমান দৃশ্যমান এলাকার শেষ সীমানা
+    const visibleRightEdge = scrollLeft + rect.width;
+    if (x + TOOLTIP_WIDTH > visibleRightEdge - 10) {
+      // যদি ডান পাশে জায়গা না থাকে, তবে বারের বাম পাশে দেখাবে
+      x = mouseX + scrollLeft - TOOLTIP_WIDTH - 12;
+    }
+
+    // বাম পাশের সীমানা চেক (যদি খুব বেশি বামে চলে যায়)
+    if (x < scrollLeft + 5) {
+      x = scrollLeft + 5;
+    }
+
+    // উপরের সীমানা চেক (যদি উপরে জায়গা না থাকে, মাউসের নিচে দেখাবে)
+    if (y < 8) {
+      y = mouseY + 20;
+    }
+    const rows = series.map(s => ({
+      name: s.name,
+      color: s.color,
+      value: valueMap[`${category.id}_${s.id}`] || 0
+    }));
+    setTooltip({
+      x,
+      y,
+      category: category.name,
+      rows
+    });
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bchart-stacked-main-wapper"
+  }, options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "stacked-chart-title"
+  }, options?.chartTitle), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "stacked-subtitle-h3"
+  }, options?.chartSubTitle), options?.groupShowLegend && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stacked-chart-legend"
+  }, series.map(s => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: s.id,
+    className: "stacked-chart-legend-item"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "stacked-chart-legend-color",
+    style: {
+      backgroundColor: s.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "stacked-chart-legend-label"
+  }, s.name)))), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    style: {
+      position: 'relative'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: wrapRef,
+    className: "stack-svg-wapper",
+    style: {
+      maxWidth: `${chartWidthPercent}%`
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    width: svgWidth,
+    height: height,
+    xmlns: "http://www.w3.org/2000/svg"
+  }, [...Array(gridCount + 1)].map((_, i) => {
+    const value = maxTotal / gridCount * i;
+    const y = stackPadding.top + scaleY(value);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: `grid-${i}`
+    }, options?.groupGridShow && value !== 0 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+      x1: stackPadding.left,
+      y1: y,
+      x2: svgWidth - stackPadding.right,
+      y2: y,
+      stroke: "#e5e7eb",
+      strokeDasharray: "4 4",
+      vectorEffect: "non-scaling-stroke",
+      className: "stack-grid-line",
+      opacity: "0.5"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: stackPadding.left - 8,
+      y: y + 4,
+      textAnchor: "end",
+      fontSize: "12",
+      fill: "#6b7280",
+      className: "stack-axios"
+    }, Math.round(value)));
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    x1: stackPadding.left,
+    y1: stackPadding.top - 1,
+    x2: stackPadding.left,
+    y2: height - stackPadding.bottom + 1,
+    stroke: "#111",
+    strokeWidth: "2",
+    className: "stack-axios-line"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    x1: stackPadding.left,
+    y1: height - stackPadding.bottom,
+    x2: svgWidth - stackPadding.right,
+    y2: height - stackPadding.bottom,
+    stroke: "#111",
+    strokeWidth: "2",
+    className: "stack-axios-line"
+  }), categories.map((c, i) => {
+    let stack = 0;
+    const x = stackPadding.left + stepX * i + (stepX - barWidth) / 2;
+    const categoryTotal = series.reduce((sum, s) => {
+      return sum + (valueMap[`${c.id}_${s.id}`] || 0);
+    }, 0);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: c.id,
+      onMouseLeave: () => setTooltip(null),
+      onMouseMove: e => handleTooltipMove(e, c, series, valueMap)
+    }, series.map(s => {
+      const barValue = valueMap[`${c.id}_${s.id}`] || 0;
+      const y0 = stack;
+      stack += barValue;
+      const rawHeight = scaleY(y0) - scaleY(stack);
+      const segHeight = Math.max(rawHeight - GapStackBar, 0);
+      const y = stackPadding.top + scaleY(stack) + GapStackBar / 2;
+      const percent = categoryTotal > 0 ? Math.round(barValue / categoryTotal * 100) : 0;
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+        key: s.id
+      }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+        x: x,
+        y: y,
+        width: barWidth,
+        height: segHeight,
+        fill: s.color,
+        ry: Number(options?.stackBorderRadius) || 0
+      }), options?.valueDisplay === 'percent' && segHeight > 14 && options?.stackedValue && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+        x: x + barWidth / 2,
+        y: y + segHeight / 2 + 4,
+        textAnchor: "middle",
+        fontSize: "11",
+        fill: "#fff",
+        fontWeight: "500",
+        pointerEvents: "none",
+        className: "stack-label"
+      }, percent, "%"));
+    }), options?.valueDisplay === 'number' && options?.stackedValue && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: x + barWidth / 2,
+      y: stackPadding.top + scaleY(stack) - 6,
+      textAnchor: "middle",
+      fontSize: "12",
+      fill: "#111",
+      fontWeight: "600",
+      className: "stack-value"
+    }, stack), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: x + barWidth / 2,
+      y: height - stackPadding.bottom + 20,
+      textAnchor: "middle",
+      fontSize: "12",
+      fill: "#6b7280",
+      className: "stack-label",
+      dy: "10"
+    }, c.name));
+  })), tooltip && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: tooltipRef,
+    className: "stack-tooltip",
+    style: {
+      left: tooltip.x,
+      top: tooltip.y
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stack-tooltip-title"
+  }, tooltip.category), tooltip.rows.map((r, i) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: i,
+    className: "stack-tooltip-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "stack-tooltip-dot",
+    style: {
+      background: r.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "stack-tooltip-name"
+  }, r.name), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", {
+    className: "stack-tooltip-value"
+  }, r.value)))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (StackedBarChart);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/BarChartTheme/VerticalBarChart.js"
+/*!***********************************************************************!*\
+  !*** ./src/Components/Common/theme/BarChartTheme/VerticalBarChart.js ***!
+  \***********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../utils/barchatFunction */ "./src/utils/barchatFunction.js");
+
+
+
+const VerticalBarChart = ({
+  attributes,
+  device
+}) => {
+  var _options$barChartHeig;
+  const {
+    columnBarData = [],
+    options = {},
+    styles = {},
+    themeStyle
+  } = attributes;
+  const wrapperRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const tooltipRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const padding = {
+    top: 40,
+    right: 30,
+    bottom: 70,
+    left: 70
+  };
+  const minBarWidth = 60;
+  const barGap = 20;
+
+  // RESIZE LOGIC Chat height
+  const frontendDevice = (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.useFrontendDevice)();
+  const devices = device || frontendDevice;
+  const dimensions = (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.useChartDimensions)(wrapperRef, {
+    barChartHeight: (_options$barChartHeig = options?.barChartHeight?.[devices]) !== null && _options$barChartHeig !== void 0 ? _options$barChartHeig : options?.barChartHeight?.desktop
+  });
+  const [containerWidth, setContainerWidth] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
+
+  // Container width পরিমাপ করার জন্য ResizeObserver
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!wrapperRef.current) return;
+    const ro = new ResizeObserver(([entry]) => {
+      setContainerWidth(Math.floor(entry.contentRect.width));
+    });
+    ro.observe(wrapperRef.current);
+    return () => ro.disconnect();
+  }, []);
+  const availableWidth = containerWidth - padding.left - padding.right;
+  const autoBarWidth = columnBarData.length > 0 ? (availableWidth - barGap * (columnBarData.length - 1)) / columnBarData.length : minBarWidth;
+  const barWidth = autoBarWidth > minBarWidth ? autoBarWidth : minBarWidth;
+  const labelMaxLength = Math.max(4, Math.min(18, Math.floor((barWidth + barGap) / 7)));
+  const maxValue = Math.max(...columnBarData?.map(data => data.value), 0);
+  const chartHeight = Math.max(0, dimensions?.height - padding.top - padding.bottom);
+  const totalChartWidth = columnBarData.length * barWidth + (columnBarData.length - 1) * barGap;
+  const totalChartContentWidth = totalChartWidth + padding.left + padding.right;
+  const svgWidth = Math.max(totalChartContentWidth, containerWidth);
+  const chartOffsetX = containerWidth > totalChartContentWidth ? (containerWidth - totalChartContentWidth) / 2 : 0;
+  const axisEndX = padding.left + totalChartWidth;
+
+  //grid config
+  const gridCount = 10;
+  const safeMaxValue = maxValue || 10;
+  const gridLines = Array.from({
+    length: gridCount + 1
+  }, (_, i) => {
+    const value = safeMaxValue / gridCount * i;
+    const y = padding.top + (chartHeight - value / safeMaxValue * chartHeight);
+    return {
+      y,
+      value
+    };
+  });
+
+  //download
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    switch (downloadType) {
+      case 'csv':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadCSV)(columnBarData, themeStyle, 'bar');
+        break;
+      case 'json':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadJSON)(columnBarData, 'bar');
+        break;
+      case 'png':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadPNG)(svgRef, 'bar');
+        break;
+      default:
+        break;
+    }
+  };
+
+  //Tooltip Function
+  const [tooltip, setTooltip] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    visible: false,
+    x: 0,
+    y: 0,
+    label: '',
+    value: 0,
+    color: '#888'
+  });
+
+  // Mouse move handler for tooltip positioning
+  const handleMouseMove = (e, point) => {
+    const wrapper = wrapperRef.current;
+    const tooltipEl = tooltipRef.current;
+    if (!wrapper) return;
+    const rect = wrapper.getBoundingClientRect();
+    let x = e.clientX - rect.left + wrapper.scrollLeft + 12;
+    let y = e.clientY - rect.top + wrapper.scrollTop - 12;
+    let flipped = false;
+    if (tooltipEl) {
+      const tooltipWidth = tooltipEl.offsetWidth;
+      const tooltipHeight = tooltipEl.offsetHeight;
+      const maxX = wrapper.scrollLeft + wrapper.clientWidth - tooltipWidth - 8;
+      const minX = wrapper.scrollLeft + 8;
+      x = Math.max(minX, Math.min(x, maxX));
+      if (y - tooltipHeight < 8) {
+        y = e.clientY - rect.top + wrapper.scrollTop + 16;
+        flipped = true;
+      }
+    }
+    setTooltip({
+      visible: true,
+      x,
+      y,
+      flipped,
+      label: point.label,
+      value: point.value,
+      color: point.color
+    });
+  };
+  const handleMouseLeave = () => {
+    setTooltip(prev => ({
+      ...prev,
+      visible: false
+    }));
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bpl-vertical-wapper"
+  }, options?.chartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "bpbc-barchat-title"
+  }, " ", options?.chartTitle), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "bar-subtitle-h3"
+  }, options?.chartSubTitle), options?.showLegend && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "column-legend"
+  }, columnBarData?.map((data, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: index,
+    className: "column-legend-item"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "column-legend-color",
+    style: {
+      backgroundColor: data.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "column-legend-text"
+  }, data.label)))), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: wrapperRef,
+    className: "bpl-chart-Width",
+    style: {
+      position: 'relative',
+      overflowX: 'auto',
+      overflowY: 'hidden',
+      margin: '0 auto',
+      WebkitOverflowScrolling: 'touch'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    width: svgWidth,
+    height: dimensions?.height,
+    style: {
+      display: 'block',
+      margin: '0 auto'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    transform: `translate(${chartOffsetX}, 0)`
+  }, gridLines.map((g, i) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    key: i
+  }, options.showGrid && g.value !== 0 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    x1: padding.left,
+    y1: g.y,
+    x2: axisEndX + 20,
+    y2: g.y,
+    stroke: styles?.gridColor,
+    strokeDasharray: "4 4",
+    opacity: "0.4",
+    strokeWidth: "1",
+    shapeRendering: "crispEdges"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: padding.left - 10,
+    y: g.y + 4,
+    textAnchor: "end",
+    fontSize: "11",
+    fill: styles?.valueColor,
+    className: "grid-value"
+  }, Math.round(g.value)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    x1: padding.left,
+    y1: padding.top,
+    x2: padding.left,
+    y2: dimensions?.height - padding.bottom + 1,
+    stroke: styles?.axisLineColor,
+    strokeWidth: "2",
+    opacity: "0.3",
+    shapeRendering: "crispEdges"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    x1: padding.left,
+    y1: dimensions?.height - padding.bottom,
+    x2: axisEndX + 20,
+    y2: dimensions?.height - padding.bottom,
+    stroke: styles?.axisLineColor,
+    strokeWidth: "2",
+    opacity: "0.3",
+    shapeRendering: "crispEdges"
+  }), columnBarData.map((item, index) => {
+    var _item$label;
+    const barHeight = maxValue === 0 ? 0 : item.value / maxValue * chartHeight;
+    const x = padding.left + index * (barWidth + barGap) + barGap / 2;
+    const y = padding.top + (chartHeight - barHeight);
+    const centerX = x + barWidth / 2;
+    const labelText = String((_item$label = item?.label) !== null && _item$label !== void 0 ? _item$label : '');
+    const truncatedLabel = labelText.length > labelMaxLength ? `${labelText.slice(0, Math.max(1, labelMaxLength - 3))}...` : labelText;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: index,
+      onMouseMove: e => handleMouseMove(e, item),
+      onMouseLeave: handleMouseLeave
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+      x: x,
+      y: y,
+      width: barWidth,
+      height: barHeight,
+      fill: item.color || '#4f46e5',
+      rx: Number(options?.borderRadius) || 0
+    }), options?.showValues && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: centerX,
+      y: y - 8,
+      textAnchor: "middle",
+      fontSize: "12",
+      fill: styles?.valueColor,
+      fontWeight: "500"
+    }, (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.formatValue)(item?.value, maxValue, options?.valueDisplay)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: centerX,
+      y: dimensions?.height - padding.bottom + 25,
+      textAnchor: "middle",
+      fontSize: "12",
+      fill: styles?.valueColor,
+      className: "barchartLabel"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("title", null, labelText), truncatedLabel));
+  }), options?.chartLabelShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: padding.left + totalChartWidth / 2,
+    y: dimensions?.height - padding.bottom + 55,
+    textAnchor: "middle",
+    fill: styles?.textColor,
+    className: "bpbc-barchat-x-axis-label"
+  }, options?.xAxisLabel), options?.chartLabelShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    transform: `rotate(-90 ${padding.left - 40} ${padding.top + chartHeight / 2})`,
+    x: padding.left - 40,
+    y: padding.top + chartHeight / 2,
+    textAnchor: "middle",
+    fill: styles?.textColor,
+    className: "bpbc-barchat-y-axis-label"
+  }, options?.yAxisLabel))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: tooltipRef,
+    className: `tools-tip-wapper ${!tooltip.visible ? 'hiding' : ''}`,
+    style: {
+      left: tooltip.x,
+      top: tooltip.y,
+      transform: tooltip.flipped ? 'translate(-50%, 0)' : 'translate(-50%, -100%)'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tools-top-label"
+  }, tooltip.label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tools-top-value-section"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tools-top-value-checkBox",
+    style: {
+      backgroundColor: tooltip.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.formatValue)(tooltip?.value, maxValue, options?.valueDisplay))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (VerticalBarChart);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/CandlestickChartTheme/CandlestickChart.js"
+/*!*******************************************************************************!*\
+  !*** ./src/Components/Common/theme/CandlestickChartTheme/CandlestickChart.js ***!
+  \*******************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _CandlestickUtils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CandlestickUtils */ "./src/Components/Common/theme/CandlestickChartTheme/CandlestickUtils.js");
+/* harmony import */ var _CandlestickRenderer__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./CandlestickRenderer */ "./src/Components/Common/theme/CandlestickChartTheme/CandlestickRenderer.js");
+/* harmony import */ var _utils_barchatFunction__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../utils/barchatFunction */ "./src/utils/barchatFunction.js");
+
+
+
+
+
+const ChartExplorer = ({
+  attributes,
+  device
+}) => {
+  const canvasRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const options = attributes?.options || {};
+  const currentType = options.candlestickChartType || 'candlestick';
+  const candlestickData = attributes?.candlestickData || [];
+  const upCol = options?.upColor || _CandlestickUtils__WEBPACK_IMPORTED_MODULE_1__.UP;
+  const downCol = options?.downColor || _CandlestickUtils__WEBPACK_IMPORTED_MODULE_1__.DOWN;
+  const currencySymbol = options?.currencySymbol || '';
+
+  // Render SVG icon from IconLibrary
+  const CurrencyIcon = () => currencySymbol ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "currency-icon",
+    dangerouslySetInnerHTML: {
+      __html: currencySymbol
+    }
+  }) : null;
+  const [hoveredIdx, setHoveredIdx] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(-1);
+  const [data, setData] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
+  const [tooltip, setTooltip] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    show: false,
+    x: 0,
+    y: 0,
+    d: null
+  });
+  const [containerWidth, setContainerWidth] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+
+  // Dynamic Height based on device
+  const currentDevice = device ? device.toLowerCase() : 'desktop';
+  const defaultHeight = currentDevice === 'mobile' ? 300 : currentDevice === 'tablet' ? 400 : 500;
+  const chartHeight = options?.candlestickChartHeight?.[currentDevice] || defaultHeight;
+  const chartWidth = options?.candlestickChartWidth?.[currentDevice] || '100%';
+  const MIN_CELL_WIDTH = currentDevice === 'mobile' ? 14 : currentDevice === 'tablet' ? 18 : 22;
+  const minCanvasWidth = data.length > 0 ? Math.max(containerWidth || 0, data.length * MIN_CELL_WIDTH + 80) : containerWidth || 600;
+
+  // Parse date from multiple formats (YYYY-MM-DD, MM/DD/YYYY, DD/MM/YYYY, DD-MM-YYYY, etc.)
+  const parseDate = str => {
+    if (!str) return new Date(NaN);
+    const s = String(str).trim();
+
+    // Try YYYY-MM-DD or YYYY/MM/DD first
+    if (/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(s)) {
+      return new Date(s.replace(/\//g, '-'));
+    }
+
+    // Handle DD/MM/YYYY, DD-MM-YYYY, MM/DD/YYYY, MM-DD-YYYY
+    const parts = s.split(/[/\-.]/);
+    if (parts.length === 3) {
+      let [a, b, c] = parts.map(Number);
+      // If third part is 4-digit year
+      if (c > 31) {
+        // a could be month or day — if a > 12, it's DD/MM/YYYY
+        if (a > 12) return new Date(c, b - 1, a);
+        // Otherwise treat as MM/DD/YYYY
+        return new Date(c, a - 1, b);
+      }
+    }
+
+    // Fallback: try native parsing
+    return new Date(s);
+  };
+
+  // Map JSON strings to JS Dates for rendering, or fallback to dummy if none
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (candlestickData && candlestickData.length > 0 && candlestickData[0].d) {
+      const parsedData = candlestickData.map(item => ({
+        t: parseDate(item.d),
+        o: parseFloat(item.o),
+        h: parseFloat(item.h),
+        l: parseFloat(item.l),
+        c: parseFloat(item.c)
+      }));
+      setData(parsedData);
+    } else {
+      setData((0,_CandlestickUtils__WEBPACK_IMPORTED_MODULE_1__.generateDummyData)(40));
+    }
+  }, [candlestickData]);
+
+  // Heikin-Ashi calculation
+  const plotData = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    return (0,_CandlestickUtils__WEBPACK_IMPORTED_MODULE_1__.getHeikinAshiData)(data, currentType);
+  }, [data, currentType]);
+
+  // Responsive resize using ResizeObserver
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const ro = new ResizeObserver(entries => {
+      if (!entries[0]) return;
+      setContainerWidth(Math.floor(entries[0].contentRect.width));
+    });
+    if (containerRef.current) ro.observe(containerRef.current);
+    return () => ro.disconnect();
+  }, []);
+  const styles = attributes?.styles || {};
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    (0,_CandlestickRenderer__WEBPACK_IMPORTED_MODULE_2__.drawChart)(canvasRef.current, plotData, currentType, hoveredIdx, options, styles, currentDevice);
+  }, [plotData, hoveredIdx, currentType, chartWidth, chartHeight, containerWidth, options, styles, currentDevice]);
+  const handleMouseMove = e => {
+    const rect = canvasRef.current.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const bw = (rect.width - _CandlestickUtils__WEBPACK_IMPORTED_MODULE_1__.PAD.l - _CandlestickUtils__WEBPACK_IMPORTED_MODULE_1__.PAD.r) / plotData.length;
+    const idx = Math.floor((mx - _CandlestickUtils__WEBPACK_IMPORTED_MODULE_1__.PAD.l) / bw);
+    if (idx >= 0 && idx < plotData.length) {
+      setHoveredIdx(idx);
+      const d = plotData[idx];
+      const my = e.clientY - rect.top;
+      const tooltipH = 160;
+      const tooltipY = my + tooltipH > rect.height ? my - tooltipH - 10 : my + 15;
+      setTooltip({
+        show: true,
+        x: mx > rect.width - 160 ? mx - 150 : mx + 15,
+        y: tooltipY < 0 ? 5 : tooltipY,
+        d
+      });
+    } else {
+      setHoveredIdx(-1);
+      setTooltip({
+        ...tooltip,
+        show: false
+      });
+    }
+  };
+  const last = plotData[plotData.length - 1] || {};
+  const prev = plotData[plotData.length - 2] || {};
+  const change = last.c ? ((last.c - prev.c) / prev.c * 100).toFixed(2) : 0;
+
+  // Download function
+  const handleDownload = () => {
+    if (!downloadType) return;
+    switch (downloadType) {
+      case 'csv':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_3__.downloadCSV)(candlestickData, 'themeNine', 'candlestick');
+        break;
+      case 'json':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_3__.downloadJSON)(candlestickData, 'candlestick');
+        break;
+      case 'png':
+        {
+          const cv = canvasRef.current;
+          if (!cv) return;
+          const pngUrl = cv.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.href = pngUrl;
+          link.download = 'candlestick-chart-data.png';
+          link.click();
+          break;
+        }
+      default:
+        break;
+    }
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-candlestick-wrap",
+    ref: containerRef
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-header"
+  }, options?.groupChartTitleShow !== false && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "chart-h2"
+  }, options?.chartTitle || 'Product Sales Comparison'), options?.groupSubTitleShow !== false && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "chart-subtitle-h3"
+  }, options?.chartSubTitle || 'Comparison of Electronics, Clothing, and Home products'), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download"))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-area",
+    style: {
+      height: `${chartHeight}px`,
+      width: chartWidth
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "canvas-wapper",
+    style: {
+      width: `${minCanvasWidth}px`
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("canvas", {
+    ref: canvasRef,
+    className: "canvas-svg",
+    onMouseMove: handleMouseMove,
+    onMouseLeave: () => {
+      setHoveredIdx(-1);
+      setTooltip({
+        ...tooltip,
+        show: false
+      });
+    }
+  }), tooltip.show && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tooltip",
+    style: {
+      left: tooltip.x,
+      top: tooltip.y,
+      display: 'block'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tt-date"
+  }, tooltip.d.t.toLocaleDateString()), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tt-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "tt-label"
+  }, "Open"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "tt-val"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(CurrencyIcon, null), tooltip.d.o)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tt-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "tt-label"
+  }, "High"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "tt-val",
+    style: {
+      color: upCol
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(CurrencyIcon, null), tooltip.d.h)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tt-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "tt-label"
+  }, "Low"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "tt-val",
+    style: {
+      color: downCol
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(CurrencyIcon, null), tooltip.d.l)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tt-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "tt-label"
+  }, "Close"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "tt-val"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(CurrencyIcon, null), tooltip.d.c))))), options?.showStats !== false && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stats"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat-label"
+  }, "Open"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat-val"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(CurrencyIcon, null), last.o)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat-label"
+  }, "High"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat-val",
+    style: {
+      color: upCol
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(CurrencyIcon, null), last.h)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat-label"
+  }, "Low"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat-val",
+    style: {
+      color: downCol
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(CurrencyIcon, null), last.l)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat-label"
+  }, "Close / Change"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "stat-val",
+    style: {
+      color: last.c >= last.o ? upCol : downCol
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(CurrencyIcon, null), last.c, " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "closeChangeValue"
+  }, "(", change, "%)")))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ChartExplorer);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/CandlestickChartTheme/CandlestickRenderer.js"
+/*!**********************************************************************************!*\
+  !*** ./src/Components/Common/theme/CandlestickChartTheme/CandlestickRenderer.js ***!
+  \**********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   drawChart: () => (/* binding */ drawChart)
+/* harmony export */ });
+/* harmony import */ var _CandlestickUtils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CandlestickUtils */ "./src/Components/Common/theme/CandlestickChartTheme/CandlestickUtils.js");
+
+const GRID = 'rgba(0,0,0,0.15)';
+const TEXT = '#666';
+const LINE = '#2563eb';
+const AREA_FILL = 'rgba(37,99,235,0.1)';
+const HOVER_BG = 'rgba(0,0,0,0.03)';
+const drawChart = (cv, plotData, currentType, hoveredIdx, options = {}, styles = {}) => {
+  if (!cv || plotData.length === 0) return;
+  const ctx = cv.getContext('2d');
+  const pr = window.devicePixelRatio || 1;
+  const rect = cv.getBoundingClientRect();
+  cv.width = rect.width * pr;
+  cv.height = rect.height * pr;
+  ctx.scale(pr, pr);
+  const W = rect.width;
+  const H = rect.height;
+  const left = _CandlestickUtils__WEBPACK_IMPORTED_MODULE_0__.PAD.l,
+    right = W - _CandlestickUtils__WEBPACK_IMPORTED_MODULE_0__.PAD.r,
+    top = _CandlestickUtils__WEBPACK_IMPORTED_MODULE_0__.PAD.t,
+    bot = H - _CandlestickUtils__WEBPACK_IMPORTED_MODULE_0__.PAD.b;
+  const pw = right - left,
+    ph = bot - top;
+  const n = plotData.length;
+  let mn = Infinity,
+    mx = -Infinity;
+  plotData.forEach(d => {
+    mn = Math.min(mn, d.l);
+    mx = Math.max(mx, d.h);
+  });
+  const range = mx - mn;
+  const bw = pw / n;
+  const yP = v => top + (mx - v) / (mx - mn) * (bot - top);
+  ctx.clearRect(0, 0, W, H);
+  const gridLineColor = styles?.gridColor || GRID;
+  const axisColor = styles?.candlestickLabelColor || TEXT;
+  const fontSize = 12;
+  const fontFamily = 'Manrope, sans-serif';
+
+  // Y-Axis Grids and Labels (Horizontal)
+  ctx.lineWidth = 1;
+  ctx.font = `${fontSize}px ${fontFamily}`;
+  ctx.textBaseline = 'middle';
+  for (let i = 0; i <= 6; i++) {
+    const y = top + i * (ph / 6);
+
+    // Draw Grid Lines if enabled
+    if (options?.showGrid !== false) {
+      ctx.strokeStyle = gridLineColor;
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+    }
+
+    // Draw Labels if enabled
+    if (options?.chartLabelShow !== false) {
+      ctx.fillStyle = axisColor;
+      ctx.textAlign = 'right';
+      ctx.fillText((mx - i * (range / 6)).toFixed(1), left - 10, y);
+    }
+  }
+
+  // X-Axis Grids and Labels (Vertical)
+  const step = Math.ceil(n / 8);
+  ctx.textBaseline = 'top';
+  plotData.forEach((d, i) => {
+    if (i % step === 0) {
+      const x = left + i * bw + bw / 2;
+
+      // Draw Grid Lines if enabled
+      if (options?.showGrid !== false) {
+        ctx.strokeStyle = gridLineColor;
+        ctx.beginPath();
+        ctx.moveTo(x, top);
+        ctx.lineTo(x, bot);
+        ctx.stroke();
+      }
+
+      // Draw Labels if enabled
+      if (options?.chartLabelShow !== false) {
+        ctx.fillStyle = axisColor;
+        ctx.textAlign = i === 0 ? 'left' : 'center';
+        ctx.fillText(d.t.toLocaleDateString('en', {
+          month: 'short',
+          day: 'numeric'
+        }), x, bot + 12);
+      }
+    }
+  });
+
+  // Hover Highlight
+  if (hoveredIdx >= 0) {
+    ctx.fillStyle = HOVER_BG;
+    ctx.fillRect(left + hoveredIdx * bw, top, bw, ph);
+  }
+
+  // Chart Drawing Logic (Candlestick, Line, etc.)
+  if (currentType === 'line' || currentType === 'area') {
+    if (currentType === 'area') {
+      const firstX = left + bw / 2;
+      const lastX = left + (n - 1) * bw + bw / 2;
+      ctx.beginPath();
+      ctx.moveTo(firstX, bot);
+      plotData.forEach((d, i) => ctx.lineTo(left + i * bw + bw / 2, yP(d.c)));
+      ctx.lineTo(lastX, bot);
+      ctx.closePath();
+      ctx.fillStyle = AREA_FILL;
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.5;
+    plotData.forEach((d, i) => {
+      const x = left + i * bw + bw / 2;
+      i === 0 ? ctx.moveTo(x, yP(d.c)) : ctx.lineTo(x, yP(d.c));
+    });
+    ctx.stroke();
+  } else {
+    const upCol = options?.upColor || _CandlestickUtils__WEBPACK_IMPORTED_MODULE_0__.UP;
+    const downCol = options?.downColor || _CandlestickUtils__WEBPACK_IMPORTED_MODULE_0__.DOWN;
+    plotData.forEach((d, i) => {
+      const x = left + i * bw + bw / 2;
+      const col = d.c >= d.o ? upCol : downCol;
+      const bodyTop = yP(Math.max(d.o, d.c));
+      const bodyBot = yP(Math.min(d.o, d.c));
+      const bodyH = Math.max(bodyBot - bodyTop, 1);
+      const cw = Math.max(bw * 0.55, 3);
+      ctx.strokeStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(x, yP(d.h));
+      ctx.lineTo(x, yP(d.l));
+      ctx.stroke();
+      if (currentType === 'ohlc') {
+        const tw = Math.max(bw * 0.25, 2);
+        ctx.beginPath();
+        ctx.moveTo(x - tw, yP(d.o));
+        ctx.lineTo(x, yP(d.o));
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x, yP(d.c));
+        ctx.lineTo(x + tw, yP(d.c));
+        ctx.stroke();
+      } else if (currentType === 'hlc') {
+        const tw = Math.max(bw * 0.25, 2);
+        ctx.beginPath();
+        ctx.moveTo(x, yP(d.c));
+        ctx.lineTo(x + tw, yP(d.c));
+        ctx.stroke();
+      } else {
+        // Candlestick / Hollow
+        if (currentType === 'hollow' && d.c >= d.o) {
+          ctx.strokeRect(x - cw / 2, bodyTop, cw, bodyH);
+        } else {
+          ctx.fillStyle = col;
+          ctx.fillRect(x - cw / 2, bodyTop, cw, bodyH);
+        }
+      }
+    });
+  }
+};
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/CandlestickChartTheme/CandlestickUtils.js"
+/*!*******************************************************************************!*\
+  !*** ./src/Components/Common/theme/CandlestickChartTheme/CandlestickUtils.js ***!
+  \*******************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DOWN: () => (/* binding */ DOWN),
+/* harmony export */   PAD: () => (/* binding */ PAD),
+/* harmony export */   UP: () => (/* binding */ UP),
+/* harmony export */   generateDummyData: () => (/* binding */ generateDummyData),
+/* harmony export */   getHeikinAshiData: () => (/* binding */ getHeikinAshiData)
+/* harmony export */ });
+const UP = '#16a34a';
+const DOWN = '#dc2626';
+const PAD = {
+  l: 55,
+  r: 12,
+  t: 16,
+  b: 36
+};
+const generateDummyData = (n = 40) => {
+  const d = [];
+  let p = 150;
+  const now = Date.now();
+  for (let i = 0; i < n; i++) {
+    const o = p + (Math.random() - 0.48) * 4;
+    const c = o + (Math.random() - 0.48) * 8;
+    const h = Math.max(o, c) + Math.random() * 4;
+    const l = Math.min(o, c) - Math.random() * 4;
+    d.push({
+      t: new Date(now - (n - i) * 86400000),
+      o: +o.toFixed(2),
+      h: +h.toFixed(2),
+      l: +l.toFixed(2),
+      c: +c.toFixed(2)
+    });
+    p = c;
+  }
+  return d;
+};
+const getHeikinAshiData = (data, currentType) => {
+  if (currentType !== 'heikinashi') return data;
+  const ha = [];
+  for (let i = 0; i < data.length; i++) {
+    const r = data[i];
+    const pc = ha[i - 1];
+    const c = (r.o + r.h + r.l + r.c) / 4;
+    const o = pc ? (pc.o + pc.c) / 2 : r.o;
+    const h = Math.max(r.h, o, c);
+    const l = Math.min(r.l, o, c);
+    ha.push({
+      t: r.t,
+      o: +o.toFixed(2),
+      h: +h.toFixed(2),
+      l: +l.toFixed(2),
+      c: +c.toFixed(2)
+    });
+  }
+  return ha;
+};
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/FunnelChartTheme/FunnelChart.js"
+/*!*********************************************************************!*\
+  !*** ./src/Components/Common/theme/FunnelChartTheme/FunnelChart.js ***!
+  \*********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _funnelHelpers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./funnelHelpers */ "./src/Components/Common/theme/FunnelChartTheme/funnelHelpers.js");
+/* harmony import */ var _renderVerticalFunnel__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./renderVerticalFunnel */ "./src/Components/Common/theme/FunnelChartTheme/renderVerticalFunnel.js");
+/* harmony import */ var _renderHorizontalFunnel__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./renderHorizontalFunnel */ "./src/Components/Common/theme/FunnelChartTheme/renderHorizontalFunnel.js");
+/* harmony import */ var _utils_stackedFunction__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../utils/stackedFunction */ "./src/utils/stackedFunction.js");
+/* harmony import */ var _utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../utils/groupchartFunction */ "./src/utils/groupchartFunction.js");
+
+
+
+
+
+
+
+const FunnelChart = ({
+  attributes = {},
+  device
+}) => {
+  var _options$neckWidth, _options$funnelGap;
+  const {
+    columnBarData,
+    options,
+    styles
+  } = attributes;
+  const {
+    valueColor
+  } = styles;
+  const currentDevice = device ? device.toLowerCase() : (0,_utils_stackedFunction__WEBPACK_IMPORTED_MODULE_4__.getFrontendDevice)();
+  const userHeight = options?.multChartHeight?.[currentDevice];
+  const userWidth = options?.multiChartWidth?.[currentDevice] || 100;
+  const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const [size, setSize] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    width: 0,
+    height: 600
+  });
+  const [animate, setAnimate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const funnelOrientation = options?.funnelOrientation?.toLowerCase() === 'vertical' ? 'vertical' : 'horizontal';
+  const neckWidth = Number((_options$neckWidth = options?.neckWidth) !== null && _options$neckWidth !== void 0 ? _options$neckWidth : 5);
+  const funnelGap = Number((_options$funnelGap = options?.funnelGap) !== null && _options$funnelGap !== void 0 ? _options$funnelGap : 1);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const resizeObserver = new ResizeObserver(entries => {
+      if (!entries[0]) return;
+      const nextWidth = Math.max(Math.floor(entries[0].contentRect.width), 1);
+      const metrics = (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.getResponsiveMetrics)(currentDevice, columnBarData, funnelGap);
+      setSize({
+        width: nextWidth,
+        height: funnelOrientation === 'vertical' ? metrics.height : metrics.horizontalHeight
+      });
+    });
+    if (containerRef.current) {
+      resizeObserver.observe(containerRef.current);
+    }
+    return () => resizeObserver.disconnect();
+  }, [funnelOrientation, funnelGap, columnBarData, currentDevice]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const timer = setTimeout(() => setAnimate(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
+  const metrics = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.getResponsiveMetrics)(currentDevice, columnBarData, funnelGap), [currentDevice, funnelGap, columnBarData]);
+  const chartWidth = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => funnelOrientation === 'horizontal' ? (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.getHorizontalMinWidth)(size.width || 500, columnBarData) : size.width || 500, [funnelOrientation, size.width, columnBarData]);
+  if (!columnBarData || columnBarData.length === 0) {
+    return null;
+  }
+  const maxValue = Math.max(...columnBarData.map(d => d.value));
+  const chartDimensions = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    let rawPadding = funnelOrientation === 'vertical' && currentDevice === 'mobile' ? {
+      ...metrics.padding,
+      left: 8,
+      right: 8
+    } : funnelOrientation === 'horizontal' ? metrics.horizontalOutsidePadding : funnelOrientation === 'vertical' && metrics.showDropRates ? metrics.outsideDropPadding : funnelOrientation === 'vertical' ? metrics.outsidePadding : metrics.padding;
+    const totalH = rawPadding.left + rawPadding.right;
+    const maxH = chartWidth * 0.65; // ensure funnel gets at least 35% of space
+    const scaleH = totalH > maxH ? maxH / totalH : 1;
+    return {
+      width: chartWidth,
+      height: userHeight ? Number(userHeight) : size.height,
+      padding: {
+        ...rawPadding,
+        left: rawPadding.left * scaleH,
+        right: rawPadding.right * scaleH
+      }
+    };
+  }, [metrics.outsideDropPadding, metrics.outsidePadding, metrics.horizontalOutsidePadding, metrics.padding, metrics.showDropRates, chartWidth, size.height, size.width, funnelOrientation, userHeight]);
+  const innerWidth = Math.max(chartDimensions.width - chartDimensions.padding.left - chartDimensions.padding.right, 20);
+  const innerHeight = Math.max(chartDimensions.height - chartDimensions.padding.top - chartDimensions.padding.bottom, 20);
+
+  /* DOWNLOAD */
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    if (downloadType === 'csv') {
+      const headers = ['Label', 'Value', 'Color'];
+      const rows = columnBarData.map(d => [`"${(d.label || '').replace(/"/g, '""')}"`, d.value, d.color]);
+      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], {
+        type: 'text/csv;charset=utf-8;'
+      });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.setAttribute('download', 'funnel-chart.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+    if (downloadType === 'png') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_5__.downloadPNG)(svgRef.current, 'funnel');
+    }
+    if (downloadType === 'json') {
+      const blob = new Blob([JSON.stringify({
+        funnelData: columnBarData
+      }, null, 2)], {
+        type: 'application/json'
+      });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'funnel-chart.json';
+      link.click();
+    }
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: containerRef,
+    className: "bcFunnelChartWapper",
+    style: {
+      width: `${userWidth}%`,
+      minWidth: 0,
+      padding: currentDevice === 'mobile' ? '12px' : currentDevice === 'tablet' ? '16px' : '24px',
+      overflowX: funnelOrientation === 'horizontal' ? 'auto' : 'visible',
+      overflowY: 'visible',
+      margin: '0 auto'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-header"
+  }, options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "chart-h2"
+  }, options?.chartTitle)), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "chart-subtitle-h3"
+  }, options?.chartSubTitle), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download"))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    width: chartDimensions.width,
+    height: chartDimensions.height,
+    viewBox: `0 0 ${chartDimensions.width} ${chartDimensions.height}`,
+    preserveAspectRatio: "xMinYMid meet",
+    className: "funnel-chart-svg"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    transform: `translate(${chartDimensions.padding.left}, ${chartDimensions.padding.top})`
+  }, funnelOrientation === 'horizontal' ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_renderHorizontalFunnel__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    columnBarData: columnBarData,
+    metrics: metrics,
+    innerHeight: innerHeight,
+    innerWidth: innerWidth,
+    maxValue: maxValue,
+    neckWidth: neckWidth,
+    size: size,
+    animate: animate,
+    options: options,
+    currentDevice: currentDevice,
+    valueColor: valueColor
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_renderVerticalFunnel__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    columnBarData: columnBarData,
+    metrics: metrics,
+    innerHeight: innerHeight,
+    innerWidth: innerWidth,
+    maxValue: maxValue,
+    neckWidth: neckWidth,
+    size: size,
+    animate: animate,
+    options: options,
+    currentDevice: currentDevice,
+    valueColor: valueColor
+  }))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FunnelChart);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/FunnelChartTheme/funnelHelpers.js"
+/*!***********************************************************************!*\
+  !*** ./src/Components/Common/theme/FunnelChartTheme/funnelHelpers.js ***!
+  \***********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   calculateConversionRate: () => (/* binding */ calculateConversionRate),
+/* harmony export */   calculateDropRate: () => (/* binding */ calculateDropRate),
+/* harmony export */   getHorizontalMinWidth: () => (/* binding */ getHorizontalMinWidth),
+/* harmony export */   getResponsiveMetrics: () => (/* binding */ getResponsiveMetrics),
+/* harmony export */   renderLabel: () => (/* binding */ renderLabel),
+/* harmony export */   wrapText: () => (/* binding */ wrapText)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+
+
+const wrapText = (text, maxChars) => {
+  if (!text) return [''];
+  const words = text.split(' ');
+  const lines = [];
+  let currentLine = '';
+  words.forEach(word => {
+    const candidate = currentLine ? `${currentLine} ${word}` : word;
+    if (candidate.length <= maxChars || !currentLine) {
+      currentLine = candidate;
+      return;
+    }
+    lines.push(currentLine);
+    currentLine = word;
+  });
+  if (currentLine) {
+    lines.push(currentLine);
+  }
+  return lines.length ? lines : [text];
+};
+const getHorizontalMinWidth = (width, columnBarData) => {
+  const longestStageLength = Math.max(...columnBarData?.map(item => item?.label.length), 0);
+  const perStageWidth = Math.max(120, longestStageLength * 7);
+  if (width <= 360) return Math.max(width, columnBarData.length * perStageWidth);
+  if (width <= 480) return Math.max(width, columnBarData.length * (perStageWidth + 8));
+  if (width <= 768) return Math.max(width, columnBarData.length * (perStageWidth + 20));
+  return Math.max(width, columnBarData.length * (perStageWidth + 36));
+};
+const getResponsiveMetrics = (device, columnBarData, funnelGap) => {
+  if (device === 'mobile') {
+    const horizontalHeight = Math.max(360, 170 + columnBarData.length * 22);
+    return {
+      height: 420,
+      horizontalHeight,
+      padding: {
+        top: 24,
+        right: 16,
+        bottom: 24,
+        left: 16
+      },
+      outsidePadding: {
+        top: 24,
+        right: 110,
+        bottom: 24,
+        left: 16
+      },
+      outsideDropPadding: {
+        top: 24,
+        right: 110,
+        bottom: 24,
+        left: 72
+      },
+      horizontalOutsidePadding: {
+        top: 24,
+        right: 16,
+        bottom: 96,
+        left: 16
+      },
+      stageGap: funnelGap,
+      labelSize: 11,
+      valueSize: 14,
+      percentageSize: 10,
+      showDropRates: true,
+      labelLineHeight: 14,
+      valueLineHeight: 13
+    };
+  }
+  if (device === 'tablet') {
+    const horizontalHeight = Math.max(400, 185 + columnBarData.length * 20);
+    return {
+      height: 500,
+      horizontalHeight,
+      padding: {
+        top: 28,
+        right: 24,
+        bottom: 28,
+        left: 24
+      },
+      outsidePadding: {
+        top: 28,
+        right: 150,
+        bottom: 28,
+        left: 24
+      },
+      outsideDropPadding: {
+        top: 28,
+        right: 150,
+        bottom: 28,
+        left: 72
+      },
+      horizontalOutsidePadding: {
+        top: 28,
+        right: 24,
+        bottom: 108,
+        left: 24
+      },
+      stageGap: funnelGap,
+      labelSize: 12,
+      valueSize: 16,
+      percentageSize: 11,
+      showDropRates: true,
+      labelLineHeight: 15,
+      valueLineHeight: 14
+    };
+  }
+  // desktop
+  return {
+    height: 900,
+    horizontalHeight: Math.max(620, 100 + columnBarData.length * 10),
+    padding: {
+      top: 40,
+      right: 96,
+      bottom: 40,
+      left: 96
+    },
+    outsidePadding: {
+      top: 40,
+      right: 200,
+      bottom: 40,
+      left: 96
+    },
+    outsideDropPadding: {
+      top: 40,
+      right: 200,
+      bottom: 40,
+      left: 160
+    },
+    horizontalOutsidePadding: {
+      top: 40,
+      right: 96,
+      bottom: 96,
+      left: 96
+    },
+    stageGap: funnelGap,
+    labelSize: 14,
+    valueSize: 18,
+    percentageSize: 12,
+    showDropRates: true,
+    labelLineHeight: 18,
+    valueLineHeight: 16
+  };
+};
+const calculateConversionRate = (index, columnBarData) => {
+  if (index === 0) return 100;
+  return columnBarData[index].value / columnBarData[0].value * 100;
+};
+const calculateDropRate = (index, columnBarData) => {
+  if (index === 0) return 0;
+  return (columnBarData[index - 1].value - columnBarData[index].value) / columnBarData[index - 1].value * 100;
+};
+const renderLabel = ({
+  stage,
+  value,
+  conversionRate,
+  x,
+  y,
+  maxChars = 18,
+  reservedStageLines,
+  labelLineHeight,
+  valueLineHeight,
+  anchor = 'middle',
+  options
+}) => {
+  if (options?.funnelShowLabels === false) return null;
+  const stageLines = wrapText(stage, maxChars);
+  const valueText = `${value.toLocaleString()}${options?.funnelShowPercentages ? ` (${conversionRate.toFixed(1)}%)` : ''}`;
+  const valueLines = wrapText(valueText, Math.max(maxChars, 10));
+  const valueY = y + (reservedStageLines || stageLines.length) * labelLineHeight + 8;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)((react__WEBPACK_IMPORTED_MODULE_0___default().Fragment), null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: x,
+    y: y,
+    textAnchor: anchor,
+    fill: "#111827",
+    className: "funnel-label"
+  }, stageLines.map((line, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("tspan", {
+    key: `${stage}-${index}`,
+    x: x,
+    dy: index === 0 ? 0 : labelLineHeight
+  }, line))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: x,
+    y: valueY,
+    textAnchor: anchor,
+    fill: "#374151",
+    className: "funnel-value"
+  }, valueLines.map((line, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("tspan", {
+    key: `${valueText}-${index}`,
+    x: x,
+    dy: index === 0 ? 0 : valueLineHeight
+  }, line))));
+};
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/FunnelChartTheme/renderHorizontalFunnel.js"
+/*!********************************************************************************!*\
+  !*** ./src/Components/Common/theme/FunnelChartTheme/renderHorizontalFunnel.js ***!
+  \********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _funnelHelpers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./funnelHelpers */ "./src/Components/Common/theme/FunnelChartTheme/funnelHelpers.js");
+
+
+
+const HorizontalFunnel = ({
+  columnBarData,
+  metrics,
+  innerHeight,
+  innerWidth,
+  maxValue,
+  neckWidth,
+  size,
+  animate,
+  options,
+  currentDevice,
+  valueColor
+}) => {
+  const totalGap = (columnBarData.length - 1) * metrics.stageGap;
+  const availableWidth = innerWidth - totalGap;
+  const stageWidth = availableWidth / columnBarData.length;
+  const compactHorizontal = currentDevice === 'mobile';
+  const tightHorizontal = currentDevice === 'mobile' && size.width <= 360;
+  const horizontalLabelSize = tightHorizontal ? Math.max(9, metrics.labelSize - 2) : compactHorizontal ? Math.max(10, metrics.labelSize - 1) : metrics.labelSize;
+  const horizontalValueSize = tightHorizontal ? Math.max(8, metrics.percentageSize - 2) : compactHorizontal ? Math.max(9, metrics.percentageSize - 1) : metrics.percentageSize;
+  const horizontalLabelLineHeight = tightHorizontal ? Math.max(11, metrics.labelLineHeight - 2) : compactHorizontal ? Math.max(12, metrics.labelLineHeight - 1) : metrics.labelLineHeight;
+  const horizontalValueLineHeight = tightHorizontal ? Math.max(10, metrics.valueLineHeight - 2) : compactHorizontal ? Math.max(11, metrics.valueLineHeight - 1) : metrics.valueLineHeight;
+  const horizontalLayouts = columnBarData.map((stage, index) => {
+    const labelWidth = Math.max(stageWidth - 8, 36);
+    const maxChars = Math.max(tightHorizontal ? 4 : compactHorizontal ? 5 : 6, Math.floor(labelWidth / (tightHorizontal ? 5 : compactHorizontal ? 5.5 : 7)));
+    const conversionRate = (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.calculateConversionRate)(index, columnBarData);
+    const stageLineCount = (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.wrapText)(stage.label, maxChars).length;
+    const valueText = `${stage.value.toLocaleString()}${options?.funnelShowPercentages ? ` (${conversionRate.toFixed(1)}%)` : ''}`;
+    const valueLineCount = (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.wrapText)(valueText, Math.max(maxChars, 10)).length;
+    return {
+      maxChars,
+      stageLineCount,
+      valueLineCount
+    };
+  });
+  const maxStageLineCount = Math.max(...horizontalLayouts.map(layout => layout.stageLineCount), 1);
+  const maxValueLineCount = Math.max(...horizontalLayouts.map(layout => layout.valueLineCount), 1);
+  const [tooltip, setTooltip] = react__WEBPACK_IMPORTED_MODULE_0___default().useState({
+    show: false,
+    data: null
+  });
+  const tooltipRef = react__WEBPACK_IMPORTED_MODULE_0___default().useRef(null);
+  const mousePos = react__WEBPACK_IMPORTED_MODULE_0___default().useRef({
+    x: 0,
+    y: 0
+  });
+  let currentX = 0;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, columnBarData.map((stage, index) => {
+    const isLast = index === columnBarData.length - 1;
+    const leftHeight = stage.value / maxValue * innerHeight;
+    const rightHeight = isLast ? neckWidth / 100 * innerHeight : (columnBarData[index + 1]?.value || stage.value) / maxValue * innerHeight;
+    const width = stageWidth;
+    const topLeftY = (innerHeight - leftHeight) / 2;
+    const topRightY = (innerHeight - rightHeight) / 2;
+    const centerX = currentX + width / 2;
+    const conversionRate = (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.calculateConversionRate)(index, columnBarData);
+    const {
+      maxChars
+    } = horizontalLayouts[index];
+    const points = `${currentX},${topLeftY} ${currentX + width},${topRightY} ${currentX + width},${topRightY + rightHeight} ${currentX},${topLeftY + leftHeight}`;
+    const labelY = innerHeight + 18;
+    const dropTextY = labelY + maxStageLineCount * horizontalLabelLineHeight + 12 + maxValueLineCount * horizontalValueLineHeight + 14;
+    const dropRate = (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.calculateDropRate)(index, columnBarData);
+    const element = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: index,
+      style: {
+        opacity: animate ? 1 : 0,
+        transform: animate ? 'translateX(0px)' : 'translateX(-20px)',
+        transition: `all 0.4s ease ${index * 0.1}s`
+      }
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+      points: points,
+      fill: stage.color,
+      stroke: "white",
+      strokeWidth: "2",
+      style: {
+        transition: 'all 0.3s ease',
+        cursor: 'pointer',
+        opacity: 0.9
+      },
+      onMouseEnter: e => {
+        e.target.style.opacity = 1;
+        setTooltip({
+          show: true,
+          data: {
+            index,
+            stage,
+            conversionRate,
+            dropRate
+          }
+        });
+      },
+      onMouseMove: e => {
+        const parentG = e.target.parentElement.parentElement;
+        if (!parentG) return;
+        const ctm = parentG.getScreenCTM();
+        if (!ctm) return;
+        const svg = e.target.ownerSVGElement;
+        if (!svg) return;
+        const point = svg.createSVGPoint();
+        point.x = e.clientX;
+        point.y = e.clientY;
+        const svgPoint = point.matrixTransform(ctm.inverse());
+        mousePos.current = {
+          x: svgPoint.x,
+          y: svgPoint.y
+        };
+        if (tooltipRef.current) {
+          const hasDrop = index > 0 && options?.funnelShowPercentages;
+          const tw = 140;
+          const th = hasDrop ? 66 : 50;
+          let ox = svgPoint.x + 20;
+          if (ox + tw > innerWidth) ox = svgPoint.x - tw - 20;
+          if (ox < 0) ox = 4;
+          let oy = svgPoint.y - th - 20;
+          if (oy < 0) oy = svgPoint.y + 24;
+          if (oy + th > innerHeight) oy = innerHeight - th - 4;
+          tooltipRef.current.style.transform = `translate(${ox}px, ${oy}px)`;
+        }
+      },
+      onMouseLeave: e => {
+        e.target.style.opacity = 0.9;
+        setTooltip({
+          show: false,
+          data: null
+        });
+      }
+    }), (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.renderLabel)({
+      stage: stage.label,
+      value: stage.value,
+      conversionRate,
+      x: centerX,
+      y: labelY,
+      maxChars,
+      reservedStageLines: maxStageLineCount,
+      labelSize: horizontalLabelSize,
+      valueSize: horizontalValueSize,
+      labelLineHeight: horizontalLabelLineHeight,
+      valueLineHeight: horizontalValueLineHeight,
+      anchor: 'middle',
+      options
+    }), options?.funnelShowPercentages && index > 0 && metrics.showDropRates && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: centerX,
+      y: dropTextY,
+      textAnchor: "middle",
+      className: "funnel-drop-rate"
+    }, `${options?.funnelDownText} ${dropRate.toFixed(1)}%`));
+    currentX += width + metrics.stageGap;
+    return element;
+  }), tooltip.data && (() => {
+    const hasDrop = tooltip.data.index > 0 && options?.funnelShowPercentages;
+    const tooltipWidth = 140;
+    const tooltipHeight = hasDrop ? 66 : 50;
+
+    // Initial position from last known mouse pos
+    const mX = mousePos.current.x;
+    const mY = mousePos.current.y;
+    let offsetX = mX + 20;
+    if (offsetX + tooltipWidth > innerWidth) offsetX = mX - tooltipWidth - 20;
+    if (offsetX < 0) offsetX = 4;
+    let offsetY = mY - tooltipHeight - 20;
+    if (offsetY < 0) offsetY = mY + 24;
+    if (offsetY + tooltipHeight > innerHeight) offsetY = innerHeight - tooltipHeight - 4;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      ref: tooltipRef,
+      style: {
+        pointerEvents: 'none',
+        opacity: tooltip.show ? 1 : 0,
+        transform: `translate(${offsetX}px, ${offsetY}px)`,
+        transition: 'opacity 0.18s ease-out, transform 0.1s ease-out'
+      }
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+      width: tooltipWidth,
+      height: tooltipHeight,
+      rx: 6,
+      ry: 6,
+      fill: "rgba(17,24,39,0.92)"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: tooltipWidth / 2,
+      y: 20,
+      textAnchor: "middle",
+      fill: "#f9fafb",
+      style: {
+        fontSize: '12px',
+        fontWeight: 700
+      }
+    }, tooltip.data.stage.label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: tooltipWidth / 2,
+      y: 38,
+      textAnchor: "middle",
+      fill: "#d1d5db",
+      style: {
+        fontSize: '11px',
+        fontWeight: 500
+      }
+    }, tooltip.data.stage.value.toLocaleString(), options?.funnelShowPercentages ? ` (${tooltip.data.conversionRate.toFixed(1)}%)` : ''), hasDrop && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: tooltipWidth / 2,
+      y: 54,
+      textAnchor: "middle",
+      fill: valueColor,
+      style: {
+        fontSize: '10px',
+        fontWeight: 600
+      }
+    }, `${options?.funnelDownText} ${tooltip.data.dropRate.toFixed(1)}%`));
+  })());
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (HorizontalFunnel);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/FunnelChartTheme/renderVerticalFunnel.js"
+/*!******************************************************************************!*\
+  !*** ./src/Components/Common/theme/FunnelChartTheme/renderVerticalFunnel.js ***!
+  \******************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _funnelHelpers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./funnelHelpers */ "./src/Components/Common/theme/FunnelChartTheme/funnelHelpers.js");
+
+
+
+const VerticalFunnel = ({
+  columnBarData,
+  metrics,
+  innerHeight,
+  innerWidth,
+  maxValue,
+  neckWidth,
+  animate,
+  options,
+  currentDevice,
+  valueColor
+}) => {
+  const [tooltip, setTooltip] = react__WEBPACK_IMPORTED_MODULE_0___default().useState({
+    show: false,
+    data: null
+  });
+  const tooltipRef = react__WEBPACK_IMPORTED_MODULE_0___default().useRef(null);
+  const mousePos = react__WEBPACK_IMPORTED_MODULE_0___default().useRef({
+    x: 0,
+    y: 0
+  });
+  const totalGap = (columnBarData.length - 1) * metrics.stageGap;
+  const availableHeight = innerHeight - totalGap;
+  const stageHeight = availableHeight / columnBarData.length;
+  let currentY = 0;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, columnBarData.map((stage, index) => {
+    const isLast = index === columnBarData.length - 1;
+    const topWidth = stage.value / maxValue * innerWidth;
+    const bottomWidth = isLast ? neckWidth / 100 * innerWidth : (columnBarData[index + 1]?.value || stage.value) / maxValue * innerWidth;
+    const height = stageHeight;
+    const topLeft = (innerWidth - topWidth) / 2;
+    const bottomLeft = (innerWidth - bottomWidth) / 2;
+    const compact = currentDevice === 'mobile';
+    const compactChartOffsetX = compact ? -10 : 0;
+    const centerY = currentY + height / 2;
+    const conversionRate = (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.calculateConversionRate)(index, columnBarData);
+    const dropRate = (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.calculateDropRate)(index, columnBarData);
+    const points = `${topLeft + compactChartOffsetX},${currentY} ${topLeft + topWidth + compactChartOffsetX},${currentY} ${bottomLeft + bottomWidth + compactChartOffsetX},${currentY + height} ${bottomLeft + compactChartOffsetX},${currentY + height}`;
+    const chartRightEdge = topLeft + topWidth + compactChartOffsetX;
+    const compactLabelX = Math.min(chartRightEdge + 10, innerWidth - 60);
+    const labelX = compact ? compactLabelX : innerWidth + 12;
+    const labelY = centerY - 6;
+    const dropTextX = -8;
+    const element = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: index,
+      style: {
+        opacity: animate ? 1 : 0,
+        transform: animate ? 'translateY(0px)' : 'translateY(-20px)',
+        transition: `all 0.4s ease ${index * 0.1}s`
+      }
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+      points: points,
+      fill: stage.color,
+      stroke: "white",
+      strokeWidth: "2",
+      style: {
+        transition: 'all 0.3s ease',
+        cursor: 'pointer',
+        opacity: 0.9
+      },
+      onMouseEnter: e => {
+        e.target.style.opacity = 1;
+        setTooltip({
+          show: true,
+          data: {
+            index,
+            stage,
+            conversionRate,
+            dropRate
+          }
+        });
+      },
+      onMouseMove: e => {
+        const parentG = e.target.parentElement.parentElement;
+        if (!parentG) return;
+        const ctm = parentG.getScreenCTM();
+        if (!ctm) return;
+        const svg = e.target.ownerSVGElement;
+        if (!svg) return;
+        const point = svg.createSVGPoint();
+        point.x = e.clientX;
+        point.y = e.clientY;
+        const svgPoint = point.matrixTransform(ctm.inverse());
+        mousePos.current = {
+          x: svgPoint.x,
+          y: svgPoint.y
+        };
+        if (tooltipRef.current) {
+          const hasDrop = index > 0 && options?.funnelShowPercentages;
+          const tw = 140;
+          const th = hasDrop ? 66 : 50;
+          let ox = svgPoint.x + 20;
+          if (ox + tw > innerWidth) ox = svgPoint.x - tw - 20;
+          if (ox < 0) ox = 4;
+          let oy = svgPoint.y - th - 20;
+          if (oy < 0) oy = svgPoint.y + 24;
+          if (oy + th > innerHeight) oy = innerHeight - th - 4;
+          tooltipRef.current.style.transform = `translate(${ox}px, ${oy}px)`;
+        }
+      },
+      onMouseLeave: e => {
+        e.target.style.opacity = 0.9;
+        setTooltip({
+          show: false,
+          data: null
+        });
+      }
+    }), !compact && (0,_funnelHelpers__WEBPACK_IMPORTED_MODULE_1__.renderLabel)({
+      stage: stage.label,
+      value: stage.value,
+      conversionRate,
+      x: labelX,
+      y: labelY,
+      maxChars: compact ? 14 : 18,
+      anchor: 'start',
+      labelSize: metrics.labelSize,
+      valueSize: metrics.percentageSize,
+      labelLineHeight: metrics.labelLineHeight,
+      valueLineHeight: metrics.valueLineHeight,
+      options
+    }), options?.funnelShowPercentages && index > 0 && metrics.showDropRates && currentDevice !== 'mobile' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: dropTextX,
+      y: currentY - 6,
+      textAnchor: "end",
+      className: "funnel-drop-rate"
+    }, `${options?.funnelDownText} ${dropRate.toFixed(1)}%`));
+    currentY += height + metrics.stageGap;
+    return element;
+  }), tooltip.data && (() => {
+    const hasDrop = tooltip.data.index > 0 && options?.funnelShowPercentages;
+    const tooltipWidth = 140;
+    const tooltipHeight = hasDrop ? 66 : 50;
+
+    // Initial position from last known mouse pos
+    const mX = mousePos.current.x;
+    const mY = mousePos.current.y;
+    let offsetX = mX + 20;
+    if (offsetX + tooltipWidth > innerWidth) offsetX = mX - tooltipWidth - 20;
+    if (offsetX < 0) offsetX = 4;
+    let offsetY = mY - tooltipHeight - 20;
+    if (offsetY < 0) offsetY = mY + 24;
+    if (offsetY + tooltipHeight > innerHeight) offsetY = innerHeight - tooltipHeight - 4;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      ref: tooltipRef,
+      style: {
+        pointerEvents: 'none',
+        opacity: tooltip.show ? 1 : 0,
+        transform: `translate(${offsetX}px, ${offsetY}px)`,
+        transition: 'opacity 0.18s ease-out, transform 0.1s ease-out'
+      }
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+      width: tooltipWidth,
+      height: tooltipHeight,
+      rx: 6,
+      ry: 6,
+      fill: "rgba(17,24,39,0.92)"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: tooltipWidth / 2,
+      y: 20,
+      textAnchor: "middle",
+      fill: "#f9fafb",
+      style: {
+        fontSize: '12px',
+        fontWeight: 700
+      }
+    }, tooltip.data.stage.label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: tooltipWidth / 2,
+      y: 38,
+      textAnchor: "middle",
+      fill: "#d1d5db",
+      style: {
+        fontSize: '11px',
+        fontWeight: 500
+      }
+    }, tooltip.data.stage.value.toLocaleString(), options?.funnelShowPercentages ? ` (${tooltip.data.conversionRate.toFixed(1)}%)` : ''), hasDrop && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: tooltipWidth / 2,
+      y: 54,
+      textAnchor: "middle",
+      fill: valueColor,
+      style: {
+        fontSize: '10px',
+        fontWeight: 600
+      }
+    }, `${options?.funnelDownText} ${tooltip.data.dropRate.toFixed(1)}%`));
+  })());
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (VerticalFunnel);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/GaugeChartTheme/GaugeChart.js"
+/*!*******************************************************************!*\
+  !*** ./src/Components/Common/theme/GaugeChartTheme/GaugeChart.js ***!
+  \*******************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   GaugeChart: () => (/* binding */ GaugeChart)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../utils/stackedFunction */ "./src/utils/stackedFunction.js");
+/* harmony import */ var _utils_barchatFunction__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../utils/barchatFunction */ "./src/utils/barchatFunction.js");
+
+
+
+
+function GaugeChart({
+  attributes,
+  device
+}) {
+  var _sizeConfig$currentDe;
+  const {
+    gaugeChartOptions,
+    gaugeChartData,
+    themeStyle,
+    options
+  } = attributes;
+  if (!gaugeChartOptions) return null;
+  const resolvedConfig = gaugeChartOptions;
+  const resolvedValue = resolvedConfig?.actualValue;
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const mergedConfig = {
+    ...resolvedConfig,
+    thresholds: Array.isArray(gaugeChartData) ? gaugeChartData : []
+  };
+  const safeMin = Number.isFinite(mergedConfig.minValue) ? mergedConfig.minValue : 0;
+  const safeMax = Number.isFinite(mergedConfig.maxValue) ? mergedConfig.maxValue : 100;
+  const safeValue = Number.isFinite(resolvedValue) ? resolvedValue : safeMin;
+  const [animatedValue, setAnimatedValue] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(safeMin);
+  const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const [containerWidth, setContainerWidth] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (mergedConfig.animation) {
+      const duration = 1000;
+      const steps = 60;
+      const increment = (safeValue - animatedValue) / steps;
+      let currentStep = 0;
+      const timer = setInterval(() => {
+        currentStep++;
+        if (currentStep >= steps) {
+          setAnimatedValue(safeValue);
+          clearInterval(timer);
+        } else {
+          setAnimatedValue(prev => prev + increment);
+        }
+      }, duration / steps);
+      return () => clearInterval(timer);
+    } else {
+      setAnimatedValue(safeValue);
+    }
+  }, [safeValue, mergedConfig.animation]);
+  const currentDevice = device ? device.toLowerCase() : (0,_utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__.getFrontendDevice)();
+  const sizeConfig = mergedConfig.chartSize || mergedConfig.gaugeChartSize;
+  const sizeFromConfig = Number.isFinite(sizeConfig) ? sizeConfig : Number((_sizeConfig$currentDe = sizeConfig?.[currentDevice]) !== null && _sizeConfig$currentDe !== void 0 ? _sizeConfig$currentDe : sizeConfig?.desktop);
+  const size = Number.isFinite(sizeFromConfig) ? sizeFromConfig : 400;
+  const effectiveSize = containerWidth > 0 ? Math.min(size, containerWidth) : size;
+  const chartDimensions = {
+    width: effectiveSize,
+    height: mergedConfig.gaugeType === 'semicircular' ? effectiveSize / 2 + 70 : effectiveSize,
+    centerX: effectiveSize / 2,
+    centerY: effectiveSize / 2,
+    radius: effectiveSize * 0.4
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => {
+      const next = el.clientWidth || 0;
+      setContainerWidth(next);
+    };
+    update();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(update);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+  const getGaugeAngles = () => {
+    switch (mergedConfig.gaugeType) {
+      case 'full':
+        return {
+          startAngle: 0,
+          endAngle: 360,
+          displayAngle: 360
+        };
+      case 'half':
+        return {
+          startAngle: 180,
+          endAngle: 360,
+          displayAngle: 180
+        };
+      case 'semicircular':
+        return {
+          startAngle: 270,
+          endAngle: 450,
+          displayAngle: 180
+        };
+      case 'quarter':
+        return {
+          startAngle: 225,
+          endAngle: 315,
+          displayAngle: 90
+        };
+      default:
+        return {
+          startAngle: 0,
+          endAngle: 360,
+          displayAngle: 360
+        };
+    }
+  };
+  const {
+    startAngle,
+    displayAngle
+  } = getGaugeAngles();
+  const normalizeValue = val => {
+    return Math.max(safeMin, Math.min(safeMax, val));
+  };
+  const valueToAngle = val => {
+    const normalized = normalizeValue(val);
+    const range = safeMax - safeMin;
+    const safeRange = range === 0 ? 1 : range;
+    const percentage = (normalized - safeMin) / safeRange;
+    return startAngle + percentage * displayAngle;
+  };
+  const angleToRadians = angle => {
+    return (angle - 90) * Math.PI / 180;
+  };
+  const getNeedleCoordinates = () => {
+    const angle = valueToAngle(animatedValue);
+    const radians = angleToRadians(angle);
+    const needleLength = chartDimensions.radius - 20;
+    return {
+      x: chartDimensions.centerX + needleLength * Math.cos(radians),
+      y: chartDimensions.centerY + needleLength * Math.sin(radians),
+      angle: radians
+    };
+  };
+  const arrowWidth = 8;
+  const arrowLength = chartDimensions.radius - 20;
+  const triangleWidth = 10;
+  const triangleLength = chartDimensions.radius - 20;
+  const renderNeedle = () => {
+    const {
+      x,
+      y,
+      angle
+    } = getNeedleCoordinates();
+    switch (mergedConfig.needleStyle) {
+      case 'arrow':
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+          transform: `rotate(${angle * 180 / Math.PI}, ${chartDimensions.centerX}, ${chartDimensions.centerY})`
+        }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+          d: `M ${chartDimensions.centerX} ${chartDimensions.centerY - arrowWidth}
+                  L ${chartDimensions.centerX + arrowLength} ${chartDimensions.centerY}
+                  L ${chartDimensions.centerX} ${chartDimensions.centerY + arrowWidth}
+                  Z`,
+          fill: "#1f2937"
+        }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+          cx: chartDimensions.centerX,
+          cy: chartDimensions.centerY,
+          r: 12,
+          fill: "#1f2937"
+        }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+          cx: chartDimensions.centerX,
+          cy: chartDimensions.centerY,
+          r: 8,
+          fill: "white"
+        }));
+      case 'line':
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+          x1: chartDimensions.centerX,
+          y1: chartDimensions.centerY,
+          x2: x,
+          y2: y,
+          stroke: "#1f2937",
+          strokeWidth: "4",
+          strokeLinecap: "round"
+        }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+          cx: chartDimensions.centerX,
+          cy: chartDimensions.centerY,
+          r: 10,
+          fill: "#1f2937"
+        }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+          cx: chartDimensions.centerX,
+          cy: chartDimensions.centerY,
+          r: 6,
+          fill: "white"
+        }));
+      case 'triangle':
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+          transform: `rotate(${angle * 180 / Math.PI}, ${chartDimensions.centerX}, ${chartDimensions.centerY})`
+        }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+          d: `M ${chartDimensions.centerX} ${chartDimensions.centerY - triangleWidth}
+                  L ${chartDimensions.centerX + triangleLength} ${chartDimensions.centerY}
+                  L ${chartDimensions.centerX} ${chartDimensions.centerY + triangleWidth}
+                  L ${chartDimensions.centerX + 10} ${chartDimensions.centerY}
+                  Z`,
+          fill: "#1f2937"
+        }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+          cx: chartDimensions.centerX,
+          cy: chartDimensions.centerY,
+          r: 10,
+          fill: "#1f2937"
+        }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+          cx: chartDimensions.centerX,
+          cy: chartDimensions.centerY,
+          r: 6,
+          fill: "white"
+        }));
+      default:
+        return null;
+    }
+  };
+  const currencySymbol = mergedConfig?.currencySymbol || '';
+  const isIcon = typeof currencySymbol === 'string' && currencySymbol.toLowerCase().includes('<svg');
+
+  // Render SVG icon from IconLibrary
+  const CurrencyIcon = () => {
+    if (!currencySymbol || !isIcon) return null;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+      className: "currency-icon",
+      dangerouslySetInnerHTML: {
+        __html: currencySymbol
+      }
+    });
+  };
+  const formatValue = (val, showSymbol = true) => {
+    const safeVal = Number.isFinite(val) ? val : 0;
+    const formattedNum = safeVal.toFixed(0);
+    if (mergedConfig.valueFormat === 'percentage') return `${formattedNum}%`;
+    if (mergedConfig.valueFormat === 'currency') {
+      if (!showSymbol) return formattedNum;
+      // If it's an icon, we don't return the symbol as text
+      if (isIcon) return formattedNum;
+      // Fallback to text symbol (default to $)
+      return `${currencySymbol || '$'}${formattedNum}`;
+    }
+    return formattedNum;
+  };
+  const renderArc = (startAngle, endAngle, color) => {
+    const startRad = angleToRadians(startAngle);
+    const endRad = angleToRadians(endAngle);
+    const outerRadius = chartDimensions.radius;
+    const innerRadius = chartDimensions.radius - 62;
+    const x1 = chartDimensions.centerX + outerRadius * Math.cos(startRad);
+    const y1 = chartDimensions.centerY + outerRadius * Math.sin(startRad);
+    const x2 = chartDimensions.centerX + outerRadius * Math.cos(endRad);
+    const y2 = chartDimensions.centerY + outerRadius * Math.sin(endRad);
+    const x3 = chartDimensions.centerX + innerRadius * Math.cos(endRad);
+    const y3 = chartDimensions.centerY + innerRadius * Math.sin(endRad);
+    const x4 = chartDimensions.centerX + innerRadius * Math.cos(startRad);
+    const y4 = chartDimensions.centerY + innerRadius * Math.sin(startRad);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+      d: `M ${x1} ${y1}
+            A ${outerRadius} ${outerRadius} 0 ${largeArc} 1 ${x2} ${y2}
+            L ${x3} ${y3}
+            A ${innerRadius} ${innerRadius} 0 ${largeArc} 0 ${x4} ${y4}
+            Z`,
+      fill: color
+    });
+  };
+  //download
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    switch (downloadType) {
+      case 'csv':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(gaugeChartData, themeStyle, 'gauge');
+        break;
+      case 'json':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(gaugeChartData, 'gauge');
+        break;
+      case 'png':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadPNG)(svgRef, 'gauge');
+        break;
+      default:
+        break;
+    }
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: containerRef,
+    className: "bcGaugeChartWapper",
+    style: {
+      maxWidth: size
+    }
+  }, options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "bpbcGaugeChatTitle"
+  }, " ", options?.chartTitle), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "bpbcGaugeChatSubtitleH3"
+  }, options?.chartSubTitle), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    width: chartDimensions.width,
+    height: chartDimensions.height,
+    viewBox: `0 0 ${chartDimensions.width} ${chartDimensions.height}`,
+    preserveAspectRatio: "xMidYMid meet",
+    className: "bcGaugeChartSvg"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", null, mergedConfig?.thresholds?.map((threshold, index) => {
+    const thresholdStartAngle = valueToAngle(threshold.min);
+    const thresholdEndAngle = valueToAngle(threshold.max);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: index
+    }, renderArc(thresholdStartAngle, thresholdEndAngle, threshold.color));
+  })), renderNeedle(), mergedConfig.showValue === 'inside' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", null, isIcon && mergedConfig.valueFormat === 'currency' ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("foreignObject", {
+    x: chartDimensions.centerX - 100,
+    y: chartDimensions.centerY + 25,
+    width: "200",
+    height: "60"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcActualValue",
+    style: {
+      height: '100%'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(CurrencyIcon, null), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    style: {
+      marginLeft: '4px'
+    }
+  }, formatValue(animatedValue)))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: chartDimensions.centerX,
+    y: chartDimensions.centerY + 60,
+    textAnchor: "middle",
+    className: "bcActualValue"
+  }, formatValue(animatedValue))), mergedConfig.gaugeType === 'semicircular' ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: chartDimensions.centerX - chartDimensions.radius + 20,
+    y: chartDimensions.centerY + 25,
+    textAnchor: "start",
+    className: "bcGaugeChartlegendText"
+  }, formatValue(safeMin)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: chartDimensions.centerX + chartDimensions.radius - 10,
+    y: chartDimensions.centerY + 25,
+    textAnchor: "end",
+    className: "bcGaugeChartlegendText"
+  }, formatValue(safeMax))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: chartDimensions.centerX - chartDimensions.radius + 10,
+    y: chartDimensions.centerY + (mergedConfig.gaugeType === 'full' ? 0 : chartDimensions.radius + 30),
+    textAnchor: "start",
+    className: "bcGaugeChartlegendText"
+  }, formatValue(safeMin)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: chartDimensions.centerX + chartDimensions.radius - 10,
+    y: chartDimensions.centerY + (mergedConfig.gaugeType === 'full' ? 0 : chartDimensions.radius + 30),
+    textAnchor: "end",
+    className: "bcGaugeChartlegendText"
+  }, formatValue(safeMax)))), mergedConfig.showValue === 'below' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcGaugeChartAnimated"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: " bcGaugeChartlegendAnimated"
+  }, mergedConfig.valueFormat === 'currency' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(CurrencyIcon, null), formatValue(animatedValue))), mergedConfig.thresholds.length > 0 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcGaugeChartlegend"
+  }, mergedConfig.thresholds.map((threshold, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: index,
+    className: "bcGaugeChartlegendWapper"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcGaugeChartlegendthreshold",
+    style: {
+      backgroundColor: threshold.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "bcGaugeChartlegendLabel"
+  }, threshold.label)))));
+}
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/HeatmapChartTheme/HeatmapChart.js"
+/*!***********************************************************************!*\
+  !*** ./src/Components/Common/theme/HeatmapChartTheme/HeatmapChart.js ***!
+  \***********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../utils/stackedFunction */ "./src/utils/stackedFunction.js");
+/* harmony import */ var _heatmapHelpers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./heatmapHelpers */ "./src/Components/Common/theme/HeatmapChartTheme/heatmapHelpers.js");
+
+
+
+
+const HeatmapChart = ({
+  attributes = {},
+  device
+}) => {
+  var _options$cellSpacing;
+  const {
+    columnBarData = [],
+    options = {},
+    styles = {}
+  } = attributes;
+  const currentDevice = device ? device.toLowerCase() : (0,_utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__.getFrontendDevice)();
+  const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const scrollRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const [containerWidth, setContainerWidth] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
+  const [tooltip, setTooltip] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const [animate, setAnimate] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+
+  // Colors for gradient (from options or default)
+  const colorStops = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_heatmapHelpers__WEBPACK_IMPORTED_MODULE_2__.getHeatmapColorStops)(options), [options?.heatmapColors, options?.colorScale]);
+
+  // Unique ID for gradient to avoid conflicts in editor
+  const gradientId = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => `heatmapGradient-${Math.random().toString(36).substr(2, 9)}`, [colorStops]);
+
+  // Minimum cell width to keep labels readable
+  const MIN_CELL_WIDTH = currentDevice === 'mobile' ? 40 : currentDevice === 'tablet' ? 50 : 60;
+
+  // Min / Max values
+  const {
+    minValue,
+    maxValue
+  } = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    if (!columnBarData || columnBarData.length === 0) return {
+      minValue: 0,
+      maxValue: 100
+    };
+    const values = columnBarData.map(d => d.value);
+    return {
+      minValue: Math.min(...values),
+      maxValue: Math.max(...values)
+    };
+  }, [columnBarData]);
+
+  // Handle duplicate entries for UX: automatically suffix label so they show up as new columns
+  const processedData = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const seen = {};
+    return (columnBarData || []).map(d => {
+      const key = `${d.label}__${d.group}`;
+      if (seen[key]) {
+        seen[key]++;
+        return {
+          ...d,
+          label: `${d.label} (${seen[key]})`
+        };
+      } else {
+        seen[key] = 1;
+        return d;
+      }
+    });
+  }, [columnBarData]);
+
+  // Extract unique axes using processed data
+  const {
+    xCategories,
+    yCategories
+  } = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_heatmapHelpers__WEBPACK_IMPORTED_MODULE_2__.getUniqueAxes)(processedData), [processedData]);
+
+  // Responsive resize
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const ro = new ResizeObserver(entries => {
+      if (!entries[0]) return;
+      setContainerWidth(Math.floor(entries[0].contentRect.width));
+    });
+    if (containerRef.current) ro.observe(containerRef.current);
+    return () => ro.disconnect();
+  }, []);
+
+  // Entrance animation
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const timer = setTimeout(() => setAnimate(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Determine if labels should be rotated globally to set padding correctly
+  const isRotatedGlobal = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const rawWidth = options?.heatmapWidth?.[currentDevice];
+    const isPercentage = typeof rawWidth === 'string' && rawWidth.includes('%');
+    const userWidth = parseInt(rawWidth);
+    const w = isPercentage || isNaN(userWidth) || userWidth <= 0 ? containerWidth || 600 : userWidth;
+    const fs = styles?.legendLabelTypo?.fontSize?.[currentDevice] || (currentDevice === 'desktop' ? 12 : currentDevice === 'tablet' ? 11 : 9);
+    const maxLabelLen = Math.max(...xCategories.map(c => c.toString().length), 0);
+    const estLabelW = maxLabelLen * (fs * 0.6);
+    const cellW = xCategories.length > 0 ? (w - 100) / xCategories.length : 100;
+    return xCategories.length > 8 || cellW < estLabelW + 20;
+  }, [xCategories, containerWidth, currentDevice, options?.heatmapWidth, styles?.legendLabelTypo]);
+
+  // Calculate dynamic top padding based on max label length when rotated
+  const topPaddingDynamic = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    if (!isRotatedGlobal) return null;
+    const maxLen = Math.max(...xCategories.map(c => c.toString().length), 0);
+    const fs = styles?.legendLabelTypo?.fontSize?.[currentDevice] || (currentDevice === 'desktop' ? 12 : currentDevice === 'tablet' ? 11 : 9);
+    const estimatedWidth = maxLen * (fs * 0.65);
+    const neededHeight = Math.ceil(estimatedWidth * 0.707);
+    return Math.max(neededHeight + 35, currentDevice === 'desktop' ? 100 : 80);
+  }, [xCategories, isRotatedGlobal, currentDevice, styles?.legendLabelTypo]);
+
+  // Responsive helper metrics with dynamic padding support
+  const helperMetrics = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_heatmapHelpers__WEBPACK_IMPORTED_MODULE_2__.getHeatmapMetrics)(currentDevice, isRotatedGlobal, topPaddingDynamic), [currentDevice, isRotatedGlobal, topPaddingDynamic]);
+
+  // Determine if scrolling is needed and calculate dimensions
+  const {
+    needsScroll,
+    svgWidth,
+    chartHeight,
+    cellWidth,
+    cellHeight,
+    yLabelWidth
+  } = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_heatmapHelpers__WEBPACK_IMPORTED_MODULE_2__.calculateHeatmapLayout)({
+    options,
+    styles,
+    currentDevice,
+    containerWidth,
+    yCategories,
+    xCategories,
+    helperMetrics,
+    MIN_CELL_WIDTH
+  }), [containerWidth, helperMetrics, xCategories, yCategories, MIN_CELL_WIDTH, options?.heatmapWidth, options?.heatmapHeight, styles, currentDevice]);
+
+  // Build value lookup map
+  const valueMap = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const map = {};
+    (processedData || []).forEach(d => {
+      map[`${d.label}__${d.group}`] = d;
+    });
+    return map;
+  }, [processedData]);
+
+  // Download logic
+  const handleDownload = () => (0,_heatmapHelpers__WEBPACK_IMPORTED_MODULE_2__.handleHeatmapDownload)(downloadType, columnBarData, svgRef);
+
+  // Tooltip handlers
+  const handleCellEnter = (xCat, yCat, value, e) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    setTooltip({
+      x,
+      y,
+      xCat,
+      yCat,
+      value,
+      isRightSide: x > rect.width * 0.7,
+      isBottomSide: y > rect.height * 0.7,
+      isTopSide: y < 40
+    });
+  };
+  const handleCellLeave = () => setTooltip(null);
+  if (!columnBarData || columnBarData.length === 0) return null;
+  const spacing = (_options$cellSpacing = options?.cellSpacing) !== null && _options$cellSpacing !== void 0 ? _options$cellSpacing : 2;
+  const isCircle = options?.cellShape === 'circle';
+  const isRounded = options?.cellShape === 'rounded';
+  const valueFormat = options?.valueFormat || 'number';
+
+  // Format cell value based on selected format
+  const getFormattedValue = rawValue => {
+    if (valueFormat === 'percent') {
+      const range = maxValue - minValue;
+      const pct = range > 0 ? (rawValue - minValue) / range * 100 : 0;
+      return `${Math.round(pct)}%`;
+    }
+    return rawValue;
+  };
+  const showLegend = options?.showLegend !== false;
+  const svgHeightTotal = showLegend ? chartHeight + 60 : chartHeight;
+  const svgContent = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    width: svgWidth,
+    height: svgHeightTotal,
+    viewBox: `0 0 ${svgWidth} ${svgHeightTotal}`,
+    preserveAspectRatio: "xMinYMid meet",
+    className: "heatmap-chart-svg",
+    style: {
+      minWidth: svgWidth
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("defs", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("linearGradient", {
+    id: gradientId,
+    x1: "0%",
+    y1: "0%",
+    x2: "100%",
+    y2: "0%"
+  }, colorStops.map((color, i) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("stop", {
+    key: i,
+    offset: `${i / (colorStops.length - 1) * 100}%`,
+    stopColor: color
+  })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    transform: `translate(${yLabelWidth}, ${helperMetrics.padding.top})`
+  }, options?.showYAxis !== false && yCategories.map((yCat, yi) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    key: `y-${yi}`,
+    x: -10,
+    y: yi * cellHeight + cellHeight / 2,
+    textAnchor: "end",
+    dominantBaseline: "central",
+    className: "heatmap-y-label"
+  }, yCat)), options?.showXAxis !== false && xCategories.map((xCat, xi) => {
+    const labelLength = xCat.toString().length;
+    const fs = styles?.legendLabelTypo?.fontSize?.[currentDevice] || helperMetrics.fontSize.axisLabel;
+    const estWidth = labelLength * (parseInt(fs) * 0.6);
+    const isRotated = xCategories.length > 8 || cellWidth < estWidth + 20;
+    const xPos = xi * cellWidth + cellWidth / 2;
+    const yPos = isRotated ? -5 : -10;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      key: `x-${xi}`,
+      x: xPos,
+      y: yPos,
+      dx: isRotated ? '5' : '0',
+      dy: isRotated ? '-5' : '0',
+      textAnchor: isRotated ? 'start' : 'middle',
+      className: "heatmap-x-label",
+      transform: isRotated ? `rotate(-45, ${xPos}, ${yPos})` : undefined
+    }, xCat);
+  }), yCategories.map((yCat, yi) => xCategories.map((xCat, xi) => {
+    const dataPoint = valueMap[`${xCat}__${yCat}`];
+    if (!dataPoint) return null;
+    const bgColor = (0,_heatmapHelpers__WEBPACK_IMPORTED_MODULE_2__.getHeatmapColor)(dataPoint, minValue, maxValue, colorStops);
+    const contrastTextColor = (0,_heatmapHelpers__WEBPACK_IMPORTED_MODULE_2__.getContrastTextColor)(bgColor);
+    const textColor = styles?.valueColor || contrastTextColor;
+    const cellIndex = yi * xCategories.length + xi;
+    const rectW = cellWidth - spacing;
+    const rectH = cellHeight - spacing;
+    const rx = isCircle ? Math.min(rectW, rectH) / 2 : isRounded ? 4 : 0;
+    const valFs = styles?.valueTypo?.fontSize?.[currentDevice] || helperMetrics.fontSize.cellValue;
+    const fontH = parseInt(valFs);
+    const displayValue = getFormattedValue(dataPoint.value);
+    const fontW = fontH * 0.7 * displayValue.toString().length;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: `cell-${xi}-${yi}`,
+      className: "heatmap-cell-group",
+      style: {
+        opacity: options?.animation === false || animate ? 1 : 0,
+        transition: options?.animation !== false ? `opacity 0.4s ease ${cellIndex * 15}ms` : 'none'
+      },
+      onMouseEnter: e => handleCellEnter(xCat, yCat, dataPoint.value, e),
+      onMouseMove: e => handleCellEnter(xCat, yCat, dataPoint.value, e),
+      onMouseLeave: handleCellLeave
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+      x: xi * cellWidth + spacing / 2,
+      y: yi * cellHeight + spacing / 2,
+      width: Math.max(rectW, 1),
+      height: Math.max(rectH, 1),
+      rx: rx,
+      fill: bgColor,
+      className: "heatmap-cell"
+    }), options?.showValues !== false && rectW > fontW && rectH > fontH + 4 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: xi * cellWidth + cellWidth / 2,
+      y: yi * cellHeight + cellHeight / 2,
+      textAnchor: "middle",
+      dominantBaseline: "central",
+      className: "heatmap-cell-value",
+      style: {
+        fill: textColor
+      }
+    }, displayValue));
+  })), showLegend && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    transform: `translate(0, ${yCategories.length * cellHeight + 40})`
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: 0,
+    y: 15,
+    className: "heatmap-x-label",
+    textAnchor: "start"
+  }, minValue), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+    x: 40,
+    y: 0,
+    width: Math.max(svgWidth - yLabelWidth - 120, 100),
+    height: 15,
+    fill: `url(#${gradientId})`,
+    rx: 2
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: Math.max(svgWidth - yLabelWidth - 75, 145),
+    y: 15,
+    className: "heatmap-x-label",
+    textAnchor: "start"
+  }, maxValue))));
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: containerRef,
+    className: "bcHeatmapChartWapper",
+    style: {
+      width: options?.heatmapWidth?.[currentDevice] || '100%',
+      backgroundColor: styles?.backgroundColor || 'transparent',
+      padding: currentDevice === 'mobile' ? '20px' : currentDevice === 'tablet' ? '16px' : '24px'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-header"
+  }, options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "chart-h2"
+  }, options?.chartTitle), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "chart-subtitle-h3"
+  }, options?.chartSubTitle), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download"))), needsScroll ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: scrollRef,
+    className: "heatmap-scroll-container"
+  }, svgContent) : svgContent, tooltip && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "heatmap-tooltip",
+    style: {
+      left: tooltip.x,
+      top: tooltip.y,
+      transform: `translate(${tooltip.isRightSide ? '-100%' : '0%'}, ${tooltip.isBottomSide ? '-100%' : '0%'}) translate(${tooltip.isRightSide ? -12 : 12}px, ${tooltip.isBottomSide ? -12 : tooltip.isTopSide ? 12 : -12}px)`
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "heatmap-tooltip-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "heatmap-tooltip-label"
+  }, tooltip.xCat), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "heatmap-tooltip-sep"
+  }, "\xD7"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "heatmap-tooltip-label"
+  }, tooltip.yCat)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "heatmap-tooltip-value"
+  }, getFormattedValue(tooltip.value))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (HeatmapChart);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/HeatmapChartTheme/heatmapHelpers.js"
+/*!*************************************************************************!*\
+  !*** ./src/Components/Common/theme/HeatmapChartTheme/heatmapHelpers.js ***!
+  \*************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   calculateHeatmapLayout: () => (/* binding */ calculateHeatmapLayout),
+/* harmony export */   getContrastTextColor: () => (/* binding */ getContrastTextColor),
+/* harmony export */   getHeatmapColor: () => (/* binding */ getHeatmapColor),
+/* harmony export */   getHeatmapColorStops: () => (/* binding */ getHeatmapColorStops),
+/* harmony export */   getHeatmapMetrics: () => (/* binding */ getHeatmapMetrics),
+/* harmony export */   getUniqueAxes: () => (/* binding */ getUniqueAxes),
+/* harmony export */   handleHeatmapDownload: () => (/* binding */ handleHeatmapDownload)
+/* harmony export */ });
+/* harmony import */ var _utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../utils/groupchartFunction */ "./src/utils/groupchartFunction.js");
+
+
+/**
+ * Heatmap Chart Helper Functions
+ */
+
+/**
+ * Extract unique X and Y axis categories from data
+ */
+const getUniqueAxes = data => {
+  const xSet = new Set();
+  const ySet = new Set();
+  (data || []).forEach(d => {
+    if (d.label !== undefined) xSet.add(d.label);
+    if (d.group !== undefined) ySet.add(d.group);
+  });
+  return {
+    xCategories: [...xSet],
+    yCategories: [...ySet]
+  };
+};
+
+/**
+ * Parse any color string (Hex, RGB, RGBA) to RGB object
+ */
+const parseToRgb = color => {
+  if (!color) return {
+    r: 0,
+    g: 0,
+    b: 0
+  };
+  const c = color.toString().trim().toLowerCase();
+
+  // Handle RGB/RGBA
+  if (c.startsWith('rgb')) {
+    const match = c.match(/(\d+\.?\d*)/g);
+    if (match && match.length >= 3) {
+      return {
+        r: parseInt(match[0]),
+        g: parseInt(match[1]),
+        b: parseInt(match[2])
+      };
+    }
+  }
+
+  // Handle Hex
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(c);
+  if (result) {
+    return {
+      r: parseInt(result[1], 16),
+      g: parseInt(result[2], 16),
+      b: parseInt(result[3], 16)
+    };
+  }
+
+  // Handle short Hex (#fff)
+  const shortResult = /^#?([a-f\d])([a-f\d])([a-f\d])$/i.exec(c);
+  if (shortResult) {
+    return {
+      r: parseInt(shortResult[1] + shortResult[1], 16),
+      g: parseInt(shortResult[2] + shortResult[2], 16),
+      b: parseInt(shortResult[3] + shortResult[3], 16)
+    };
+  }
+  return {
+    r: 0,
+    g: 0,
+    b: 0
+  };
+};
+
+/**
+ * Interpolate between a list of color stops based on value
+ */
+const getHeatmapColor = (value, min, max, colors) => {
+  const val = typeof value === 'object' ? value.value : value;
+  if (!colors || colors.length === 0) return '#cccccc';
+  if (colors.length === 1) return colors[0];
+  const range = max - min || 1;
+  const ratio = Math.max(0, Math.min(1, (val - min) / range));
+  const segment = (colors.length - 1) * ratio;
+  const idx = Math.floor(segment);
+  const t = segment - idx;
+  const c1 = parseToRgb(colors[Math.min(idx, colors.length - 1)]);
+  const c2 = parseToRgb(colors[Math.min(idx + 1, colors.length - 1)]);
+  const r = Math.round(c1.r + (c2.r - c1.r) * t);
+  const g = Math.round(c1.g + (c2.g - c1.g) * t);
+  const b = Math.round(c1.b + (c2.b - c1.b) * t);
+  return `rgb(${r}, ${g}, ${b})`;
+};
+
+/**
+ * Determine if text on a given background color should be light or dark
+ */
+const getContrastTextColor = bgColor => {
+  const {
+    r,
+    g,
+    b
+  } = parseToRgb(bgColor);
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance > 0.5 ? '#1f2937' : '#ffffff';
+};
+
+/**
+ * Get responsive metrics based on device
+ */
+const getHeatmapMetrics = (device, isRotated = false, topPadding = null) => {
+  const isDesktop = device === 'desktop';
+  const isTablet = device === 'tablet';
+  const padding = isDesktop ? {
+    top: topPadding || (isRotated ? 100 : 45),
+    right: 30,
+    bottom: 10,
+    left: 85
+  } : isTablet ? {
+    top: topPadding || (isRotated ? 80 : 40),
+    right: 20,
+    bottom: 10,
+    left: 65
+  } : {
+    top: topPadding || (isRotated ? 80 : 40),
+    right: 30,
+    bottom: 10,
+    left: 50
+  };
+  const minCellSize = isDesktop ? 36 : isTablet ? 28 : 22;
+  const maxCellSize = isDesktop ? 60 : isTablet ? 48 : 36;
+  const fontSize = {
+    axisLabel: isDesktop ? 12 : isTablet ? 11 : 9,
+    cellValue: isDesktop ? 12 : isTablet ? 10 : 8,
+    title: isDesktop ? 20 : isTablet ? 17 : 15,
+    subtitle: isDesktop ? 14 : isTablet ? 13 : 12
+  };
+  return {
+    padding,
+    minCellSize,
+    maxCellSize,
+    fontSize
+  };
+};
+
+/**
+ * Determine color stops based on scale type
+ */
+const getHeatmapColorStops = options => {
+  const scale = (options?.colorScale || 'sequential').toLowerCase();
+  if (scale === 'sequential') {
+    return ['#dbeafe', '#93c5fd', '#1d4ed8'];
+  }
+  if (scale === 'diverging') {
+    return ['#3b82f6', '#D4D4D4', '#ef4444'];
+  }
+  if (scale === 'custom') {
+    if (options?.heatmapColors && options.heatmapColors.length >= 3) {
+      return options.heatmapColors;
+    }
+    // Fallback if no custom colors are set yet
+    return ['#3b82f6', '#8EF527', '#7043f0'];
+  }
+  return ['#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8', '#1e3a5f'];
+};
+
+/**
+ * Calculate all dimensions for the heatmap layout
+ */
+const calculateHeatmapLayout = ({
+  options,
+  styles,
+  currentDevice,
+  containerWidth,
+  yCategories,
+  xCategories,
+  helperMetrics,
+  MIN_CELL_WIDTH
+}) => {
+  const rawWidth = options?.heatmapWidth?.[currentDevice];
+  const isPercentage = typeof rawWidth === 'string' && rawWidth.includes('%');
+  const userWidth = parseInt(rawWidth);
+  const w = isPercentage || isNaN(userWidth) || userWidth <= 0 ? containerWidth || 600 : userWidth;
+  const fs = styles?.legendLabelTypo?.fontSize?.[currentDevice] || helperMetrics.fontSize.axisLabel;
+  const longestYCat = [...yCategories].sort((a, b) => b.length - a.length)[0] || '';
+  const estimatedYWidth = Math.max(helperMetrics.padding.left, longestYCat.length * (parseInt(fs) * 0.6) + 20);
+  const yLabelWidth = estimatedYWidth;
+  const availableWidth = w - yLabelWidth - helperMetrics.padding.right;
+  const naturalCellW = xCategories.length > 0 ? availableWidth / xCategories.length : 0;
+  const needsScroll = naturalCellW < MIN_CELL_WIDTH && xCategories.length > 0;
+  const cellWidth = needsScroll ? MIN_CELL_WIDTH : naturalCellW;
+  const totalInnerW = cellWidth * xCategories.length;
+  const svgWidth = needsScroll ? yLabelWidth + totalInnerW + helperMetrics.padding.right : w;
+  const userHeight = parseInt(options?.heatmapHeight?.[currentDevice]);
+  const cellHeight = yCategories.length > 0 ? userHeight ? (userHeight - helperMetrics.padding.top - helperMetrics.padding.bottom) / yCategories.length : Math.min(Math.max(totalInnerW / (xCategories.length || 1), helperMetrics.minCellSize), helperMetrics.maxCellSize) : 40;
+  const calculatedInnerH = yCategories.length > 0 ? yCategories.length * cellHeight : 200;
+  const chartHeight = userHeight || calculatedInnerH + helperMetrics.padding.top + helperMetrics.padding.bottom;
+  return {
+    needsScroll,
+    svgWidth,
+    chartHeight,
+    cellWidth,
+    cellHeight,
+    innerWidth: totalInnerW > 0 ? totalInnerW : Math.max(availableWidth, 20),
+    innerHeight: Math.max(calculatedInnerH, 20),
+    yLabelWidth
+  };
+};
+
+/**
+ * Handle different download types
+ */
+const handleHeatmapDownload = (downloadType, columnBarData, svgRef) => {
+  if (!downloadType) return;
+  if (downloadType === 'csv') {
+    const headers = ['label', 'group', 'value'];
+    const rows = (columnBarData || []).map(d => [`"${(d.label || '').toString().replace(/"/g, '""')}"`, `"${(d.group || '').toString().replace(/"/g, '""')}"`, `"${(d.value || '').toString().replace(/"/g, '""')}"`]);
+    const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], {
+      type: 'text/csv;charset=utf-8;'
+    });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.setAttribute('download', 'heatmap-chart.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+  if (downloadType === 'png') {
+    (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_0__.downloadPNG)(svgRef.current, 'heatmap');
+  }
+  if (downloadType === 'json') {
+    const blob = new Blob([JSON.stringify({
+      columnBarData
+    }, null, 2)], {
+      type: 'application/json'
+    });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'heatmap-chart.json';
+    link.click();
+  }
+};
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/LineCharTheme/LineCondition.js"
+/*!********************************************************************!*\
+  !*** ./src/Components/Common/theme/LineCharTheme/LineCondition.js ***!
+  \********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _SimpleLineChart__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SimpleLineChart */ "./src/Components/Common/theme/LineCharTheme/SimpleLineChart.js");
+/* harmony import */ var _MultiLineChart__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./MultiLineChart */ "./src/Components/Common/theme/LineCharTheme/MultiLineChart.js");
+
+
+
+const LineCondition = ({
+  attributes,
+  device
+}) => {
+  const {
+    options = {},
+    columnBarData = [],
+    categories = [],
+    series = [],
+    dataPoints = []
+  } = attributes;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, options?.lineChartType === 'multi' ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_MultiLineChart__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    categories: categories,
+    series: series,
+    dataPoints: dataPoints,
+    attributes: attributes,
+    device: device
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_SimpleLineChart__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    columnBarData: columnBarData,
+    attributes: attributes,
+    device: device
+  }));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LineCondition);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/LineCharTheme/MultiLineChart.js"
+/*!*********************************************************************!*\
+  !*** ./src/Components/Common/theme/LineCharTheme/MultiLineChart.js ***!
+  \*********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../utils/stackedFunction */ "./src/utils/stackedFunction.js");
+/* harmony import */ var _utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../utils/groupchartFunction */ "./src/utils/groupchartFunction.js");
+
+
+
+
+const MultiLineChart = ({
+  categories,
+  series,
+  dataPoints,
+  attributes,
+  device
+}) => {
+  var _options$multChartHei;
+  const {
+    options = {},
+    styles = {}
+  } = attributes;
+  const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const [tooltip, setTooltip] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    show: false,
+    x: 0,
+    y: 0,
+    data: null
+  });
+  const [containerWidth, setContainerWidth] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
+
+  // ResizeObserver
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!containerRef.current) return;
+    const resizeObserver = new ResizeObserver(entries => {
+      for (let entry of entries) {
+        setContainerWidth(entry.contentRect.width);
+      }
+    });
+    resizeObserver.observe(containerRef.current);
+    return () => resizeObserver.disconnect();
+  }, []);
+
+  // Data processing (Sorting and Mapping)
+  const processedData = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    return [...categories].sort((a, b) => a.order - b.order).map(cat => {
+      const values = [...series].sort((a, b) => a.order - b.order).map(s => {
+        const point = dataPoints.find(p => p.category_id === cat.id && p.series_id === s.id);
+        return point ? point.value : 0;
+      });
+      return {
+        categoryName: cat.name,
+        values,
+        id: cat.id
+      };
+    });
+  }, [categories, series, dataPoints]);
+  const currentDevice = device ? device.toLowerCase() : (0,_utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__.getFrontendDevice)();
+  const height = Number((_options$multChartHei = options?.multChartHeight?.[currentDevice]) !== null && _options$multChartHei !== void 0 ? _options$multChartHei : 400);
+  const padding = {
+    top: 20,
+    right: 50,
+    bottom: currentDevice === 'mobile' ? processedData.length >= 5 ? 110 : 60 : processedData.length > 8 ? 110 : 60,
+    left: 50
+  };
+  const minPointGap = 60;
+  const requiredWidth = processedData.length * minPointGap;
+  const finalSvgWidth = Math.max(containerWidth, requiredWidth);
+  const innerHeight = height - padding.top - padding.bottom;
+  const {
+    minValue,
+    maxValue
+  } = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const allValues = (dataPoints !== null && dataPoints !== void 0 ? dataPoints : [])?.map(p => p.value);
+    return {
+      minValue: Math.min(0, ...allValues),
+      maxValue: Math.max(10, ...allValues)
+    };
+  }, [dataPoints]);
+  const innerWidth = finalSvgWidth - padding.left - padding.right;
+  const xScale = processedData.length > 1 ? innerWidth / (processedData.length - 1) : innerWidth / 2;
+  const range = maxValue - minValue || 1;
+  const yScale = innerHeight / range;
+
+  // Line Style Function (Dashed/Dotted)
+  const getStrokeDashArray = () => {
+    switch (options?.lineChartStyle) {
+      case 'dashed':
+        return '8,4';
+      case 'dotted':
+        return '2,4';
+      default:
+        return 'none';
+    }
+  };
+
+  // Path generatePath (Linear, Step, Smooth)
+  const generatePath = values => {
+    if (values.length === 0) return '';
+    const points = values.map((value, index) => ({
+      x: index * xScale,
+      y: innerHeight - (value - minValue) * yScale
+    }));
+    if (options?.curveType === 'step') {
+      return points.map((point, i) => {
+        if (i === 0) return `M ${point.x} ${point.y}`;
+        return `H ${point.x} V ${point.y}`;
+      }).join(' ');
+    }
+    if (options?.curveType === 'smooth') {
+      let path = `M ${points[0].x} ${points[0].y}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const curr = points[i];
+        const next = points[i + 1];
+        const cX1 = curr.x + (next.x - curr.x) * (options?.tension || 0.4);
+        const cX2 = next.x - (next.x - curr.x) * (options?.tension || 0.4);
+        path += ` C ${cX1} ${curr.y}, ${cX2} ${next.y}, ${next.x} ${next.y}`;
+      }
+      return path;
+    }
+    return points.map((p, i) => i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`).join(' ');
+  };
+
+  //Area fill path Function
+  const generateFillPath = (values, seriesIndex) => {
+    if (options?.fillArea === 'none' || !values.length) return '';
+    const points = values.map((value, index) => ({
+      x: index * xScale,
+      y: innerHeight - (value - minValue) * yScale
+    }));
+    const linePath = generatePath(values);
+    const lastX = points[points.length - 1].x;
+    if (options?.fillArea === 'start') {
+      return `${linePath} L ${lastX} ${innerHeight} L 0 ${innerHeight} Z`;
+    }
+    if (options?.fillArea === 'end') {
+      return `${linePath} L ${lastX} 0 L 0 0 Z`;
+    }
+    if (options?.fillArea === 'between' && seriesIndex > 0) {
+      const previousValues = processedData.map(d => d.values[seriesIndex - 1]);
+      const previousPathPoints = previousValues.map((value, index) => ({
+        x: index * xScale,
+        y: innerHeight - (value - minValue) * yScale
+      }));
+      const reversePath = previousPathPoints.reverse().map(p => `L ${p.x} ${p.y}`).join(' ');
+      return `${linePath} ${reversePath} Z`;
+    }
+    return '';
+  };
+
+  // renderPoint:(Circle/Square/Triangle/Cross/Star/None)
+  const renderPoint = (x, y, color, key) => {
+    if (options?.pointStyle === 'none') return null;
+    const size = options?.pointSize || 5;
+    switch (options?.pointStyle) {
+      case 'square':
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+          key: key,
+          x: x - size,
+          y: y - size,
+          width: size * 2,
+          height: size * 2,
+          fill: color,
+          stroke: "#fff",
+          strokeWidth: "2"
+        });
+      case 'triangle':
+        {
+          const h = size * 1.5;
+          const trianglePoints = `${x},${y - h} ${x - size},${y + h / 2} ${x + size},${y + h / 2}`;
+          return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+            key: key,
+            points: trianglePoints,
+            fill: color,
+            stroke: "#fff",
+            strokeWidth: "2"
+          });
+        }
+      case 'plus':
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+          key: key
+        }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+          x1: x - size,
+          y1: y,
+          x2: x + size,
+          y2: y,
+          stroke: color,
+          strokeWidth: "3",
+          strokeLinecap: "round"
+        }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+          x1: x,
+          y1: y - size,
+          x2: x,
+          y2: y + size,
+          stroke: color,
+          strokeWidth: "3",
+          strokeLinecap: "round"
+        }));
+      case 'star':
+        {
+          const outerRadius = size;
+          const innerRadius = size * 0.4;
+          const starPoints = Array.from({
+            length: 5
+          }, (_, i) => {
+            const outerAngle = i * 2 * Math.PI / 5 - Math.PI / 2;
+            const innerAngle = outerAngle + Math.PI / 5;
+            return [`${x + outerRadius * Math.cos(outerAngle)},${y + outerRadius * Math.sin(outerAngle)}`, `${x + innerRadius * Math.cos(innerAngle)},${y + innerRadius * Math.sin(innerAngle)}`];
+          }).flat().join(' ');
+          return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+            key: key,
+            points: starPoints,
+            fill: color,
+            stroke: color,
+            strokeWidth: "2"
+          });
+        }
+      case 'circle':
+      default:
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+          key: key,
+          cx: x,
+          cy: y,
+          r: size,
+          fill: color,
+          stroke: "#fff",
+          strokeWidth: "2"
+        });
+    }
+  };
+
+  //Grid value
+  const gridCount = 5;
+  const yGridValues = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const range = maxValue - minValue;
+    const step = range / gridCount;
+    return Array.from({
+      length: gridCount + 1
+    }, (_, i) => minValue + step * i);
+  }, [minValue, maxValue]);
+
+  /*  DOWNLOAD  */
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    if (downloadType === 'csv') (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(categories, series, dataPoints, 'multi');
+    if (downloadType === 'png') (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_2__.downloadPNG)(svgRef.current, 'multi');
+    if (downloadType === 'json') (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)({
+      categories,
+      series,
+      dataPoints
+    }, 'multi');
+  };
+
+  //ToolsTip
+  const handleMouseMove = e => {
+    if (!svgRef.current || !containerRef.current || !xScale || processedData.length === 0) return;
+    const svg = svgRef.current;
+    const rect = svg.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const mouseX = clientX - rect.left;
+    const mouseY = clientY - rect.top;
+
+    // পজিশন ক্যালকুলেশন (Padding বাদ দিয়ে)
+    let index = Math.round((mouseX - padding.left) / xScale);
+
+    // ইন্ডেক্স লিমিট চেক
+    if (index < 0) index = 0;
+    if (index >= processedData.length) index = processedData.length - 1;
+    const data = processedData[index];
+
+    // গ্রিড লাইনের সাথে হুবহু মিল রাখার জন্য snapX
+    const snapX = Math.round(index * xScale) + 0.5;
+
+    // Tooltip position logic
+    const tooltipWidth = 150;
+    const tooltipHeight = series.length * 20 + 50;
+    let xPos = mouseX + 15;
+    let yPos = mouseY + 15;
+    if (mouseX + tooltipWidth + 30 > finalSvgWidth) {
+      xPos = mouseX - tooltipWidth - 20;
+    }
+    if (yPos + tooltipHeight > innerHeight + padding.top) {
+      yPos = mouseY - tooltipHeight - 15;
+    }
+    setTooltip({
+      show: true,
+      x: xPos,
+      y: yPos,
+      centerX: snapX,
+      // এটি এখন গ্রিড লাইনের সাথে এলাইন হবে
+      data
+    });
+  };
+
+  // metood 2
+  // const handleMouseMove = (e) => {
+  //   if (!svgRef.current || !containerRef.current || !xScale || processedData.length === 0) return;
+
+  //   const svg = svgRef.current;
+  //   const rect = svg.getBoundingClientRect();
+  //   const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  //   // mouseY আর প্রয়োজন নেই কারণ আমরা পজিশন ফিক্সড করে দেব
+
+  //   const mouseX = clientX - rect.left;
+  //   let index = Math.round((mouseX - padding.left) / xScale);
+
+  //   if (index < 0) index = 0;
+  //   if (index >= processedData.length) index = processedData.length - 1;
+
+  //   const data = processedData[index];
+  //   const snapX = Math.round(index * xScale); // পয়েন্টের একদম মাঝখানে স্ন্যাপ করবে
+
+  //   // টুলটিপের X পজিশন ফিক্সড করা (পয়েন্টের ডানে বা বামে)
+  //   const tooltipWidth = 160;
+  //   let xPos = snapX + padding.left + 20; // পয়েন্ট থেকে ২০ পিক্সেল ডানে
+
+  //   // যদি চার্টের একদম শেষে থাকে, তবে টুলটিপ বামে দেখাবে
+  //   if (xPos + tooltipWidth > finalSvgWidth) {
+  //     xPos = snapX + padding.left - tooltipWidth - 20;
+  //   }
+
+  //   // --- গুরুত্বপূর্ণ অংশ: Y পজিশন ফিক্সড করা ---
+  //   // মাউস যেখানেই থাকুক, টুলটিপ বক্সটি চার্টের উপরের অংশে স্থির থাকবে
+  //   const yPos = padding.top + 10;
+
+  //   setTooltip({
+  //     show: true,
+  //     x: xPos,
+  //     y: yPos,
+  //     centerX: snapX,
+  //     data,
+  //   });
+  // };
+
+  const handleMouseLeave = () => {
+    setTooltip({
+      ...tooltip,
+      show: false
+    });
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bclineChartMinWapper",
+    ref: containerRef
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "line-chart-header"
+  }, options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "line-chart-h2"
+  }, options?.chartTitle)), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "line-chart-subtitle-h3"
+  }, options?.chartSubTitle)), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download")), options?.showLegend && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "line-column-legend"
+  }, series?.map((data, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: index,
+    className: "column-legend-item"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "column-legend-color",
+    style: {
+      backgroundColor: data.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "column-legend-text"
+  }, data.name)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "lineChartSvgWapper",
+    style: {
+      position: 'relative',
+      WebkitOverflowScrolling: 'touch'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    viewBox: `0 0 ${finalSvgWidth} ${height}`,
+    width: finalSvgWidth,
+    height: height,
+    preserveAspectRatio: "xMidYMid meet",
+    className: "lineChartSvg"
+    // Mouse event
+    ,
+    onMouseMove: handleMouseMove,
+    onMouseLeave: handleMouseLeave,
+    onTouchMove: handleMouseMove,
+    onTouchStart: handleMouseMove,
+    onTouchEnd: handleMouseLeave
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    transform: `translate(${padding.left}, ${padding.top})`
+  }, yGridValues.map((val, i) => {
+    const y = Math.round(innerHeight - (val - minValue) * yScale + 0.5);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: i
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+      x1: 0,
+      y1: y,
+      x2: Math.round(innerWidth),
+      y2: y,
+      stroke: "#a7acb0",
+      strokeWidth: "1",
+      opacity: "1",
+      vectorEffect: "non-scaling-stroke",
+      shapeRendering: "crispEdges",
+      className: "lineChartAxios"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: -15,
+      y: y,
+      textAnchor: "end",
+      alignmentBaseline: "middle",
+      className: "lineChartAxisText"
+    }, Math.round(val)));
+  }), processedData.map((d, i) => {
+    const x = Math.round(i * xScale) + 0.5;
+    const shouldRotate = currentDevice === 'mobile' ? processedData.length >= 5 : processedData.length > 8;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: d.id
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+      x1: x,
+      y1: 0,
+      x2: x,
+      y2: innerHeight,
+      stroke: "#a7acb0",
+      strokeWidth: "1",
+      opacity: "1",
+      className: "lineChartAxios",
+      vectorEffect: "non-scaling-stroke",
+      shapeRendering: "crispEdges"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: x,
+      y: innerHeight + 30,
+      textAnchor: shouldRotate ? 'end' : 'middle',
+      transform: shouldRotate ? `rotate(-45, ${x}, ${innerHeight + 20})` : '',
+      className: "lineChartAxisText"
+    }, shouldRotate && d.categoryName.length > 12 //12 word aer basi hole ... hobe
+    ? `${d.categoryName.substring(0, 15)}...` : d.categoryName));
+  }), tooltip.show && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    x1: tooltip.centerX,
+    y1: 0,
+    x2: tooltip.centerX,
+    y2: innerHeight
+    // stroke="#898888"
+    ,
+    stroke: styles?.toolTipLineColor,
+    strokeWidth: "1.5",
+    strokeDasharray: "4,1",
+    pointerEvents: "none",
+    shapeRendering: "geometricPrecision"
+  }), options?.fillArea !== 'none' && [...series].map((s, idx) => ({
+    ...s,
+    originalIdx: idx,
+    totalValue: processedData.reduce((sum, d) => sum + d.values[idx], 0)
+  })).sort((a, b) => b.totalValue - a.totalValue).map(s => {
+    const seriesValues = processedData.map(d => d.values[s.originalIdx]);
+    const fillData = generateFillPath(seriesValues, s.originalIdx);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+      key: `fill-${s.id}`,
+      d: fillData,
+      fill: s.color,
+      opacity: options?.fillOpacity,
+      pointerEvents: "none"
+    });
+  }), series.map((s, sIdx) => {
+    const seriesValues = processedData.map(d => d.values[sIdx]);
+    const pathData = generatePath(seriesValues);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: `series-lines-${s.id}`
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+      d: pathData,
+      fill: "none",
+      stroke: s.color,
+      strokeWidth: options?.lineWidth,
+      strokeDasharray: getStrokeDashArray(),
+      strokeLinecap: "round",
+      strokeLinejoin: "round"
+    }), seriesValues.map((v, pIdx) => renderPoint(pIdx * xScale, innerHeight - (v - minValue) * yScale, s.color, `point-${s.id}-${pIdx}`)));
+  }))), tooltip?.show && tooltip?.data && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    style: {
+      top: tooltip.y,
+      left: tooltip.x
+    },
+    className: "bcToolstipShowWapper"
+  }, series.map((s, idx) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bctoolstipData",
+    key: idx,
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      fontSize: '12px',
+      gap: '10px'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    style: {
+      color: s.color
+    }
+  }, "\u25CF ", s.name, ":"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    style: {
+      fontWeight: '600'
+    }
+  }, tooltip.data.values[idx]))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (MultiLineChart);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/LineCharTheme/SimpleLineChart.js"
+/*!**********************************************************************!*\
+  !*** ./src/Components/Common/theme/LineCharTheme/SimpleLineChart.js ***!
+  \**********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../utils/barchatFunction */ "./src/utils/barchatFunction.js");
+/* harmony import */ var _utils_stackedFunction__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../utils/stackedFunction */ "./src/utils/stackedFunction.js");
+
+
+
+
+const SimpleLineChart = ({
+  columnBarData,
+  attributes,
+  device
+}) => {
+  var _options$multChartHei;
+  const {
+    options,
+    styles,
+    themeStyle
+  } = attributes;
+  const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const [containerWidth, setContainerWidth] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(700);
+
+  // To track container size
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!containerRef.current) return;
+    const resizeObserver = new ResizeObserver(entries => {
+      for (let entry of entries) {
+        setContainerWidth(entry.contentRect.width);
+      }
+    });
+    resizeObserver.observe(containerRef.current);
+    return () => resizeObserver.disconnect();
+  }, []);
+
+  // Settings and configuration
+  // const chartHeight = 800;
+  const currentDevice = device ? device.toLowerCase() : (0,_utils_stackedFunction__WEBPACK_IMPORTED_MODULE_2__.getFrontendDevice)();
+  const chartHeight = Number((_options$multChartHei = options?.multChartHeight?.[currentDevice]) !== null && _options$multChartHei !== void 0 ? _options$multChartHei : 400);
+  const padding = {
+    top: 30,
+    right: 50,
+    bottom: columnBarData.length > 8 ? 100 : 50,
+    left: 60
+  };
+  const minPointGap = 80; // akta label sate aer akta label aer gap ata
+  const requiredWidth = columnBarData.length * minPointGap;
+  const finalSvgWidth = Math.max(containerWidth, requiredWidth);
+  const innerHeight = chartHeight - padding.top - padding.bottom;
+  const innerWidth = finalSvgWidth - padding.left - padding.right;
+
+  //  Scale Calculation (Min/Max Value ber Kora)
+  const {
+    minValue,
+    maxValue
+  } = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const values = columnBarData?.map(d => d.value);
+    const min = Math.min(...values, 0);
+    const max = Math.max(...values) * 1.1;
+    return {
+      minValue: min,
+      maxValue: max
+    };
+  }, [columnBarData]);
+
+  // grid line borabor  jodi value ta lage tahole aey funtion ta
+  // const { minValue, maxValue } = useMemo(() => {
+  //   const values = columnBarData?.map(d => d.value);
+  //   const min = Math.min(...values, 0);
+  //   const max = Math.max(...values); // ✅ NO multiplier
+  //   return { minValue: min, maxValue: max };
+  // }, [columnBarData]);
+
+  const xScale = columnBarData.length > 1 ? innerWidth / (columnBarData.length - 1) : innerWidth / 2;
+  const yScale = innerHeight / (maxValue - minValue || 1);
+
+  //Path Generate (Line Path)
+  const generatePath = () => {
+    if (columnBarData.length === 0) return '';
+    const points = columnBarData?.map((d, i) => ({
+      x: i * xScale,
+      y: innerHeight - (d.value - minValue) * yScale
+    }));
+    if (options?.curveType === 'step') {
+      return points.map((point, i) => {
+        if (i === 0) return `M ${point.x} ${point.y}`;
+        return `H ${point.x} V ${point.y}`;
+      }).join(' ');
+    }
+    if (options?.curveType === 'smooth') {
+      let path = `M ${points[0].x} ${points[0].y}`;
+      const tension = options?.tension || 0.4;
+      for (let i = 0; i < points.length - 1; i++) {
+        const curr = points[i],
+          next = points[i + 1];
+        const cX1 = curr.x + (next.x - curr.x) * tension;
+        const cX2 = next.x - (next.x - curr.x) * tension;
+        path += ` C ${cX1} ${curr.y}, ${cX2} ${next.y}, ${next.x} ${next.y}`;
+      }
+      return path;
+    }
+    // Default Linear Path
+    return points.map((p, i) => i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`).join(' ');
+  };
+
+  // Area Fill Generate
+  // const generateFillPath = () => {
+  //   if (config.fillArea === 'none' || columnBarData.length === 0) return '';
+  //   const linePath = generatePath();
+  //   const lastX = (columnBarData.length - 1) * xScale;
+  //   return `${linePath} L ${lastX} ${innerHeight} L 0 ${innerHeight} Z`;
+  // };
+
+  const generateFillPath = () => {
+    if (options?.fillArea === 'none' || !columnBarData.length) return '';
+
+    //  same points logic as line
+    const points = columnBarData.map((d, i) => ({
+      x: i * xScale,
+      y: innerHeight - (d.value - minValue) * yScale
+    }));
+    const linePath = generatePath();
+    const firstX = points[0].x;
+    const lastX = points[points.length - 1].x;
+
+    //  Fill from line to bottom
+    if (options?.fillArea === 'start') {
+      return `
+        ${linePath}
+        L ${lastX} ${innerHeight}
+        L ${firstX} ${innerHeight}
+        Z
+      `;
+    }
+
+    //  Fill from line to top
+    if (options?.fillArea === 'end') {
+      return `
+        ${linePath}
+        L ${lastX} 0
+        L ${firstX} 0
+        Z
+      `;
+    }
+    return '';
+  };
+
+  //Grid Value
+  const gridCount = 5;
+  const yGridValues = Array.from({
+    length: gridCount + 1
+  }, (_, i) => minValue + (maxValue - minValue) / gridCount * i);
+
+  //Point Style Funtion
+  const getPointX = i => {
+    return i * xScale;
+  };
+  const getPointY = value => {
+    return innerHeight - (value - minValue) * yScale;
+  };
+  const renderPoint = (x, y, color, key) => {
+    if (options?.pointStyle === 'none') return null;
+    const size = options?.pointSize || 5;
+    switch (options?.pointStyle) {
+      case 'square':
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+          key: key,
+          x: x - size,
+          y: y - size,
+          width: size * 2,
+          height: size * 2,
+          fill: color,
+          stroke: "#fff",
+          strokeWidth: "2"
+        });
+      case 'triangle':
+        {
+          const h = size * 1.5;
+          const points = `${x},${y - h} ${x - size},${y + h / 2} ${x + size},${y + h / 2}`;
+          return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+            key: key,
+            points: points,
+            fill: color,
+            stroke: "#fff",
+            strokeWidth: "2"
+          });
+        }
+      case 'plus':
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+          key: key
+        }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+          x1: x - size,
+          y1: y,
+          x2: x + size,
+          y2: y,
+          stroke: color,
+          strokeWidth: "3",
+          strokeLinecap: "round"
+        }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+          x1: x,
+          y1: y - size,
+          x2: x,
+          y2: y + size,
+          stroke: color,
+          strokeWidth: "3",
+          strokeLinecap: "round"
+        }));
+      case 'star':
+        {
+          const outer = size;
+          const inner = size * 0.4;
+          const star = Array.from({
+            length: 5
+          }, (_, i) => {
+            const a = i * 2 * Math.PI / 5 - Math.PI / 2;
+            const b = a + Math.PI / 5;
+            return [`${x + outer * Math.cos(a)},${y + outer * Math.sin(a)}`, `${x + inner * Math.cos(b)},${y + inner * Math.sin(b)}`];
+          }).flat().join(' ');
+          return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+            key: key,
+            points: star,
+            fill: color,
+            stroke: color,
+            strokeWidth: "2"
+          });
+        }
+      case 'circle':
+      default:
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+          key: key,
+          cx: x,
+          cy: y,
+          r: size,
+          fill: color,
+          stroke: "#fff",
+          strokeWidth: "2"
+        });
+    }
+  };
+
+  /*  DOWNLOAD  */
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    switch (downloadType) {
+      case 'csv':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadCSV)(columnBarData, themeStyle, 'single');
+        break;
+      case 'json':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadJSON)(columnBarData, 'single');
+        break;
+      case 'png':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadPNG)(svgRef, 'single');
+        break;
+      default:
+        break;
+    }
+  };
+
+  //Toolstip Function
+  const [tooltip, setTooltip] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    show: false,
+    x: 0,
+    y: 0,
+    data: null
+  });
+  const handleMouseMove = e => {
+    if (!columnBarData || columnBarData.length === 0) return;
+
+    // SVG এর সাপেক্ষে মাউসের পজিশন বের করা
+    const svg = svgRef.current;
+    const rect = svg.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left - padding.left;
+
+    // মাউসের সবথেকে কাছের ডাটা ইনডেক্স বের করা
+    const index = Math.round(mouseX / xScale);
+    if (index >= 0 && index < columnBarData?.length) {
+      const d = columnBarData[index];
+      // const xPos = index * xScale + padding.left;
+      const xPos = Math.round(index * xScale + padding.left);
+      // এখানে রাউন্ড করে নিলে টুলটিপ এবং লাইন সবসময় পূর্ণসংখ্যায় (Integer) থাকবে
+      const yPos = innerHeight - (d.value - minValue) * yScale + padding.top;
+      setTooltip({
+        show: true,
+        x: xPos,
+        y: yPos,
+        data: d
+      });
+    }
+  };
+  const handleMouseLeave = () => setTooltip({
+    ...tooltip,
+    show: false
+  });
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcSingleLineChartwapper",
+    ref: containerRef
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "line-chart-header"
+  }, options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "line-chart-h2"
+  }, options?.chartTitle)), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "line-chart-subtitle-h3"
+  }, options?.chartSubTitle)), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download")), options?.showLegend && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "line-column-legend"
+  }, columnBarData?.map((data, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: index,
+    className: "column-legend-item"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "column-legend-color",
+    style: {
+      backgroundColor: data.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "column-legend-text"
+  }, data.label)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcSingleSvgWapper"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    width: finalSvgWidth,
+    height: chartHeight,
+    viewBox: `0 0 ${finalSvgWidth} ${chartHeight}`
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    transform: `translate(${padding.left}, ${padding.top})`
+  }, yGridValues.map((val, i) => {
+    const yPos = innerHeight - (val - minValue) * yScale;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: i
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+      x1: 0,
+      y1: yPos,
+      x2: innerWidth,
+      y2: yPos,
+      stroke: styles?.axisLineColor,
+      strokeWidth: "1",
+      opacity: "0.5"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      className: "bcSingleValue",
+      x: -10,
+      y: yPos,
+      textAnchor: "end",
+      alignmentBaseline: "middle"
+    }, Math.round(val)));
+  }), columnBarData?.map((d, i) => {
+    const x = i * xScale;
+    const shouldRotate = columnBarData?.length > 8;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: i
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+      x1: Math.round(x) + 0.5,
+      y1: 0,
+      x2: Math.round(x) + 0.5,
+      y2: innerHeight,
+      stroke: styles?.axisLineColor,
+      strokeWidth: "1",
+      opacity: "0.5"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      className: "bcSingleValue",
+      x: x,
+      y: innerHeight + 25,
+      textAnchor: shouldRotate ? 'end' : 'middle',
+      transform: shouldRotate ? `rotate(-45, ${x}, ${innerHeight + 25})` : ''
+    }, d.label));
+  }), options?.fillArea !== 'none' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+    d: generateFillPath(),
+    fill: options?.lineColor || '#4f46e5',
+    opacity: options?.fillOpacity
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+    d: generatePath(),
+    fill: "none",
+    stroke: options?.lineColor || '#4f46e5',
+    strokeWidth: options?.lineWidth || 3,
+    strokeLinecap: "round",
+    vectorEffect: "non-scaling-stroke",
+    strokeDasharray: options?.lineChartStyle === 'dashed' ? '8,4' : options?.lineChartStyle === 'dotted' ? '2,4' : 'none'
+  }), columnBarData?.map((d, i) => {
+    const x = Math.round(getPointX(i)) + 0.5;
+    const y = Math.round(getPointY(d.value)) + 0.5;
+    return renderPoint(x, y, d.color || '#4f46e5', i);
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+    width: finalSvgWidth,
+    height: chartHeight,
+    fill: "transparent",
+    onMouseMove: handleMouseMove,
+    onMouseLeave: handleMouseLeave,
+    onTouchMove: e => handleMouseMove(e.touches[0]) // Mobile aer Jonno
+  }), tooltip.show && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    x1: Math.floor(tooltip.x - padding.left),
+    y1: 0,
+    x2: Math.floor(tooltip.x - padding.left),
+    y2: innerHeight,
+    stroke: "#717176",
+    strokeWidth: "1",
+    strokeDasharray: "4 2",
+    pointerEvents: "none",
+    shapeRendering: "crispEdges",
+    vectorEffect: "non-scaling-stroke"
+  }))), tooltip.show && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcSingleToolsWapper",
+    style: {
+      left: `${tooltip.x}px`,
+      top: `${tooltip.y}px`,
+      transform: `translate(
+              ${tooltip.x - padding.left > innerWidth - 100 ? '-110%' : '10%'},
+              ${tooltip.y < 100 ? '10%' : '-110%'}
+            )`,
+      border: `1px solid ${options?.lineColor || '#4f46e5'}`
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcSingleToolsLabel"
+  }, tooltip.data.label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcSingleToolsPointWapper"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcSingleToolsPoint",
+    style: {
+      background: tooltip.data.color || '#4f46e5'
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "bcSingleToolsValue"
+  }, "Value:"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", {
+    className: "bcSingleToolsValueText"
+  }, tooltip.data.value)))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SimpleLineChart);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/PieCharts.js"
+/*!**************************************************!*\
+  !*** ./src/Components/Common/theme/PieCharts.js ***!
+  \**************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/barchatFunction */ "./src/utils/barchatFunction.js");
+
+
+
+const PieCharts = ({
+  attributes
+}) => {
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const [tooltip, setTooltip] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    show: false,
+    x: 0,
+    y: 0,
+    data: null
+  });
+  const {
+    options = {},
+    columnBarData = [],
+    styles,
+    themeStyle
+  } = attributes;
+  const chartSize = options?.pieChartSize || 250;
+  const padding = 125;
+  const totalSize = (chartSize + padding) * 2;
+  const chartDimensions = {
+    width: totalSize,
+    height: totalSize,
+    centerX: chartSize + padding,
+    centerY: chartSize + padding
+  };
+  const radius = chartSize;
+  const innerRadius = options?.donutMode ? radius * (options?.donutThickness / 100) : 0;
+  const total = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => columnBarData?.reduce((sum, item) => sum + item.value, 0), [columnBarData]);
+
+  // --- Tooltip Logic Start ---
+
+  const handleMouseMove = (e, item) => {
+    // svgRef সরাসরি ব্যবহার করা সবচেয়ে নিরাপদ
+    const container = svgRef.current?.closest('.bc-PieChartswrapper');
+    if (!container) return;
+    const rect = container.getBoundingClientRect();
+
+    // মাউস এবং টাচ উভয় ক্ষেত্রেই clientX/Y পাওয়া যায়
+    // যদি e.touches থাকে (মোবাইল), তবে প্রথম টাচ পয়েন্ট নিবে
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    setTooltip({
+      show: true,
+      x: clientX - rect.left,
+      y: clientY - rect.top,
+      data: item,
+      color: item.color
+    });
+  };
+  const handleMouseLeave = () => {
+    setTooltip({
+      ...tooltip,
+      show: false
+    });
+  };
+  // --- Tooltip Logic End ---
+
+  const totalItems = columnBarData?.length;
+  const isInside = options?.labelPosition === 'inside';
+  const showOnlyPercentageInside = isInside && totalItems > 5;
+  const segments = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    let currentAngle = options?.isSemiCircle ? -Math.PI : (options?.startAngle || 0) * Math.PI / 180; //  -Math.PI /2 dilei kaj hobe veritacal
+
+    const angleSpan = options?.isSemiCircle ? Math.PI : 2 * Math.PI;
+    return columnBarData?.map((item, index) => {
+      const percentage = total ? item.value / total * 100 : 0;
+      const angle = percentage / 100 * angleSpan;
+      const startAngle = currentAngle;
+      const endAngle = startAngle + angle;
+      const midAngle = startAngle + angle / 2;
+      const isExploded = options?.explodedSegments?.includes(index);
+      const explodeOffset = isExploded ? options?.explodeDistance : 0;
+      const offsetX = Math.cos(midAngle) * explodeOffset;
+      const offsetY = Math.sin(midAngle) * explodeOffset;
+      currentAngle += angle;
+      return {
+        ...item,
+        percentage,
+        startAngle,
+        endAngle,
+        midAngle,
+        offsetX,
+        offsetY
+      };
+    });
+  }, [columnBarData, total, options?.startAngle, options?.explodeDistance, options?.explodedSegments, options?.isSemiCircle]);
+  const createArc = (startAngle, endAngle, outerR, innerR, offsetX, offsetY) => {
+    const cx = chartDimensions.centerX + offsetX;
+    const cy = chartDimensions.centerY + offsetY;
+    const x1 = cx + outerR * Math.cos(startAngle);
+    const y1 = cy + outerR * Math.sin(startAngle);
+    const x2 = cx + outerR * Math.cos(endAngle);
+    const y2 = cy + outerR * Math.sin(endAngle);
+    const largeArc = endAngle - startAngle > Math.PI ? 1 : 0;
+    if (innerR <= 0) {
+      return `M ${cx} ${cy} L ${x1} ${y1} A ${outerR} ${outerR} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+    }
+    const x3 = cx + innerR * Math.cos(endAngle);
+    const y3 = cy + innerR * Math.sin(endAngle);
+    const x4 = cx + innerR * Math.cos(startAngle);
+    const y4 = cy + innerR * Math.sin(startAngle);
+    return `M ${x1} ${y1} A ${outerR} ${outerR} 0 ${largeArc} 1 ${x2} ${y2} L ${x3} ${y3} A ${innerR} ${innerR} 0 ${largeArc} 0 ${x4} ${y4} Z`;
+  };
+  const getLabelPosition = (midAngle, offsetX, offsetY, isOutside) => {
+    const labelRadius = isOutside ? radius + 45 : (radius + innerRadius) / 2;
+    let x = chartDimensions.centerX + offsetX + labelRadius * Math.cos(midAngle);
+    let y = chartDimensions.centerY + offsetY + labelRadius * Math.sin(midAngle);
+    if (options?.isSemiCircle && !isOutside) {
+      const topLimit = chartDimensions.centerY - radius + 20;
+      const bottomLimit = chartDimensions.centerY - 20;
+      if (y > bottomLimit) y = bottomLimit;
+      if (y < topLimit) y = topLimit;
+    }
+    return {
+      x,
+      y
+    };
+  };
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    switch (downloadType) {
+      case 'csv':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadCSV)(columnBarData, themeStyle, 'pie');
+        break;
+      case 'json':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadJSON)(columnBarData, 'pie');
+        break;
+      case 'png':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadPNG)(svgRef, 'pie');
+        break;
+      default:
+        break;
+    }
+  };
+  const viewBoxHeight = options?.isSemiCircle ? totalSize / 2 + padding : totalSize;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bc-PieChartswrapper"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "pieChartSection",
+    style: {
+      maxWidth: `${totalSize}px`
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    viewBox: `0 0 ${totalSize} ${viewBoxHeight}`,
+    className: "pieChartSvg"
+  }, segments.map((segment, index) => {
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: index,
+      onMouseMove: e => handleMouseMove(e, segment),
+      onMouseLeave: handleMouseLeave,
+      onTouchStart: e => handleMouseMove(e, segment),
+      onTouchEnd: handleMouseLeave,
+      className: "pieChartSvgbar"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+      d: createArc(segment.startAngle, segment.endAngle, radius, innerRadius, segment.offsetX, segment.offsetY),
+      fill: segment.color,
+      stroke: "#fff",
+      strokeWidth: options?.borderSpacing,
+      className: "pieChartPath"
+    }), options?.labelPosition !== 'none' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", null, options?.labelPosition === 'outside' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+      x1: chartDimensions.centerX + segment.offsetX + radius * 0.95 * Math.cos(segment.midAngle),
+      y1: chartDimensions.centerY + segment.offsetY + radius * 0.95 * Math.sin(segment.midAngle),
+      x2: chartDimensions.centerX + segment.offsetX + (radius + 25) * Math.cos(segment.midAngle),
+      y2: chartDimensions.centerY + segment.offsetY + (radius + 25) * Math.sin(segment.midAngle),
+      stroke: segment.color,
+      strokeWidth: "2",
+      strokeLinecap: "round"
+    }), (() => {
+      const labelPos = getLabelPosition(segment.midAngle, segment.offsetX, segment.offsetY, options?.labelPosition === 'outside');
+      const renderDisplayValue = (value, percentage) => {
+        const displayMode = options?.pieValueDisplay || 'percentage';
+        if (displayMode === 'number') {
+          return value;
+        }
+        if (displayMode === 'both') {
+          return `${value} (${percentage.toFixed(1)}%)`;
+        }
+        return `${percentage.toFixed(1)}%`;
+      };
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+        x: labelPos.x,
+        y: labelPos.y,
+        textAnchor: "middle",
+        fill: `${styles?.pieLabelColor}`,
+        className: "bc-legend-label"
+      }, options?.showlabel && !showOnlyPercentageInside && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("tspan", {
+        x: labelPos.x + Math.cos(segment.midAngle) * 10,
+        dy: "-0.2em",
+        className: "bc-legend-label-text"
+      }, segment.label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("tspan", {
+        x: labelPos.x,
+        dy: "1.2em",
+        className: "tspanValue"
+      }, renderDisplayValue(segment.value, segment.percentage)));
+    })()));
+  }))), tooltip.show && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "pie-custom-tooltip",
+    style: {
+      top: tooltip.y - 10,
+      // মাউসের ১০ পিক্সেল উপরে
+      left: tooltip.x
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "pie-tooltip-data"
+  }, tooltip.data?.label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tools-top-value-section"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "tools-top-value-pie-checkBox",
+    style: {
+      backgroundColor: tooltip.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "toolstip-value"
+  }, (() => {
+    const displayMode = options?.pieValueDisplay || 'percentage';
+    if (displayMode === 'number') return tooltip.data?.value;
+    if (displayMode === 'both') return `${tooltip.data?.value} (${tooltip.data?.percentage.toFixed(1)}%)`;
+    return `${tooltip.data?.percentage.toFixed(1)}%`;
+  })()))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bc-PieChartsLegend"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bc-PieChartsLegendHeader"
+  }, options?.chartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "bc-PieChartsLegendH2"
+  }, options?.chartTitle, " "), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "bc-PieChartsLegendSub"
+  }, options?.chartSubTitle), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download"))), options?.pieShowLegend && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bc-PieChartsLegendScroll"
+  }, columnBarData?.map((item, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bc-PieChartsLegendlist",
+    key: index
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bc-legendSection"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bc-legendSectionColor",
+    style: {
+      backgroundColor: item.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bc-legendSectionText"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "bc-legendSectionLabel"
+  }, item.label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "bc-legendSectionValue"
+  }, (() => {
+    const displayMode = options?.pieValueDisplay || 'percentage';
+    const percentage = total ? item.value / total * 100 : 0;
+    if (displayMode === 'number') return item.value;
+    if (displayMode === 'percentage') return `${percentage.toFixed(1)}%`;
+    return `${percentage.toFixed(1)}%`;
+  })()))))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PieCharts);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/RadarChart.js"
+/*!***************************************************!*\
+  !*** ./src/Components/Common/theme/RadarChart.js ***!
+  \***************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/stackedFunction */ "./src/utils/stackedFunction.js");
+/* harmony import */ var _utils_barchatFunction__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../utils/barchatFunction */ "./src/utils/barchatFunction.js");
+
+
+
+
+const RadarChart = ({
+  max = 100,
+  title = 'Radar Chart',
+  attributes = [],
+  device
+}) => {
+  const {
+    options = {},
+    themeStyle = '',
+    styles
+  } = attributes;
+  const {
+    polygonFill,
+    radarChartSize,
+    pointStyle,
+    pointSize: radarPointSize,
+    radarRotation = 0,
+    concentricGridLines
+  } = options;
+  const radarChartData = attributes?.scatterData || [];
+  const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const rafRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const animTimerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const [size, setSize] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(400);
+  const [animated, setAnimated] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const currentDevice = device ? device.toLowerCase() : (0,_utils_stackedFunction__WEBPACK_IMPORTED_MODULE_1__.getFrontendDevice)();
+  const height = Number(radarChartSize?.[currentDevice]);
+  const [tooltip, setTooltip] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  // console.log(tooltip,"tooltip");
+
+  const [hoveredSeries, setHoveredSeries] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const [selectedSeries, setSelectedSeries] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+
+  /* -------------------- AXIS LABELS -------------------- */
+  const labels = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    let index = 0;
+    if (selectedSeries !== null) {
+      index = selectedSeries;
+    } else if (hoveredSeries !== null) {
+      index = hoveredSeries;
+    }
+    return radarChartData[index]?.axiosData?.map(d => d.axis) || [];
+  }, [radarChartData, hoveredSeries, selectedSeries]);
+
+  /* -------------------- FILTERED SERIES -------------------- */
+  const filteredRadarData = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    if (selectedSeries === null) {
+      return radarChartData;
+    }
+    return [radarChartData[selectedSeries]];
+  }, [radarChartData, selectedSeries]);
+  const n = labels.length;
+  const margin = size < 320 ? 40 : size < 420 ? 48 : 56;
+  const center = size / 2;
+  const radius = center - margin;
+  const fontSize = Math.max(9, Math.min(13, Math.round(size * 0.03)));
+  const dotR = size < 320 ? 2.5 : 3.5;
+  const angleStep = n > 0 ? 2 * Math.PI / n : 0;
+  const uid = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => title.replace(/\W/g, ''), [title]);
+  const ringCount = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const parsed = Number(concentricGridLines);
+    return Math.max(1, Math.min(10, Math.round(parsed)));
+  }, [concentricGridLines]);
+  const getRadarRotationInRadian = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(() => Number(radarRotation) * Math.PI / 180, [radarRotation]);
+  const getAngle = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(i => i * angleStep - Math.PI / 2 + getRadarRotationInRadian(), [angleStep, getRadarRotationInRadian]);
+
+  //dynamic max value auto
+  const dynamicMax = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const allValues = filteredRadarData.flatMap(s => s.data?.map(d => d.value) || []);
+    const maxValue = Math.max(...allValues, max);
+
+    // একটু padding দিলে chart সুন্দর লাগে // maxValue *1.1
+    return Math.ceil(maxValue / 10) * 10;
+  }, [filteredRadarData, max]);
+
+  /* -------------------- VALUE → POINT -------------------- */
+  const valueToPoint = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)((value, index) => {
+    const angle = getAngle(index);
+    const r = value / dynamicMax * radius;
+    return {
+      x: center + r * Math.cos(angle),
+      y: center + r * Math.sin(angle)
+    };
+  }, [getAngle, dynamicMax, radius, center]);
+
+  /* -------------------- PATH GENERATOR -------------------- */
+  const generatePathData = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(pointsArray => {
+    if (!pointsArray || pointsArray.length === 0) return '';
+    return `M ${pointsArray[0].x},${pointsArray[0].y} ` + pointsArray.slice(1).map(p => `L ${p.x},${p.y}`).join(' ') + ' Z';
+  }, []);
+
+  /* -------------------- RING DATA -------------------- */
+  const ringData = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    if (n === 0) return [];
+    return Array.from({
+      length: ringCount
+    }, (_, i) => {
+      const r = radius / ringCount * (i + 1);
+      const val = Math.round(dynamicMax / ringCount * (i + 1));
+      const points = Array.from({
+        length: n
+      }, (_, j) => {
+        const angle = getAngle(j);
+        return {
+          x: center + r * Math.cos(angle),
+          y: center + r * Math.sin(angle)
+        };
+      });
+      return {
+        path: generatePathData(points),
+        radius: r,
+        value: val
+      };
+    });
+  }, [radius, n, getAngle, center, generatePathData, dynamicMax, ringCount]); //max cilo
+
+  /* -------------------- SERIES PATHS -------------------- */
+  const seriesPaths = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    return filteredRadarData?.map(s => {
+      const points = s.data?.map((d, i) => valueToPoint(d.value, i)) || [];
+      return generatePathData(points);
+    });
+  }, [filteredRadarData, valueToPoint, generatePathData]);
+
+  /* -------------------- RESIZE -------------------- */
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    // If custom size is set for current device (value > null), use it
+    if (height > 0) {
+      setSize(height);
+      return;
+    }
+
+    // Otherwise, use ResizeObserver for responsive sizing
+    const observer = new ResizeObserver(entries => {
+      for (let entry of entries) {
+        setSize(Math.max(220, Math.floor(entry.contentRect.width)));
+      }
+    });
+    if (containerRef.current) observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, [currentDevice, height]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    setAnimated(false);
+    animTimerRef.current = setTimeout(() => setAnimated(true), 150);
+    return () => clearTimeout(animTimerRef.current);
+  }, [size]);
+
+  /* -------------------- SVG COORDS -------------------- */
+  const getSVGCoords = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)((clientX, clientY) => {
+    if (!svgRef.current) return {
+      mx: 0,
+      my: 0
+    };
+    const rect = svgRef.current.getBoundingClientRect();
+    return {
+      mx: (clientX - rect.left) * (size / rect.width),
+      my: (clientY - rect.top) * (size / rect.height)
+    };
+  }, [size]);
+
+  /* -------------------- TOOLTIP FIND -------------------- */
+  const findClosestThrottled = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)((mx, my) => {
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      let closest = null;
+      let minDist = 30;
+      filteredRadarData?.forEach((s, si) => {
+        // console.log(s,"forEach");
+        s.data?.forEach((d, i) => {
+          const p = valueToPoint(d.value, i);
+          const dist = Math.hypot(p.x - mx, p.y - my);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = {
+              si,
+              i,
+              v: d.value,
+              label: s.axiosData?.[i]?.axis,
+              x: p.x,
+              y: p.y
+            };
+          }
+        });
+      });
+      setTooltip(closest);
+      rafRef.current = null;
+    });
+  }, [filteredRadarData, valueToPoint]);
+  const handleMouseMove = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(e => {
+    const {
+      mx,
+      my
+    } = getSVGCoords(e.clientX, e.clientY);
+    findClosestThrottled(mx, my);
+  }, [getSVGCoords, findClosestThrottled]);
+  if (!radarChartData.length) return null;
+
+  /* -------------------- Dot Point Style -------------------- */
+  const renderPointShape = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)((s, p, isActive, key) => {
+    const basePointSize = Number.isFinite(Number(radarPointSize)) ? Number(radarPointSize) : dotR;
+    const pointSize = isActive ? basePointSize + 1.5 : basePointSize;
+    // const pointSize = isActive ? dotR + 2 : dotR;
+    const strokeColor = isActive ? '#fff' : 'rgb(244, 239, 237)';
+    const commonProps = {
+      key,
+      fill: s.color,
+      stroke: strokeColor,
+      strokeWidth: isActive ? 2 : 1.5,
+      opacity: animated ? 1 : 0,
+      style: {
+        transition: 'r 0.15s, stroke 0.15s, stroke-width 0.15s, transform 0.15s'
+      }
+    };
+    switch (pointStyle) {
+      case 'square':
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+          ...commonProps,
+          x: p.x - pointSize,
+          y: p.y - pointSize,
+          width: pointSize * 2,
+          height: pointSize * 2
+        });
+      case 'triangle':
+        {
+          const h = pointSize * 1.6;
+          const points = `${p.x},${p.y - h} ${p.x - pointSize},${p.y + h / 2} ${p.x + pointSize},${p.y + h / 2}`;
+          return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+            ...commonProps,
+            points: points
+          });
+        }
+      case 'star':
+        {
+          const outerRadius = pointSize;
+          const innerRadius = pointSize * 0.45;
+          const starPoints = Array.from({
+            length: 5
+          }, (_, i) => {
+            const outerAngle = i * 2 * Math.PI / 5 - Math.PI / 2;
+            const innerAngle = outerAngle + Math.PI / 5;
+            return [`${p.x + outerRadius * Math.cos(outerAngle)},${p.y + outerRadius * Math.sin(outerAngle)}`, `${p.x + innerRadius * Math.cos(innerAngle)},${p.y + innerRadius * Math.sin(innerAngle)}`];
+          }).flat().join(' ');
+          return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+            ...commonProps,
+            points: starPoints
+          });
+        }
+      case 'circle':
+      default:
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+          ...commonProps,
+          cx: p.x,
+          cy: p.y,
+          r: pointSize
+        });
+    }
+  }, [animated, dotR, pointStyle, radarPointSize]);
+
+  //Download Funtion
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    switch (downloadType) {
+      case 'csv':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(radarChartData, themeStyle, 'radar');
+        break;
+      case 'json':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(radarChartData, 'radar');
+        break;
+      case 'png':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadPNG)(svgRef, 'radar');
+        break;
+      default:
+        break;
+    }
+  };
+  /*** truncate + tooltip  ***/
+
+  const truncateLabel = (text, max = 13) => {
+    if (!text) return '';
+    const str = String(text);
+    return str.length > max ? str.slice(0, max) + '...' : str;
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcRadarChartMainWapper"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: containerRef,
+    className: "bcSVGMainWapper",
+    style: {
+      padding: size < 360 ? '6px' : '10px 12px'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "radarScatter-chart-header"
+  }, options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "line-chart-h2"
+  }, options?.chartTitle)), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "line-chart-subtitle-h3"
+  }, options?.chartSubTitle)), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    ref: svgRef,
+    viewBox: `0 0 ${size} ${size}`,
+    width: "100%",
+    height: size,
+    className: "bcSVGRanderMainWapper",
+    onMouseMove: handleMouseMove,
+    onMouseLeave: () => {
+      setTooltip(null);
+      setHoveredSeries(null);
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("defs", null, filteredRadarData?.map((s, i) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("filter", {
+    key: i,
+    id: `glow-${i}-${uid}`,
+    x: "-40%",
+    y: "-40%",
+    width: "180%",
+    height: "180%"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("feGaussianBlur", {
+    stdDeviation: "3",
+    result: "blur"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("feMerge", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("feMergeNode", {
+    in: "blur"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("feMergeNode", {
+    in: "SourceGraphic"
+  }))))), options?.showGridY && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, ringData.map((ring, i) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    key: i
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+    d: ring.path,
+    fill: i % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.04)',
+    stroke: styles?.axisLineColor,
+    strokeWidth: 1
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: center + ring.radius * Math.cos(getAngle(0)) + 4,
+    y: center + ring.radius * Math.sin(getAngle(0)) - 3,
+    fontSize: Math.max(7, fontSize - 2),
+    fill: "rgba(9, 8, 8, 0.66)",
+    textAnchor: "start"
+  }, ring.value)))), options?.showGridX && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, labels.map((_, i) => {
+    const angle = getAngle(i);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+      key: i,
+      x1: center,
+      y1: center,
+      x2: center + radius * Math.cos(angle),
+      y2: center + radius * Math.sin(angle),
+      stroke: styles?.axisLineColor,
+      strokeWidth: 1
+    });
+  })), filteredRadarData?.map((s, si) => {
+    const isHov = hoveredSeries === si;
+    const currentOpacity = polygonFill ? 0.5 : 0.2;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+      key: si,
+      d: seriesPaths[si],
+      fill: s.color,
+      fillOpacity: currentOpacity,
+      stroke: s.color,
+      strokeWidth: isHov ? 2.5 : 1.8,
+      opacity: hoveredSeries !== null && !isHov ? 0.3 : 1,
+      style: {
+        transition: 'opacity 0.2s, stroke-width 0.2s',
+        transformOrigin: `${center}px ${center}px`,
+        transform: `scale(${animated ? 1 : 0})`,
+        transformBox: 'fill-box'
+      },
+      onMouseEnter: () => setHoveredSeries(si)
+    });
+  }), filteredRadarData.map((s, si) => {
+    return s.data.map((d, i) => {
+      const p = valueToPoint(d.value, i);
+      const isActive = tooltip?.si === si && tooltip?.i === i;
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+        key: `${si}-${i}`,
+        style: {
+          transition: 'opacity 0.6s',
+          transitionDelay: animated ? `${Math.min((si * n + i) * 5, 250)}ms` : '0ms',
+          filter: isActive ? `url(#glow-${si}-${uid})` : 'none'
+        }
+      }, renderPointShape(s, p, isActive, `${si}-${i}`));
+    });
+  }), labels.map((label, i) => {
+    const angle = getAngle(i);
+    const dist = radius + (size < 320 ? 18 : 26);
+    const fullLabel = String(label);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      key: i,
+      x: center + dist * Math.cos(angle),
+      y: center + dist * Math.sin(angle),
+      textAnchor: "middle",
+      dominantBaseline: "middle",
+      className: "bcAxiosLabelName"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("title", null, fullLabel), truncateLabel(fullLabel, 13));
+  }), tooltip && (() => {
+    const s = filteredRadarData[tooltip.si] || {};
+    const tw = Math.min(150, size * 0.5); // max width
+    const pad = 8;
+
+    // auto height; vertical position adjust
+    let tx = tooltip.x + 14;
+    let ty = tooltip.y - 40;
+
+    // make sure tooltip doesn't go outside svg
+    if (tx + tw > size - 4) tx = tooltip.x - tw - 14;
+    if (ty < 2) ty = 2;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("foreignObject", {
+      x: tx,
+      y: ty,
+      width: tw,
+      height: 150
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+      className: "bcTooltipWapper",
+      style: {
+        border: `2px solid ${s.color || '#999'}`,
+        padding: `${pad}px`
+      }
+    }, tooltip.v !== null && tooltip.v !== undefined && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+      style: {
+        color: s.color,
+        fontSize: '14px',
+        fontWeight: '600'
+      }
+    }, s.name, ": ", tooltip.v), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+      style: {
+        color: s.color,
+        fontSize: '12px',
+        fontWeight: '600'
+      }
+    }, tooltip.label)));
+  })()), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcLegendMainWapper",
+    style: {
+      gap: size < 360 ? 10 : 16
+    }
+  }, radarChartData.map((s, si) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcLegendNameText",
+    key: si,
+    style: {
+      opacity: hoveredSeries !== null && hoveredSeries !== si ? 0.35 : 1
+    },
+    onMouseEnter: () => setHoveredSeries(si),
+    onMouseLeave: () => setHoveredSeries(null),
+    onClick: () => setSelectedSeries(selectedSeries === si ? null : si)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcLegendPonit",
+    style: {
+      background: s.color,
+      boxShadow: `0 0 5px ${s.color}90`
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "bcLegendText"
+  }, s.name))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (RadarChart);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/ScatterCharts.js"
+/*!******************************************************!*\
+  !*** ./src/Components/Common/theme/ScatterCharts.js ***!
+  \******************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/barchatFunction */ "./src/utils/barchatFunction.js");
+/* harmony import */ var _utils_stackedFunction__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../utils/stackedFunction */ "./src/utils/stackedFunction.js");
+
+
+
+
+const ScatterCharts = ({
+  attributes,
+  device
+}) => {
+  var _options$multChartHei;
+  const {
+    options = {},
+    scatterData = [],
+    themeStyle = ''
+  } = attributes;
+  const containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const svgRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  const [width, setWidth] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
+  const [hoveredPoint, setHoveredPoint] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const [tooltipPos, setTooltipPos] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    x: 0,
+    y: 0
+  });
+  const currentDevice = device ? device.toLowerCase() : (0,_utils_stackedFunction__WEBPACK_IMPORTED_MODULE_2__.getFrontendDevice)();
+  const height = Number((_options$multChartHei = options?.multChartHeight?.[currentDevice]) !== null && _options$multChartHei !== void 0 ? _options$multChartHei : 400);
+  const padding = {
+    top: 20,
+    right: 40,
+    bottom: 70,
+    left: 80
+  };
+
+  // Responsive width
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!containerRef.current) return;
+    const observer = new ResizeObserver(entries => {
+      for (let entry of entries) {
+        setWidth(entry.contentRect.width);
+      }
+    });
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+  const innerWidth = width - padding.left - padding.right;
+  const innerHeight = height - padding.top - padding.bottom;
+
+  //xMin, xMax, yMin, yMax Function
+  const {
+    xMin,
+    xMax,
+    yMin,
+    yMax
+  } = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const allPoints = scatterData?.flatMap(s => s.data);
+    return {
+      xMin: Math.min(...allPoints.map(p => p.x)),
+      xMax: Math.max(...allPoints.map(p => p.x)),
+      yMin: Math.min(...allPoints.map(p => p.y)),
+      yMax: Math.max(...allPoints.map(p => p.y))
+    };
+  }, [scatterData]);
+
+  //Point Position X
+  const scaleX = value => {
+    if (options?.xAxisType === 'logarithmic') {
+      const logMin = Math.log10(xMin || 1);
+      const logMax = Math.log10(xMax || 1);
+      const logValue = Math.log10(value || 1);
+      return (logValue - logMin) / (logMax - logMin) * innerWidth;
+    }
+    return (value - xMin) / (xMax - xMin) * innerWidth;
+  };
+
+  //Point Position Y
+  const scaleY = value => {
+    if (options?.yAxisType === 'logarithmic') {
+      const logMin = Math.log10(yMin || 1); //10^8  = 40
+      const logMax = Math.log10(yMax || 1);
+      const logValue = Math.log10(value || 1);
+      return innerHeight - (logValue - logMin) / (logMax - logMin) * innerHeight;
+    }
+    return innerHeight - (value - yMin) / (yMax - yMin) * innerHeight;
+  };
+
+  //!single Line Art
+  const combinedLineData = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    if (!options?.showLines) return [];
+    return scatterData.flatMap(s => s.data.map(p => ({
+      ...p,
+      seriesName: s.name,
+      seriesColor: s.color
+    }))).sort((a, b) => a.x - b.x);
+  }, [scatterData, options?.showLines]);
+
+  //Point type Function
+  const renderPoint = (x, y, singleColor, size) => {
+    const actualSize = options?.bubbleMode && size ? size * options?.bubbleScale : options?.pointSize;
+    switch (options?.pointStyle) {
+      case 'circle':
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+          cx: x,
+          cy: y,
+          r: actualSize,
+          fill: singleColor,
+          fillOpacity: 0.8,
+          stroke: "white",
+          strokeWidth: "2"
+        });
+      case 'square':
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+          x: x - actualSize,
+          y: y - actualSize,
+          width: actualSize * 2,
+          height: actualSize * 2,
+          fill: singleColor,
+          fillOpacity: 0.8,
+          stroke: "white",
+          strokeWidth: "2"
+        });
+      case 'triangle':
+        {
+          const h = actualSize * 1.5;
+          return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+            points: `${x},${y - h} ${x - actualSize},${y + h / 2} ${x + actualSize},${y + h / 2}`,
+            fill: singleColor,
+            fillOpacity: 0.8,
+            stroke: "white",
+            strokeWidth: "2"
+          });
+        }
+      case 'plus':
+        {
+          return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+            x1: x - actualSize,
+            y1: y,
+            x2: x + actualSize,
+            y2: y,
+            stroke: singleColor,
+            strokeWidth: "3",
+            strokeLinecap: "round"
+          }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+            x1: x,
+            y1: y - actualSize,
+            x2: x,
+            y2: y + actualSize,
+            stroke: singleColor,
+            strokeWidth: "3",
+            strokeLinecap: "round"
+          }));
+        }
+      case 'star':
+        {
+          const outerRadius = actualSize;
+          const innerRadius = actualSize * 1.8;
+          const starPoints = Array.from({
+            length: 5
+          }, (_, i) => {
+            const outerAngle = i * 4 * Math.PI / 5 - Math.PI / 2;
+            const innerAngle = (i * 4 + 2) * Math.PI / 5 - Math.PI / 2;
+            return [`${x + outerRadius * Math.cos(outerAngle)},${y + outerRadius * Math.sin(outerAngle)}`, `${x + innerRadius * Math.cos(innerAngle)},${y + innerRadius * Math.sin(innerAngle)}`];
+          }).flat().join(' ');
+          return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+            points: starPoints,
+            fill: singleColor,
+            fillOpacity: 0.8,
+            stroke: "white",
+            strokeWidth: "2"
+          });
+        }
+      case 'diamond':
+        {
+          return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polygon", {
+            points: `${x},${y - actualSize} ${x + actualSize},${y} ${x},${y + actualSize} ${x - actualSize},${y}`,
+            fill: singleColor,
+            fillOpacity: 0.8,
+            stroke: "white",
+            strokeWidth: "2"
+          });
+        }
+      default:
+        return null;
+    }
+  };
+
+  //Horizantal Line(Left/Right)
+  const xGridLines = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const steps = 5;
+    return Array.from({
+      length: steps + 1
+    }, (_, i) => xMin + (xMax - xMin) / steps * i);
+  }, [xMin, xMax]);
+
+  //Vertical Line(top/bottom)
+  const yGridLines = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    const steps = 5;
+    return Array.from({
+      length: steps + 1
+    }, (_, i) => yMin + (yMax - yMin) / steps * i //70+((100-70) / 0/1/2/3/4/5 ) * 0/1/2/3/4/5 = [70,76]
+    );
+  }, [yMin, yMax]);
+
+  //FormatNumber
+  const formatNumber = value => {
+    if (value >= 1_000_000) {
+      return (value / 1_000_000).toFixed(0) + 'M';
+    }
+    if (value >= 1_000) {
+      return (value / 1_000).toFixed(0) + 'K';
+    }
+    return value.toFixed(0);
+  };
+
+  //Download Funtion
+  const [downloadType, setDownloadType] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const handleDownload = () => {
+    if (!downloadType) return;
+    switch (downloadType) {
+      case 'csv':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadCSV)(scatterData, themeStyle, 'scatter');
+        break;
+      case 'json':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadJSON)(scatterData, 'scatter');
+        break;
+      case 'png':
+        (0,_utils_barchatFunction__WEBPACK_IMPORTED_MODULE_1__.downloadPNG)(svgRef, 'scatter');
+        break;
+      default:
+        break;
+    }
+  };
+
+  //Tooltip Position Calculator with Boundary Check
+  const calculateTooltipPos = (mouseX, mouseY, tooltipWidth = 200, tooltipHeight = 100) => {
+    const offset = 15;
+    let x = mouseX + offset;
+    let y = mouseY - offset;
+
+    // Get container dimensions
+    const container = containerRef.current;
+    if (!container) return {
+      x,
+      y
+    };
+    const containerRect = container.getBoundingClientRect();
+    const tooltipRight = x + tooltipWidth;
+    const tooltipBottom = y + tooltipHeight;
+
+    // Adjust for right overflow
+    if (tooltipRight > containerRect.width) {
+      x = mouseX - tooltipWidth - offset;
+    }
+
+    // Adjust for bottom overflow
+    if (tooltipBottom > containerRect.height) {
+      y = mouseY - tooltipHeight - offset;
+    }
+
+    // Adjust for left overflow
+    if (x < 0) {
+      x = offset;
+    }
+
+    // Adjust for top overflow
+    if (y < 0) {
+      y = offset;
+    }
+    return {
+      x: Math.max(0, x),
+      y: Math.max(0, y)
+    };
+  };
+
+  //Handle Mouse Move for Tooltip
+  const handlePointMouseMove = (e, point, seriesName, seriesColor) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const containerRect = containerRef.current?.getBoundingClientRect();
+    if (!containerRect) return;
+    const mouseX = rect.left - containerRect.left + rect.width / 2;
+    const mouseY = rect.top - containerRect.top + rect.height / 2;
+    const pos = calculateTooltipPos(mouseX, mouseY);
+    setHoveredPoint({
+      x: point.x,
+      y: point.y,
+      label: point.label,
+      seriesName,
+      seriesColor
+    });
+    setTooltipPos(pos);
+  };
+
+  //Handle Mouse Leave
+  const handlePointMouseLeave = () => {
+    setHoveredPoint(null);
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcScatterChartMainWapper"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "scatter-chart-header"
+  }, options?.groupChartTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", {
+    className: "line-chart-h2"
+  }, options?.chartTitle)), options?.groupSubTitleShow && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
+    className: "line-chart-subtitle-h3"
+  }, options?.chartSubTitle)), options?.downloadButton && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "chart-download-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("select", {
+    className: "chart-download-select",
+    value: downloadType,
+    onChange: e => setDownloadType(e.target.value)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    disabled: true,
+    value: ""
+  }, "Select Format"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "csv"
+  }, "CSV"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "png"
+  }, "PNG"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("option", {
+    value: "json"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "chart-download-btn",
+    disabled: !downloadType,
+    onClick: handleDownload
+  }, "Download")), options?.showLegend && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bcScatterColumnlegend"
+  }, scatterData?.map((item, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: index,
+    className: "column-legend-item"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "column-legend-color",
+    style: {
+      backgroundColor: item.color
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "column-legend-text"
+  }, item.name), item?.data?.map((singleData, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    key: index,
+    className: "column-legend-text"
+  }, "(", singleData.x, ", ", singleData.y, ")"))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: containerRef,
+    className: "bcSvgScatterMainWapper",
+    style: {
+      position: 'relative'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    width: width,
+    height: height,
+    ref: svgRef,
+    className: "bcSvgSection"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+    transform: `translate(${padding.left}, ${padding.top})`
+  }, yGridLines?.map((v, i) => {
+    const y = scaleY(v);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: i
+    }, options?.showGridY && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+      className: "bcScatterGridLine",
+      x1: 0,
+      y1: y,
+      x2: innerWidth,
+      y2: y,
+      stroke: "#e5e7eb"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: -15,
+      y: y,
+      textAnchor: "end",
+      alignmentBaseline: "middle",
+      fontSize: "12",
+      className: "bcScatterLabelText"
+    }, formatNumber(v)));
+  }), xGridLines.map((v, i) => {
+    const x = scaleX(v);
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: i
+    }, options?.showGridX && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+      className: "bcScatterGridLine",
+      x1: x,
+      y1: 0,
+      x2: x,
+      y2: innerHeight,
+      stroke: "#e5e7eb"
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+      x: x,
+      y: innerHeight + 25,
+      textAnchor: "middle",
+      fontSize: "12",
+      className: "bcScatterLabelText"
+    }, formatNumber(v)));
+  }), scatterData?.map((s, si) => {
+    const data = options?.showLines ? [...s.data].sort((a, b) => a.x - b.x) : s.data;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: si
+    }, options?.showLines === true && options?.lineShow === true && data.length > 1 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+      d: data.map((p, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(p.x)} ${scaleY(p.y)}`).join(' '),
+      fill: "none",
+      stroke: s.color,
+      strokeWidth: options?.lineWidth || 2,
+      strokeOpacity: 0.5
+    }), s?.data.map((p, pi) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("g", {
+      key: pi,
+      style: {
+        cursor: 'pointer'
+      },
+      onMouseMove: e => handlePointMouseMove(e, p, s.name, s.color),
+      onMouseLeave: handlePointMouseLeave,
+      onTouchMove: e => {
+        const touch = e.touches[0];
+        const containerRect = containerRef.current?.getBoundingClientRect();
+        if (containerRect && touch) {
+          const mouseX = touch.clientX - containerRect.left;
+          const mouseY = touch.clientY - containerRect.top;
+          const pos = calculateTooltipPos(mouseX, mouseY);
+          setHoveredPoint({
+            x: p.x,
+            y: p.y,
+            seriesName: s.name,
+            seriesColor: s.color
+          });
+          setTooltipPos(pos);
+        }
+      },
+      onTouchEnd: handlePointMouseLeave
+    }, renderPoint(scaleX(p.x), scaleY(p.y), options?.pointColor === true && p.singleColor ? p.singleColor : s.color, p.size || 1))));
+  }), options?.showLines === true && options?.lineShow === false && combinedLineData.length > 1 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+    d: combinedLineData.map((p, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(p.x)} ${scaleY(p.y)}`).join(' '),
+    fill: "none",
+    stroke: options?.singleLinecolor,
+    strokeWidth: options?.lineWidth || 2,
+    strokeOpacity: 0.5
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: padding.left / 2 - 30,
+    y: padding.top + innerHeight / 2,
+    textAnchor: "middle",
+    transform: `rotate(-90, ${padding.left / 2 - 30}, ${padding.top + innerHeight / 2})`,
+    className: "bcScatterYAxisLabel"
+  }, options?.yAxisLabel), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("text", {
+    x: padding.left + innerWidth / 2,
+    y: height - 10,
+    textAnchor: "middle",
+    className: "bcScatterXAxisLabel"
+  }, options?.xAxisLabel)), hoveredPoint && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "scatter-tooltip",
+    style: {
+      position: 'absolute',
+      left: `${tooltipPos.x + 10}px`,
+      top: `${tooltipPos.y}px`,
+      pointerEvents: 'none'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "scatter-tooltip-content"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "scatter-tooltip-series"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "scatter-tooltip-color",
+    style: {
+      backgroundColor: hoveredPoint.seriesColor
+    }
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "scatter-tooltip-name"
+  }, " ", hoveredPoint.seriesName), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "scatter-tooltip-name"
+  }, hoveredPoint.label)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "scatter-tooltip-values"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "scatter-tooltip-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "scatter-tooltip-label"
+  }, "X:"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "scatter-tooltip-value"
+  }, formatNumber(hoveredPoint.x))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "scatter-tooltip-row"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "scatter-tooltip-label"
+  }, "Y:"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "scatter-tooltip-value"
+  }, formatNumber(hoveredPoint.y))))))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ScatterCharts);
+
+/***/ },
+
+/***/ "./src/Components/Common/theme/Theme.js"
+/*!**********************************************!*\
+  !*** ./src/Components/Common/theme/Theme.js ***!
+  \**********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _BarChartTheme_Condition__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BarChartTheme/Condition */ "./src/Components/Common/theme/BarChartTheme/Condition.js");
+/* harmony import */ var _CandlestickChartTheme_CandlestickChart__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./CandlestickChartTheme/CandlestickChart */ "./src/Components/Common/theme/CandlestickChartTheme/CandlestickChart.js");
+/* harmony import */ var _FunnelChartTheme_FunnelChart__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FunnelChartTheme/FunnelChart */ "./src/Components/Common/theme/FunnelChartTheme/FunnelChart.js");
+/* harmony import */ var _GaugeChartTheme_GaugeChart__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./GaugeChartTheme/GaugeChart */ "./src/Components/Common/theme/GaugeChartTheme/GaugeChart.js");
+/* harmony import */ var _HeatmapChartTheme_HeatmapChart__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./HeatmapChartTheme/HeatmapChart */ "./src/Components/Common/theme/HeatmapChartTheme/HeatmapChart.js");
+/* harmony import */ var _Common_RenderChart__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../Common/RenderChart */ "./src/Components/Common/RenderChart.js");
+/* harmony import */ var _LineCharTheme_LineCondition__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./LineCharTheme/LineCondition */ "./src/Components/Common/theme/LineCharTheme/LineCondition.js");
+/* harmony import */ var _PieCharts__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./PieCharts */ "./src/Components/Common/theme/PieCharts.js");
+/* harmony import */ var _RadarChart__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./RadarChart */ "./src/Components/Common/theme/RadarChart.js");
+/* harmony import */ var _ScatterCharts__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./ScatterCharts */ "./src/Components/Common/theme/ScatterCharts.js");
+
+
+
+
+
+
+
+
+
+
+
+const Theme = props => {
+  const {
+    attributes
+  } = props;
+  const {
+    themeStyle
+  } = attributes;
+  switch (themeStyle) {
+    case 'themeOne':
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BarChartTheme_Condition__WEBPACK_IMPORTED_MODULE_1__["default"], {
+        ...props
+      });
+    case 'themeTwo':
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_PieCharts__WEBPACK_IMPORTED_MODULE_8__["default"], {
+        ...props
+      });
+    case 'themeThree':
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_LineCharTheme_LineCondition__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        ...props
+      });
+    case 'themeFour':
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ScatterCharts__WEBPACK_IMPORTED_MODULE_10__["default"], {
+        ...props
+      });
+    case 'themeFive':
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_RadarChart__WEBPACK_IMPORTED_MODULE_9__["default"], {
+        ...props
+      });
+    case 'themeSix':
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_GaugeChartTheme_GaugeChart__WEBPACK_IMPORTED_MODULE_4__.GaugeChart, {
+        ...props
+      });
+    case 'themeSeven':
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_FunnelChartTheme_FunnelChart__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        ...props
+      });
+    case 'themeEight':
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_HeatmapChartTheme_HeatmapChart__WEBPACK_IMPORTED_MODULE_5__["default"], {
+        ...props
+      });
+    case 'themeNine':
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_CandlestickChartTheme_CandlestickChart__WEBPACK_IMPORTED_MODULE_2__["default"], {
+        ...props
+      });
+    case 'themeTen':
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_RenderChart__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        ...props
+      });
+    default:
+      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, "Select a theme");
+  }
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Theme);
+
+/***/ },
+
+/***/ "./src/Components/Panelitems/CandlestickPanelItems.js"
+/*!************************************************************!*\
+  !*** ./src/Components/Panelitems/CandlestickPanelItems.js ***!
+  \************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/functions */ "./src/utils/functions.js");
+
+
+
+
+const CandlestickPanelItems = ({
+  attributes,
+  setAttributes,
+  arrKey,
+  index
+}) => {
+  const candlestickData = attributes[arrKey];
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Date :', 'b-chart'),
+    placeholder: "e.g. 2027-03-02 or 03/02/2027",
+    value: candlestickData?.[index]?.d || '',
+    onChange: vl => setAttributes({
+      [arrKey]: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(candlestickData, vl, index, 'd')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Open :', 'b-chart'),
+    value: candlestickData?.[index]?.o,
+    onChange: vl => setAttributes({
+      [arrKey]: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(candlestickData, Number(vl), index, 'o')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('High :', 'b-chart'),
+    value: candlestickData?.[index]?.h,
+    onChange: vl => setAttributes({
+      [arrKey]: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(candlestickData, Number(vl), index, 'h')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Low :', 'b-chart'),
+    value: candlestickData?.[index]?.l,
+    onChange: vl => setAttributes({
+      [arrKey]: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(candlestickData, Number(vl), index, 'l')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Close :', 'b-chart'),
+    value: candlestickData?.[index]?.c,
+    onChange: vl => setAttributes({
+      [arrKey]: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(candlestickData, Number(vl), index, 'c')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CandlestickPanelItems);
+
+/***/ },
+
+/***/ "./src/Components/Panelitems/Panelitems.js"
+/*!*************************************************!*\
+  !*** ./src/Components/Panelitems/Panelitems.js ***!
+  \*************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../bpl-tools/utils/icons */ "../bpl-tools/utils/icons.js");
+
+
+
+
+
+
+const Panelitems = ({
+  attributes,
+  setAttributes,
+  arrKey,
+  index
+}) => {
+  const {
+    options,
+    themeStyle
+  } = attributes;
+  const columnBarData = attributes[arrKey];
+
+  // Only apply Pro restrictions for specific themes
+  const proThemes = ['themeSeven', 'themeEight'];
+  const isProTheme = proThemes.includes(themeStyle);
+
+  //akne scatter data aer radar data ace
+  const scatterData = attributes[arrKey];
+  const item = scatterData[index];
+  const points = item.data || [];
+  const axiosData = item.axiosData || [];
+
+  /********scatter/radar Chat********/
+  const addChartPoint = ({
+    type = 'scatter',
+    newPoint,
+    newAxis
+  }) => {
+    const updated = [...scatterData];
+    const item = {
+      ...updated[index]
+    };
+    if (type === 'scatter') {
+      item.data = [...item.data, newPoint];
+    } else if (type === 'radar') {
+      item.data = [...item.data, newPoint];
+      item.axiosData = [...item.axiosData, newAxis];
+    }
+    updated[index] = item;
+    setAttributes({
+      scatterData: updated
+    });
+  };
+  const duplicatePoint = (pointIndex, type = 'scatter') => {
+    const updated = [...scatterData];
+    const item = {
+      ...updated[index]
+    };
+    const pointToCopy = item.data[pointIndex];
+    if (type === 'scatter') {
+      item.data = [...item.data.slice(0, pointIndex + 1), {
+        ...pointToCopy
+      }, ...item.data.slice(pointIndex + 1)];
+    } else if (type === 'radar') {
+      const axisToCopy = item.axiosData[pointIndex]; // radar uses axiosData
+      item.axiosData = [...item.axiosData.slice(0, pointIndex + 1), {
+        ...axisToCopy
+      }, ...item.axiosData.slice(pointIndex + 1)];
+      item.data = [...item.data.slice(0, pointIndex + 1), {
+        ...pointToCopy
+      }, ...item.data.slice(pointIndex + 1)];
+    }
+    updated[index] = item;
+    setAttributes({
+      scatterData: updated
+    });
+  };
+  const removePoint = (pointIndex, type = 'scatter') => {
+    const updated = [...scatterData];
+    const item = {
+      ...updated[index]
+    }; // copy the selected item
+
+    if (type === 'scatter') {
+      // Scatter data remove
+      item.data = item.data.filter((_, i) => i !== pointIndex);
+    } else if (type === 'radar') {
+      // Radar data + axiosData remove
+      item.data = item.data.filter((_, i) => i !== pointIndex);
+      item.axiosData = item.axiosData.filter((_, i) => i !== pointIndex);
+    }
+    updated[index] = item;
+    setAttributes({
+      scatterData: updated
+    });
+  };
+  /********scatter/radar Chat********/
+
+  const gaugeChartData = attributes[arrKey];
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (options?.chartType === 'column' || themeStyle === 'themeTwo' || themeStyle === 'themeSeven' || themeStyle === 'themeEight' || options?.lineChartType === 'simple') && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, isProTheme ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    value: columnBarData?.[index]?.label,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Name :', 'b-chart'),
+    placeholder: "Enter Your Label",
+    onChange: vl => setAttributes({
+      columnBarData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(columnBarData, vl, index, 'label')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    value: columnBarData?.[index]?.label,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Name :', 'b-chart'),
+    placeholder: "Enter Your Label",
+    onChange: vl => setAttributes({
+      columnBarData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(columnBarData, vl, index, 'label')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), themeStyle === 'themeEight' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, isProTheme ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Group :', 'b-chart'),
+    value: columnBarData?.[index]?.group,
+    placeholder: "Enter Group Name",
+    onChange: vl => setAttributes({
+      columnBarData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(columnBarData, vl, index, 'group')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Group :', 'b-chart'),
+    value: columnBarData?.[index]?.group,
+    placeholder: "Enter Group Name",
+    onChange: vl => setAttributes({
+      columnBarData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(columnBarData, vl, index, 'group')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })), isProTheme ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Value :', 'b-chart'),
+    value: columnBarData?.[index]?.value,
+    onChange: vl => setAttributes({
+      columnBarData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(columnBarData, Number(vl), index, 'value')
+    }),
+    __next40pxDefaultSize: true
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Value :', 'b-chart'),
+    value: columnBarData?.[index]?.value,
+    onChange: vl => setAttributes({
+      columnBarData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(columnBarData, Number(vl), index, 'value')
+    }),
+    __next40pxDefaultSize: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), themeStyle !== 'themeEight' && (isProTheme ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color :', 'b-chart'),
+    value: columnBarData?.[index]?.color,
+    onChange: vl => setAttributes({
+      columnBarData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(columnBarData, vl, index, 'color')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    className: "mt20",
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color :', 'b-chart'),
+    value: columnBarData?.[index]?.color,
+    onChange: vl => setAttributes({
+      columnBarData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(columnBarData, vl, index, 'color')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }))), themeStyle === 'themeFour' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    value: scatterData?.[index]?.name,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Name :', 'b-chart'),
+    placeholder: "Enter Your Name",
+    onChange: vl => setAttributes({
+      scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, vl, index, 'name')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 5,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(options?.pointColor === false ? 'Separate Color' : 'SingleColor', 'b-chart'),
+    checked: options?.pointColor,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'pointColor')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bubble Mode', 'b-chart'),
+    checked: options?.bubbleMode,
+    onChange: val => setAttributes({
+      options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'bubbleMode')
+    }),
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.pointColor === true ? points?.map((singleData, pointIndex) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    key: pointIndex,
+    className: "mt20",
+    label: `${(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color :', 'b-chart')} ${pointIndex + 1}`,
+    value: singleData?.singleColor,
+    onChange: vl => setAttributes({
+      scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, vl, index, 'data', pointIndex, 'singleColor')
+    })
+  })) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    className: "mt20",
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color :', 'b-chart'),
+    value: scatterData?.[index]?.color,
+    onChange: vl => setAttributes({
+      scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, vl, index, 'color')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), points?.map((point, pointIndex) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    key: pointIndex,
+    className: "scatterPointControls"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), options?.bubbleMode && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bubble Size :', 'b-chart'),
+    min: 1,
+    max: 5,
+    step: 0.1,
+    value: point.size,
+    onChange: v => setAttributes({
+      scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, v, index, 'data', pointIndex, 'size')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`${options?.xAxisLabel} Value ${pointIndex + 1} :`, 'b-chart'),
+    value: point.x,
+    onChange: v => setAttributes({
+      scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, v, index, 'data', pointIndex, 'x')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`${options?.yAxisLabel} Value ${pointIndex + 1} : `, 'b-chart'),
+    value: point.y,
+    onChange: v => setAttributes({
+      scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, v, index, 'data', pointIndex, 'y')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    value: point?.label,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label :', 'b-chart'),
+    placeholder: "Enter Your Label",
+    onChange: vl => setAttributes({
+      scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, vl, index, 'data', pointIndex, 'label')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 5,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "scatter-action-buttons"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
+    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate this Point ', 'b-chart'),
+    placement: "top",
+    position: "top"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    className: "category-duplicate-button",
+    icon: _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_5__.copyIcon,
+    onClick: () => duplicatePoint(pointIndex, 'scatter')
+  }, "Duplicate")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
+    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove this Point', 'b-chart'),
+    placement: "top",
+    position: "top"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    icon: _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_5__.closeIcon,
+    className: "removeDataset",
+    onClick: () => removePoint(pointIndex, 'scatter')
+  }, "Remove"))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "addItem mt10 mb10"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Point', 'b-chart'),
+    onClick: () => addChartPoint({
+      type: 'scatter',
+      newPoint: {
+        x: Math.floor(Math.random() * 60),
+        y: Math.floor(Math.random() * 60),
+        size: 5,
+        label: 'New Label',
+        color: ''
+      }
+    })
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
+    icon: "plus"
+  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Point', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  })), themeStyle === 'themeFive' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Name :', 'b-chart'),
+    value: scatterData?.[index]?.name,
+    onChange: v => setAttributes({
+      scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, v, index, 'name')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 5,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    className: "mt20",
+    label: `${(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color :', 'b-chart')}`,
+    value: scatterData?.[index]?.color,
+    onChange: vl => setAttributes({
+      scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, vl, index, 'color')
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 5,
+    marginBottom: 4
+  }), points?.map((data, radarIndex) => {
+    const axisName = axiosData?.[radarIndex]?.axis || '';
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Axis Name :', 'b-chart'),
+      value: axisName,
+      onChange: v => setAttributes({
+        scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, v, index, 'axiosData', radarIndex, 'axis')
+      })
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalNumberControl, {
+      value: data?.value,
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Value :', 'b-chart'),
+      onChange: vl => setAttributes({
+        scatterData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(scatterData, vl, index, 'data', radarIndex, 'value')
+      }),
+      __next40pxDefaultSize: true,
+      __nextHasNoMarginBottom: true
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+      marginTop: 4,
+      marginBottom: 4
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+      key: radarIndex,
+      className: "scatterPointControls"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+      className: "scatter-action-buttons"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
+      text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Duplicate this Point ', 'b-chart'),
+      placement: "top",
+      position: "top"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+      className: "category-duplicate-button",
+      icon: _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_5__.copyIcon,
+      onClick: () => duplicatePoint(radarIndex, 'radar')
+    }, "Duplicate")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
+      text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove this Point', 'b-chart'),
+      placement: "top",
+      position: "top"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+      icon: _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_5__.closeIcon,
+      className: "removeDataset",
+      onClick: () => removePoint(radarIndex, 'radar')
+    }, "Remove")))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+      marginTop: 4,
+      marginBottom: 4
+    }));
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "addItem mt10 mb10"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Axios', 'b-chart'),
+    onClick: () => addChartPoint({
+      type: 'radar',
+      newPoint: {
+        value: Math.floor(Math.random() * 60)
+      },
+      newAxis: {
+        axis: 'New Axis'
+      }
+    })
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
+    icon: "plus"
+  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add New Axios', 'b-chart'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 5,
+    marginBottom: 4
+  })), themeStyle === 'themeSix' && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "threshold-settings-wrapper",
+    style: {
+      marginBottom: '20px'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Label', 'b-chart'),
+    value: gaugeChartData?.[index]?.label,
+    onChange: val => setAttributes({
+      gaugeChartData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(gaugeChartData, val, index, 'label')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    style: {
+      display: 'flex',
+      gap: '10px'
+    }
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    type: "number",
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Min Value', 'b-chart'),
+    value: gaugeChartData?.[index]?.min,
+    onChange: val => setAttributes({
+      gaugeChartData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(gaugeChartData, parseFloat(val), index, 'min')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
+    type: "number",
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Max Value', 'b-chart'),
+    value: gaugeChartData?.[index]?.max,
+    onChange: val => setAttributes({
+      gaugeChartData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(gaugeChartData, parseFloat(val), index, 'max')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalSpacer, {
+    marginTop: 4,
+    marginBottom: 4
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color', 'b-chart'),
+    value: gaugeChartData?.[index]?.color,
+    onChange: val => setAttributes({
+      gaugeChartData: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(gaugeChartData, val, index, 'color')
+    }),
+    __next40pxDefaultSize: true,
+    __nextHasNoMarginBottom: true
+  }))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Panelitems);
 
 /***/ },
 
@@ -71345,6 +84836,277 @@ const ClipBoard = ({
 
 /***/ },
 
+/***/ "./src/utils/barchatFunction.js"
+/*!**************************************!*\
+  !*** ./src/utils/barchatFunction.js ***!
+  \**************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   downloadCSV: () => (/* binding */ downloadCSV),
+/* harmony export */   downloadJSON: () => (/* binding */ downloadJSON),
+/* harmony export */   downloadPNG: () => (/* binding */ downloadPNG),
+/* harmony export */   formatValue: () => (/* binding */ formatValue),
+/* harmony export */   useChartDimensions: () => (/* binding */ useChartDimensions),
+/* harmony export */   useFrontendDevice: () => (/* binding */ useFrontendDevice)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+
+const useFrontendDevice = () => {
+  const getDevice = () => {
+    if (window.innerWidth <= 480) return 'mobile';
+    if (window.innerWidth <= 768) return 'tablet';
+    return 'desktop';
+  };
+  const [device, setDevice] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(getDevice);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const onResize = () => setDevice(getDevice());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return device;
+};
+
+//width height function
+const useChartDimensions = (ref, options = {}) => {
+  const {
+    barChartHeight = 420
+  } = options;
+  const [dimensions, setDimensions] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    width: 0,
+    height: Number(barChartHeight) || 420
+  });
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    setDimensions(prev => ({
+      ...prev,
+      height: Number(barChartHeight) || 420
+    }));
+  }, [barChartHeight]);
+
+  // WIDTH observer (wrapper div)
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!ref?.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const newWidth = Math.round(entry.contentRect.width);
+      setDimensions(prev => {
+        if (prev.width === newWidth) return prev; // avoid re-render
+        return {
+          ...prev,
+          width: newWidth
+        };
+      });
+    });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [ref]);
+  return dimensions;
+};
+
+//formating  value [12% and normal=12] function
+const formatValue = (value, maxValue, mode) => {
+  var _value$toString;
+  if (mode === 'percent') {
+    if (!maxValue) return '0%';
+    return `${Math.round(value / maxValue * 100)}%`;
+  }
+  return (_value$toString = value?.toString()) !== null && _value$toString !== void 0 ? _value$toString : '0';
+};
+const downloadCSV = (data = [], themeStyle = '', chartType = 'chart') => {
+  let headers = [];
+  let rows = [];
+  if (themeStyle === 'themeThree') {
+    headers = ['Label', 'Value', 'Color'];
+    rows = data.map(d => [d.label, d.value, d.color]);
+  } else if (themeStyle === 'themeFour') {
+    // Scatter chart CSV
+    headers = ['name', 'color', 'x', 'y', 'size', 'label', 'singleColor'];
+    rows = data.flatMap(series => series.data.map(point => {
+      var _point$size, _point$singleColor;
+      return [series.name, series.color, point.x, point.y, (_point$size = point.size) !== null && _point$size !== void 0 ? _point$size : '', point.label, (_point$singleColor = point.singleColor) !== null && _point$singleColor !== void 0 ? _point$singleColor : ''];
+    }));
+  } else if (themeStyle === 'themeFive') {
+    headers = ['name', 'color', 'axiosData', 'value'];
+    rows = data.flatMap(series => series?.data?.map((point, i) => {
+      const axis = series?.axiosData?.[i]?.axis || '';
+      return [series.name, series.color, axis, point.value];
+    }));
+  } else if (themeStyle === 'themeSix') {
+    headers = ['label', 'min', 'max', 'color'];
+    const thresholdList = data || [];
+    rows = thresholdList.map(threshold => {
+      return [threshold.label, threshold.min, threshold.max, threshold.color];
+    });
+  } else if (themeStyle === 'themeNine') {
+    // Candlestick chart CSV
+    headers = ['d', 'o', 'h', 'l', 'c'];
+    rows = data.map(d => [d.d, d.o, d.h, d.l, d.c]);
+  } else {
+    // Normal Bar charts CSV
+    headers = ['Label', 'Value', 'Color'];
+    rows = data.map(d => [d.label, d.value, d.color]);
+  }
+  const fileNames = {
+    single: 'single-chart-data.csv',
+    bar: 'bar-chart-data.csv',
+    pie: 'pie-chart-data.csv',
+    scatter: 'scatter-chart-data.csv',
+    radar: 'radar-chart-data.csv',
+    gauge: 'gauge-chart-data.csv',
+    candlestick: 'candlestick-chart-data.csv'
+  };
+  const csvContent = [headers, ...rows].map(e => e.join(',')).join('\n');
+  const blob = new Blob([csvContent], {
+    type: 'text/csv;charset=utf-8;'
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileNames[chartType] || 'chart-data.csv';
+  link.click();
+};
+const downloadJSON = (data, chartType = 'chart') => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
+    type: 'application/json'
+  });
+  const fileNames = {
+    single: 'single-chart-data.json',
+    bar: 'bar-chart-data.json',
+    pie: 'pie-chart-data.json',
+    scatter: 'scatter-chart-data.json',
+    radar: 'radar-chart-data.json',
+    gauge: 'gauge-chart-data.json',
+    candlestick: 'candlestick-chart-data.json',
+    funnel: 'funnel-chart-data.json',
+    heatmap: 'heatmap-chart-data.json'
+  };
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileNames[chartType] || 'chart-data.json';
+  link.click();
+};
+const downloadPNG = (svgRef, chartType = 'chart') => {
+  const svg = svgRef.current;
+  if (!svg) return;
+  const rect = svg.getBoundingClientRect();
+  const width = svg.width.baseVal.value || rect.width;
+  const height = svg.height.baseVal.value || rect.height;
+  const serializer = new XMLSerializer();
+  let svgStr = serializer.serializeToString(svg);
+  if (!svgStr.includes('xmlns="http://www.w3.org/2000/svg"')) {
+    svgStr = svgStr.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+  }
+  const leftPadding = 20;
+  const canvas = document.createElement('canvas');
+  canvas.width = width + leftPadding;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  const svgBlob = new Blob([svgStr], {
+    type: 'image/svg+xml;charset=utf-8'
+  });
+  const url = URL.createObjectURL(svgBlob);
+  img.onload = () => {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, leftPadding, 0, width, height);
+    const pngUrl = canvas.toDataURL('image/png');
+    const downloadLink = document.createElement('a');
+    downloadLink.href = pngUrl;
+    // downloadLink.download = "bar-chart.png";
+    const fileNames = {
+      single: 'single-chart-data.png',
+      bar: 'bar-chart-data.png',
+      pie: 'pie-chart-data.png',
+      scatter: 'sactter-chart-data.png',
+      radar: 'radar-chart-data.png',
+      gauge: 'gauge-chart-data.png'
+    };
+
+    // downloadLink.download = fileName;
+    downloadLink.download = fileNames[chartType] || 'chart-data.png';
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+};
+
+//Local  aer png download korle console a akta issue de seta fixed hobe
+// export const ScatterdownloadPNGFixed = (containerEl, chartType = "scatter") => {
+//   if (!containerEl) return;
+
+//   const svg = containerEl.querySelector("svg");
+//   if (!svg) {
+//     console.error("SVG element not found!");
+//     return;
+//   }
+
+//   const rect = svg.getBoundingClientRect();
+//   const width = svg.width?.baseVal?.value || rect.width || 700;
+//   const height = svg.height?.baseVal?.value || rect.height || 400;
+
+//   const serializer = new XMLSerializer();
+//   let svgStr = serializer.serializeToString(svg);
+
+//   if (!svgStr.includes('xmlns="http://www.w3.org/2000/svg"')) {
+//     svgStr = svgStr.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+//   }
+
+//   const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+//   const url = URL.createObjectURL(blob);
+
+//   const img = new Image();
+//   img.onload = () => {
+//     const canvas = document.createElement("canvas");
+//     canvas.width = width;
+//     canvas.height = height;
+//     const ctx = canvas.getContext("2d");
+
+//     ctx.fillStyle = "#ffffff";
+//     ctx.fillRect(0, 0, width, height);
+//     ctx.drawImage(img, 0, 0, width, height);
+
+//     canvas.toBlob((pngBlob) => {
+//       if (!pngBlob) {
+//         console.error("Failed to create PNG blob!");
+//         URL.revokeObjectURL(url);
+//         return;
+//       }
+
+//       const pngUrl = URL.createObjectURL(pngBlob);
+//       const link = document.createElement("a");
+//       const fileNames = {
+//         single: "single-chart-data.png",
+//         bar: "bar-chart-data.png",
+//         pie: "pie-chart-data.png",
+//         scatter: "scatter-chart-data.png",
+//       };
+//       link.download = fileNames[chartType] || "chart.png";
+//       link.href = pngUrl;
+//       document.body.appendChild(link);
+//       link.click();
+//       document.body.removeChild(link);
+
+//       URL.revokeObjectURL(pngUrl);
+//       URL.revokeObjectURL(url);
+//     }, "image/png");
+//   };
+
+//   img.onerror = (err) => {
+//     console.error("Image load failed:", err);
+//     URL.revokeObjectURL(url);
+//   };
+
+//   img.src = url;
+// };
+
+/***/ },
+
 /***/ "./src/utils/config.js"
 /*!*****************************!*\
   !*** ./src/utils/config.js ***!
@@ -71446,6 +85208,545 @@ const chartConfig = attributes => {
 
 /***/ },
 
+/***/ "./src/utils/download/DownloadButton.js"
+/*!**********************************************!*\
+  !*** ./src/utils/download/DownloadButton.js ***!
+  \**********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Dowload_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Dowload.scss */ "./src/utils/download/Dowload.scss");
+/* harmony import */ var _barchatFunction__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../barchatFunction */ "./src/utils/barchatFunction.js");
+/* harmony import */ var _utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/groupchartFunction */ "./src/utils/groupchartFunction.js");
+
+
+
+
+
+
+const DownloadButton = ({
+  columnBarData,
+  categories,
+  series,
+  dataPoints,
+  themeStyle,
+  options,
+  scatterData,
+  gaugeChartData,
+  candlestickData
+}) => {
+  const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const dropdownRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  /*------Group Chart Functionality Start--------*/
+  /*SORT*/
+  const sortedCategories = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => categories ? [...categories].sort((a, b) => a.order - b.order) : [], [categories]);
+  const sortedSeries = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => series ? [...series].sort((a, b) => a.order - b.order) : [], [series]);
+
+  /*------Group Chart Functionality End--------*/
+
+  const handleDownloadCSV = () => {
+    if (themeStyle === 'themeOne' && options.chartType === 'column') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(columnBarData, themeStyle, 'bar');
+    } else if (themeStyle === 'themeOne' && options.chartType === 'grouped') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadCSV)(sortedCategories, sortedSeries, dataPoints, 'group');
+    } else if (themeStyle === 'themeOne' && options.chartType === 'stacked') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadCSV)(sortedCategories, sortedSeries, dataPoints, 'stack');
+    } else if (themeStyle === 'themeTwo') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(columnBarData, themeStyle, 'pie');
+    } else if (themeStyle === 'themeThree' && options?.lineChartType === 'multi') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadCSV)(categories, series, dataPoints, 'multi');
+    } else if (themeStyle === 'themeThree' && options?.lineChartType === 'simple') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(columnBarData, themeStyle, 'single');
+    } else if (themeStyle === 'themeFour') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(scatterData, themeStyle, 'scatter');
+    } else if (themeStyle === 'themeFive') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(scatterData, themeStyle, 'radar');
+    } else if (themeStyle === 'themeSix') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(gaugeChartData, themeStyle, 'gauge');
+    } else if (themeStyle === 'themeSeven') {
+      const headers = ['Label', 'Value', 'Color'];
+      const rows = columnBarData.map(d => [`"${(d.label || '').replace(/"/g, '""')}"`, d.value, d.color]);
+      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], {
+        type: 'text/csv;charset=utf-8;'
+      });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.setAttribute('download', 'funnel-chart.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } else if (themeStyle === 'themeEight') {
+      const headers = ['label', 'group', 'value'];
+      const rows = (columnBarData || []).map(d => [`"${(d.label || '').toString().replace(/"/g, '""')}"`, `"${(d.group || '').toString().replace(/"/g, '""')}"`, `"${(d.value || '').toString().replace(/"/g, '""')}"`]);
+      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], {
+        type: 'text/csv;charset=utf-8;'
+      });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.setAttribute('download', 'heatmap-chart.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } else if (themeStyle === 'themeNine') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadCSV)(candlestickData, themeStyle, 'candlestick');
+    }
+    setIsOpen(false);
+  };
+  const handleDownloadJSON = () => {
+    if (themeStyle === 'themeOne' && options.chartType === 'column') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(columnBarData, 'bar');
+    } else if (themeStyle === 'themeOne' && options.chartType === 'grouped') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadJSON)({
+        categories,
+        series,
+        dataPoints
+      }, 'group');
+    } else if (themeStyle === 'themeOne' && options.chartType === 'stacked') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadJSON)({
+        categories,
+        series,
+        dataPoints
+      }, 'stack');
+    } else if (themeStyle === 'themeTwo') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(columnBarData, 'pie');
+    } else if (themeStyle === 'themeThree' && options?.lineChartType === 'multi') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadJSON)({
+        categories,
+        series,
+        dataPoints
+      }, 'multi');
+    } else if (themeStyle === 'themeThree' && options?.lineChartType === 'simple') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(columnBarData, 'single');
+    } else if (themeStyle === 'themeFour') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(scatterData, 'scatter');
+    } else if (themeStyle === 'themeFive') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(scatterData, 'radar');
+    } else if (themeStyle === 'themeSix') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(gaugeChartData, 'gauge');
+    } else if (themeStyle === 'themeSeven') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(columnBarData, 'funnel');
+    } else if (themeStyle === 'themeEight') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(columnBarData, 'heatmap');
+    } else if (themeStyle === 'themeNine') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadJSON)(candlestickData, 'candlestick');
+    }
+    setIsOpen(false);
+  };
+  const handleDownloadPNG = () => {
+    // Check if we are in the block editor iframe
+    const iframe = document.querySelector('iframe[name="editor-canvas"]');
+    const targetDoc = iframe ? iframe.contentDocument : document;
+    let selector = '';
+    if (options?.chartType === 'column') {
+      selector = '.bp-bchart-block svg, .bpl-chart-Width svg, .bpl-vertical-wapper svg';
+    } else if (options?.chartType === 'grouped') {
+      selector = '.group-svg-wrapper svg, .group-two-wrapper svg, .chart-container svg';
+    } else if (options?.chartType === 'stacked') {
+      selector = '.bchart-stacked-main-wapper svg, .stack-svg-wapper svg';
+    } else if (themeStyle === 'themeTwo') {
+      selector = '.bc-PieChartswrapper svg, .pieChartSection svg';
+    } else if (themeStyle === 'themeThree' && options?.lineChartType === 'multi') {
+      selector = '.bclineChartMinWapper svg, .lineChartSvgWapper svg';
+    } else if (themeStyle === 'themeThree' && options?.lineChartType === 'simple') {
+      selector = '.bcSingleLineChartwapper svg, .bcSingleSvgWapper svg';
+    } else if (themeStyle === 'themeFour') {
+      selector = '.bcScatterChartMainWapper svg, .bcSvgScatterMainWapper svg';
+    } else if (themeStyle === 'themeFive') {
+      selector = '.bcRadarChartMainWapper svg, .bcSVGMainWapper svg';
+    } else if (themeStyle === 'themeSix') {
+      selector = '.bcGaugeChartWapper svg';
+    } else if (themeStyle === 'themeSeven') {
+      selector = '.bcFunnelChartWapper svg';
+    } else if (themeStyle === 'themeEight') {
+      selector = '.bcHeatmapChartWapper svg, .heatmap-scroll-container svg';
+    } else if (themeStyle === 'themeNine') {
+      selector = '.chart-candlestick-wrap canvas, .chart-area canvas, .canvas-wapper canvas ';
+    } else {
+      selector = 'svg';
+    }
+    const svgElement = targetDoc.querySelector(selector);
+    if (!svgElement) {
+      alert('Chart SVG not found! Make sure the chart is rendering in the editor.');
+      return;
+    }
+    const fakeRef = {
+      current: svgElement
+    };
+    if (themeStyle === 'themeOne' && options?.chartType === 'column') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadPNG)(fakeRef, 'bar');
+    } else if (themeStyle === 'themeOne' && options?.chartType === 'grouped') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadPNG)(svgElement, 'group');
+    } else if (themeStyle === 'themeOne' && options?.chartType === 'stacked') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadPNG)(svgElement, 'stack');
+    } else if (themeStyle === 'themeTwo') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadPNG)(fakeRef, 'pie');
+    } else if (themeStyle === 'themeThree' && options?.lineChartType === 'multi') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadPNG)(svgElement, 'multi');
+    } else if (themeStyle === 'themeThree' && options?.lineChartType === 'simple') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadPNG)(fakeRef, 'single');
+    } else if (themeStyle === 'themeFour') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadPNG)(fakeRef, 'scatter');
+    } else if (themeStyle === 'themeFive') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadPNG)(fakeRef, 'radar');
+    } else if (themeStyle === 'themeSix') {
+      (0,_barchatFunction__WEBPACK_IMPORTED_MODULE_2__.downloadPNG)(fakeRef, 'gauge');
+    } else if (themeStyle === 'themeSeven') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadPNG)(svgElement, 'funnel');
+    } else if (themeStyle === 'themeEight') {
+      (0,_utils_groupchartFunction__WEBPACK_IMPORTED_MODULE_3__.downloadPNG)(svgElement, 'heatmap');
+    } else if (themeStyle === 'themeNine') {
+      const cv = svgElement;
+      if (!cv) return;
+      const pngUrl = cv.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.href = pngUrl;
+      link.download = 'candlestick-chart-data.png';
+      link.click();
+    }
+    setIsOpen(false);
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "download-dropdown-container",
+    ref: dropdownRef
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "download-button",
+    onClick: () => setIsOpen(!isOpen)
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "button-flex"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    width: "15",
+    height: "15",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+    d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polyline", {
+    points: "7 10 12 15 17 10"
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
+    x1: "12",
+    y1: "15",
+    x2: "12",
+    y2: "3"
+  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "download-text"
+  }, "Download Sample")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+    className: `download-icon ${isOpen ? 'open' : ''}`,
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polyline", {
+    points: "6 9 12 15 18 9"
+  }))), isOpen && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "dropdown-menu"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "dropdown-item",
+    onClick: handleDownloadCSV
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "item-text"
+  }, "CSV")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "dropdown-item",
+    onClick: handleDownloadJSON
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "item-text"
+  }, "JSON")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    className: "dropdown-item",
+    onClick: handleDownloadPNG
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "item-text"
+  }, "PNG"))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DownloadButton);
+
+/***/ },
+
+/***/ "./src/utils/functions.js"
+/*!********************************!*\
+  !*** ./src/utils/functions.js ***!
+  \********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   updateData: () => (/* binding */ updateData),
+/* harmony export */   updateStyle: () => (/* binding */ updateStyle)
+/* harmony export */ });
+/* harmony import */ var immer__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! immer */ "./node_modules/immer/dist/immer.mjs");
+
+const updateData = (attr, value, ...props) => {
+  if (props.length === 0) {
+    return value;
+  }
+  const [currentProp, ...remainingProps] = props;
+  if (remainingProps.length === 0) {
+    return (0,immer__WEBPACK_IMPORTED_MODULE_0__.produce)(attr, draft => {
+      draft[currentProp] = value;
+    });
+  }
+  return (0,immer__WEBPACK_IMPORTED_MODULE_0__.produce)(attr, draft => {
+    if (!Object.prototype.hasOwnProperty.call(draft, currentProp)) {
+      draft[currentProp] = {};
+    }
+    draft[currentProp] = updateData(draft[currentProp], value, ...remainingProps);
+  });
+};
+
+// allStyles
+const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
+  if (newStyle === 'themeOne') {
+    setAttributes({
+      themeStyle: 'themeOne',
+      columnBarData: allStyles[newStyle]?.columnBarData || attributes.columnBarData || [],
+      categories: allStyles[newStyle]?.categories || attributes.categories || [],
+      series: allStyles[newStyle]?.series || attributes.series || [],
+      dataPoints: allStyles[newStyle]?.dataPoints || attributes.dataPoints || [],
+      options: allStyles[newStyle]?.options || attributes.options || {},
+      styles: allStyles[newStyle]?.styles || attributes.styles || {}
+    });
+  } else if (newStyle === 'themeTwo') {
+    setAttributes({
+      themeStyle: 'themeTwo',
+      columnBarData: allStyles[newStyle]?.columnBarData || attributes.columnBarData || [],
+      options: allStyles[newStyle]?.options || attributes.options || {},
+      styles: allStyles[newStyle]?.styles || attributes.styles || {}
+    });
+  } else if (newStyle === 'themeThree') {
+    setAttributes({
+      themeStyle: 'themeThree',
+      columnBarData: allStyles[newStyle]?.columnBarData || attributes.columnBarData || [],
+      categories: allStyles[newStyle]?.categories || attributes.categories || [],
+      series: allStyles[newStyle]?.series || attributes.series || [],
+      dataPoints: allStyles[newStyle]?.dataPoints || attributes.dataPoints || [],
+      options: allStyles[newStyle]?.options || attributes.options || {},
+      styles: allStyles[newStyle]?.styles || attributes.styles || {}
+    });
+  } else if (newStyle === 'themeFour') {
+    setAttributes({
+      themeStyle: 'themeFour',
+      scatterData: allStyles[newStyle]?.scatterData || attributes.scatterData || [],
+      options: allStyles[newStyle]?.options || attributes.options || {},
+      styles: allStyles[newStyle]?.styles || attributes.styles || {}
+    });
+  } else if (newStyle === 'themeFive') {
+    setAttributes({
+      themeStyle: 'themeFive',
+      scatterData: allStyles[newStyle]?.scatterData || attributes.scatterData || [],
+      options: allStyles[newStyle]?.options || attributes.options || {},
+      styles: allStyles[newStyle]?.styles || attributes.styles || {}
+    });
+  } else if (newStyle === 'themeSix') {
+    setAttributes({
+      themeStyle: 'themeSix',
+      gaugeChartData: allStyles[newStyle]?.gaugeChartData || attributes.gaugeChartData || [],
+      gaugeChartOptions: allStyles[newStyle]?.gaugeChartOptions || attributes.gaugeChartOptions || {},
+      options: allStyles[newStyle]?.options || attributes.options || {},
+      styles: allStyles[newStyle]?.styles || attributes.styles || {}
+    });
+  } else if (newStyle === 'themeSeven') {
+    setAttributes({
+      themeStyle: 'themeSeven',
+      columnBarData: allStyles[newStyle]?.columnBarData || attributes.columnBarData || [],
+      options: allStyles[newStyle]?.options || attributes.options || {},
+      styles: allStyles[newStyle]?.styles || attributes.styles || {}
+    });
+  } else if (newStyle === 'themeEight') {
+    setAttributes({
+      themeStyle: 'themeEight',
+      columnBarData: allStyles[newStyle]?.columnBarData || attributes.columnBarData || [],
+      options: allStyles[newStyle]?.options || attributes.options || {},
+      styles: allStyles[newStyle]?.styles || attributes.styles || {}
+    });
+  } else if (newStyle === 'themeNine') {
+    setAttributes({
+      themeStyle: 'themeNine',
+      candlestickData: allStyles[newStyle]?.candlestickData || attributes.candlestickData || [],
+      options: allStyles[newStyle]?.options || attributes.options || {},
+      styles: allStyles[newStyle]?.styles || attributes.styles || {}
+    });
+  }
+  if (newStyle === 'themeTen') {
+    setAttributes({
+      themeStyle: 'themeTen',
+      data: attributes?.data,
+      type: attributes?.type,
+      width: attributes?.width,
+      height: attributes?.height,
+      background: attributes?.background,
+      textColor: attributes?.textColor,
+      isXScale: attributes?.isXScale,
+      isXGridLine: attributes?.isXGridLine,
+      isYScale: attributes?.isYScale,
+      isYGridLine: attributes?.isYGridLine,
+      gridLineColor: attributes?.gridLineColor,
+      alignment: attributes?.alignment,
+      isTitle: attributes?.isTitle,
+      title: attributes?.title,
+      titleFontSize: attributes?.titleFontSize,
+      titleColor: attributes?.titleColor,
+      isSubtitle: attributes?.isSubtitle,
+      subtitle: attributes?.subtitle,
+      subtitleFontSize: attributes?.subtitleFontSize,
+      subtitleColor: attributes?.subtitleColor,
+      isDownload: attributes?.isDownload
+    });
+  }
+};
+
+/***/ },
+
+/***/ "./src/utils/groupchartFunction.js"
+/*!*****************************************!*\
+  !*** ./src/utils/groupchartFunction.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   downloadCSV: () => (/* binding */ downloadCSV),
+/* harmony export */   downloadJSON: () => (/* binding */ downloadJSON),
+/* harmony export */   downloadPNG: () => (/* binding */ downloadPNG),
+/* harmony export */   getNiceStep: () => (/* binding */ getNiceStep),
+/* harmony export */   useUnifiedDevice: () => (/* binding */ useUnifiedDevice)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* eslint-disable no-console */
+//group
+
+
+const getDeviceByWidth = () => {
+  const w = window.innerWidth;
+  if (w <= 640) return 'mobile';
+  if (w <= 1024) return 'tablet';
+  return 'desktop';
+};
+
+/* ---------- helpers ---------- */
+const getNiceStep = rawStep => {
+  const exponent = Math.floor(Math.log10(rawStep));
+  const fraction = rawStep / Math.pow(10, exponent);
+  if (fraction <= 1) return 1 * Math.pow(10, exponent);
+  if (fraction <= 2) return 2 * Math.pow(10, exponent);
+  if (fraction <= 5) return 5 * Math.pow(10, exponent);
+  return 10 * Math.pow(10, exponent);
+};
+const useUnifiedDevice = editorDevice => {
+  const [device, setDevice] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(editorDevice || getDeviceByWidth());
+
+  // Editor
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (editorDevice) {
+      setDevice(editorDevice);
+    }
+  }, [editorDevice]);
+
+  //Frontend
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (editorDevice) return;
+    const onResize = () => {
+      setDevice(getDeviceByWidth());
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [editorDevice]);
+  return device;
+};
+const downloadCSV = (categories, series, dataPoints, chartType = 'chart') => {
+  // Header
+  const headers = ['Category', 'Series', 'Value', 'Color'];
+  const rows = dataPoints.map(d => {
+    const categoryName = categories.find(c => c.id === d.category_id)?.name || '';
+    const seriesName = series.find(s => s.id === d.series_id)?.name || '';
+    const seriesColor = series.find(s => s.id === d.series_id)?.color || '';
+    return [categoryName, seriesName, d.value, seriesColor];
+  });
+  const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  const blob = new Blob([csvContent], {
+    type: 'text/csv;charset=utf-8;'
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', chartType === 'stack' ? 'single-line-chart.csv' : 'multi-line-chart.csv');
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
+const downloadJSON = (data, chartType = 'chart') => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
+    type: 'application/json'
+  });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = chartType === 'stack' ? 'single-line-chart.json' : 'multi-line-chart.json';
+  link.click();
+};
+const downloadPNG = (svg, chartType = 'chart') => {
+  if (!svg) {
+    alert('SVG not found');
+    return;
+  }
+  const serializer = new XMLSerializer();
+  let svgStr = serializer.serializeToString(svg);
+
+  // xmlns fix (VERY IMPORTANT)
+  if (!svgStr.includes('xmlns')) {
+    svgStr = svgStr.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+  }
+  const box = svg.getBoundingClientRect();
+  const canvas = document.createElement('canvas');
+  canvas.width = box.width;
+  canvas.height = box.height;
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  img.onload = () => {
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    const link = document.createElement('a');
+    const fileNames = {
+      stack: 'stack-barchart.png',
+      multi: 'multi-line-chart.png',
+      group: 'group-barchart.png',
+      funnel: 'funnel-chart.png',
+      heatmap: 'heatmap-chart.png'
+    };
+    link.download = fileNames[chartType] || 'chart.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  };
+  img.onerror = e => {
+    console.error('PNG error', e);
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+};
+
+/***/ },
+
 /***/ "./src/utils/icons.js"
 /*!****************************!*\
   !*** ./src/utils/icons.js ***!
@@ -71491,12 +85792,42 @@ const chartIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   barChartOptions: () => (/* binding */ barChartOptions),
+/* harmony export */   barChartType: () => (/* binding */ barChartType),
+/* harmony export */   barChartValueFormat: () => (/* binding */ barChartValueFormat),
+/* harmony export */   cellShape: () => (/* binding */ cellShape),
+/* harmony export */   colorScale: () => (/* binding */ colorScale),
+/* harmony export */   curveType: () => (/* binding */ curveType),
+/* harmony export */   fillAreaType: () => (/* binding */ fillAreaType),
+/* harmony export */   gaugeChartType: () => (/* binding */ gaugeChartType),
+/* harmony export */   gaugeChartValueFormat: () => (/* binding */ gaugeChartValueFormat),
+/* harmony export */   generalStyleTabs: () => (/* binding */ generalStyleTabs),
+/* harmony export */   heatmapValueFormat: () => (/* binding */ heatmapValueFormat),
+/* harmony export */   lineChartStyle: () => (/* binding */ lineChartStyle),
+/* harmony export */   lineChartType: () => (/* binding */ lineChartType),
+/* harmony export */   needleStyle: () => (/* binding */ needleStyle),
+/* harmony export */   pieChartValueFormat: () => (/* binding */ pieChartValueFormat),
+/* harmony export */   pieValueDisplayOptions: () => (/* binding */ pieValueDisplayOptions),
+/* harmony export */   pointStyle: () => (/* binding */ pointStyle),
 /* harmony export */   pointStyles: () => (/* binding */ pointStyles),
+/* harmony export */   radarPointStyle: () => (/* binding */ radarPointStyle),
+/* harmony export */   scatterPointStyle: () => (/* binding */ scatterPointStyle),
+/* harmony export */   showValue: () => (/* binding */ showValue),
+/* harmony export */   singleFillAreaType: () => (/* binding */ singleFillAreaType),
+/* harmony export */   themeOptions: () => (/* binding */ themeOptions),
+/* harmony export */   themePreview: () => (/* binding */ themePreview),
 /* harmony export */   types: () => (/* binding */ types)
 /* harmony export */ });
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
 
+const generalStyleTabs = [{
+  name: 'general',
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('General', 'b-chart')
+}, {
+  name: 'style',
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Style', 'b-chart')
+}];
 const types = [{
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Line', 'chart-block'),
   value: 'line'
@@ -71547,6 +85878,3264 @@ const pointStyles = [{
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Triangle', 'chart-block'),
   value: 'triangle'
 }];
+
+//my code 
+const themeOptions = [{
+  label: 'Bar Chart',
+  value: 'themeOne'
+}, {
+  label: 'Pie Chart',
+  value: 'themeTwo'
+}, {
+  label: 'Line Chart',
+  value: 'themeThree'
+}, {
+  label: 'Scatter Chart',
+  value: 'themeFour'
+}, {
+  label: 'Radar Chart',
+  value: 'themeFive'
+}, {
+  label: 'Gauge Chart',
+  value: 'themeSix'
+}, {
+  label: 'Funnel Chart',
+  value: 'themeSeven'
+}, {
+  label: 'Heatmap Chart',
+  value: 'themeEight'
+}, {
+  label: 'Candlestick Chart',
+  value: 'themeNine'
+}, {
+  label: 'Combo Chart',
+  value: 'themeTen'
+}];
+
+// ThemePreview
+const themePreview = [{
+  label: 'Bar Chart',
+  value: 'themeOne',
+  height: 'auto',
+  width: '160px'
+}, {
+  label: 'Pie Chart',
+  value: 'themeTwo',
+  height: 'auto',
+  width: '160px'
+}, {
+  label: 'Line Chart',
+  value: 'themeThree',
+  height: 'auto',
+  width: '160px'
+}, {
+  label: 'Scatter Chart',
+  value: 'themeFour',
+  height: 'auto',
+  width: '160px'
+}, {
+  label: 'Radar Chart',
+  value: 'themeFive',
+  height: 'auto',
+  width: '160px'
+}, {
+  label: 'Gauge Chart',
+  value: 'themeSix',
+  height: 'auto',
+  width: '160px'
+}, {
+  label: 'Funnel Chart',
+  value: 'themeSeven',
+  height: 'auto',
+  width: '160px'
+}, {
+  label: 'Heatmap Chart',
+  value: 'themeEight',
+  height: 'auto',
+  width: '160px'
+}, {
+  label: 'Candlestick Chart',
+  value: 'themeNine',
+  height: 'auto',
+  width: '160px'
+}, {
+  label: 'Combo Chart',
+  value: 'themeTen',
+  height: 'auto',
+  width: '160px'
+}];
+
+// BarChat Option
+const barChartType = [{
+  label: 'Column ',
+  value: 'column'
+}, {
+  label: 'Grouped ',
+  value: 'grouped'
+}, {
+  label: 'Stacked ',
+  value: 'stacked'
+}];
+// BarChat Option
+const barChartOptions = [{
+  label: 'Vertical',
+  value: 'vertical'
+}, {
+  label: 'Horizontal',
+  value: 'horizontal'
+}];
+// BarChat "Value Format"
+const barChartValueFormat = [{
+  label: 'Number',
+  value: 'number'
+}, {
+  label: 'Percent (%)',
+  value: 'percent'
+}];
+const pieChartValueFormat = [{
+  label: 'Inside',
+  value: 'inside'
+}, {
+  label: 'Outside',
+  value: 'outside'
+}];
+const pieValueDisplayOptions = [{
+  label: 'Number',
+  value: 'number'
+}, {
+  label: 'Percentage',
+  value: 'percentage'
+}];
+
+// LineChat Option
+const lineChartType = [{
+  label: 'Simple',
+  value: 'simple'
+}, {
+  label: 'Multi',
+  value: 'multi'
+}];
+const lineChartStyle = [{
+  label: 'Solid',
+  value: 'solid'
+}, {
+  label: 'Dashed',
+  value: 'dashed'
+}, {
+  label: 'Dotted',
+  value: 'dotted'
+}];
+const curveType = [{
+  label: 'Linear',
+  value: 'linear'
+}, {
+  label: 'Smooth',
+  value: 'smooth'
+}, {
+  label: 'Step',
+  value: 'step'
+}];
+const pointStyle = [{
+  label: 'Circle',
+  value: 'circle'
+}, {
+  label: 'Square',
+  value: 'square'
+}, {
+  label: 'Triangle',
+  value: 'triangle'
+}, {
+  label: 'Plus',
+  value: 'plus'
+}, {
+  label: 'Star',
+  value: 'star'
+}, {
+  label: 'None',
+  value: 'none'
+}];
+const fillAreaType = [{
+  label: 'None',
+  value: 'none'
+}, {
+  label: 'Start - Fill To Bottom',
+  value: 'start'
+}, {
+  label: 'End - Fill To Top',
+  value: 'end'
+}, {
+  label: 'Between - Fill Between',
+  value: 'between'
+}];
+const singleFillAreaType = [{
+  label: 'None',
+  value: 'none'
+}, {
+  label: 'Start - Fill To Bottom',
+  value: 'start'
+}, {
+  label: 'End - Fill To Top',
+  value: 'end'
+}];
+const scatterPointStyle = [{
+  label: 'Circle',
+  value: 'circle'
+}, {
+  label: 'Square',
+  value: 'square'
+}, {
+  label: 'Triangle',
+  value: 'triangle'
+}, {
+  label: 'Plus',
+  value: 'plus'
+}, {
+  label: 'Star',
+  value: 'star'
+}, {
+  label: 'Diamond',
+  value: 'diamond'
+}];
+const radarPointStyle = [{
+  label: 'Circle',
+  value: 'circle'
+}, {
+  label: 'Square',
+  value: 'square'
+}, {
+  label: 'Triangle',
+  value: 'triangle'
+}, {
+  label: 'Star',
+  value: 'star'
+}];
+
+// GaugeChart Option
+const gaugeChartType = [{
+  label: 'Full',
+  value: 'full'
+}, {
+  label: 'Half',
+  value: 'half'
+}, {
+  label: 'Quarter',
+  value: 'quarter'
+}, {
+  label: 'Semi Circular',
+  value: 'semicircular'
+}];
+// GaugeChart Option
+const needleStyle = [{
+  label: 'Line',
+  value: 'line'
+}, {
+  label: 'Arrow',
+  value: 'arrow'
+}, {
+  label: 'Triangle',
+  value: 'triangle'
+}];
+// GaugeChart Option
+const showValue = [{
+  label: 'Inside Gauge',
+  value: 'inside'
+}, {
+  label: 'Below Gauge',
+  value: 'below'
+}];
+
+//GaugeChart Label Format
+const gaugeChartValueFormat = [{
+  label: 'Number',
+  value: 'number'
+}, {
+  label: 'Percentage',
+  value: 'percentage'
+}, {
+  label: 'Currency',
+  value: 'currency'
+}];
+
+// HeatmapChart Option
+const cellShape = [{
+  label: 'Square',
+  value: 'square'
+}, {
+  label: 'Circle',
+  value: 'circle'
+}, {
+  label: 'Rounded',
+  value: 'rounded'
+}];
+const colorScale = [{
+  label: 'Sequential',
+  value: 'sequential'
+}, {
+  label: 'Diverging',
+  value: 'diverging'
+}, {
+  label: 'Custom',
+  value: 'custom'
+}];
+const heatmapValueFormat = [{
+  label: 'Number',
+  value: 'number'
+}, {
+  label: 'Percent (%)',
+  value: 'percent'
+}];
+
+/***/ },
+
+/***/ "./src/utils/stackedFunction.js"
+/*!**************************************!*\
+  !*** ./src/utils/stackedFunction.js ***!
+  \**************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   dedupeData: () => (/* binding */ dedupeData),
+/* harmony export */   getFrontendDevice: () => (/* binding */ getFrontendDevice),
+/* harmony export */   getTooltipX: () => (/* binding */ getTooltipX),
+/* harmony export */   getTooltipY: () => (/* binding */ getTooltipY)
+/* harmony export */ });
+const getFrontendDevice = () => {
+  if (typeof window === 'undefined') return 'desktop';
+  if (window.innerWidth <= 640) return 'mobile';
+  if (window.innerWidth <= 1024) return 'tablet';
+  return 'desktop';
+};
+const dedupeData = (points = []) => {
+  const map = new Map();
+  points.forEach(p => {
+    map.set(`${p.category_id}_${p.series_id}`, {
+      ...p,
+      value: Number(p.value) || 0
+    });
+  });
+  return Array.from(map.values());
+};
+const TOOLTIP_WIDTH = 220;
+const TOOLTIP_HEIGHT = 160;
+const OFFSET = 5;
+const getTooltipX = mouseX => {
+  const spaceRight = window.innerWidth - mouseX;
+  if (spaceRight >= TOOLTIP_WIDTH + OFFSET) {
+    return mouseX + OFFSET;
+  } else {
+    return mouseX - TOOLTIP_WIDTH - OFFSET;
+  }
+};
+const getTooltipY = mouseY => {
+  const spaceBelow = window.innerHeight - mouseY;
+  if (spaceBelow >= TOOLTIP_HEIGHT + OFFSET) {
+    return mouseY + OFFSET;
+  } else {
+    return mouseY - TOOLTIP_HEIGHT - OFFSET;
+  }
+};
+
+/***/ },
+
+/***/ "./src/utils/themeStyle.js"
+/*!*********************************!*\
+  !*** ./src/utils/themeStyle.js ***!
+  \*********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   allStyles: () => (/* binding */ allStyles)
+/* harmony export */ });
+// All StyleCSS  ata kaj korbe bplBlockPreview.js a
+const allStyles = {
+  themeOne: {
+    columnBarData: [{
+      label: 'T-Shirts ',
+      value: 40,
+      color: '#3b82f6'
+    }, {
+      label: 'Jeans',
+      value: 67,
+      color: '#ef4444'
+    }, {
+      label: 'Jackets',
+      value: 38,
+      color: '#10b981'
+    }, {
+      label: 'Hoodies',
+      value: 82,
+      color: '#f59e0b'
+    }, {
+      label: 'Shoess',
+      value: 78,
+      color: '#ed42b0'
+    }],
+    categories: [{
+      id: 'january',
+      name: 'January',
+      order: 1
+    }, {
+      id: 'february',
+      name: 'February',
+      order: 2
+    }, {
+      id: 'march',
+      name: 'March',
+      order: 3
+    }],
+    series: [{
+      id: 'electronics',
+      name: 'Electronics',
+      color: '#3b82f6',
+      order: 1
+    }, {
+      id: 'clothing',
+      name: 'Clothing',
+      color: '#10b981',
+      order: 2
+    }, {
+      id: 'home',
+      name: 'Home & Garden ',
+      color: '#f59e0b',
+      order: 3
+    }],
+    dataPoints: [{
+      category_id: 'january',
+      series_id: 'electronics',
+      value: 30
+    }, {
+      category_id: 'january',
+      series_id: 'clothing',
+      value: 45
+    }, {
+      category_id: 'january',
+      series_id: 'home',
+      value: 25
+    }, {
+      category_id: 'february',
+      series_id: 'electronics',
+      value: 40
+    }, {
+      category_id: 'february',
+      series_id: 'clothing',
+      value: 50
+    }, {
+      category_id: 'february',
+      series_id: 'home',
+      value: 35
+    }, {
+      category_id: 'march',
+      series_id: 'electronics',
+      value: 35
+    }, {
+      category_id: 'march',
+      series_id: 'clothing',
+      value: 55
+    }, {
+      category_id: 'march',
+      series_id: 'home',
+      value: 40
+    }],
+    options: {
+      chartType: 'column',
+      barChartWidth: {
+        desktop: '',
+        tablet: '',
+        mobile: ''
+      },
+      barChartHeight: {
+        desktop: 500,
+        tablet: 400,
+        mobile: 300
+      },
+      groupChartWidth: {
+        desktop: 100,
+        tablet: 100,
+        mobile: 100
+      },
+      groupChartHeight: {
+        desktop: 400,
+        tablet: 400,
+        mobile: 530
+      },
+      chartTitle: 'Product Sales Comparison',
+      chartSubTitle: 'Comparison of Electronics, Clothing, and Home products',
+      chartLabelShow: true,
+      groupChartTitleShow: false,
+      groupSubTitleShow: false,
+      orientation: 'vertical',
+      showValues: true,
+      showGrid: true,
+      groupGridShow: true,
+      showLegend: true,
+      groupShowLegend: true,
+      groupValue: false,
+      downloadButton: false,
+      stackedValue: true,
+      xAxisLabel: 'Products',
+      yAxisLabel: 'Sales (Units)',
+      borderRadius: 4,
+      groupBorderRadius: 4,
+      stackBorderRadius: '',
+      stackBarSpace: false,
+      tickStep: 15,
+      valueDisplay: 'number'
+    },
+    styles: {
+      backgroundColor: '#91a1a000',
+      gridColor: '#09090d',
+      groupGridLineColor: '#09090d',
+      axisLineColor: '#1f2937',
+      groupAxisLineColor: '#a7acb0',
+      titleColor: '#1f2937',
+      titleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 32,
+          tablet: 18,
+          mobile: 16
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      groupSubTitleColor: '#1f2937',
+      groupSubTitleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 15,
+          tablet: 14,
+          mobile: 13
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      valueColor: '#1f2937',
+      valueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 13,
+          tablet: 13,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      textColor: '#1f2937',
+      textTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      gridLabelColor: '#1f2937',
+      gridLabelTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      }
+    }
+  },
+  themeTwo: {
+    columnBarData: [{
+      label: 'iPhone ',
+      value: 40,
+      color: '#3b82f6'
+    }, {
+      label: 'Samsung',
+      value: 60,
+      color: '#ef4444'
+    }, {
+      label: 'Xiaomi',
+      value: 38,
+      color: '#10b981'
+    }, {
+      label: 'OnePlus',
+      value: 22,
+      color: '#f59e0b'
+    }, {
+      label: 'Vivo',
+      value: 18,
+      color: '#ed42b0'
+    }],
+    options: {
+      chartTitle: 'Smartphone Market Share',
+      chartSubTitle: 'Percentage of total sales captured by each brand',
+      chartTitleShow: false,
+      groupSubTitleShow: false,
+      pieChartSize: 200,
+      pieWidth: {
+        desktop: '100%',
+        tablet: '',
+        mobile: ''
+      },
+      startAngle: -90,
+      borderSpacing: 2,
+      labelPosition: 'outside',
+      showPercentages: true,
+      showlabel: true,
+      explodedSegments: [],
+      explodeDistance: 10,
+      donutMode: false,
+      donutThickness: 10,
+      pieShowLegend: true,
+      downloadButton: false,
+      isSemiCircle: false
+    },
+    styles: {
+      titleColor: '#1f2937',
+      titleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 32,
+          tablet: 18,
+          mobile: 16
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      groupSubTitleColor: '#1f2937',
+      groupSubTitleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 15,
+          tablet: 14,
+          mobile: 13
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      backgroundColor: '#91a1a000',
+      gridLabelColor: '#334155',
+      gridLabelTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      pieLabelColor: '#333',
+      pieLabelTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 700,
+        fontSize: {
+          desktop: 16,
+          tablet: 16,
+          mobile: 23
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      pieValueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 700,
+        fontSize: {
+          desktop: 13,
+          tablet: 13,
+          mobile: 20
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      }
+    }
+  },
+  themeThree: {
+    columnBarData: [{
+      label: 'Samsung',
+      value: 40,
+      color: '#3b82f6'
+    }, {
+      label: 'Redmi',
+      value: 67,
+      color: '#ef4444'
+    }, {
+      label: 'OnePlus',
+      value: 38,
+      color: '#10b981'
+    }, {
+      label: 'IPhone',
+      value: 82,
+      color: '#f59e0b'
+    }, {
+      label: 'Vivo',
+      value: 78,
+      color: '#ed42b0'
+    }],
+    categories: [{
+      id: 'january',
+      name: 'January',
+      order: 1
+    }, {
+      id: 'february',
+      name: 'February',
+      order: 2
+    }, {
+      id: 'march',
+      name: 'March',
+      order: 3
+    }],
+    series: [{
+      id: 'electronics',
+      name: 'Electronics',
+      color: '#3b82f6',
+      order: 1
+    }, {
+      id: 'clothing',
+      name: 'Clothing',
+      color: '#10b981',
+      order: 2
+    }, {
+      id: 'home',
+      name: 'Home & Garden ',
+      color: '#f59e0b',
+      order: 3
+    }],
+    dataPoints: [{
+      category_id: 'january',
+      series_id: 'electronics',
+      value: 30
+    }, {
+      category_id: 'january',
+      series_id: 'clothing',
+      value: 45
+    }, {
+      category_id: 'january',
+      series_id: 'home',
+      value: 25
+    }, {
+      category_id: 'february',
+      series_id: 'electronics',
+      value: 40
+    }, {
+      category_id: 'february',
+      series_id: 'clothing',
+      value: 50
+    }, {
+      category_id: 'february',
+      series_id: 'home',
+      value: 35
+    }, {
+      category_id: 'march',
+      series_id: 'electronics',
+      value: 35
+    }, {
+      category_id: 'march',
+      series_id: 'clothing',
+      value: 55
+    }, {
+      category_id: 'march',
+      series_id: 'home',
+      value: 40
+    }],
+    options: {
+      chartTitle: 'Product Sales Comparison',
+      chartSubTitle: 'Comparison of Electronics, Clothing, and Home products',
+      groupChartTitleShow: false,
+      groupSubTitleShow: false,
+      downloadButton: false,
+      lineChartType: 'multi',
+      showLegend: true,
+      multiChartWidth: {
+        desktop: 100,
+        tablet: 100,
+        mobile: 100
+      },
+      multChartHeight: {
+        desktop: 400,
+        tablet: 400,
+        mobile: 400
+      },
+      lineChartStyle: 'dashed',
+      lineWidth: 2,
+      lineColor: '#1a13e0',
+      curveType: 'linear',
+      pointStyle: 'circle',
+      pointSize: 5,
+      fillArea: 'none',
+      tension: 0.4,
+      fillOpacity: 0.5
+    },
+    styles: {
+      backgroundColor: '#91a1a000',
+      titleColor: '#1f2937',
+      titleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 32,
+          tablet: 18,
+          mobile: 16
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      groupSubTitleColor: '#1f2937',
+      groupSubTitleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 15,
+          tablet: 14,
+          mobile: 13
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      gridLabelColor: '#1f2937',
+      gridLabelTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      groupAxisLineColor: '#a7acb03d',
+      toolTipLineColor: '#a7acb0',
+      legendLabelColor: '#334155',
+      legendLabelTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      axisLineColor: '#0f0f0f33',
+      valueColor: '#1f2937',
+      valueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 13,
+          tablet: 13,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      }
+    }
+  },
+  themeFour: {
+    scatterData: [{
+      name: 'Phone',
+      color: '#3b82f6',
+      data: [{
+        x: 23,
+        y: 45,
+        size: 1.5,
+        label: 'IPhone',
+        singleColor: 'red'
+      }, {
+        x: 33,
+        y: 50,
+        size: 2.5,
+        label: 'Vivo',
+        singleColor: 'green'
+      }, {
+        x: 36,
+        y: 55,
+        size: 2.8,
+        label: 'Samsung',
+        singleColor: 'blue'
+      }]
+    }, {
+      name: 'Electronics',
+      color: 'rgb(11, 245, 124)',
+      data: [{
+        x: 45,
+        y: 60,
+        size: 3.5,
+        label: 'Tv',
+        singleColor: 'blue'
+      }, {
+        x: 20,
+        y: 40,
+        size: 4,
+        label: 'Fridge',
+        singleColor: 'yellow'
+      }, {
+        x: 10,
+        y: 20,
+        size: 5,
+        label: 'Washing Machine',
+        singleColor: 'yellow'
+      }]
+    }],
+    options: {
+      multiChartWidth: {
+        desktop: 100,
+        tablet: 100,
+        mobile: 100
+      },
+      multChartHeight: {
+        desktop: 400,
+        tablet: 400,
+        mobile: 400
+      },
+      chartTitle: 'Product Price vs Sales Comparison',
+      chartSubTitle: 'Compare product prices and sales across different categories',
+      xAxisLabel: 'Price(X)',
+      yAxisLabel: 'Sales(Y)',
+      groupChartTitleShow: false,
+      groupSubTitleShow: false,
+      downloadButton: false,
+      lineChartType: 'multi',
+      showLegend: true,
+      pointStyle: 'circle',
+      pointSize: 6,
+      pointColor: false,
+      lineShow: true,
+      singleLinecolor: 'green',
+      showLines: false,
+      lineWidth: 2,
+      xAxisType: 'linear',
+      yAxisType: 'linear',
+      bubbleMode: false,
+      bubbleScale: 3,
+      showGridX: true,
+      showGridY: true
+    },
+    styles: {
+      backgroundColor: '#91a1a000',
+      titleColor: '#1f2937',
+      titleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 32,
+          tablet: 18,
+          mobile: 16
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      groupSubTitleColor: '#1f2937',
+      groupSubTitleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 15,
+          tablet: 14,
+          mobile: 13
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      legendLabelColor: '#334155',
+      legendLabelTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      axisLineColor: '#0f0f0f33',
+      valueColor: '#1f2937',
+      valueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 13,
+          tablet: 13,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      }
+    }
+  },
+  themeFive: {
+    scatterData: [{
+      name: 'Samsung S23',
+      color: '#3b82f6',
+      axiosData: [{
+        axis: 'Battery'
+      }, {
+        axis: 'Display'
+      }, {
+        axis: 'Performance'
+      }, {
+        axis: 'Camera'
+      }, {
+        axis: 'Build'
+      }, {
+        axis: 'Storage'
+      }],
+      data: [{
+        value: 80
+      }, {
+        value: 50
+      }, {
+        value: 30
+      }, {
+        value: 40
+      }, {
+        value: 100
+      }, {
+        value: 20
+      }]
+    }, {
+      name: 'Redmi Note 13',
+      color: '#10b981',
+      axiosData: [{
+        axis: 'Battery'
+      }, {
+        axis: 'Display '
+      }, {
+        axis: 'Performance '
+      }, {
+        axis: 'Camera '
+      }, {
+        axis: 'Build '
+      }, {
+        axis: 'Storage '
+      }],
+      data: [{
+        value: 20
+      }, {
+        value: 30
+      }, {
+        value: 40
+      }, {
+        value: 80
+      }, {
+        value: 20
+      }, {
+        value: 80
+      }]
+    }, {
+      name: 'OnePlus 12',
+      color: '#f59e0b',
+      axiosData: [{
+        axis: 'Battery'
+      }, {
+        axis: 'Display '
+      }, {
+        axis: 'Performance '
+      }, {
+        axis: 'Camera '
+      }, {
+        axis: 'Build '
+      }, {
+        axis: 'Storage '
+      }],
+      data: [{
+        value: 44
+      }, {
+        value: 76
+      }, {
+        value: 78
+      }, {
+        value: 13
+      }, {
+        value: 43
+      }, {
+        value: 11
+      }]
+    }],
+    options: {
+      chartTitle: 'Product Performance Comparison',
+      chartSubTitle: 'Compare battery, display, camera, build, storage and speed across devices',
+      downloadButton: false,
+      groupChartTitleShow: false,
+      groupSubTitleShow: false,
+      polygonFill: false,
+      radarChartSize: {
+        desktop: 600
+      },
+      pointStyle: 'circle',
+      pointSize: 4,
+      radarRotation: 0,
+      concentricGridLines: 5,
+      showGridX: true,
+      showGridY: true
+    },
+    styles: {
+      backgroundColor: '#91a1a000',
+      titleColor: '#1f2937',
+      titleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 32,
+          tablet: 18,
+          mobile: 16
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      groupSubTitleColor: '#1f2937',
+      groupSubTitleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 15,
+          tablet: 14,
+          mobile: 13
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      legendLabelColor: '#334155',
+      legendLabelTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      axisLineColor: '#a1a2a569',
+      valueColor: '#1f2937',
+      valueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 13,
+          tablet: 13,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      }
+    }
+  },
+  themeSix: {
+    gaugeChartData: [{
+      min: 0,
+      max: 30,
+      color: '#ef4444',
+      label: 'Low'
+    }, {
+      min: 30,
+      max: 40,
+      color: '#f59e0b',
+      label: 'Medium'
+    }, {
+      min: 40,
+      max: 60,
+      color: '#10b981',
+      label: 'High'
+    }, {
+      min: 60,
+      max: 100,
+      color: '#006BA1',
+      label: 'Very High'
+    }],
+    options: {
+      chartTitle: 'Performance Score',
+      chartSubTitle: 'Comparison of Performance Score',
+      groupChartTitleShow: false,
+      groupSubTitleShow: false,
+      downloadButton: false
+    },
+    styles: {
+      backgroundColor: '#91a1a000',
+      titleColor: '#1f2937',
+      titleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 32,
+          tablet: 18,
+          mobile: 16
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      groupSubTitleColor: '#1f2937',
+      groupSubTitleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 15,
+          tablet: 14,
+          mobile: 13
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      legendLabelColor: '#334155',
+      legendLabelTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      legendValueColor: '#1f2937',
+      legendValueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 20,
+          tablet: 19,
+          mobile: 19
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      valueColor: '#1f2937',
+      valueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 700,
+        fontSize: {
+          desktop: 48,
+          tablet: 40,
+          mobile: 40
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      }
+    },
+    gaugeChartOptions: {
+      gaugeChartSize: {
+        desktop: 600,
+        tablet: 450,
+        mobile: 320
+      },
+      title: 'Performance Score',
+      minValue: 0,
+      maxValue: 100,
+      actualValue: 75,
+      gaugeType: 'full',
+      needleStyle: 'arrow',
+      showValue: 'below',
+      valueFormat: 'number',
+      animation: true,
+      currencySymbol: ''
+    }
+  },
+  themeSeven: {
+    columnBarData: [{
+      label: 'Website Visits ',
+      value: 10000,
+      color: '#3b82f6'
+    }, {
+      label: 'Product Views',
+      value: 6500,
+      color: '#10b981'
+    }, {
+      label: 'Add to Cart',
+      value: 3200,
+      color: '#f59e0b'
+    }, {
+      label: 'Checkout Started',
+      value: 1900,
+      color: '#f97316'
+    }, {
+      label: 'Checkout Started',
+      value: 1400,
+      color: '#f97316'
+    }, {
+      label: 'Purchase Complete',
+      value: 1000,
+      color: '#22c55e'
+    }],
+    options: {
+      chartTitle: 'Sales Funnel Overview',
+      chartSubTitle: 'Conversion flow from visits to completed purchases',
+      funnelDownText: 'Drop',
+      groupChartTitleShow: false,
+      groupSubTitleShow: false,
+      downloadButton: false,
+      funnelOrientation: 'vertical',
+      // horizontal/vertical
+      neckWidth: 5,
+      funnelGap: 3,
+      funnelShowPercentages: true,
+      funnelShowLabels: true,
+      multiChartWidth: {
+        desktop: 100,
+        tablet: 100,
+        mobile: 100
+      },
+      multChartHeight: {
+        desktop: 500,
+        tablet: 500,
+        mobile: 400
+      }
+    },
+    styles: {
+      backgroundColor: '#ffffff',
+      titleColor: '#1f2937',
+      titleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 32,
+          tablet: 18,
+          mobile: 16
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      groupSubTitleColor: '#1f2937',
+      groupSubTitleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 15,
+          tablet: 14,
+          mobile: 13
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      legendLabelColor: '#334155',
+      legendLabelTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      legendValueColor: '#1f2937',
+      legendValueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 500,
+        fontSize: {
+          desktop: 12,
+          tablet: 12,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      valueColor: '#dc2626',
+      valueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 500,
+        fontSize: {
+          desktop: 12,
+          tablet: 12,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      }
+    }
+  },
+  themeEight: {
+    columnBarData: [{
+      label: 'Mon',
+      group: 'Jan',
+      value: 12
+    }, {
+      label: 'Mon',
+      group: 'Feb',
+      value: 18
+    }, {
+      label: 'Mon',
+      group: 'Mar',
+      value: 25
+    }, {
+      label: 'Mon',
+      group: 'Apr',
+      value: 32
+    }, {
+      label: 'Mon',
+      group: 'May',
+      value: 40
+    }, {
+      label: 'Mon',
+      group: 'Jun',
+      value: 45
+    }, {
+      label: 'Tue',
+      group: 'Jan',
+      value: 30
+    }, {
+      label: 'Tue',
+      group: 'Feb',
+      value: 35
+    }, {
+      label: 'Tue',
+      group: 'Mar',
+      value: 45
+    }, {
+      label: 'Tue',
+      group: 'Apr',
+      value: 55
+    }, {
+      label: 'Tue',
+      group: 'May',
+      value: 65
+    }, {
+      label: 'Tue',
+      group: 'Jun',
+      value: 60
+    }, {
+      label: 'Wed',
+      group: 'Jan',
+      value: 22
+    }, {
+      label: 'Wed',
+      group: 'Feb',
+      value: 28
+    }, {
+      label: 'Wed',
+      group: 'Mar',
+      value: 35
+    }, {
+      label: 'Wed',
+      group: 'Apr',
+      value: 45
+    }, {
+      label: 'Wed',
+      group: 'May',
+      value: 55
+    }, {
+      label: 'Wed',
+      group: 'Jun',
+      value: 50
+    }, {
+      label: 'Thu',
+      group: 'Jan',
+      value: 50
+    }, {
+      label: 'Thu',
+      group: 'Feb',
+      value: 60
+    }, {
+      label: 'Thu',
+      group: 'Mar',
+      value: 70
+    }, {
+      label: 'Thu',
+      group: 'Apr',
+      value: 80
+    }, {
+      label: 'Thu',
+      group: 'May',
+      value: 90
+    }, {
+      label: 'Thu',
+      group: 'Jun',
+      value: 85
+    }, {
+      label: 'Fri',
+      group: 'Jan',
+      value: 60
+    }, {
+      label: 'Fri',
+      group: 'Feb',
+      value: 65
+    }, {
+      label: 'Fri',
+      group: 'Mar',
+      value: 70
+    }, {
+      label: 'Fri',
+      group: 'Apr',
+      value: 75
+    }, {
+      label: 'Fri',
+      group: 'May',
+      value: 80
+    }, {
+      label: 'Fri',
+      group: 'Jun',
+      value: 78
+    }, {
+      label: 'Sat',
+      group: 'Jan',
+      value: 65
+    }, {
+      label: 'Sat',
+      group: 'Feb',
+      value: 70
+    }, {
+      label: 'Sat',
+      group: 'Mar',
+      value: 75
+    }, {
+      label: 'Sat',
+      group: 'Apr',
+      value: 80
+    }, {
+      label: 'Sat',
+      group: 'May',
+      value: 85
+    }, {
+      label: 'Sat',
+      group: 'Jun',
+      value: 82
+    }, {
+      label: 'Sun',
+      group: 'Jan',
+      value: 58
+    }, {
+      label: 'Sun',
+      group: 'Feb',
+      value: 62
+    }, {
+      label: 'Sun',
+      group: 'Mar',
+      value: 68
+    }, {
+      label: 'Sun',
+      group: 'Apr',
+      value: 72
+    }, {
+      label: 'Sun',
+      group: 'May',
+      value: 78
+    }, {
+      label: 'Sun',
+      group: 'Jun',
+      value: 75
+    }],
+    options: {
+      chartTitle: 'Sales Heatmap',
+      chartSubTitle: 'Monthly sales performance by day',
+      groupChartTitleShow: false,
+      groupSubTitleShow: false,
+      downloadButton: false,
+      heatmapWidth: {
+        desktop: '',
+        tablet: '',
+        mobile: ''
+      },
+      heatmapHeight: {
+        desktop: 350,
+        tablet: 300,
+        mobile: 250
+      },
+      cellShape: 'square',
+      cellSpacing: 2,
+      colorScale: 'sequential',
+      heatmapColors: ['#3b82f6', '#8EF527', '#7043f0'],
+      showValues: true,
+      showXAxis: true,
+      showYAxis: true,
+      showLegend: true,
+      animation: true
+    },
+    styles: {
+      backgroundColor: '#ffffff',
+      titleColor: '#1f2937',
+      titleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 32,
+          tablet: 18,
+          mobile: 16
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      groupSubTitleColor: '#1f2937',
+      groupSubTitleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 15,
+          tablet: 14,
+          mobile: 13
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      legendLabelColor: '#334155',
+      legendLabelTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      legendValueColor: '#1f2937',
+      legendValueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 500,
+        fontSize: {
+          desktop: 12,
+          tablet: 12,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      valueColor: '#000000',
+      valueTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 500,
+        fontSize: {
+          desktop: 12,
+          tablet: 12,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      }
+    }
+  },
+  themeNine: {
+    candlestickData: [{
+      d: '2026-03-01',
+      o: 150,
+      h: 155,
+      l: 148,
+      c: 152
+    }, {
+      d: '2026-03-02',
+      o: 152,
+      h: 158,
+      l: 150,
+      c: 156
+    }, {
+      d: '2026-03-03',
+      o: 156,
+      h: 157,
+      l: 152,
+      c: 153
+    }, {
+      d: '2026-03-04',
+      o: 153,
+      h: 160,
+      l: 151,
+      c: 159
+    }, {
+      d: '2026-03-05',
+      o: 159,
+      h: 161,
+      l: 155,
+      c: 156
+    }, {
+      d: '2026-03-08',
+      o: 156,
+      h: 158,
+      l: 152,
+      c: 154
+    }, {
+      d: '2026-03-09',
+      o: 154,
+      h: 162,
+      l: 153,
+      c: 161
+    }, {
+      d: '2026-03-10',
+      o: 161,
+      h: 165,
+      l: 158,
+      c: 160
+    }, {
+      d: '2026-03-11',
+      o: 160,
+      h: 163,
+      l: 157,
+      c: 162
+    }, {
+      d: '2026-03-12',
+      o: 162,
+      h: 168,
+      l: 160,
+      c: 166
+    }, {
+      d: '2026-03-15',
+      o: 166,
+      h: 169,
+      l: 164,
+      c: 165
+    }, {
+      d: '2026-03-16',
+      o: 165,
+      h: 166,
+      l: 158,
+      c: 159
+    }, {
+      d: '2026-03-17',
+      o: 159,
+      h: 161,
+      l: 155,
+      c: 157
+    }, {
+      d: '2026-03-18',
+      o: 157,
+      h: 160,
+      l: 154,
+      c: 158
+    }, {
+      d: '2026-03-19',
+      o: 158,
+      h: 164,
+      l: 157,
+      c: 163
+    }, {
+      d: '2026-03-22',
+      o: 163,
+      h: 168,
+      l: 161,
+      c: 167
+    }, {
+      d: '2026-03-23',
+      o: 167,
+      h: 172,
+      l: 165,
+      c: 170
+    }, {
+      d: '2026-03-24',
+      o: 170,
+      h: 171,
+      l: 166,
+      c: 168
+    }, {
+      d: '2026-03-25',
+      o: 168,
+      h: 175,
+      l: 167,
+      c: 174
+    }, {
+      d: '2026-03-26',
+      o: 174,
+      h: 176,
+      l: 170,
+      c: 172
+    }],
+    options: {
+      candlestickChartType: 'candlestick',
+      currencySymbol: '',
+      chartTitle: 'Stock Price Movement',
+      chartSubTitle: 'Daily Open, High, Low, Close (OHLC)',
+      groupChartTitleShow: false,
+      groupSubTitleShow: false,
+      downloadButton: false,
+      showLegend: true,
+      showGridY: true,
+      showGrid: true,
+      upColor: '#16a34a',
+      downColor: '#dc2626',
+      candlestickChartWidth: {
+        desktop: '',
+        tablet: '',
+        mobile: ''
+      },
+      candlestickChartHeight: {
+        desktop: 500,
+        tablet: 400,
+        mobile: 300
+      }
+    },
+    styles: {
+      backgroundColor: '#91a1a000',
+      titleColor: '#1f2937',
+      titleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 600,
+        fontSize: {
+          desktop: 32,
+          tablet: 18,
+          mobile: 16
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      groupSubTitleColor: '#1f2937',
+      groupSubTitleTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 15,
+          tablet: 14,
+          mobile: 13
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      statBgColor: '#dddddde3',
+      statTextColor: '#0e0d0de3',
+      statTextTypo: {
+        fontFamily: 'Manrope',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 17,
+          tablet: 15,
+          mobile: 14
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      statValueTypo: {
+        fontFamily: '',
+        fontCategory: 'sans-serif',
+        fontWeight: 400,
+        fontSize: {
+          desktop: 14,
+          tablet: 14,
+          mobile: 12
+        },
+        fontStyle: '',
+        textTransform: '',
+        textDecoration: '',
+        lineHeight: '',
+        letterSpace: ''
+      },
+      gridColor: '#e2e8f0',
+      candlestickLabelColor: '#64748b'
+    }
+  }
+};
+
+/***/ },
+
+/***/ "./src/utils/validation/themeEightJSON.js"
+/*!************************************************!*\
+  !*** ./src/utils/validation/themeEightJSON.js ***!
+  \************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   themeEightJSON: () => (/* binding */ themeEightJSON)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
+const themeEightJSON = json => {
+  const errors = [];
+  let dataToValidate = json;
+  if (json && typeof json === 'object' && !Array.isArray(json) && Array.isArray(json.columnBarData)) {
+    dataToValidate = json.columnBarData;
+  }
+  if (!Array.isArray(dataToValidate)) {
+    return [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('JSON data must be an array or an object containing a columnBarData array', 'b-chart')];
+  }
+  dataToValidate.forEach((item, index) => {
+    const rowNumber = index + 1;
+
+    /* ---------------- LABEL ---------------- */
+    if (!('label' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" property', 'b-chart'), rowNumber, 'label'));
+    } else if (typeof item.label !== 'string' || item.label.toString().trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must contain text (e.g. "Mon")', 'b-chart'), rowNumber, 'label'));
+    }
+
+    /* ---------------- GROUP ---------------- */
+    if (!('group' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" property', 'b-chart'), rowNumber, 'group'));
+    } else if (typeof item.group !== 'string' || item.group.toString().trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must contain text (e.g. "Jan")', 'b-chart'), rowNumber, 'group'));
+    }
+
+    /* ---------------- VALUE ---------------- */
+    if (!('value' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" property', 'b-chart'), rowNumber, 'value'));
+    } else if (typeof item.value !== 'number') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'value'));
+    }
+  });
+  return errors;
+};
+
+/***/ },
+
+/***/ "./src/utils/validation/themeFiveJSON.js"
+/*!***********************************************!*\
+  !*** ./src/utils/validation/themeFiveJSON.js ***!
+  \***********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   themeFiveJSON: () => (/* binding */ themeFiveJSON)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
+const themeFiveJSON = json => {
+  const errors = [];
+  if (!Array.isArray(json)) {
+    return [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('JSON root must be an array', 'b-chart')];
+  }
+
+  // const teamNames = new Set();
+
+  json.forEach((item, index) => {
+    const rowNumber = index + 1;
+
+    /* ---------------- NAME ---------------- */
+    if (!('name' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)(/* translators: %1$s is row number, %2$s is field name */
+      (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" property in the JSON file', 'b-chart'), rowNumber, 'name'));
+    } else if (typeof item.name !== 'string') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be a string', 'b-chart'), rowNumber, 'name'));
+    } else if (item.name.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" cannot be empty', 'b-chart'), rowNumber, 'name'));
+    }
+    // else if (teamNames.has(item.name)) {
+    //   errors.push(`Row ${index + 1}: duplicate team name "${item.name}"`);
+    // }
+    // else {
+    //   teamNames.add(item.name);
+    // }
+
+    /* ---------------- COLOR ---------------- */
+    const isValidColor = color => {
+      const s = new Option().style;
+      s.color = color;
+      return s.color !== '';
+    };
+    if (!('color' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" property in the JSON file', 'b-chart'), rowNumber, 'color'));
+    } else if (typeof item.color !== 'string' || item.color.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be a valid string', 'b-chart'), rowNumber, 'color'));
+    } else if (!isValidColor(item.color)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" ("%3$s") is not a valid color (use hex, rgb, rgba or color name)', 'b-chart'), rowNumber, 'color', item.color));
+    }
+
+    /* ---------------- AXIOS DATA ---------------- */
+
+    if (!('axiosData' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" property in the JSON file', 'b-chart'), rowNumber, 'axiosData'));
+    } else if (!Array.isArray(item.axiosData)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be an array', 'b-chart'), rowNumber, 'axiosData'));
+    }
+    if (Array.isArray(item.axiosData)) {
+      item.axiosData.forEach((axisItem, axisIndex) => {
+        if (!('axis' in axisItem)) {
+          errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s[%3$s]" missing "axis"', 'b-chart'), rowNumber, 'axiosData', axisIndex));
+        } else if (typeof axisItem.axis !== 'string') {
+          errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s[%3$s]" axis must be a string', 'b-chart'), rowNumber, 'axiosData', axisIndex));
+        } else if (axisItem.axis.trim() === '') {
+          errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s[%3$s]" axis cannot be empty', 'b-chart'), rowNumber, 'axiosData', axisIndex));
+        }
+      });
+    }
+
+    /* ---------------- DATA ---------------- */
+
+    if (!('data' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" property in the JSON file', 'b-chart'), rowNumber, 'data'));
+    } else if (!Array.isArray(item.data)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be an array', 'b-chart'), rowNumber, 'data'));
+    }
+    if (Array.isArray(item.data)) {
+      item.data.forEach((dataItem, dataIndex) => {
+        if (!('value' in dataItem)) {
+          errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s[%3$s]" missing "value"', 'b-chart'), rowNumber, 'data', dataIndex));
+        } else if (dataItem.value === '') {
+          errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s[%3$s]" value cannot be empty', 'b-chart'), rowNumber, 'data', dataIndex));
+        } else if (typeof dataItem.value !== 'number') {
+          errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s[%3$s]" value must be a number', 'b-chart'), rowNumber, 'data', dataIndex));
+        }
+      });
+    }
+
+    /* ---------------- LENGTH MATCH ---------------- */
+
+    if (Array.isArray(item.axiosData) && Array.isArray(item.data) && item.axiosData.length !== item.data.length) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" and "%3$s" length must be equal', 'b-chart'), rowNumber, 'axiosData', 'data'));
+    }
+  });
+  return errors;
+};
+
+/***/ },
+
+/***/ "./src/utils/validation/themeNineJSON.js"
+/*!***********************************************!*\
+  !*** ./src/utils/validation/themeNineJSON.js ***!
+  \***********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   themeNineJSON: () => (/* binding */ themeNineJSON)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
+const themeNineJSON = json => {
+  const errors = [];
+  if (!Array.isArray(json)) {
+    return [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('JSON root must be an array', 'b-chart')];
+  }
+  const isValidDate = str => {
+    if (typeof str !== 'string' || str.trim() === '') return false;
+    const s = str.trim();
+
+    // YYYY-MM-DD or YYYY/MM/DD
+    if (/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(s)) {
+      const d = new Date(s.replace(/\//g, '-'));
+      return !isNaN(d.getTime());
+    }
+
+    // DD/MM/YYYY, MM/DD/YYYY, DD-MM-YYYY, DD.MM.YYYY etc.
+    const parts = s.split(/[/\-.]/);
+    if (parts.length === 3) {
+      const [a, b, c] = parts.map(Number);
+      if (c > 31) {
+        const d = a > 12 ? new Date(c, b - 1, a) : new Date(c, a - 1, b);
+        return !isNaN(d.getTime());
+      }
+    }
+
+    // Fallback
+    const d = new Date(s);
+    return !isNaN(d.getTime());
+  };
+  json.forEach((item, index) => {
+    const rowNumber = index + 1;
+
+    /* ---------------- DATE (d) ---------------- */
+    if (!('d' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" (date) property', 'b-chart'), rowNumber, 'd'));
+    } else if (!isValidDate(item.d)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" ("%3$s") is not a valid date (e.g. "2026-03-01")', 'b-chart'), rowNumber, 'd', item.d));
+    }
+
+    /* ---------------- OPEN (o) ---------------- */
+    if (!('o' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" (open) property', 'b-chart'), rowNumber, 'o'));
+    } else if (typeof item.o !== 'number' || isNaN(item.o)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'o'));
+    }
+
+    /* ---------------- HIGH (h) ---------------- */
+    if (!('h' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" (high) property', 'b-chart'), rowNumber, 'h'));
+    } else if (typeof item.h !== 'number' || isNaN(item.h)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'h'));
+    }
+
+    /* ---------------- LOW (l) ---------------- */
+    if (!('l' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" (low) property', 'b-chart'), rowNumber, 'l'));
+    } else if (typeof item.l !== 'number' || isNaN(item.l)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'l'));
+    }
+
+    /* ---------------- CLOSE (c) ---------------- */
+    if (!('c' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" (close) property', 'b-chart'), rowNumber, 'c'));
+    } else if (typeof item.c !== 'number' || isNaN(item.c)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'c'));
+    }
+
+    /* -------- LOGICAL CHECKS (h >= l, h >= o/c, l <= o/c) -------- */
+    if (typeof item.h === 'number' && typeof item.l === 'number' && item.h < item.l) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: high (%2$s) must be >= low (%3$s)', 'b-chart'), rowNumber, item.h, item.l));
+    }
+    if (typeof item.h === 'number' && typeof item.o === 'number' && typeof item.c === 'number') {
+      if (item.h < item.o || item.h < item.c) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: high (%2$s) must be >= open (%3$s) and close (%4$s)', 'b-chart'), rowNumber, item.h, item.o, item.c));
+      }
+    }
+    if (typeof item.l === 'number' && typeof item.o === 'number' && typeof item.c === 'number') {
+      if (item.l > item.o || item.l > item.c) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: low (%2$s) must be <= open (%3$s) and close (%4$s)', 'b-chart'), rowNumber, item.l, item.o, item.c));
+      }
+    }
+  });
+  return errors;
+};
+
+/***/ },
+
+/***/ "./src/utils/validation/themeSevenJSON.js"
+/*!************************************************!*\
+  !*** ./src/utils/validation/themeSevenJSON.js ***!
+  \************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   themeSevenJSON: () => (/* binding */ themeSevenJSON)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
+const themeSevenJSON = json => {
+  const errors = [];
+  if (!Array.isArray(json)) {
+    return [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('JSON root must be an array', 'b-chart')];
+  }
+  json.forEach((item, index) => {
+    const rowNumber = index + 1;
+
+    /* ---------------- LABEL ---------------- */
+    if (!('label' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" property', 'b-chart'), rowNumber, 'label'));
+    } else if (typeof item.label !== 'string' || item.label.trim() === '' || !/[a-zA-Z]/.test(item.label)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must contain text (e.g. "New Product")', 'b-chart'), rowNumber, 'label'));
+    }
+
+    /* ---------------- VALUE ---------------- */
+    if (!('value' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" property', 'b-chart'), rowNumber, 'value'));
+    } else if (typeof item.value !== 'number') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'value'));
+    }
+
+    /* ---------------- COLOR ---------------- */
+    const isValidColor = color => {
+      const s = new Option().style;
+      s.color = color;
+      return s.color !== '';
+    };
+    if (!('color' in item)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: missing required "%2$s" property', 'b-chart'), rowNumber, 'color'));
+    } else if (typeof item.color !== 'string' || item.color.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" must be a valid string', 'b-chart'), rowNumber, 'color'));
+    } else if (!isValidColor(item.color)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %1$s: "%2$s" ("%3$s") is not a valid color', 'b-chart'), rowNumber, 'color', item.color));
+    }
+  });
+  return errors;
+};
+
+/***/ },
+
+/***/ "./src/utils/validation/validateCSVFile.js"
+/*!*************************************************!*\
+  !*** ./src/utils/validation/validateCSVFile.js ***!
+  \*************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   validateCSVFile: () => (/* binding */ validateCSVFile)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
+
+//todo upload function
+function smartSplit(line) {
+  const result = [];
+  let current = '';
+  let insideQuotes = false;
+  let parenthesesDepth = 0;
+  for (let char of line) {
+    if (char === '"') {
+      insideQuotes = !insideQuotes;
+    } else if (char === '(') {
+      parenthesesDepth++;
+    } else if (char === ')') {
+      parenthesesDepth--;
+    }
+    if (char === ',' && !insideQuotes && parenthesesDepth === 0) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+const validateCSVFile = text => {
+  const lines = text.split('\n').filter(Boolean);
+  const headers = lines[0].split(',').map(h => h.trim());
+  const errors = [];
+  let skippedCount = 0;
+  let totalErrorCount = 0;
+
+  //!  ===== HEADER VALIDATION HERE =====
+  const requiredFields = ['name', 'color', 'x', 'y', 'size', 'label', 'singleColor'];
+
+  //Clean headers (remove space + \r)
+  const cleanHeaders = headers.map(h => h.trim().replace(/\r/g, ''));
+
+  // 1 Check column count first
+  if (cleanHeaders.length < requiredFields.length) {
+    const missingHeaders = requiredFields.filter(field => !cleanHeaders.includes(field));
+    return {
+      data: [],
+      errors: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Missing required column(s): %s', 'b-chart'), missingHeaders.join(', '))],
+      skippedCount: 0,
+      totalRows: 0,
+      successCount: 0
+    };
+  }
+
+  // 2 Strict match (exact name + exact order)
+  const isExactMatch = cleanHeaders.length === requiredFields.length && cleanHeaders.every((header, index) => header === requiredFields[index]);
+  if (!isExactMatch) {
+    return {
+      data: [],
+      errors: [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('CSV header column(s) must be exactly:\n%s', 'b-chart'), requiredFields.join(','))],
+      skippedCount: 0,
+      totalRows: 0,
+      successCount: 0
+    };
+  }
+
+  //! ===== HEADER VALIDATION END =====
+
+  const rows = lines.slice(1).map(line => {
+    const values = smartSplit(line);
+    const obj = {};
+    headers.forEach((h, i) => {
+      var _values$i;
+      return obj[h] = (_values$i = values[i]) !== null && _values$i !== void 0 ? _values$i : '';
+    });
+    return obj;
+  });
+
+  // Group by series name
+  const grouped = {};
+  rows.forEach((row, rowIndex) => {
+    var _row$singleColor;
+    const values = smartSplit(lines[rowIndex + 1]); // row value array
+
+    //! ==== Column count validation  ==== Start
+    if (values.length !== headers.length) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: Column count mismatch. Expected %d values but got %d', 'b-chart'), rowIndex + 1, headers.length, values.length));
+      skippedCount++;
+      return;
+    }
+    // ==== Column count validation  ==== End
+
+    //! === Name validation - Required field=== Start
+    if (!row.name || row.name.trim() === '') {
+      // errors.push(__(`Row ${rowIndex + 2}: "name" field is missing`));
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "name"text is missing in row', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+
+    // Check if name contains at least one letter
+    if (!/[a-zA-Z]/.test(row.name)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "name" must contain letters (e.g: Product A), not just numbers', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+    // === Name validation - Required field=== End
+
+    //! === Color validation - Required field Start===
+    // Remove quotes and trim
+    const colorValue = row.color?.trim().replace(/^"(.*)"$/, '$1');
+    if (!colorValue) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "color" field is required', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+
+    // Hex regex
+    const hexRegex = /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/;
+    // RGB / RGBA regex
+    const rgbRegex = /^rgba?\(\s*(\d{1,3}%?\s*,\s*){2,3}(\d{1,3}%?)\s*(,\s*(0|1|0?\.\d+))?\)$/;
+
+    // Check if valid CSS named color
+    function isValidCSSColor(color) {
+      const s = new Option().style;
+      s.color = color;
+      return s.color !== '';
+    }
+    // Validation
+    if (!hexRegex.test(colorValue) && !rgbRegex.test(colorValue) && !isValidCSSColor(colorValue)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "color" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+    // === Color validation - Required field End ===
+
+    //!=== Numbers X/Y Skip if x or y are NaN (not valid numbers)===START
+
+    const xVal = Number(row.x);
+    const yVal = Number(row.y);
+    if (isNaN(xVal) || isNaN(yVal)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "x" and "y" fields must be valid numbers (e.g.: 70, 80)', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+    //=== Numbers X/Y Skip if x or y are NaN (not valid numbers)===END
+
+    //!=== size validation === START
+    // Remove quotes and trim
+    let sizeRaw = row.size?.trim().replace(/^"(.*)"$/, '');
+
+    // Required check
+    if (!sizeRaw) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "size" field is required and must be a number', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+
+    // Convert to number
+    let sizeVal = Number(sizeRaw);
+
+    // Must be valid number
+    if (isNaN(sizeVal)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "size" must be a valid number (e.g., 1.5/5)', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+
+    // Clamp size between 1 and 5
+    sizeVal = Math.min(Math.max(sizeVal, 1), 5);
+    // use sizeVal for your data
+    row.size = sizeVal;
+
+    //=== size validation === END
+
+    //!===Label validation === START
+    let labelValue = row.label.trim().replace(/^"(.*)"$/, '$1');
+
+    // Check if empty
+    if (!labelValue || labelValue === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "label" text is missing in row', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+
+    // Check if only numbers (like 60, 123, etc)
+    if (/^\d+$/.test(labelValue)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "label"  must be text like (iPhone), not a number', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+
+    //  Check if contains at least one letter (valid text)
+    if (!/[a-zA-Z]/.test(labelValue)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "label" must contain letters (e.g., "iPhone60" is OK, but "60" is not)', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+
+    //===Label validation === END
+
+    //! === SingleColor validation - Required field ===START
+    const singleColorValue = ((_row$singleColor = row.singleColor) !== null && _row$singleColor !== void 0 ? _row$singleColor : '').trim().replace(/^"(.*)"$/, '$1');
+
+    //  Only required check if truly empty
+    if (singleColorValue === '') {
+      totalErrorCount++;
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "singleColor" field is required', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+
+    // Regex for hex / rgb / rgba
+    const singleColorHexRegex = /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/;
+    const singleColorRgbRegex = /^rgba?\(\s*(\d{1,3}%?\s*,\s*){2,3}(\d{1,3}%?)\s*(,\s*(0|1|0?\.\d+))?\)$/;
+
+    // Named CSS color check
+    function isSingleValidCSSColor(color) {
+      const s = new Option().style;
+      s.color = color;
+      return s.color !== '';
+    }
+
+    //Validation: must be hex / rgb / rgba / named color
+    if (singleColorValue !== '' &&
+    // only check if not empty
+    !singleColorHexRegex.test(singleColorValue) && !singleColorRgbRegex.test(singleColorValue) && !isSingleValidCSSColor(singleColorValue)) {
+      totalErrorCount++;
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('\nRow %d: "singleColor" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color', 'b-chart'), rowIndex + 1));
+      skippedCount++;
+      return;
+    }
+
+    //! === SingleColor validation - Required field ===END
+
+    if (!grouped[row.name]) {
+      grouped[row.name] = {
+        name: row.name,
+        color: row.color || '#050505',
+        data: []
+      };
+    }
+    grouped[row.name].data.push({
+      x: xVal,
+      y: yVal,
+      size: sizeVal,
+      label: labelValue,
+      singleColor: row.singleColor || '#f7f708'
+    });
+  });
+  return {
+    data: Object.values(grouped),
+    errors,
+    skippedCount,
+    totalRows: rows.length,
+    successCount: rows.length - skippedCount,
+    totalErrorCount
+  };
+};
+
+/***/ },
+
+/***/ "./src/utils/validation/validateJSONFile.js"
+/*!**************************************************!*\
+  !*** ./src/utils/validation/validateJSONFile.js ***!
+  \**************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   validateJSONFile: () => (/* binding */ validateJSONFile)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
+
+// Always use %s to inject dynamic values
+// %d → to inject numbers
+// %f → to inject floats
+//The WordPress translation system cannot translate dynamic template literals correctly. So it is better to use sprintf()
+
+const validateJSONFile = jsonData => {
+  const errors = [];
+  const SERIES_KEYS = ['name', 'color', 'data'];
+  const DATA_KEYS = ['x', 'y', 'size', 'label', 'singleColor'];
+  jsonData.forEach((series, seriesIndex) => {
+    var _series$name, _series$color;
+    //Property name validation
+
+    const seriesLabel = `"${(_series$name = series.name) !== null && _series$name !== void 0 ? _series$name : seriesIndex + 1}"`;
+    //STRICT series property check
+    const seriesKeys = Object.keys(series);
+    if (seriesKeys.length !== SERIES_KEYS.length || !SERIES_KEYS.every(k => seriesKeys.includes(k))) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('%s: Properties must be exactly [%s]', 'b-chart'), seriesLabel, SERIES_KEYS.join(', ')));
+      return;
+    }
+    //name validation
+    if (!series.name || typeof series.name !== 'string' || !/[a-zA-Z]/.test(series.name)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Column %d: "name" must be text (e.g. "Product A")', 'b-chart'), seriesIndex + 1));
+      return;
+    }
+
+    // data must be array
+    if (!Array.isArray(series.data)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('%s: "data" must be an array', 'b-chart'), seriesLabel));
+      return;
+    }
+
+    // STRICT data item property check
+    for (let i = 0; i < series.data.length; i++) {
+      const item = series.data[i];
+      const rowLabel = `${seriesLabel},Row ${i + 1}`;
+      const itemKeys = Object.keys(item);
+      if (itemKeys.length !== DATA_KEYS.length || !DATA_KEYS.every(k => itemKeys.includes(k))) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('%s: Properties must be exactly [%s]', 'b-chart'), rowLabel, DATA_KEYS.join(', ')));
+        return;
+      }
+    }
+
+    //color validation
+    const seriesColor = ((_series$color = series.color) !== null && _series$color !== void 0 ? _series$color : '').trim();
+    const hexRegex = /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/;
+    const rgbRegex = /^rgba?\(/;
+    const isCssColor = c => {
+      const s = new Option().style;
+      s.color = c;
+      return s.color !== '';
+    };
+    if (!seriesColor) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Column "%s": "color" field is required', 'b-chart'), series.name));
+      return;
+    }
+    if (!hexRegex.test(seriesColor) && !rgbRegex.test(seriesColor) && !isCssColor(seriesColor)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Column "%s":\n\ncolor must be a valid hex, rgb, rgba or named color', 'b-chart'), series.name));
+      return;
+    }
+
+    //data point validate
+    series.data.forEach((point, pointIndex) => {
+      var _point$singleColor;
+      const rowLabel = `"${series.name}", Row ${pointIndex + 1}`;
+
+      // X validation
+      const xVal = Number(point.x);
+      if (isNaN(xVal)) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("%s: 'x' must be a valid number", 'b-chart'), rowLabel));
+        return;
+      }
+
+      // Y validation
+      const yVal = Number(point.y);
+      if (isNaN(yVal)) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("%s: 'y' must be a valid number", 'b-chart'), rowLabel));
+        return;
+      }
+
+      // Size validation
+      if (point.size === '' || isNaN(Number(point.size))) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('%s: size must be a valid number', 'b-chart'), rowLabel));
+        return;
+      }
+      point.size = Math.min(Math.max(Number(point.size), 1), 5);
+
+      // Label validation
+      if (!point.label || !/[a-zA-Z]/.test(point.label)) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('%s: "label" must contain text', 'b-chart'), rowLabel));
+        return;
+      }
+
+      // SingleColor validation
+      const color = ((_point$singleColor = point.singleColor) !== null && _point$singleColor !== void 0 ? _point$singleColor : '').trim();
+      const hex = /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/;
+      const rgb = /^rgba?\(/;
+      const isCssColor = c => {
+        const s = new Option().style;
+        s.color = c;
+        return s.color !== '';
+      };
+      if (!color) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('%s: "singleColor" field is required', 'b-chart'), rowLabel)); //sprintf ata translate aer jonno
+        return;
+      }
+      if (!hex.test(color) && !rgb.test(color) && !isCssColor(color)) {
+        errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('%s:\n\n"singleColor" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color', 'b-chart'), rowLabel));
+        return;
+      }
+    });
+  });
+  return errors;
+};
+
+/***/ },
+
+/***/ "./src/utils/validation/validateThemeEightCSV.js"
+/*!*******************************************************!*\
+  !*** ./src/utils/validation/validateThemeEightCSV.js ***!
+  \*******************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   validateThemeEightCSV: () => (/* binding */ validateThemeEightCSV)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
+function smartSplit(line) {
+  const result = [];
+  let current = '';
+  let insideQuotes = false;
+  let parenthesesDepth = 0;
+  for (let char of line) {
+    if (char === '"') insideQuotes = !insideQuotes;else if (char === '(') parenthesesDepth++;else if (char === ')') parenthesesDepth--;
+    if (char === ',' && !insideQuotes && parenthesesDepth === 0) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  result.push(current.trim());
+
+  // Remove outer quotes if they exist, to prevent '"12"' instead of '12'
+  return result.map(val => val.replace(/^"|"$/g, ''));
+}
+
+/**
+ * Validate Theme Eight (Heatmap) CSV
+ * Columns: label, group, value
+ */
+const validateThemeEightCSV = text => {
+  const lines = text.split('\n').filter(Boolean);
+  if (!lines.length) return {
+    data: [],
+    errors: ['CSV is empty'],
+    skippedCount: 0,
+    totalRows: 0,
+    successCount: 0
+  };
+  const headers = smartSplit(lines[0].toLowerCase());
+  const requiredFields = ['label', 'group', 'value'];
+  const errors = [];
+  let skippedCount = 0;
+  const missingHeaders = requiredFields.filter(f => !headers.includes(f));
+  if (missingHeaders.length) {
+    errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Missing required columns: %s', 'b-chart'), missingHeaders.join(', ')));
+    return {
+      data: [],
+      errors,
+      skippedCount,
+      totalRows: 0,
+      successCount: 0
+    };
+  }
+  const validData = [];
+  lines.slice(1).forEach((line, idx) => {
+    const rowNum = idx + 2;
+    const values = smartSplit(line);
+    const row = {};
+    headers.forEach((h, i) => {
+      var _values$i;
+      return row[h] = (_values$i = values[i]) !== null && _values$i !== void 0 ? _values$i : '';
+    });
+
+    // Validate label
+    if (!row.label || row.label.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Row %d: label must contain text (e.g. 'Mon')", 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+
+    // Validate group
+    if (!row.group || row.group.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Row %d: group must contain text (e.g. 'Jan')", 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+
+    // Validate value
+    const val = Number(row.value);
+    if (isNaN(val) || row.value.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: value must be a valid number', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+    validData.push({
+      label: row.label,
+      group: row.group,
+      value: val
+    });
+  });
+  return {
+    data: validData,
+    errors,
+    skippedCount,
+    totalRows: lines.length - 1,
+    successCount: validData.length
+  };
+};
+
+/***/ },
+
+/***/ "./src/utils/validation/validateThemeFiveCSV .js"
+/*!*******************************************************!*\
+  !*** ./src/utils/validation/validateThemeFiveCSV .js ***!
+  \*******************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   validateThemeFiveCSV: () => (/* binding */ validateThemeFiveCSV)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
+function smartSplit(line) {
+  const result = [];
+  let current = '';
+  let insideQuotes = false;
+  let parenthesesDepth = 0;
+  for (let char of line) {
+    if (char === '"') insideQuotes = !insideQuotes;else if (char === '(') parenthesesDepth++;else if (char === ')') parenthesesDepth--;
+    if (char === ',' && !insideQuotes && parenthesesDepth === 0) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+/**
+ * Validate Theme Five CSV (single-axis-per-row)
+ * Columns: name,color,axiosData,value
+ */
+const validateThemeFiveCSV = text => {
+  const lines = text.split('\n').filter(Boolean);
+  if (!lines.length) return {
+    data: [],
+    errors: ['CSV is empty'],
+    skippedCount: 0,
+    totalRows: 0,
+    successCount: 0
+  };
+  const headers = smartSplit(lines[0]);
+  const requiredFields = ['name', 'color', 'axiosData', 'value'];
+  const errors = [];
+  let skippedCount = 0;
+
+  // Check required columns
+  const missingHeaders = requiredFields.filter(f => !headers.includes(f));
+  if (missingHeaders.length) {
+    errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Missing required columns: %s', 'b-chart'), missingHeaders.join(', ')));
+    return {
+      data: [],
+      errors,
+      skippedCount,
+      totalRows: 0,
+      successCount: 0
+    };
+  }
+
+  // Process rows
+  const grouped = {};
+  lines.slice(1).forEach((line, idx) => {
+    const rowNum = idx + 2;
+    const values = smartSplit(line);
+    const row = {};
+    headers.forEach((h, i) => {
+      var _values$i;
+      return row[h] = (_values$i = values[i]) !== null && _values$i !== void 0 ? _values$i : '';
+    });
+
+    // Validate name
+    if (!row.name) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: Invalid name (name is required)', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+
+    // Validate color → valid CSS color
+    const color = (row.color || '').trim();
+    const isValidCSSColor = c => {
+      const s = new Option().style;
+      s.color = c;
+      return s.color !== '';
+    };
+    if (!isValidCSSColor(color)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: Invalid color', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+
+    // Validate axiosData
+    const axisName = (row.axiosData || '').trim();
+    if (!axisName) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: Invalid axiosData (axis name is required)', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+
+    // Validate value → number only
+    let val = Number(row.value);
+    if (isNaN(val)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: value must be a number', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+
+    // Group by name
+    if (!grouped[row.name]) grouped[row.name] = {
+      name: row.name,
+      color,
+      axiosData: [],
+      data: []
+    };
+    grouped[row.name].axiosData.push({
+      axis: axisName
+    });
+    grouped[row.name].data.push({
+      value: val
+    });
+  });
+  Object.entries(grouped).forEach(([groupName, group]) => {
+    if (group.data.length < 2) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('N.B: Group "%s" skipped because it has less than 2 data points.', 'b-chart'), groupName));
+      skippedCount++;
+    }
+  });
+  const validGroups = Object.values(grouped).filter(group => group.data.length >= 2);
+  return {
+    data: validGroups,
+    errors,
+    skippedCount,
+    totalRows: lines.length - 1,
+    successCount: lines.length - 1 - skippedCount
+  };
+};
+
+/***/ },
+
+/***/ "./src/utils/validation/validateThemeNineCSV.js"
+/*!******************************************************!*\
+  !*** ./src/utils/validation/validateThemeNineCSV.js ***!
+  \******************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   validateThemeNineCSV: () => (/* binding */ validateThemeNineCSV)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
+function smartSplit(line) {
+  const result = [];
+  let current = '';
+  let insideQuotes = false;
+  for (let char of line) {
+    if (char === '"') insideQuotes = !insideQuotes;
+    if (char === ',' && !insideQuotes) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  result.push(current.trim());
+  return result.map(val => val.replace(/^"|"$/g, ''));
+}
+
+/**
+ * Validate Theme Nine (Candlestick) CSV
+ * Required columns: d, o, h, l, c
+ */
+const validateThemeNineCSV = text => {
+  const lines = text.split('\n').filter(Boolean);
+  if (!lines.length) return {
+    data: [],
+    errors: ['CSV is empty'],
+    skippedCount: 0,
+    totalRows: 0,
+    successCount: 0
+  };
+  const headers = smartSplit(lines[0].toLowerCase());
+  const requiredFields = ['d', 'o', 'h', 'l', 'c'];
+  const errors = [];
+  let skippedCount = 0;
+  const missingHeaders = requiredFields.filter(f => !headers.includes(f));
+  if (missingHeaders.length) {
+    errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Missing required columns: %s', 'b-chart'), missingHeaders.join(', ')));
+    return {
+      data: [],
+      errors,
+      skippedCount,
+      totalRows: 0,
+      successCount: 0
+    };
+  }
+  const isValidDate = str => {
+    if (!str || str.trim() === '') return false;
+    const s = str.trim();
+
+    // YYYY-MM-DD or YYYY/MM/DD
+    if (/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(s)) {
+      const d = new Date(s.replace(/\//g, '-'));
+      return !isNaN(d.getTime());
+    }
+
+    // DD/MM/YYYY, MM/DD/YYYY, DD-MM-YYYY, DD.MM.YYYY etc.
+    const parts = s.split(/[/\-.]/);
+    if (parts.length === 3) {
+      const [a, b, c] = parts.map(Number);
+      if (c > 31) {
+        const d = a > 12 ? new Date(c, b - 1, a) : new Date(c, a - 1, b);
+        return !isNaN(d.getTime());
+      }
+    }
+
+    // Fallback
+    const d = new Date(s);
+    return !isNaN(d.getTime());
+  };
+  const validData = [];
+  lines.slice(1).forEach((line, idx) => {
+    const rowNum = idx + 2;
+    const values = smartSplit(line);
+    const row = {};
+    headers.forEach((h, i) => {
+      var _values$i;
+      return row[h] = (_values$i = values[i]) !== null && _values$i !== void 0 ? _values$i : '';
+    });
+
+    // Validate date
+    if (!isValidDate(row.d)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: "d" must be a valid date (e.g. "2026-03-01")', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+
+    // Validate numeric fields
+    const o = Number(row.o);
+    const h = Number(row.h);
+    const l = Number(row.l);
+    const c = Number(row.c);
+    if (isNaN(o) || row.o.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: "o" (open) must be a valid number', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+    if (isNaN(h) || row.h.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: "h" (high) must be a valid number', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+    if (isNaN(l) || row.l.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: "l" (low) must be a valid number', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+    if (isNaN(c) || row.c.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: "c" (close) must be a valid number', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+
+    // Logical validation: high >= low
+    if (h < l) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: high (%s) must be >= low (%s)', 'b-chart'), rowNum, h, l));
+      skippedCount++;
+      return;
+    }
+
+    // Logical validation: high >= open and close
+    if (h < o || h < c) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: high (%s) must be >= open (%s) and close (%s)', 'b-chart'), rowNum, h, o, c));
+      skippedCount++;
+      return;
+    }
+
+    // Logical validation: low <= open and close
+    if (l > o || l > c) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: low (%s) must be <= open (%s) and close (%s)', 'b-chart'), rowNum, l, o, c));
+      skippedCount++;
+      return;
+    }
+    validData.push({
+      d: row.d.trim(),
+      o,
+      h,
+      l,
+      c
+    });
+  });
+  return {
+    data: validData,
+    errors,
+    skippedCount,
+    totalRows: lines.length - 1,
+    successCount: validData.length
+  };
+};
+
+/***/ },
+
+/***/ "./src/utils/validation/validateThemeSevenCSV.js"
+/*!*******************************************************!*\
+  !*** ./src/utils/validation/validateThemeSevenCSV.js ***!
+  \*******************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   validateThemeSevenCSV: () => (/* binding */ validateThemeSevenCSV)
+/* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
+function smartSplit(line) {
+  const result = [];
+  let current = '';
+  let insideQuotes = false;
+  let parenthesesDepth = 0;
+  for (let char of line) {
+    if (char === '"') insideQuotes = !insideQuotes;else if (char === '(') parenthesesDepth++;else if (char === ')') parenthesesDepth--;
+    if (char === ',' && !insideQuotes && parenthesesDepth === 0) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  result.push(current.trim());
+  return result.map(val => val.replace(/^"|"$/g, ''));
+}
+
+/**
+ * Validate Theme Seven CSV
+ * Columns: label, value, color
+ */
+const validateThemeSevenCSV = text => {
+  const lines = text.split('\n').filter(Boolean);
+  if (!lines.length) return {
+    data: [],
+    errors: ['CSV is empty'],
+    skippedCount: 0,
+    totalRows: 0,
+    successCount: 0
+  };
+  const headers = smartSplit(lines[0].toLowerCase());
+  const requiredFields = ['label', 'value', 'color'];
+  const errors = [];
+  let skippedCount = 0;
+  const missingHeaders = requiredFields.filter(f => !headers.includes(f));
+  if (missingHeaders.length) {
+    errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Missing required columns: %s', 'b-chart'), missingHeaders.join(', ')));
+    return {
+      data: [],
+      errors,
+      skippedCount,
+      totalRows: 0,
+      successCount: 0
+    };
+  }
+  const validData = [];
+  lines.slice(1).forEach((line, idx) => {
+    const rowNum = idx + 2;
+    const values = smartSplit(line);
+    const row = {};
+    headers.forEach((h, i) => {
+      var _values$i;
+      return row[h] = (_values$i = values[i]) !== null && _values$i !== void 0 ? _values$i : '';
+    });
+
+    // Validate label
+    if (!row.label || row.label.trim() === '' || !/[a-zA-Z]/.test(row.label)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)("Row %d: label must contain text (e.g. 'New Product')", 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+
+    // Validate value
+    const val = Number(row.value);
+    if (isNaN(val) || row.value.trim() === '') {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: value must be a valid number', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+
+    // Validate color
+    const color = (row.color || '').trim();
+    const isValidCSSColor = c => {
+      const s = new Option().style;
+      s.color = c;
+      return s.color !== '';
+    };
+    if (!isValidCSSColor(color)) {
+      errors.push((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Row %d: Invalid CSS color', 'b-chart'), rowNum));
+      skippedCount++;
+      return;
+    }
+    validData.push({
+      label: row.label,
+      value: val,
+      color
+    });
+  });
+  return {
+    data: validData,
+    errors,
+    skippedCount,
+    totalRows: lines.length - 1,
+    successCount: validData.length
+  };
+};
 
 /***/ },
 
@@ -71875,6 +89464,19 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./src/Components/Backend/Settings/BlockPreview/style.scss"
+/*!*****************************************************************!*\
+  !*** ./src/Components/Backend/Settings/BlockPreview/style.scss ***!
+  \*****************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ },
+
 /***/ "./src/admin/ClipBoard/shortCodeUI/ClipBoard.scss"
 /*!********************************************************!*\
   !*** ./src/admin/ClipBoard/shortCodeUI/ClipBoard.scss ***!
@@ -71892,6 +89494,19 @@ __webpack_require__.r(__webpack_exports__);
 /*!*************************!*\
   !*** ./src/editor.scss ***!
   \*************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ },
+
+/***/ "./src/utils/download/Dowload.scss"
+/*!*****************************************!*\
+  !*** ./src/utils/download/Dowload.scss ***!
+  \*****************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -73242,6 +90857,1675 @@ function castImmutable(value) {
 
 /***/ },
 
+/***/ "./node_modules/immer/dist/immer.mjs"
+/*!*******************************************!*\
+  !*** ./node_modules/immer/dist/immer.mjs ***!
+  \*******************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Immer: () => (/* binding */ Immer2),
+/* harmony export */   applyPatches: () => (/* binding */ applyPatches),
+/* harmony export */   castDraft: () => (/* binding */ castDraft),
+/* harmony export */   castImmutable: () => (/* binding */ castImmutable),
+/* harmony export */   createDraft: () => (/* binding */ createDraft),
+/* harmony export */   current: () => (/* binding */ current),
+/* harmony export */   enableArrayMethods: () => (/* binding */ enableArrayMethods),
+/* harmony export */   enableMapSet: () => (/* binding */ enableMapSet),
+/* harmony export */   enablePatches: () => (/* binding */ enablePatches),
+/* harmony export */   finishDraft: () => (/* binding */ finishDraft),
+/* harmony export */   freeze: () => (/* binding */ freeze),
+/* harmony export */   immerable: () => (/* binding */ DRAFTABLE),
+/* harmony export */   isDraft: () => (/* binding */ isDraft),
+/* harmony export */   isDraftable: () => (/* binding */ isDraftable),
+/* harmony export */   nothing: () => (/* binding */ NOTHING),
+/* harmony export */   original: () => (/* binding */ original),
+/* harmony export */   produce: () => (/* binding */ produce),
+/* harmony export */   produceWithPatches: () => (/* binding */ produceWithPatches),
+/* harmony export */   setAutoFreeze: () => (/* binding */ setAutoFreeze),
+/* harmony export */   setUseStrictIteration: () => (/* binding */ setUseStrictIteration),
+/* harmony export */   setUseStrictShallowCopy: () => (/* binding */ setUseStrictShallowCopy)
+/* harmony export */ });
+// src/utils/env.ts
+var NOTHING = Symbol.for("immer-nothing");
+var DRAFTABLE = Symbol.for("immer-draftable");
+var DRAFT_STATE = Symbol.for("immer-state");
+
+// src/utils/errors.ts
+var errors =  true ? [
+  // All error codes, starting by 0:
+  function(plugin) {
+    return `The plugin for '${plugin}' has not been loaded into Immer. To enable the plugin, import and call \`enable${plugin}()\` when initializing your application.`;
+  },
+  function(thing) {
+    return `produce can only be called on things that are draftable: plain objects, arrays, Map, Set or classes that are marked with '[immerable]: true'. Got '${thing}'`;
+  },
+  "This object has been frozen and should not be mutated",
+  function(data) {
+    return "Cannot use a proxy that has been revoked. Did you pass an object from inside an immer function to an async process? " + data;
+  },
+  "An immer producer returned a new value *and* modified its draft. Either return a new value *or* modify the draft.",
+  "Immer forbids circular references",
+  "The first or second argument to `produce` must be a function",
+  "The third argument to `produce` must be a function or undefined",
+  "First argument to `createDraft` must be a plain object, an array, or an immerable object",
+  "First argument to `finishDraft` must be a draft returned by `createDraft`",
+  function(thing) {
+    return `'current' expects a draft, got: ${thing}`;
+  },
+  "Object.defineProperty() cannot be used on an Immer draft",
+  "Object.setPrototypeOf() cannot be used on an Immer draft",
+  "Immer only supports deleting array indices",
+  "Immer only supports setting array indices and the 'length' property",
+  function(thing) {
+    return `'original' expects a draft, got: ${thing}`;
+  }
+  // Note: if more errors are added, the errorOffset in Patches.ts should be increased
+  // See Patches.ts for additional errors
+] : 0;
+function die(error, ...args) {
+  if (true) {
+    const e = errors[error];
+    const msg = isFunction(e) ? e.apply(null, args) : e;
+    throw new Error(`[Immer] ${msg}`);
+  }
+  // removed by dead control flow
+
+}
+
+// src/utils/common.ts
+var O = Object;
+var getPrototypeOf = O.getPrototypeOf;
+var CONSTRUCTOR = "constructor";
+var PROTOTYPE = "prototype";
+var CONFIGURABLE = "configurable";
+var ENUMERABLE = "enumerable";
+var WRITABLE = "writable";
+var VALUE = "value";
+var isDraft = (value) => !!value && !!value[DRAFT_STATE];
+function isDraftable(value) {
+  if (!value)
+    return false;
+  return isPlainObject(value) || isArray(value) || !!value[DRAFTABLE] || !!value[CONSTRUCTOR]?.[DRAFTABLE] || isMap(value) || isSet(value);
+}
+var objectCtorString = O[PROTOTYPE][CONSTRUCTOR].toString();
+var cachedCtorStrings = /* @__PURE__ */ new WeakMap();
+function isPlainObject(value) {
+  if (!value || !isObjectish(value))
+    return false;
+  const proto = getPrototypeOf(value);
+  if (proto === null || proto === O[PROTOTYPE])
+    return true;
+  const Ctor = O.hasOwnProperty.call(proto, CONSTRUCTOR) && proto[CONSTRUCTOR];
+  if (Ctor === Object)
+    return true;
+  if (!isFunction(Ctor))
+    return false;
+  let ctorString = cachedCtorStrings.get(Ctor);
+  if (ctorString === void 0) {
+    ctorString = Function.toString.call(Ctor);
+    cachedCtorStrings.set(Ctor, ctorString);
+  }
+  return ctorString === objectCtorString;
+}
+function original(value) {
+  if (!isDraft(value))
+    die(15, value);
+  return value[DRAFT_STATE].base_;
+}
+function each(obj, iter, strict = true) {
+  if (getArchtype(obj) === 0 /* Object */) {
+    const keys = strict ? Reflect.ownKeys(obj) : O.keys(obj);
+    keys.forEach((key) => {
+      iter(key, obj[key], obj);
+    });
+  } else {
+    obj.forEach((entry, index) => iter(index, entry, obj));
+  }
+}
+function getArchtype(thing) {
+  const state = thing[DRAFT_STATE];
+  return state ? state.type_ : isArray(thing) ? 1 /* Array */ : isMap(thing) ? 2 /* Map */ : isSet(thing) ? 3 /* Set */ : 0 /* Object */;
+}
+var has = (thing, prop, type = getArchtype(thing)) => type === 2 /* Map */ ? thing.has(prop) : O[PROTOTYPE].hasOwnProperty.call(thing, prop);
+var get = (thing, prop, type = getArchtype(thing)) => (
+  // @ts-ignore
+  type === 2 /* Map */ ? thing.get(prop) : thing[prop]
+);
+var set = (thing, propOrOldValue, value, type = getArchtype(thing)) => {
+  if (type === 2 /* Map */)
+    thing.set(propOrOldValue, value);
+  else if (type === 3 /* Set */) {
+    thing.add(value);
+  } else
+    thing[propOrOldValue] = value;
+};
+function is(x, y) {
+  if (x === y) {
+    return x !== 0 || 1 / x === 1 / y;
+  } else {
+    return x !== x && y !== y;
+  }
+}
+var isArray = Array.isArray;
+var isMap = (target) => target instanceof Map;
+var isSet = (target) => target instanceof Set;
+var isObjectish = (target) => typeof target === "object";
+var isFunction = (target) => typeof target === "function";
+var isBoolean = (target) => typeof target === "boolean";
+function isArrayIndex(value) {
+  const n = +value;
+  return Number.isInteger(n) && String(n) === value;
+}
+var getProxyDraft = (value) => {
+  if (!isObjectish(value))
+    return null;
+  return value?.[DRAFT_STATE];
+};
+var latest = (state) => state.copy_ || state.base_;
+var getValue = (value) => {
+  const proxyDraft = getProxyDraft(value);
+  return proxyDraft ? proxyDraft.copy_ ?? proxyDraft.base_ : value;
+};
+var getFinalValue = (state) => state.modified_ ? state.copy_ : state.base_;
+function shallowCopy(base, strict) {
+  if (isMap(base)) {
+    return new Map(base);
+  }
+  if (isSet(base)) {
+    return new Set(base);
+  }
+  if (isArray(base))
+    return Array[PROTOTYPE].slice.call(base);
+  const isPlain = isPlainObject(base);
+  if (strict === true || strict === "class_only" && !isPlain) {
+    const descriptors = O.getOwnPropertyDescriptors(base);
+    delete descriptors[DRAFT_STATE];
+    let keys = Reflect.ownKeys(descriptors);
+    for (let i = 0; i < keys.length; i++) {
+      const key = keys[i];
+      const desc = descriptors[key];
+      if (desc[WRITABLE] === false) {
+        desc[WRITABLE] = true;
+        desc[CONFIGURABLE] = true;
+      }
+      if (desc.get || desc.set)
+        descriptors[key] = {
+          [CONFIGURABLE]: true,
+          [WRITABLE]: true,
+          // could live with !!desc.set as well here...
+          [ENUMERABLE]: desc[ENUMERABLE],
+          [VALUE]: base[key]
+        };
+    }
+    return O.create(getPrototypeOf(base), descriptors);
+  } else {
+    const proto = getPrototypeOf(base);
+    if (proto !== null && isPlain) {
+      return { ...base };
+    }
+    const obj = O.create(proto);
+    return O.assign(obj, base);
+  }
+}
+function freeze(obj, deep = false) {
+  if (isFrozen(obj) || isDraft(obj) || !isDraftable(obj))
+    return obj;
+  if (getArchtype(obj) > 1) {
+    O.defineProperties(obj, {
+      set: dontMutateMethodOverride,
+      add: dontMutateMethodOverride,
+      clear: dontMutateMethodOverride,
+      delete: dontMutateMethodOverride
+    });
+  }
+  O.freeze(obj);
+  if (deep)
+    each(
+      obj,
+      (_key, value) => {
+        freeze(value, true);
+      },
+      false
+    );
+  return obj;
+}
+function dontMutateFrozenCollections() {
+  die(2);
+}
+var dontMutateMethodOverride = {
+  [VALUE]: dontMutateFrozenCollections
+};
+function isFrozen(obj) {
+  if (obj === null || !isObjectish(obj))
+    return true;
+  return O.isFrozen(obj);
+}
+
+// src/utils/plugins.ts
+var PluginMapSet = "MapSet";
+var PluginPatches = "Patches";
+var PluginArrayMethods = "ArrayMethods";
+var plugins = {};
+function getPlugin(pluginKey) {
+  const plugin = plugins[pluginKey];
+  if (!plugin) {
+    die(0, pluginKey);
+  }
+  return plugin;
+}
+var isPluginLoaded = (pluginKey) => !!plugins[pluginKey];
+function loadPlugin(pluginKey, implementation) {
+  if (!plugins[pluginKey])
+    plugins[pluginKey] = implementation;
+}
+
+// src/core/scope.ts
+var currentScope;
+var getCurrentScope = () => currentScope;
+var createScope = (parent_, immer_) => ({
+  drafts_: [],
+  parent_,
+  immer_,
+  // Whenever the modified draft contains a draft from another scope, we
+  // need to prevent auto-freezing so the unowned draft can be finalized.
+  canAutoFreeze_: true,
+  unfinalizedDrafts_: 0,
+  handledSet_: /* @__PURE__ */ new Set(),
+  processedForPatches_: /* @__PURE__ */ new Set(),
+  mapSetPlugin_: isPluginLoaded(PluginMapSet) ? getPlugin(PluginMapSet) : void 0,
+  arrayMethodsPlugin_: isPluginLoaded(PluginArrayMethods) ? getPlugin(PluginArrayMethods) : void 0
+});
+function usePatchesInScope(scope, patchListener) {
+  if (patchListener) {
+    scope.patchPlugin_ = getPlugin(PluginPatches);
+    scope.patches_ = [];
+    scope.inversePatches_ = [];
+    scope.patchListener_ = patchListener;
+  }
+}
+function revokeScope(scope) {
+  leaveScope(scope);
+  scope.drafts_.forEach(revokeDraft);
+  scope.drafts_ = null;
+}
+function leaveScope(scope) {
+  if (scope === currentScope) {
+    currentScope = scope.parent_;
+  }
+}
+var enterScope = (immer2) => currentScope = createScope(currentScope, immer2);
+function revokeDraft(draft) {
+  const state = draft[DRAFT_STATE];
+  if (state.type_ === 0 /* Object */ || state.type_ === 1 /* Array */)
+    state.revoke_();
+  else
+    state.revoked_ = true;
+}
+
+// src/core/finalize.ts
+function processResult(result, scope) {
+  scope.unfinalizedDrafts_ = scope.drafts_.length;
+  const baseDraft = scope.drafts_[0];
+  const isReplaced = result !== void 0 && result !== baseDraft;
+  if (isReplaced) {
+    if (baseDraft[DRAFT_STATE].modified_) {
+      revokeScope(scope);
+      die(4);
+    }
+    if (isDraftable(result)) {
+      result = finalize(scope, result);
+    }
+    const { patchPlugin_ } = scope;
+    if (patchPlugin_) {
+      patchPlugin_.generateReplacementPatches_(
+        baseDraft[DRAFT_STATE].base_,
+        result,
+        scope
+      );
+    }
+  } else {
+    result = finalize(scope, baseDraft);
+  }
+  maybeFreeze(scope, result, true);
+  revokeScope(scope);
+  if (scope.patches_) {
+    scope.patchListener_(scope.patches_, scope.inversePatches_);
+  }
+  return result !== NOTHING ? result : void 0;
+}
+function finalize(rootScope, value) {
+  if (isFrozen(value))
+    return value;
+  const state = value[DRAFT_STATE];
+  if (!state) {
+    const finalValue = handleValue(value, rootScope.handledSet_, rootScope);
+    return finalValue;
+  }
+  if (!isSameScope(state, rootScope)) {
+    return value;
+  }
+  if (!state.modified_) {
+    return state.base_;
+  }
+  if (!state.finalized_) {
+    const { callbacks_ } = state;
+    if (callbacks_) {
+      while (callbacks_.length > 0) {
+        const callback = callbacks_.pop();
+        callback(rootScope);
+      }
+    }
+    generatePatchesAndFinalize(state, rootScope);
+  }
+  return state.copy_;
+}
+function maybeFreeze(scope, value, deep = false) {
+  if (!scope.parent_ && scope.immer_.autoFreeze_ && scope.canAutoFreeze_) {
+    freeze(value, deep);
+  }
+}
+function markStateFinalized(state) {
+  state.finalized_ = true;
+  state.scope_.unfinalizedDrafts_--;
+}
+var isSameScope = (state, rootScope) => state.scope_ === rootScope;
+var EMPTY_LOCATIONS_RESULT = [];
+function updateDraftInParent(parent, draftValue, finalizedValue, originalKey) {
+  const parentCopy = latest(parent);
+  const parentType = parent.type_;
+  if (originalKey !== void 0) {
+    const currentValue = get(parentCopy, originalKey, parentType);
+    if (currentValue === draftValue) {
+      set(parentCopy, originalKey, finalizedValue, parentType);
+      return;
+    }
+  }
+  if (!parent.draftLocations_) {
+    const draftLocations = parent.draftLocations_ = /* @__PURE__ */ new Map();
+    each(parentCopy, (key, value) => {
+      if (isDraft(value)) {
+        const keys = draftLocations.get(value) || [];
+        keys.push(key);
+        draftLocations.set(value, keys);
+      }
+    });
+  }
+  const locations = parent.draftLocations_.get(draftValue) ?? EMPTY_LOCATIONS_RESULT;
+  for (const location of locations) {
+    set(parentCopy, location, finalizedValue, parentType);
+  }
+}
+function registerChildFinalizationCallback(parent, child, key) {
+  parent.callbacks_.push(function childCleanup(rootScope) {
+    const state = child;
+    if (!state || !isSameScope(state, rootScope)) {
+      return;
+    }
+    rootScope.mapSetPlugin_?.fixSetContents(state);
+    const finalizedValue = getFinalValue(state);
+    updateDraftInParent(parent, state.draft_ ?? state, finalizedValue, key);
+    generatePatchesAndFinalize(state, rootScope);
+  });
+}
+function generatePatchesAndFinalize(state, rootScope) {
+  const shouldFinalize = state.modified_ && !state.finalized_ && (state.type_ === 3 /* Set */ || state.type_ === 1 /* Array */ && state.allIndicesReassigned_ || (state.assigned_?.size ?? 0) > 0);
+  if (shouldFinalize) {
+    const { patchPlugin_ } = rootScope;
+    if (patchPlugin_) {
+      const basePath = patchPlugin_.getPath(state);
+      if (basePath) {
+        patchPlugin_.generatePatches_(state, basePath, rootScope);
+      }
+    }
+    markStateFinalized(state);
+  }
+}
+function handleCrossReference(target, key, value) {
+  const { scope_ } = target;
+  if (isDraft(value)) {
+    const state = value[DRAFT_STATE];
+    if (isSameScope(state, scope_)) {
+      state.callbacks_.push(function crossReferenceCleanup() {
+        prepareCopy(target);
+        const finalizedValue = getFinalValue(state);
+        updateDraftInParent(target, value, finalizedValue, key);
+      });
+    }
+  } else if (isDraftable(value)) {
+    target.callbacks_.push(function nestedDraftCleanup() {
+      const targetCopy = latest(target);
+      if (target.type_ === 3 /* Set */) {
+        if (targetCopy.has(value)) {
+          handleValue(value, scope_.handledSet_, scope_);
+        }
+      } else {
+        if (get(targetCopy, key, target.type_) === value) {
+          if (scope_.drafts_.length > 1 && (target.assigned_.get(key) ?? false) === true && target.copy_) {
+            handleValue(
+              get(target.copy_, key, target.type_),
+              scope_.handledSet_,
+              scope_
+            );
+          }
+        }
+      }
+    });
+  }
+}
+function handleValue(target, handledSet, rootScope) {
+  if (!rootScope.immer_.autoFreeze_ && rootScope.unfinalizedDrafts_ < 1) {
+    return target;
+  }
+  if (isDraft(target) || handledSet.has(target) || !isDraftable(target) || isFrozen(target)) {
+    return target;
+  }
+  handledSet.add(target);
+  each(target, (key, value) => {
+    if (isDraft(value)) {
+      const state = value[DRAFT_STATE];
+      if (isSameScope(state, rootScope)) {
+        const updatedValue = getFinalValue(state);
+        set(target, key, updatedValue, target.type_);
+        markStateFinalized(state);
+      }
+    } else if (isDraftable(value)) {
+      handleValue(value, handledSet, rootScope);
+    }
+  });
+  return target;
+}
+
+// src/core/proxy.ts
+function createProxyProxy(base, parent) {
+  const baseIsArray = isArray(base);
+  const state = {
+    type_: baseIsArray ? 1 /* Array */ : 0 /* Object */,
+    // Track which produce call this is associated with.
+    scope_: parent ? parent.scope_ : getCurrentScope(),
+    // True for both shallow and deep changes.
+    modified_: false,
+    // Used during finalization.
+    finalized_: false,
+    // Track which properties have been assigned (true) or deleted (false).
+    // actually instantiated in `prepareCopy()`
+    assigned_: void 0,
+    // The parent draft state.
+    parent_: parent,
+    // The base state.
+    base_: base,
+    // The base proxy.
+    draft_: null,
+    // set below
+    // The base copy with any updated values.
+    copy_: null,
+    // Called by the `produce` function.
+    revoke_: null,
+    isManual_: false,
+    // `callbacks` actually gets assigned in `createProxy`
+    callbacks_: void 0
+  };
+  let target = state;
+  let traps = objectTraps;
+  if (baseIsArray) {
+    target = [state];
+    traps = arrayTraps;
+  }
+  const { revoke, proxy } = Proxy.revocable(target, traps);
+  state.draft_ = proxy;
+  state.revoke_ = revoke;
+  return [proxy, state];
+}
+var objectTraps = {
+  get(state, prop) {
+    if (prop === DRAFT_STATE)
+      return state;
+    let arrayPlugin = state.scope_.arrayMethodsPlugin_;
+    const isArrayWithStringProp = state.type_ === 1 /* Array */ && typeof prop === "string";
+    if (isArrayWithStringProp) {
+      if (arrayPlugin?.isArrayOperationMethod(prop)) {
+        return arrayPlugin.createMethodInterceptor(state, prop);
+      }
+    }
+    const source = latest(state);
+    if (!has(source, prop, state.type_)) {
+      return readPropFromProto(state, source, prop);
+    }
+    const value = source[prop];
+    if (state.finalized_ || !isDraftable(value)) {
+      return value;
+    }
+    if (isArrayWithStringProp && state.operationMethod && arrayPlugin?.isMutatingArrayMethod(
+      state.operationMethod
+    ) && isArrayIndex(prop)) {
+      return value;
+    }
+    if (value === peek(state.base_, prop)) {
+      prepareCopy(state);
+      const childKey = state.type_ === 1 /* Array */ ? +prop : prop;
+      const childDraft = createProxy(state.scope_, value, state, childKey);
+      return state.copy_[childKey] = childDraft;
+    }
+    return value;
+  },
+  has(state, prop) {
+    return prop in latest(state);
+  },
+  ownKeys(state) {
+    return Reflect.ownKeys(latest(state));
+  },
+  set(state, prop, value) {
+    const desc = getDescriptorFromProto(latest(state), prop);
+    if (desc?.set) {
+      desc.set.call(state.draft_, value);
+      return true;
+    }
+    if (!state.modified_) {
+      const current2 = peek(latest(state), prop);
+      const currentState = current2?.[DRAFT_STATE];
+      if (currentState && currentState.base_ === value) {
+        state.copy_[prop] = value;
+        state.assigned_.set(prop, false);
+        return true;
+      }
+      if (is(value, current2) && (value !== void 0 || has(state.base_, prop, state.type_)))
+        return true;
+      prepareCopy(state);
+      markChanged(state);
+    }
+    if (state.copy_[prop] === value && // special case: handle new props with value 'undefined'
+    (value !== void 0 || prop in state.copy_) || // special case: NaN
+    Number.isNaN(value) && Number.isNaN(state.copy_[prop]))
+      return true;
+    state.copy_[prop] = value;
+    state.assigned_.set(prop, true);
+    handleCrossReference(state, prop, value);
+    return true;
+  },
+  deleteProperty(state, prop) {
+    prepareCopy(state);
+    if (peek(state.base_, prop) !== void 0 || prop in state.base_) {
+      state.assigned_.set(prop, false);
+      markChanged(state);
+    } else {
+      state.assigned_.delete(prop);
+    }
+    if (state.copy_) {
+      delete state.copy_[prop];
+    }
+    return true;
+  },
+  // Note: We never coerce `desc.value` into an Immer draft, because we can't make
+  // the same guarantee in ES5 mode.
+  getOwnPropertyDescriptor(state, prop) {
+    const owner = latest(state);
+    const desc = Reflect.getOwnPropertyDescriptor(owner, prop);
+    if (!desc)
+      return desc;
+    return {
+      [WRITABLE]: true,
+      [CONFIGURABLE]: state.type_ !== 1 /* Array */ || prop !== "length",
+      [ENUMERABLE]: desc[ENUMERABLE],
+      [VALUE]: owner[prop]
+    };
+  },
+  defineProperty() {
+    die(11);
+  },
+  getPrototypeOf(state) {
+    return getPrototypeOf(state.base_);
+  },
+  setPrototypeOf() {
+    die(12);
+  }
+};
+var arrayTraps = {};
+for (let key in objectTraps) {
+  let fn = objectTraps[key];
+  arrayTraps[key] = function() {
+    const args = arguments;
+    args[0] = args[0][0];
+    return fn.apply(this, args);
+  };
+}
+arrayTraps.deleteProperty = function(state, prop) {
+  if ( true && isNaN(parseInt(prop)))
+    die(13);
+  return arrayTraps.set.call(this, state, prop, void 0);
+};
+arrayTraps.set = function(state, prop, value) {
+  if ( true && prop !== "length" && isNaN(parseInt(prop)))
+    die(14);
+  return objectTraps.set.call(this, state[0], prop, value, state[0]);
+};
+function peek(draft, prop) {
+  const state = draft[DRAFT_STATE];
+  const source = state ? latest(state) : draft;
+  return source[prop];
+}
+function readPropFromProto(state, source, prop) {
+  const desc = getDescriptorFromProto(source, prop);
+  return desc ? VALUE in desc ? desc[VALUE] : (
+    // This is a very special case, if the prop is a getter defined by the
+    // prototype, we should invoke it with the draft as context!
+    desc.get?.call(state.draft_)
+  ) : void 0;
+}
+function getDescriptorFromProto(source, prop) {
+  if (!(prop in source))
+    return void 0;
+  let proto = getPrototypeOf(source);
+  while (proto) {
+    const desc = Object.getOwnPropertyDescriptor(proto, prop);
+    if (desc)
+      return desc;
+    proto = getPrototypeOf(proto);
+  }
+  return void 0;
+}
+function markChanged(state) {
+  if (!state.modified_) {
+    state.modified_ = true;
+    if (state.parent_) {
+      markChanged(state.parent_);
+    }
+  }
+}
+function prepareCopy(state) {
+  if (!state.copy_) {
+    state.assigned_ = /* @__PURE__ */ new Map();
+    state.copy_ = shallowCopy(
+      state.base_,
+      state.scope_.immer_.useStrictShallowCopy_
+    );
+  }
+}
+
+// src/core/immerClass.ts
+var Immer2 = class {
+  constructor(config) {
+    this.autoFreeze_ = true;
+    this.useStrictShallowCopy_ = false;
+    this.useStrictIteration_ = false;
+    /**
+     * The `produce` function takes a value and a "recipe function" (whose
+     * return value often depends on the base state). The recipe function is
+     * free to mutate its first argument however it wants. All mutations are
+     * only ever applied to a __copy__ of the base state.
+     *
+     * Pass only a function to create a "curried producer" which relieves you
+     * from passing the recipe function every time.
+     *
+     * Only plain objects and arrays are made mutable. All other objects are
+     * considered uncopyable.
+     *
+     * Note: This function is __bound__ to its `Immer` instance.
+     *
+     * @param {any} base - the initial state
+     * @param {Function} recipe - function that receives a proxy of the base state as first argument and which can be freely modified
+     * @param {Function} patchListener - optional function that will be called with all the patches produced here
+     * @returns {any} a new state, or the initial state if nothing was modified
+     */
+    this.produce = (base, recipe, patchListener) => {
+      if (isFunction(base) && !isFunction(recipe)) {
+        const defaultBase = recipe;
+        recipe = base;
+        const self = this;
+        return function curriedProduce(base2 = defaultBase, ...args) {
+          return self.produce(base2, (draft) => recipe.call(this, draft, ...args));
+        };
+      }
+      if (!isFunction(recipe))
+        die(6);
+      if (patchListener !== void 0 && !isFunction(patchListener))
+        die(7);
+      let result;
+      if (isDraftable(base)) {
+        const scope = enterScope(this);
+        const proxy = createProxy(scope, base, void 0);
+        let hasError = true;
+        try {
+          result = recipe(proxy);
+          hasError = false;
+        } finally {
+          if (hasError)
+            revokeScope(scope);
+          else
+            leaveScope(scope);
+        }
+        usePatchesInScope(scope, patchListener);
+        return processResult(result, scope);
+      } else if (!base || !isObjectish(base)) {
+        result = recipe(base);
+        if (result === void 0)
+          result = base;
+        if (result === NOTHING)
+          result = void 0;
+        if (this.autoFreeze_)
+          freeze(result, true);
+        if (patchListener) {
+          const p = [];
+          const ip = [];
+          getPlugin(PluginPatches).generateReplacementPatches_(base, result, {
+            patches_: p,
+            inversePatches_: ip
+          });
+          patchListener(p, ip);
+        }
+        return result;
+      } else
+        die(1, base);
+    };
+    this.produceWithPatches = (base, recipe) => {
+      if (isFunction(base)) {
+        return (state, ...args) => this.produceWithPatches(state, (draft) => base(draft, ...args));
+      }
+      let patches, inversePatches;
+      const result = this.produce(base, recipe, (p, ip) => {
+        patches = p;
+        inversePatches = ip;
+      });
+      return [result, patches, inversePatches];
+    };
+    if (isBoolean(config?.autoFreeze))
+      this.setAutoFreeze(config.autoFreeze);
+    if (isBoolean(config?.useStrictShallowCopy))
+      this.setUseStrictShallowCopy(config.useStrictShallowCopy);
+    if (isBoolean(config?.useStrictIteration))
+      this.setUseStrictIteration(config.useStrictIteration);
+  }
+  createDraft(base) {
+    if (!isDraftable(base))
+      die(8);
+    if (isDraft(base))
+      base = current(base);
+    const scope = enterScope(this);
+    const proxy = createProxy(scope, base, void 0);
+    proxy[DRAFT_STATE].isManual_ = true;
+    leaveScope(scope);
+    return proxy;
+  }
+  finishDraft(draft, patchListener) {
+    const state = draft && draft[DRAFT_STATE];
+    if (!state || !state.isManual_)
+      die(9);
+    const { scope_: scope } = state;
+    usePatchesInScope(scope, patchListener);
+    return processResult(void 0, scope);
+  }
+  /**
+   * Pass true to automatically freeze all copies created by Immer.
+   *
+   * By default, auto-freezing is enabled.
+   */
+  setAutoFreeze(value) {
+    this.autoFreeze_ = value;
+  }
+  /**
+   * Pass true to enable strict shallow copy.
+   *
+   * By default, immer does not copy the object descriptors such as getter, setter and non-enumrable properties.
+   */
+  setUseStrictShallowCopy(value) {
+    this.useStrictShallowCopy_ = value;
+  }
+  /**
+   * Pass false to use faster iteration that skips non-enumerable properties
+   * but still handles symbols for compatibility.
+   *
+   * By default, strict iteration is enabled (includes all own properties).
+   */
+  setUseStrictIteration(value) {
+    this.useStrictIteration_ = value;
+  }
+  shouldUseStrictIteration() {
+    return this.useStrictIteration_;
+  }
+  applyPatches(base, patches) {
+    let i;
+    for (i = patches.length - 1; i >= 0; i--) {
+      const patch = patches[i];
+      if (patch.path.length === 0 && patch.op === "replace") {
+        base = patch.value;
+        break;
+      }
+    }
+    if (i > -1) {
+      patches = patches.slice(i + 1);
+    }
+    const applyPatchesImpl = getPlugin(PluginPatches).applyPatches_;
+    if (isDraft(base)) {
+      return applyPatchesImpl(base, patches);
+    }
+    return this.produce(
+      base,
+      (draft) => applyPatchesImpl(draft, patches)
+    );
+  }
+};
+function createProxy(rootScope, value, parent, key) {
+  const [draft, state] = isMap(value) ? getPlugin(PluginMapSet).proxyMap_(value, parent) : isSet(value) ? getPlugin(PluginMapSet).proxySet_(value, parent) : createProxyProxy(value, parent);
+  const scope = parent?.scope_ ?? getCurrentScope();
+  scope.drafts_.push(draft);
+  state.callbacks_ = parent?.callbacks_ ?? [];
+  state.key_ = key;
+  if (parent && key !== void 0) {
+    registerChildFinalizationCallback(parent, state, key);
+  } else {
+    state.callbacks_.push(function rootDraftCleanup(rootScope2) {
+      rootScope2.mapSetPlugin_?.fixSetContents(state);
+      const { patchPlugin_ } = rootScope2;
+      if (state.modified_ && patchPlugin_) {
+        patchPlugin_.generatePatches_(state, [], rootScope2);
+      }
+    });
+  }
+  return draft;
+}
+
+// src/core/current.ts
+function current(value) {
+  if (!isDraft(value))
+    die(10, value);
+  return currentImpl(value);
+}
+function currentImpl(value) {
+  if (!isDraftable(value) || isFrozen(value))
+    return value;
+  const state = value[DRAFT_STATE];
+  let copy;
+  let strict = true;
+  if (state) {
+    if (!state.modified_)
+      return state.base_;
+    state.finalized_ = true;
+    copy = shallowCopy(value, state.scope_.immer_.useStrictShallowCopy_);
+    strict = state.scope_.immer_.shouldUseStrictIteration();
+  } else {
+    copy = shallowCopy(value, true);
+  }
+  each(
+    copy,
+    (key, childValue) => {
+      set(copy, key, currentImpl(childValue));
+    },
+    strict
+  );
+  if (state) {
+    state.finalized_ = false;
+  }
+  return copy;
+}
+
+// src/plugins/patches.ts
+function enablePatches() {
+  const errorOffset = 16;
+  if (true) {
+    errors.push(
+      'Sets cannot have "replace" patches.',
+      function(op) {
+        return "Unsupported patch operation: " + op;
+      },
+      function(path) {
+        return "Cannot apply patch, path doesn't resolve: " + path;
+      },
+      "Patching reserved attributes like __proto__, prototype and constructor is not allowed"
+    );
+  }
+  function getPath(state, path = []) {
+    if (state.key_ !== void 0) {
+      const parentCopy = state.parent_.copy_ ?? state.parent_.base_;
+      const proxyDraft = getProxyDraft(get(parentCopy, state.key_));
+      const valueAtKey = get(parentCopy, state.key_);
+      if (valueAtKey === void 0) {
+        return null;
+      }
+      if (valueAtKey !== state.draft_ && valueAtKey !== state.base_ && valueAtKey !== state.copy_) {
+        return null;
+      }
+      if (proxyDraft != null && proxyDraft.base_ !== state.base_) {
+        return null;
+      }
+      const isSet2 = state.parent_.type_ === 3 /* Set */;
+      let key;
+      if (isSet2) {
+        const setParent = state.parent_;
+        key = Array.from(setParent.drafts_.keys()).indexOf(state.key_);
+      } else {
+        key = state.key_;
+      }
+      if (!(isSet2 && parentCopy.size > key || has(parentCopy, key))) {
+        return null;
+      }
+      path.push(key);
+    }
+    if (state.parent_) {
+      return getPath(state.parent_, path);
+    }
+    path.reverse();
+    try {
+      resolvePath(state.copy_, path);
+    } catch (e) {
+      return null;
+    }
+    return path;
+  }
+  function resolvePath(base, path) {
+    let current2 = base;
+    for (let i = 0; i < path.length - 1; i++) {
+      const key = path[i];
+      current2 = get(current2, key);
+      if (!isObjectish(current2) || current2 === null) {
+        throw new Error(`Cannot resolve path at '${path.join("/")}'`);
+      }
+    }
+    return current2;
+  }
+  const REPLACE = "replace";
+  const ADD = "add";
+  const REMOVE = "remove";
+  function generatePatches_(state, basePath, scope) {
+    if (state.scope_.processedForPatches_.has(state)) {
+      return;
+    }
+    state.scope_.processedForPatches_.add(state);
+    const { patches_, inversePatches_ } = scope;
+    switch (state.type_) {
+      case 0 /* Object */:
+      case 2 /* Map */:
+        return generatePatchesFromAssigned(
+          state,
+          basePath,
+          patches_,
+          inversePatches_
+        );
+      case 1 /* Array */:
+        return generateArrayPatches(
+          state,
+          basePath,
+          patches_,
+          inversePatches_
+        );
+      case 3 /* Set */:
+        return generateSetPatches(
+          state,
+          basePath,
+          patches_,
+          inversePatches_
+        );
+    }
+  }
+  function generateArrayPatches(state, basePath, patches, inversePatches) {
+    let { base_, assigned_ } = state;
+    let copy_ = state.copy_;
+    if (copy_.length < base_.length) {
+      ;
+      [base_, copy_] = [copy_, base_];
+      [patches, inversePatches] = [inversePatches, patches];
+    }
+    const allReassigned = state.allIndicesReassigned_ === true;
+    for (let i = 0; i < base_.length; i++) {
+      const copiedItem = copy_[i];
+      const baseItem = base_[i];
+      const isAssigned = allReassigned || assigned_?.get(i.toString());
+      if (isAssigned && copiedItem !== baseItem) {
+        const childState = copiedItem?.[DRAFT_STATE];
+        if (childState && childState.modified_) {
+          continue;
+        }
+        const path = basePath.concat([i]);
+        patches.push({
+          op: REPLACE,
+          path,
+          // Need to maybe clone it, as it can in fact be the original value
+          // due to the base/copy inversion at the start of this function
+          value: clonePatchValueIfNeeded(copiedItem)
+        });
+        inversePatches.push({
+          op: REPLACE,
+          path,
+          value: clonePatchValueIfNeeded(baseItem)
+        });
+      }
+    }
+    for (let i = base_.length; i < copy_.length; i++) {
+      const path = basePath.concat([i]);
+      patches.push({
+        op: ADD,
+        path,
+        // Need to maybe clone it, as it can in fact be the original value
+        // due to the base/copy inversion at the start of this function
+        value: clonePatchValueIfNeeded(copy_[i])
+      });
+    }
+    for (let i = copy_.length - 1; base_.length <= i; --i) {
+      const path = basePath.concat([i]);
+      inversePatches.push({
+        op: REMOVE,
+        path
+      });
+    }
+  }
+  function generatePatchesFromAssigned(state, basePath, patches, inversePatches) {
+    const { base_, copy_, type_ } = state;
+    each(state.assigned_, (key, assignedValue) => {
+      const origValue = get(base_, key, type_);
+      const value = get(copy_, key, type_);
+      const op = !assignedValue ? REMOVE : has(base_, key) ? REPLACE : ADD;
+      if (origValue === value && op === REPLACE)
+        return;
+      const path = basePath.concat(key);
+      patches.push(
+        op === REMOVE ? { op, path } : { op, path, value: clonePatchValueIfNeeded(value) }
+      );
+      inversePatches.push(
+        op === ADD ? { op: REMOVE, path } : op === REMOVE ? { op: ADD, path, value: clonePatchValueIfNeeded(origValue) } : { op: REPLACE, path, value: clonePatchValueIfNeeded(origValue) }
+      );
+    });
+  }
+  function generateSetPatches(state, basePath, patches, inversePatches) {
+    let { base_, copy_ } = state;
+    let i = 0;
+    base_.forEach((value) => {
+      if (!copy_.has(value)) {
+        const path = basePath.concat([i]);
+        patches.push({
+          op: REMOVE,
+          path,
+          value
+        });
+        inversePatches.unshift({
+          op: ADD,
+          path,
+          value
+        });
+      }
+      i++;
+    });
+    i = 0;
+    copy_.forEach((value) => {
+      if (!base_.has(value)) {
+        const path = basePath.concat([i]);
+        patches.push({
+          op: ADD,
+          path,
+          value
+        });
+        inversePatches.unshift({
+          op: REMOVE,
+          path,
+          value
+        });
+      }
+      i++;
+    });
+  }
+  function generateReplacementPatches_(baseValue, replacement, scope) {
+    const { patches_, inversePatches_ } = scope;
+    patches_.push({
+      op: REPLACE,
+      path: [],
+      value: replacement === NOTHING ? void 0 : replacement
+    });
+    inversePatches_.push({
+      op: REPLACE,
+      path: [],
+      value: baseValue
+    });
+  }
+  function applyPatches_(draft, patches) {
+    patches.forEach((patch) => {
+      const { path, op } = patch;
+      let base = draft;
+      for (let i = 0; i < path.length - 1; i++) {
+        const parentType = getArchtype(base);
+        let p = path[i];
+        if (typeof p !== "string" && typeof p !== "number") {
+          p = "" + p;
+        }
+        if ((parentType === 0 /* Object */ || parentType === 1 /* Array */) && (p === "__proto__" || p === CONSTRUCTOR))
+          die(errorOffset + 3);
+        if (isFunction(base) && p === PROTOTYPE)
+          die(errorOffset + 3);
+        base = get(base, p);
+        if (!isObjectish(base))
+          die(errorOffset + 2, path.join("/"));
+      }
+      const type = getArchtype(base);
+      const value = deepClonePatchValue(patch.value);
+      const key = path[path.length - 1];
+      switch (op) {
+        case REPLACE:
+          switch (type) {
+            case 2 /* Map */:
+              return base.set(key, value);
+            case 3 /* Set */:
+              die(errorOffset);
+            default:
+              return base[key] = value;
+          }
+        case ADD:
+          switch (type) {
+            case 1 /* Array */:
+              return key === "-" ? base.push(value) : base.splice(key, 0, value);
+            case 2 /* Map */:
+              return base.set(key, value);
+            case 3 /* Set */:
+              return base.add(value);
+            default:
+              return base[key] = value;
+          }
+        case REMOVE:
+          switch (type) {
+            case 1 /* Array */:
+              return base.splice(key, 1);
+            case 2 /* Map */:
+              return base.delete(key);
+            case 3 /* Set */:
+              return base.delete(patch.value);
+            default:
+              return delete base[key];
+          }
+        default:
+          die(errorOffset + 1, op);
+      }
+    });
+    return draft;
+  }
+  function deepClonePatchValue(obj) {
+    if (!isDraftable(obj))
+      return obj;
+    if (isArray(obj))
+      return obj.map(deepClonePatchValue);
+    if (isMap(obj))
+      return new Map(
+        Array.from(obj.entries()).map(([k, v]) => [k, deepClonePatchValue(v)])
+      );
+    if (isSet(obj))
+      return new Set(Array.from(obj).map(deepClonePatchValue));
+    const cloned = Object.create(getPrototypeOf(obj));
+    for (const key in obj)
+      cloned[key] = deepClonePatchValue(obj[key]);
+    if (has(obj, DRAFTABLE))
+      cloned[DRAFTABLE] = obj[DRAFTABLE];
+    return cloned;
+  }
+  function clonePatchValueIfNeeded(obj) {
+    if (isDraft(obj)) {
+      return deepClonePatchValue(obj);
+    } else
+      return obj;
+  }
+  loadPlugin(PluginPatches, {
+    applyPatches_,
+    generatePatches_,
+    generateReplacementPatches_,
+    getPath
+  });
+}
+
+// src/plugins/mapset.ts
+function enableMapSet() {
+  class DraftMap extends Map {
+    constructor(target, parent) {
+      super();
+      this[DRAFT_STATE] = {
+        type_: 2 /* Map */,
+        parent_: parent,
+        scope_: parent ? parent.scope_ : getCurrentScope(),
+        modified_: false,
+        finalized_: false,
+        copy_: void 0,
+        assigned_: void 0,
+        base_: target,
+        draft_: this,
+        isManual_: false,
+        revoked_: false,
+        callbacks_: []
+      };
+    }
+    get size() {
+      return latest(this[DRAFT_STATE]).size;
+    }
+    has(key) {
+      return latest(this[DRAFT_STATE]).has(key);
+    }
+    set(key, value) {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      if (!latest(state).has(key) || latest(state).get(key) !== value) {
+        prepareMapCopy(state);
+        markChanged(state);
+        state.assigned_.set(key, true);
+        state.copy_.set(key, value);
+        state.assigned_.set(key, true);
+        handleCrossReference(state, key, value);
+      }
+      return this;
+    }
+    delete(key) {
+      if (!this.has(key)) {
+        return false;
+      }
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      prepareMapCopy(state);
+      markChanged(state);
+      if (state.base_.has(key)) {
+        state.assigned_.set(key, false);
+      } else {
+        state.assigned_.delete(key);
+      }
+      state.copy_.delete(key);
+      return true;
+    }
+    clear() {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      if (latest(state).size) {
+        prepareMapCopy(state);
+        markChanged(state);
+        state.assigned_ = /* @__PURE__ */ new Map();
+        each(state.base_, (key) => {
+          state.assigned_.set(key, false);
+        });
+        state.copy_.clear();
+      }
+    }
+    forEach(cb, thisArg) {
+      const state = this[DRAFT_STATE];
+      latest(state).forEach((_value, key, _map) => {
+        cb.call(thisArg, this.get(key), key, this);
+      });
+    }
+    get(key) {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      const value = latest(state).get(key);
+      if (state.finalized_ || !isDraftable(value)) {
+        return value;
+      }
+      if (value !== state.base_.get(key)) {
+        return value;
+      }
+      const draft = createProxy(state.scope_, value, state, key);
+      prepareMapCopy(state);
+      state.copy_.set(key, draft);
+      return draft;
+    }
+    keys() {
+      return latest(this[DRAFT_STATE]).keys();
+    }
+    values() {
+      const iterator = this.keys();
+      return {
+        [Symbol.iterator]: () => this.values(),
+        next: () => {
+          const r = iterator.next();
+          if (r.done)
+            return r;
+          const value = this.get(r.value);
+          return {
+            done: false,
+            value
+          };
+        }
+      };
+    }
+    entries() {
+      const iterator = this.keys();
+      return {
+        [Symbol.iterator]: () => this.entries(),
+        next: () => {
+          const r = iterator.next();
+          if (r.done)
+            return r;
+          const value = this.get(r.value);
+          return {
+            done: false,
+            value: [r.value, value]
+          };
+        }
+      };
+    }
+    [(DRAFT_STATE, Symbol.iterator)]() {
+      return this.entries();
+    }
+  }
+  function proxyMap_(target, parent) {
+    const map = new DraftMap(target, parent);
+    return [map, map[DRAFT_STATE]];
+  }
+  function prepareMapCopy(state) {
+    if (!state.copy_) {
+      state.assigned_ = /* @__PURE__ */ new Map();
+      state.copy_ = new Map(state.base_);
+    }
+  }
+  class DraftSet extends Set {
+    constructor(target, parent) {
+      super();
+      this[DRAFT_STATE] = {
+        type_: 3 /* Set */,
+        parent_: parent,
+        scope_: parent ? parent.scope_ : getCurrentScope(),
+        modified_: false,
+        finalized_: false,
+        copy_: void 0,
+        base_: target,
+        draft_: this,
+        drafts_: /* @__PURE__ */ new Map(),
+        revoked_: false,
+        isManual_: false,
+        assigned_: void 0,
+        callbacks_: []
+      };
+    }
+    get size() {
+      return latest(this[DRAFT_STATE]).size;
+    }
+    has(value) {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      if (!state.copy_) {
+        return state.base_.has(value);
+      }
+      if (state.copy_.has(value))
+        return true;
+      if (state.drafts_.has(value) && state.copy_.has(state.drafts_.get(value)))
+        return true;
+      return false;
+    }
+    add(value) {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      if (!this.has(value)) {
+        prepareSetCopy(state);
+        markChanged(state);
+        state.copy_.add(value);
+        handleCrossReference(state, value, value);
+      }
+      return this;
+    }
+    delete(value) {
+      if (!this.has(value)) {
+        return false;
+      }
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      prepareSetCopy(state);
+      markChanged(state);
+      return state.copy_.delete(value) || (state.drafts_.has(value) ? state.copy_.delete(state.drafts_.get(value)) : (
+        /* istanbul ignore next */
+        false
+      ));
+    }
+    clear() {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      if (latest(state).size) {
+        prepareSetCopy(state);
+        markChanged(state);
+        state.copy_.clear();
+      }
+    }
+    values() {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      prepareSetCopy(state);
+      return state.copy_.values();
+    }
+    entries() {
+      const state = this[DRAFT_STATE];
+      assertUnrevoked(state);
+      prepareSetCopy(state);
+      return state.copy_.entries();
+    }
+    keys() {
+      return this.values();
+    }
+    [(DRAFT_STATE, Symbol.iterator)]() {
+      return this.values();
+    }
+    forEach(cb, thisArg) {
+      const iterator = this.values();
+      let result = iterator.next();
+      while (!result.done) {
+        cb.call(thisArg, result.value, result.value, this);
+        result = iterator.next();
+      }
+    }
+  }
+  function proxySet_(target, parent) {
+    const set2 = new DraftSet(target, parent);
+    return [set2, set2[DRAFT_STATE]];
+  }
+  function prepareSetCopy(state) {
+    if (!state.copy_) {
+      state.copy_ = /* @__PURE__ */ new Set();
+      state.base_.forEach((value) => {
+        if (isDraftable(value)) {
+          const draft = createProxy(state.scope_, value, state, value);
+          state.drafts_.set(value, draft);
+          state.copy_.add(draft);
+        } else {
+          state.copy_.add(value);
+        }
+      });
+    }
+  }
+  function assertUnrevoked(state) {
+    if (state.revoked_)
+      die(3, JSON.stringify(latest(state)));
+  }
+  function fixSetContents(target) {
+    if (target.type_ === 3 /* Set */ && target.copy_) {
+      const copy = new Set(target.copy_);
+      target.copy_.clear();
+      copy.forEach((value) => {
+        target.copy_.add(getValue(value));
+      });
+    }
+  }
+  loadPlugin(PluginMapSet, { proxyMap_, proxySet_, fixSetContents });
+}
+
+// src/plugins/arrayMethods.ts
+function enableArrayMethods() {
+  const SHIFTING_METHODS = /* @__PURE__ */ new Set(["shift", "unshift"]);
+  const QUEUE_METHODS = /* @__PURE__ */ new Set(["push", "pop"]);
+  const RESULT_RETURNING_METHODS = /* @__PURE__ */ new Set([
+    ...QUEUE_METHODS,
+    ...SHIFTING_METHODS
+  ]);
+  const REORDERING_METHODS = /* @__PURE__ */ new Set(["reverse", "sort"]);
+  const MUTATING_METHODS = /* @__PURE__ */ new Set([
+    ...RESULT_RETURNING_METHODS,
+    ...REORDERING_METHODS,
+    "splice"
+  ]);
+  const FIND_METHODS = /* @__PURE__ */ new Set(["find", "findLast"]);
+  const NON_MUTATING_METHODS = /* @__PURE__ */ new Set([
+    "filter",
+    "slice",
+    "concat",
+    "flat",
+    ...FIND_METHODS,
+    "findIndex",
+    "findLastIndex",
+    "some",
+    "every",
+    "indexOf",
+    "lastIndexOf",
+    "includes",
+    "join",
+    "toString",
+    "toLocaleString"
+  ]);
+  function isMutatingArrayMethod(method) {
+    return MUTATING_METHODS.has(method);
+  }
+  function isNonMutatingArrayMethod(method) {
+    return NON_MUTATING_METHODS.has(method);
+  }
+  function isArrayOperationMethod(method) {
+    return isMutatingArrayMethod(method) || isNonMutatingArrayMethod(method);
+  }
+  function enterOperation(state, method) {
+    state.operationMethod = method;
+  }
+  function exitOperation(state) {
+    state.operationMethod = void 0;
+  }
+  function executeArrayMethod(state, operation, markLength = true) {
+    prepareCopy(state);
+    const result = operation();
+    markChanged(state);
+    if (markLength)
+      state.assigned_.set("length", true);
+    return result;
+  }
+  function markAllIndicesReassigned(state) {
+    state.allIndicesReassigned_ = true;
+  }
+  function normalizeSliceIndex(index, length) {
+    if (index < 0) {
+      return Math.max(length + index, 0);
+    }
+    return Math.min(index, length);
+  }
+  function handleInsertedValues(state, startIndex, values) {
+    for (let i = 0; i < values.length; i++) {
+      const index = startIndex + i;
+      state.assigned_.set(index, true);
+      handleCrossReference(state, index, values[i]);
+    }
+  }
+  function handleSimpleOperation(state, method, args) {
+    return executeArrayMethod(state, () => {
+      const lengthBefore = state.copy_.length;
+      const result = state.copy_[method](...args);
+      if (SHIFTING_METHODS.has(method)) {
+        markAllIndicesReassigned(state);
+      }
+      if (method === "push" && args.length > 0) {
+        handleInsertedValues(state, lengthBefore, args);
+      } else if (method === "unshift" && args.length > 0) {
+        handleInsertedValues(state, 0, args);
+      }
+      return RESULT_RETURNING_METHODS.has(method) ? result : state.draft_;
+    });
+  }
+  function handleReorderingOperation(state, method, args) {
+    return executeArrayMethod(
+      state,
+      () => {
+        ;
+        state.copy_[method](...args);
+        markAllIndicesReassigned(state);
+        return state.draft_;
+      },
+      false
+    );
+  }
+  function createMethodInterceptor(state, originalMethod) {
+    return function interceptedMethod(...args) {
+      const method = originalMethod;
+      enterOperation(state, method);
+      try {
+        if (isMutatingArrayMethod(method)) {
+          if (RESULT_RETURNING_METHODS.has(method)) {
+            return handleSimpleOperation(state, method, args);
+          }
+          if (REORDERING_METHODS.has(method)) {
+            return handleReorderingOperation(state, method, args);
+          }
+          if (method === "splice") {
+            const res = executeArrayMethod(
+              state,
+              () => state.copy_.splice(...args)
+            );
+            markAllIndicesReassigned(state);
+            if (args.length > 2) {
+              const startIndex = normalizeSliceIndex(
+                args[0] ?? 0,
+                state.copy_.length
+              );
+              handleInsertedValues(state, startIndex, args.slice(2));
+            }
+            return res;
+          }
+        } else {
+          return handleNonMutatingOperation(state, method, args);
+        }
+      } finally {
+        exitOperation(state);
+      }
+    };
+  }
+  function handleNonMutatingOperation(state, method, args) {
+    const source = latest(state);
+    if (method === "filter") {
+      const predicate = args[0];
+      const result = [];
+      for (let i = 0; i < source.length; i++) {
+        if (predicate(source[i], i, source)) {
+          result.push(state.draft_[i]);
+        }
+      }
+      return result;
+    }
+    if (FIND_METHODS.has(method)) {
+      const predicate = args[0];
+      const isForward = method === "find";
+      const step = isForward ? 1 : -1;
+      const start = isForward ? 0 : source.length - 1;
+      for (let i = start; i >= 0 && i < source.length; i += step) {
+        if (predicate(source[i], i, source)) {
+          return state.draft_[i];
+        }
+      }
+      return void 0;
+    }
+    if (method === "slice") {
+      const rawStart = args[0] ?? 0;
+      const rawEnd = args[1] ?? source.length;
+      const start = normalizeSliceIndex(rawStart, source.length);
+      const end = normalizeSliceIndex(rawEnd, source.length);
+      const result = [];
+      for (let i = start; i < end; i++) {
+        result.push(state.draft_[i]);
+      }
+      return result;
+    }
+    return source[method](...args);
+  }
+  loadPlugin(PluginArrayMethods, {
+    createMethodInterceptor,
+    isArrayOperationMethod,
+    isMutatingArrayMethod
+  });
+}
+
+// src/immer.ts
+var immer = new Immer2();
+var produce = immer.produce;
+var produceWithPatches = /* @__PURE__ */ immer.produceWithPatches.bind(immer);
+var setAutoFreeze = /* @__PURE__ */ immer.setAutoFreeze.bind(immer);
+var setUseStrictShallowCopy = /* @__PURE__ */ immer.setUseStrictShallowCopy.bind(immer);
+var setUseStrictIteration = /* @__PURE__ */ immer.setUseStrictIteration.bind(immer);
+var applyPatches = /* @__PURE__ */ immer.applyPatches.bind(immer);
+var createDraft = /* @__PURE__ */ immer.createDraft.bind(immer);
+var finishDraft = /* @__PURE__ */ immer.finishDraft.bind(immer);
+var castDraft = (value) => value;
+var castImmutable = (value) => value;
+
+//# sourceMappingURL=immer.mjs.map
+
+/***/ },
+
 /***/ "../bpl-tools/Components/IconLibrary/icons/bootstrap.json"
 /*!****************************************************************!*\
   !*** ../bpl-tools/Components/IconLibrary/icons/bootstrap.json ***!
@@ -73282,7 +92566,7 @@ module.exports = /*#__PURE__*/JSON.parse('[{"terms":["lucide-swatch-book-icon"],
 (module) {
 
 "use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"apiVersion":3,"name":"b-chart/chart","title":"Chart","description":"Graphical representation for data visualization.","category":"widgets","keywords":["charts","line charts","pie charts"],"textdomain":"chart-block","attributes":{"align":{"type":"string","default":""},"data":{"type":"object","default":{"labels":["January","February","March","April","May","June"],"datasets":[{"label":"T-Shirts Sell 2021","data":[3,9,10,16,14,16],"backgroundColor":["#ff638433","#36a28733","#ffce5633","#4bc0c033","#9966ff33","#ff9f4033"],"borderColor":["#ff6384","#36a287","#ffce56","#4bc0c0","#9966ff","#ff9f40"],"tension":0.4,"borderWidth":2,"hoverBorderWidth":2,"pointRadius":3,"pointHoverRadius":4,"pointStyle":"triangle"},{"label":"Shoes Sell 2021","data":[5,7,12,14,13,17],"backgroundColor":["#ff638433","#36a28733","#ffce5633","#4bc0c033","#9966ff33","#ff9f4033"],"borderColor":["#ff6384","#36a287","#ffce56","#4bc0c0","#9966ff","#ff9f40"],"tension":0.4,"borderWidth":2,"hoverBorderWidth":2,"pointRadius":3,"pointHoverRadius":4,"pointStyle":"circle"}]}},"type":{"type":"string","default":"line"},"width":{"type":"string","default":"100%"},"height":{"type":"string","default":"450px"},"background":{"type":"object","default":{"color":"#0000"}},"textColor":{"type":"string","default":"#666"},"isXScale":{"type":"boolean","default":true},"isXGridLine":{"type":"boolean","default":true},"isYScale":{"type":"boolean","default":true},"isYGridLine":{"type":"boolean","default":true},"gridLineColor":{"type":"string","default":"#0000001a"},"alignment":{"type":"string","default":"center"},"isTitle":{"type":"boolean","default":true},"title":{"type":"string","default":"Chart Title"},"titleFontSize":{"type":"number","default":22},"titleColor":{"type":"string","default":"#146EF5"},"isSubtitle":{"type":"boolean","default":false},"subtitle":{"type":"string","default":"Chart Subtitle"},"subtitleFontSize":{"type":"number","default":13},"subtitleColor":{"type":"string","default":"#FF7A00"},"isDownload":{"type":"boolean","default":false}},"supports":{"align":["wide","full"],"html":false},"example":{"attributes":{"preview":true}},"editorScript":["file:./index.js","chartJS"],"editorStyle":"file:./index.css","style":"file:./view.css","render":"file:./render.php","viewScript":["file:./view.js","chartJS"]}');
+module.exports = /*#__PURE__*/JSON.parse('{"apiVersion":3,"name":"b-chart/chart","title":"Chart","description":"Graphical representation for data visualization.","category":"widgets","keywords":["charts","line charts","pie charts"],"textdomain":"chart-block","attributes":{"align":{"type":"string","default":""},"data":{"type":"object","default":{"labels":["January","February","March","April","May","June"],"datasets":[{"label":"T-Shirts Sell 2021","data":[3,9,10,16,14,16],"backgroundColor":["#ff638433","#36a28733","#ffce5633","#4bc0c033","#9966ff33","#ff9f4033"],"borderColor":["#ff6384","#36a287","#ffce56","#4bc0c0","#9966ff","#ff9f40"],"tension":0.4,"borderWidth":2,"hoverBorderWidth":2,"pointRadius":3,"pointHoverRadius":4,"pointStyle":"triangle"},{"label":"Shoes Sell 2021","data":[5,7,12,14,13,17],"backgroundColor":["#ff638433","#36a28733","#ffce5633","#4bc0c033","#9966ff33","#ff9f4033"],"borderColor":["#ff6384","#36a287","#ffce56","#4bc0c0","#9966ff","#ff9f40"],"tension":0.4,"borderWidth":2,"hoverBorderWidth":2,"pointRadius":3,"pointHoverRadius":4,"pointStyle":"circle"}]}},"type":{"type":"string","default":"line"},"width":{"type":"string","default":"100%"},"height":{"type":"string","default":"450px"},"background":{"type":"object","default":{"color":"#0000"}},"textColor":{"type":"string","default":"#666"},"isXScale":{"type":"boolean","default":true},"isXGridLine":{"type":"boolean","default":true},"isYScale":{"type":"boolean","default":true},"isYGridLine":{"type":"boolean","default":true},"gridLineColor":{"type":"string","default":"#0000001a"},"alignment":{"type":"string","default":"center"},"isTitle":{"type":"boolean","default":true},"title":{"type":"string","default":"Chart Title"},"titleFontSize":{"type":"number","default":22},"titleColor":{"type":"string","default":"#146EF5"},"isSubtitle":{"type":"boolean","default":false},"subtitle":{"type":"string","default":"Chart Subtitle"},"subtitleFontSize":{"type":"number","default":13},"subtitleColor":{"type":"string","default":"#FF7A00"},"isDownload":{"type":"boolean","default":false},"themeStyle":{"type":"string","default":"themeOne"},"columnBarData":{"type":"array","default":[{"label":"T-Shirts ","value":40,"color":"#3b82f6"},{"label":"Jeans","value":67,"color":"#ef4444"},{"label":"Jackets","value":38,"color":"#10b981"},{"label":"Hoodies","value":82,"color":"#f59e0b"},{"label":"Shoess","value":78,"color":"#ed42b0"}]},"categories":{"type":"array","default":[{"id":"january","name":"January","order":1},{"id":"february","name":"February","order":2},{"id":"march","name":"March","order":3}]},"series":{"type":"array","default":[{"id":"electronics","name":"Electronics","color":"#3b82f6","order":1},{"id":"clothing","name":"Clothing","color":"#10b981","order":2},{"id":"home","name":"Home & Garden ","color":"#f59e0b","order":3}]},"dataPoints":{"type":"array","default":[{"category_id":"january","series_id":"electronics","value":30},{"category_id":"january","series_id":"clothing","value":45},{"category_id":"january","series_id":"home","value":25},{"category_id":"february","series_id":"electronics","value":40},{"category_id":"february","series_id":"clothing","value":50},{"category_id":"february","series_id":"home","value":35},{"category_id":"march","series_id":"electronics","value":35},{"category_id":"march","series_id":"clothing","value":55},{"category_id":"march","series_id":"home","value":40}]},"scatterData":{"type":"array","default":[{"name":"Product A","color":"#3b82f6","axiosData":[{"axis":"Battery"}],"data":[{"x":23,"y":45,"size":1.5,"label":"IPhone","singleColor":"red","value":80}]},{"name":"Product B","color":"rgb(11, 245, 124)","axiosData":[{"axis":"Battery"}],"data":[{"x":45,"y":60,"size":3.5,"label":"MacBook","singleColor":"blue","value":20}]}]},"gaugeChartData":{"type":"array","default":[{"min":0,"max":30,"color":"#ef4444","label":"Low"},{"min":30,"max":40,"color":"#f59e0b","label":"Medium"},{"min":40,"max":60,"color":"#10b981","label":"High"},{"min":60,"max":100,"color":"#006BA1","label":"Very High"}]},"gaugeChartOptions":{"type":"object","default":{"gaugeChartSize":{"desktop":600,"tablet":450,"mobile":320},"title":"Performance Score","minValue":0,"maxValue":100,"actualValue":75,"gaugeType":"full","needleStyle":"arrow","showValue":"below","valueFormat":"number","animation":true,"currencySymbol":""}},"candlestickData":{"type":"array","default":[{"d":"2026-03-01","o":150,"h":155,"l":148,"c":152}]},"options":{"type":"object","default":{"polygonFill":false,"barChartWidth":{"desktop":"","tablet":"","mobile":""},"barChartHeight":{"desktop":500,"tablet":500,"mobile":450},"groupChartWidth":{"desktop":100,"tablet":100,"mobile":100},"groupChartHeight":{"desktop":400,"tablet":400,"mobile":530},"multiChartWidth":{"desktop":100,"tablet":100,"mobile":100},"multChartHeight":{"desktop":400,"tablet":400,"mobile":400},"chartType":"column","lineChartType":"multi","chartTitleShow":false,"chartLabelShow":true,"groupChartTitleShow":false,"groupSubTitleShow":false,"orientation":"vertical","showValues":true,"showGrid":true,"groupGridShow":true,"showLegend":true,"groupShowLegend":true,"groupValue":false,"downloadButton":false,"stackedValue":true,"chartTitle":"Product Sales Comparison ","chartSubTitle":"Comparison of Electronics, Clothing, and Home products","xAxisLabel":"Products","yAxisLabel":"Sales (Units )","borderRadius":"","groupBorderRadius":4,"stackBorderRadius":"","stackBarSpace":false,"tickStep":15,"valueDisplay":"number","pieChartSize":200,"pieWidth":{"desktop":"100%","tablet":"","mobile":""},"startAngle":-90,"borderSpacing":2,"labelPosition":"outside","showPercentages":true,"showlabel":true,"explodedSegments":[],"explodeDistance":10,"donutMode":false,"isSemiCircle":false,"donutThickness":10,"pieShowLegend":true,"lineChartStyle":"dashed","curveType":"linear","pointStyle":"circle","pointSize":5,"fillArea":"none","fillOpacity":0.5,"tension":0.4,"lineWidth":2,"lineColor":"#1a13e0","pointColor":false,"lineShow":true,"showGridX":true,"showGridY":true,"singleLinecolor":"green","showLines":false,"xAxisType":"linear","yAxisType":"linear","bubbleMode":false,"funnelOrientation":"vertical","neckWidth":5,"funnelGap":3,"funnelShowPercentages":true,"funnelShowLabels":true,"heatmapWidth":{"desktop":"","tablet":"","mobile":""},"heatmapHeight":{"desktop":350,"tablet":300,"mobile":250},"cellShape":"square","cellSpacing":2,"colorScale":"sequential","heatmapColors":["#3b82f6","#8EF527","#7043f0"],"candlestickChartType":"candlestick","currencySymbol":"","upColor":"#16a34a","downColor":"#dc2626"}},"styles":{"type":"object","default":{"backgroundColor":"#91a1a000","gridColor":"#09090d","groupGridLineColor":"#09090d","axisLineColor":"#1f2937","groupAxisLineColor":"#a7acb03d","toolTipLineColor":"#a7acb0","titleColor":"#1f2937","titleTypo":{"fontFamily":"Manrope","fontCategory":"sans-serif","fontWeight":600,"fontSize":{"desktop":32,"tablet":18,"mobile":16},"fontStyle":"","textTransform":"","textDecoration":"","lineHeight":"","letterSpace":""},"groupSubTitleColor":"#1f2937","groupSubTitleTypo":{"fontFamily":"Manrope","fontCategory":"sans-serif","fontWeight":400,"fontSize":{"desktop":15,"tablet":14,"mobile":13},"fontStyle":"","textTransform":"","textDecoration":"","lineHeight":"","letterSpace":""},"valueColor":"#1f2937","valueTypo":{"fontFamily":"Manrope","fontCategory":"sans-serif","fontWeight":400,"fontSize":{"desktop":13,"tablet":13,"mobile":12},"fontStyle":"","textTransform":"","textDecoration":"","lineHeight":"","letterSpace":""},"textColor":"#1f2937","textTypo":{"fontFamily":"Manrope","fontCategory":"sans-serif","fontWeight":400,"fontSize":{"desktop":14,"tablet":14,"mobile":12},"fontStyle":"","textTransform":"","textDecoration":"","lineHeight":"","letterSpace":""},"gridLabelColor":"#1f2937","gridLabelTypo":{"fontFamily":"Manrope","fontCategory":"sans-serif","fontWeight":400,"fontSize":{"desktop":14,"tablet":14,"mobile":12},"fontStyle":"","textTransform":"","textDecoration":"","lineHeight":"","letterSpace":""},"legendLabelColor":"#334155","legendLabelTypo":{"fontFamily":"Manrope","fontCategory":"sans-serif","fontWeight":600,"fontSize":{"desktop":14,"tablet":14,"mobile":12},"fontStyle":"","textTransform":"","textDecoration":"","lineHeight":"","letterSpace":""},"legendValueColor":"#1f2937","legendValueTypo":{"fontFamily":"Manrope","fontCategory":"sans-serif","fontWeight":600,"fontSize":{"desktop":20,"tablet":19,"mobile":19},"fontStyle":"","textTransform":"","textDecoration":"","lineHeight":"","letterSpace":""},"statBgColor":"#dddddde3","statTextColor":"#0e0d0de3","statTextTypo":{"fontFamily":"Manrope","fontCategory":"sans-serif","fontWeight":400,"fontSize":{"desktop":16,"tablet":14,"mobile":14},"fontStyle":"","textTransform":"","textDecoration":"","lineHeight":"","letterSpace":""},"statValueTypo":{"fontFamily":"","fontCategory":"sans-serif","fontWeight":400,"fontSize":{"desktop":15,"tablet":14,"mobile":12},"fontStyle":"","textTransform":"","textDecoration":"","lineHeight":"","letterSpace":""},"candlestickLabelColor":"#64748b"}}},"supports":{"align":["wide","full"],"html":false},"example":{"attributes":{"preview":true}},"editorScript":["file:./index.js","chartJS"],"editorStyle":"file:./index.css","style":"file:./view.css","render":"file:./render.php","viewScript":["file:./view.js","chartJS"]}');
 
 /***/ }
 

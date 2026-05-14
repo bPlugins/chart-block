@@ -22,6 +22,7 @@
     "fs-deploy": "gulp freemius-deploy"
   },
   "dependencies": {
+    "immer": "^11.1.8",
     "react-router-dom": "^7.10.1"
   },
   "devDependencies": {
