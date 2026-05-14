@@ -1,12 +1,12 @@
 import { getBackgroundCSS } from '../../../../bpl-tools/utils/getCSS';
 
-import { prefix } from '../../utils/data';
+
 
 const Style = ({ attributes, id }) => {
 	const { background, width, height, alignment } = attributes;
 
 	const mainSl = `#${id}`;
-	const chartSl = `${mainSl} .${prefix}`;
+	const chartSl = `${mainSl} .bChart`; 
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `

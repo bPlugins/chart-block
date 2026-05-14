@@ -18,8 +18,10 @@ module.exports = {
 		wp: 'readonly',
 		jQuery: 'readonly',
 		wpApiSettings: 'readonly',
-		prefixpipecheck: 'readonly'
+		prefixpipecheck: 'readonly',
+		Chart: 'readonly'
 	},
+
 	parserOptions: {
 		ecmaFeatures: {
 			jsx: true

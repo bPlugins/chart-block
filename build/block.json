@@ -1,5 +1,5 @@
 {
-  "apiVersion": 2,
+  "apiVersion": 3,
   "name": "b-chart/chart",
   "title": "Chart",
   "description": "Graphical representation for data visualization.",
@@ -12,10 +12,6 @@
   "textdomain": "chart-block",
   "attributes": {
     "align": {
-      "type": "string",
-      "default": ""
-    },
-    "cId": {
       "type": "string",
       "default": ""
     },
@@ -106,7 +102,7 @@
     },
     "width": {
       "type": "string",
-      "default": "80%"
+      "default": "100%"
     },
     "height": {
       "type": "string",
@@ -160,7 +156,7 @@
     },
     "titleColor": {
       "type": "string",
-      "default": "#4527a4"
+      "default": "#146EF5"
     },
     "isSubtitle": {
       "type": "boolean",
@@ -176,7 +172,7 @@
     },
     "subtitleColor": {
       "type": "string",
-      "default": "#8344c5"
+      "default": "#FF7A00"
     },
     "isDownload": {
       "type": "boolean",
