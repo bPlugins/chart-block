@@ -91,7 +91,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
 
-        <Notice status="info" isIcon={true}>
+        <Notice status="premium" isIcon={true}>
           {__('Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
@@ -188,7 +188,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           </>
         )}
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="info" isIcon={true}>
+        <Notice status="premium" isIcon={true}>
           {__('Point Style, Point Size, Fill Area are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>

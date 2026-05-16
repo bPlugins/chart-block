@@ -8,6 +8,8 @@ import Style from './Style/Style';
 import BplBlockPreview from '../../Backend/Settings/BlockPreview/BplBlockPreview';
 import { updateStyle } from '../../../utils/functions';
 import { allStyles } from '../../../utils/themeStyle';
+import { AdvertiseCard } from '../../../../../bpl-tools/ProControls';
+import { pricingUrl } from '../../../utils/data';
 
 const Settings = ({ attributes, setAttributes, activeIndex, device }) => {
   const { themeStyle, alignment } = attributes;
@@ -26,6 +28,7 @@ const Settings = ({ attributes, setAttributes, activeIndex, device }) => {
             </>
           )}
         </TabPanel>
+        <AdvertiseCard planLink={pricingUrl} />
         {/* my Code End */}
       </InspectorControls>
 
