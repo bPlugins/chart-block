@@ -49,7 +49,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
             setValidationMessage({
               type: 'success',
               // message: "✅ JSON validated successfully.",
-              message: __('✅JSON file successfully upload', 'b-chart'),
+              message: __('✅JSON file successfully upload', 'chart-block'),
             });
           }
 
@@ -61,13 +61,13 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           const result = validateCSVFile(text);
 
           if (result.successCount === 0) {
-            let message = __('❌ No valid data found. All rows were skipped.', 'b-chart');
+            let message = __('❌ No valid data found. All rows were skipped.', 'chart-block');
 
             if (result.errors.length > 0) {
               message += '\n' + result.errors.join('\n');
 
               if (result.totalErrorCount > MAX_ERRORS) {
-                message += sprintf(__('\n...and %d more error(s)', 'b-chart'), result.totalErrorCount - MAX_ERRORS);
+                message += sprintf(__('\n...and %d more error(s)', 'chart-block'), result.totalErrorCount - MAX_ERRORS);
               }
             }
 
@@ -85,14 +85,14 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           });
 
           // Show success message with warning if any rows were skipped
-          let msg = sprintf(__('✅ CSV file loaded successfully\n %d valid rows have been imported\n', 'b-chart'), result.successCount); //%d → number inject korbe
+          let msg = sprintf(__('✅ CSV file loaded successfully\n %d valid rows have been imported\n', 'chart-block'), result.successCount); //%d → number inject korbe
 
           if (result.skippedCount > 0) {
             const skippedPart = result.errors.slice(0, 3).join('\n');
 
-            msg += sprintf(__('⚠️ %d rows were skipped.\n%s', 'b-chart'), result.skippedCount, skippedPart);
+            msg += sprintf(__('⚠️ %d rows were skipped.\n%s', 'chart-block'), result.skippedCount, skippedPart);
             if (result.errors.length > 3) {
-              msg += sprintf(__('\n...and %d more error(s)', 'b-chart'), result.errors.length - 3);
+              msg += sprintf(__('\n...and %d more error(s)', 'chart-block'), result.errors.length - 3);
             }
           }
 
@@ -126,9 +126,9 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
  
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Scatter Chart Header', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Scatter Chart Header', 'chart-block')} initialOpen={false}>
         <PanelRow>
-          <Label className="">{__('Width(%) :', 'b-chart')}</Label>
+          <Label className="">{__('Width(%) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -143,7 +143,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <PanelRow>
-          <Label className="">{__('Height(Px) :', 'b-chart')}</Label>
+          <Label className="">{__('Height(Px) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -159,7 +159,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Title Name :', 'b-chart')}
+          label={__('Title Name :', 'chart-block')}
           value={options?.chartTitle}
           onChange={(value) =>
             setAttributes({
@@ -171,7 +171,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Title Show/Hide', 'b-chart')}
+          label={__('Title Show/Hide', 'chart-block')}
           checked={options?.groupChartTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -182,7 +182,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Sub Title Name :', 'b-chart')}
+          label={__('Sub Title Name :', 'chart-block')}
           value={options?.chartSubTitle}
           onChange={(value) =>
             setAttributes({
@@ -194,7 +194,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Sub Title Show/Hide', 'b-chart')}
+          label={__('Sub Title Show/Hide', 'chart-block')}
           checked={options?.groupSubTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -204,14 +204,14 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           __nextHasNoMarginBottom
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Y Axis Label, X Axis Label, Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Y Axis Label, X Axis Label, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Scatter Chart Settings', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Scatter Chart Settings', 'chart-block')} initialOpen={false}>
         <SelectControl
-          label={__('Point Style :', 'b-chart')}
+          label={__('Point Style :', 'chart-block')}
           value={options?.pointStyle}
           options={scatterPointStyle}
           onChange={(val) =>
@@ -225,7 +225,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         <Spacer marginTop={4} marginBottom={4} />
         {options?.pointStyle && options?.bubbleMode === false && (
           <RangeControl
-            label={__('Point Size :', 'b-chart')}
+            label={__('Point Size :', 'chart-block')}
             value={options?.pointSize}
             min={3}
             max={10}
@@ -239,7 +239,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         )}
         {/* <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Grid Line(Y)', 'b-chart')}
+          label={__('Grid Line(Y)', 'chart-block')}
           checked={options?.showGridY}
           onChange={(val) =>
             setAttributes({
@@ -251,7 +251,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <ToggleControl
-          label={__('Grid Line(x)', 'b-chart')}
+          label={__('Grid Line(x)', 'chart-block')}
           checked={options?.showGridX}
           onChange={(val) =>
             setAttributes({
@@ -264,7 +264,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <ToggleControl
-          label={__('Show Line ', 'b-chart')}
+          label={__('Show Line ', 'chart-block')}
           checked={options?.showLines}
           onChange={(val) =>
             setAttributes({
@@ -277,7 +277,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
 
         {options?.showLines && (
           <ToggleControl
-            label={__(options?.lineShow ? 'Multi Line' : 'Single Line', 'b-chart')}
+            label={__(options?.lineShow ? 'Multi Line' : 'Single Line', 'chart-block')}
             checked={options?.lineShow}
             onChange={(val) =>
               setAttributes({
@@ -292,7 +292,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         {options?.lineShow === false && (
           <ColorControl
             className="mt20"
-            label={__('Color :', 'b-chart')}
+            label={__('Color :', 'chart-block')}
             value={options?.singleLinecolor}
             onChange={(vl) =>
               setAttributes({
@@ -304,7 +304,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         <Spacer marginTop={4} marginBottom={4} />
         {options?.showLines && (
           <RangeControl
-            label={__('Line Width : ', 'b-chart')}
+            label={__('Line Width : ', 'chart-block')}
             value={options?.lineWidth}
             min={1}
             max={10}
@@ -350,12 +350,12 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
       <Spacer marginTop={4} marginBottom={4} /> */}
       <Spacer marginTop={4} marginBottom={4} />
-      <Notice status="premium" isIcon={true}>
-        {__('Show Line, Grid Line (Y), Grid Line(x) are available in Premium Version.', 'b-chart')}
+      <Notice status="info" isIcon={true}>
+        {__('Show Line, Grid Line (Y), Grid Line(x) are available in Premium Version.', 'chart-block')}
       </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Single Chart Data', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Single Chart Data', 'chart-block')} initialOpen={false}>
         {validationMessage && (
           <div
             className="bpl-error"
@@ -371,7 +371,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         <div className="bpbcb-uploadAndDownloadButton">
           {/* Upload */}
           <div className="bpchart-upload-section">
-            <label className="bpchart-upload-section">{__('📁 Upload Data (CSV OR JSON):', 'b-chart')}</label>
+            <label className="bpchart-upload-section">{__('📁 Upload Data (CSV OR JSON):', 'chart-block')}</label>
             <input className="bpinput-section" type="file" accept=".csv,.json" onChange={handleFileUpload} />
           </div>
 

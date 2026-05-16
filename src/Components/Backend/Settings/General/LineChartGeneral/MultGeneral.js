@@ -30,7 +30,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Line Chart Type', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Line Chart Type', 'chart-block')} initialOpen={false}>
         <SelectControl
           className="help"
           value={options?.lineChartType}
@@ -45,7 +45,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Title Name :', 'b-chart')}
+          label={__('Title Name :', 'chart-block')}
           value={options?.chartTitle}
           onChange={(value) =>
             setAttributes({
@@ -68,7 +68,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Sub Title Name :', 'b-chart')}
+          label={__('Sub Title Name :', 'chart-block')}
           value={options?.chartSubTitle}
           onChange={(value) =>
             setAttributes({
@@ -91,14 +91,14 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
 
-        <Notice status="premium" isIcon={true}>
-          {__('Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Mult Chart Settings', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Mult Chart Settings', 'chart-block')} initialOpen={false}>
         <PanelRow>
-          <Label className="">{__('Width(%) :', 'b-chart')}</Label>
+          <Label className="">{__('Width(%) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -113,7 +113,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <PanelRow>
-          <Label className="">{__('Height(Px) :', 'b-chart')}</Label>
+          <Label className="">{__('Height(Px) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -131,7 +131,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <SelectControl
-          label={__('Line Style :', 'b-chart')}
+          label={__('Line Style :', 'chart-block')}
           value={options?.lineChartStyle}
           options={lineChartStyle}
           onChange={(val) =>
@@ -144,7 +144,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <RangeControl
-          label={__('Line Width :', 'b-chart')}
+          label={__('Line Width :', 'chart-block')}
           value={options?.lineWidth}
           min={1}
           max={10}
@@ -157,7 +157,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <SelectControl
-          label={__('Curve Type :', 'b-chart')}
+          label={__('Curve Type :', 'chart-block')}
           value={options?.curveType}
           options={curveType}
           onChange={(val) =>
@@ -172,7 +172,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         {options?.curveType === 'smooth' && (
           <>
             <RangeControl
-              label={__('Tension :', 'b-chart')}
+              label={__('Tension :', 'chart-block')}
               value={options?.tension}
               min={0}
               max={1}
@@ -188,8 +188,8 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           </>
         )}
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Point Style, Point Size, Fill Area are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Point Style, Point Size, Fill Area are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 

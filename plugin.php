@@ -25,7 +25,7 @@ else {
     define( 'BCHART_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 
-    if ( ! function_exists( 'cb_fs' ) ) {
+    if ( ! function_exists( 'chart_block_fs' ) ) {
         // Create a helper function for easy SDK access.
         function chart_block_fs() {
            global $chart_block_fs;

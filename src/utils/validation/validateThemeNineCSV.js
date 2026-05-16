@@ -42,7 +42,7 @@ export const validateThemeNineCSV = (text) => {
 
   const missingHeaders = requiredFields.filter((f) => !headers.includes(f));
   if (missingHeaders.length) {
-    errors.push(sprintf(__('Missing required columns: %s', 'b-chart'), missingHeaders.join(', ')));
+    errors.push(sprintf(__('Missing required columns: %s', 'chart-block'), missingHeaders.join(', ')));
     return {
       data: [],
       errors,
@@ -87,7 +87,7 @@ export const validateThemeNineCSV = (text) => {
 
     // Validate date
     if (!isValidDate(row.d)) {
-      errors.push(sprintf(__('Row %d: "d" must be a valid date (e.g. "2026-03-01")', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: "d" must be a valid date (e.g. "2026-03-01")', 'chart-block'), rowNum));
       skippedCount++;
       return;
     }
@@ -99,46 +99,46 @@ export const validateThemeNineCSV = (text) => {
     const c = Number(row.c);
 
     if (isNaN(o) || row.o.trim() === '') {
-      errors.push(sprintf(__('Row %d: "o" (open) must be a valid number', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: "o" (open) must be a valid number', 'chart-block'), rowNum));
       skippedCount++;
       return;
     }
 
     if (isNaN(h) || row.h.trim() === '') {
-      errors.push(sprintf(__('Row %d: "h" (high) must be a valid number', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: "h" (high) must be a valid number', 'chart-block'), rowNum));
       skippedCount++;
       return;
     }
 
     if (isNaN(l) || row.l.trim() === '') {
-      errors.push(sprintf(__('Row %d: "l" (low) must be a valid number', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: "l" (low) must be a valid number', 'chart-block'), rowNum));
       skippedCount++;
       return;
     }
 
     if (isNaN(c) || row.c.trim() === '') {
-      errors.push(sprintf(__('Row %d: "c" (close) must be a valid number', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: "c" (close) must be a valid number', 'chart-block'), rowNum));
       skippedCount++;
       return;
     }
 
     // Logical validation: high >= low
     if (h < l) {
-      errors.push(sprintf(__('Row %d: high (%s) must be >= low (%s)', 'b-chart'), rowNum, h, l));
+      errors.push(sprintf(__('Row %d: high (%s) must be >= low (%s)', 'chart-block'), rowNum, h, l));
       skippedCount++;
       return;
     }
 
     // Logical validation: high >= open and close
     if (h < o || h < c) {
-      errors.push(sprintf(__('Row %d: high (%s) must be >= open (%s) and close (%s)', 'b-chart'), rowNum, h, o, c));
+      errors.push(sprintf(__('Row %d: high (%s) must be >= open (%s) and close (%s)', 'chart-block'), rowNum, h, o, c));
       skippedCount++;
       return;
     }
 
     // Logical validation: low <= open and close
     if (l > o || l > c) {
-      errors.push(sprintf(__('Row %d: low (%s) must be <= open (%s) and close (%s)', 'b-chart'), rowNum, l, o, c));
+      errors.push(sprintf(__('Row %d: low (%s) must be <= open (%s) and close (%s)', 'chart-block'), rowNum, l, o, c));
       skippedCount++;
       return;
     }

@@ -10,7 +10,7 @@ const CandlestickPanelItems = ({ attributes, setAttributes, arrKey, index }) => 
   return (
     <>
       <TextControl
-        label={__('Date :', 'b-chart')}
+        label={__('Date :', 'chart-block')}
         placeholder="e.g. 2027-03-02 or 03/02/2027"
         value={candlestickData?.[index]?.d || ''}
         onChange={(vl) =>
@@ -25,7 +25,7 @@ const CandlestickPanelItems = ({ attributes, setAttributes, arrKey, index }) => 
 
       {/* Open Control */}
       <NumberControl
-        label={__('Open :', 'b-chart')}
+        label={__('Open :', 'chart-block')}
         value={candlestickData?.[index]?.o}
         onChange={(vl) =>
           setAttributes({
@@ -39,7 +39,7 @@ const CandlestickPanelItems = ({ attributes, setAttributes, arrKey, index }) => 
 
       {/* High Control */}
       <NumberControl
-        label={__('High :', 'b-chart')}
+        label={__('High :', 'chart-block')}
         value={candlestickData?.[index]?.h}
         onChange={(vl) =>
           setAttributes({
@@ -52,7 +52,7 @@ const CandlestickPanelItems = ({ attributes, setAttributes, arrKey, index }) => 
 
       {/* Low Control */}
       <NumberControl
-        label={__('Low :', 'b-chart')}
+        label={__('Low :', 'chart-block')}
         value={candlestickData?.[index]?.l}
         onChange={(vl) =>
           setAttributes({
@@ -65,7 +65,7 @@ const CandlestickPanelItems = ({ attributes, setAttributes, arrKey, index }) => 
       
       {/* Close Control */}
       <NumberControl
-        label={__('Close :', 'b-chart')}
+        label={__('Close :', 'chart-block')}
         value={candlestickData?.[index]?.c}
         onChange={(vl) =>
           setAttributes({

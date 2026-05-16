@@ -18,9 +18,9 @@ const SimpleGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Simple Chart Settings', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Simple Chart Settings', 'chart-block')} initialOpen={false}>
         <PanelRow>
-          <Label className="">{__('Width(%) :', 'b-chart')}</Label>
+          <Label className="">{__('Width(%) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -35,7 +35,7 @@ const SimpleGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <PanelRow>
-          <Label className="">{__('Height(Px) :', 'b-chart')}</Label>
+          <Label className="">{__('Height(Px) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -52,7 +52,7 @@ const SimpleGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
 
         <Spacer marginTop={4} marginBottom={4} />
         <SelectControl
-          label={__('Line Style :', 'b-chart')}
+          label={__('Line Style :', 'chart-block')}
           value={options?.lineChartStyle}
           options={lineChartStyle}
           onChange={(val) =>
@@ -65,7 +65,7 @@ const SimpleGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <RangeControl
-          label={__('Line Width :', 'b-chart')}
+          label={__('Line Width :', 'chart-block')}
           value={options?.lineWidth}
           min={1}
           max={10}
@@ -77,17 +77,17 @@ const SimpleGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           __next40pxDefaultSize
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Line Color, Curve Type, Point Style, Point Size, Fill Area are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Line Color, Curve Type, Point Style, Point Size, Fill Area are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Single Chart Data', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Single Chart Data', 'chart-block')} initialOpen={false}>
         <FileUploadUtility
           onDataUpdate={handleDataUpdate}
           validateJSON={themeSevenJSON}
           validateCSV={(text) => validateThemeSevenCSV(text)}
-          errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'b-chart')}
+          errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'chart-block')}
         />
 
         <DownloadButton columnBarData={columnBarData} themeStyle={themeStyle} options={options} />

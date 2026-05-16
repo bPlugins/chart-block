@@ -45,7 +45,7 @@ export const validateThemeFiveCSV = (text) => {
   // Check required columns
   const missingHeaders = requiredFields.filter((f) => !headers.includes(f));
   if (missingHeaders.length) {
-    errors.push(sprintf(__('Missing required columns: %s', 'b-chart'), missingHeaders.join(', ')));
+    errors.push(sprintf(__('Missing required columns: %s', 'chart-block'), missingHeaders.join(', ')));
 
     return {
       data: [],
@@ -67,7 +67,7 @@ export const validateThemeFiveCSV = (text) => {
 
     // Validate name
     if (!row.name) {
-      errors.push(sprintf(__('Row %d: Invalid name (name is required)', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: Invalid name (name is required)', 'chart-block'), rowNum));
 
       skippedCount++;
       return;
@@ -81,7 +81,7 @@ export const validateThemeFiveCSV = (text) => {
       return s.color !== '';
     };
     if (!isValidCSSColor(color)) {
-      errors.push(sprintf(__('Row %d: Invalid color', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: Invalid color', 'chart-block'), rowNum));
 
       skippedCount++;
       return;
@@ -90,7 +90,7 @@ export const validateThemeFiveCSV = (text) => {
     // Validate axiosData
     const axisName = (row.axiosData || '').trim();
     if (!axisName) {
-      errors.push(sprintf(__('Row %d: Invalid axiosData (axis name is required)', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: Invalid axiosData (axis name is required)', 'chart-block'), rowNum));
 
       skippedCount++;
       return;
@@ -99,7 +99,7 @@ export const validateThemeFiveCSV = (text) => {
     // Validate value → number only
     let val = Number(row.value);
     if (isNaN(val)) {
-      errors.push(sprintf(__('Row %d: value must be a number', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: value must be a number', 'chart-block'), rowNum));
       skippedCount++;
       return;
     }
@@ -118,7 +118,7 @@ export const validateThemeFiveCSV = (text) => {
 
   Object.entries(grouped).forEach(([groupName, group]) => {
     if (group.data.length < 2) {
-      errors.push(sprintf(__('N.B: Group "%s" skipped because it has less than 2 data points.', 'b-chart'), groupName));
+      errors.push(sprintf(__('N.B: Group "%s" skipped because it has less than 2 data points.', 'chart-block'), groupName));
       skippedCount++;
     }
   });

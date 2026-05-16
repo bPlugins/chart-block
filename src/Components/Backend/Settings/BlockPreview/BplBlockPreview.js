@@ -1,20 +1,9 @@
 import { Button } from '@wordpress/components';
 import './style.scss';
-const BplBlockPreview = ({ options, value, onChange, premiumProps }) => {
-  const { isPremium } = premiumProps || {};
+const BplBlockPreview = ({ options, value, onChange }) => {
 
-  //pro theme value array
-  const proValues = [
-    // 'themeOne',
-    // 'themeTwo',
-    // 'themeThree',
-    // 'themeFour',
-    // 'themeFive',
-    // 'themeSix',
-    // 'themeSeven',
-    // 'themeEight',
-    // 'themeNine',
-  ];
+
+
 
   const handleButtonClick = (blockValue) => {
     onChange(blockValue);
@@ -28,7 +17,6 @@ const BplBlockPreview = ({ options, value, onChange, premiumProps }) => {
   return (
     <div className="bPlBlockPreviewWrapper">
       {options?.map((theme, idx) => {
-        const isPro = proValues.includes(theme.value);
         return (
           <div key={idx}>
             <div>
@@ -39,7 +27,6 @@ const BplBlockPreview = ({ options, value, onChange, premiumProps }) => {
                 onMouseLeave={() => handleMouseInteraction(idx, false)}
               >
                 {theme.label}
-                {isPro && !isPremium && <span className={`${value === theme.value ? 'labelProActive' : 'labelPro'}`}>Pro</span>}
               </Button>
             </div>
           </div>

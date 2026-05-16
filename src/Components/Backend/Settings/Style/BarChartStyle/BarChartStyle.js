@@ -7,9 +7,9 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
   const { styles, options } = attributes;
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Bar Chart Styles', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Bar Chart Styles', 'chart-block')} initialOpen={false}>
         <SolidBackground
-          label={__('Bg Color :', 'b-chart')}
+          label={__('Bg Color :', 'chart-block')}
           value={styles?.backgroundColor}
           onChange={(bg) => {
             setAttributes({
@@ -21,7 +21,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
         {options?.chartTitleShow && (
           <>
             <ColorControl
-              label={__('Heading Title Color :', 'b-chart')}
+              label={__('Heading Title Color :', 'chart-block')}
               value={styles?.titleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -31,7 +31,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Heading Title Typography :', 'b-chart')}
+              label={__('Heading Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -51,7 +51,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupSubTitleShow && (
           <>
             <ColorControl
-              label={__('Sub Title Color :', 'b-chart')}
+              label={__('Sub Title Color :', 'chart-block')}
               value={styles?.groupSubTitleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -61,7 +61,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Sub Title Typography :', 'b-chart')}
+              label={__('Sub Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -79,7 +79,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
         )}
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Grid Line Color :', 'b-chart')}
+          label={__('Grid Line Color :', 'chart-block')}
           value={styles?.gridColor}
           onChange={(bg) => {
             setAttributes({
@@ -89,7 +89,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Axis line Color :', 'b-chart')}
+          label={__('Axis line Color :', 'chart-block')}
           value={styles?.axisLineColor}
           onChange={(bg) => {
             setAttributes({
@@ -99,7 +99,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Axis Color :', 'b-chart')}
+          label={__('Axis Color :', 'chart-block')}
           value={styles?.valueColor}
           onChange={(bg) => {
             setAttributes({
@@ -109,7 +109,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Axis Typography :', 'b-chart')}
+          label={__('Axis Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -125,7 +125,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Text Color :', 'b-chart')}
+          label={__('Text Color :', 'chart-block')}
           value={styles?.textColor}
           onChange={(bg) => {
             setAttributes({
@@ -135,7 +135,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Text Typography :', 'b-chart')}
+          label={__('Text Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -152,7 +152,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <RangeControl
-          label={__('Radius :', 'b-chart')}
+          label={__('Radius :', 'chart-block')}
           value={options?.borderRadius || 0}
           min={0}
           max={100}

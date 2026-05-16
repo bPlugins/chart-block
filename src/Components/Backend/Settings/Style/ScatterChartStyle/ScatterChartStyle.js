@@ -7,9 +7,9 @@ const ScatterChartStyle = ({ attributes, setAttributes }) => {
   const { styles = {}, options = {} } = attributes;
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Scatter Chart Styles', 'b-chart')} initialOpen={true}>
+      <PanelBody className="bPlPanelBody" title={__('Scatter Chart Styles', 'chart-block')} initialOpen={true}>
         <SolidBackground
-          label={__('Bg Color :', 'b-chart')}
+          label={__('Bg Color :', 'chart-block')}
           value={styles?.backgroundColor}
           onChange={(bg) => {
             setAttributes({
@@ -21,7 +21,7 @@ const ScatterChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupChartTitleShow && (
           <>
             <ColorControl
-              label={__('Title Color :', 'b-chart')}
+              label={__('Title Color :', 'chart-block')}
               value={styles?.titleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -31,7 +31,7 @@ const ScatterChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Title Typography :', 'b-chart')}
+              label={__('Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -53,7 +53,7 @@ const ScatterChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupSubTitleShow && (
           <>
             <ColorControl
-              label={__('Sub Title Color :', 'b-chart')}
+              label={__('Sub Title Color :', 'chart-block')}
               value={styles?.groupSubTitleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -63,7 +63,7 @@ const ScatterChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Sub Title Typography :', 'b-chart')}
+              label={__('Sub Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -81,7 +81,7 @@ const ScatterChartStyle = ({ attributes, setAttributes }) => {
         )}
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Legend Text Color :', 'b-chart')}
+          label={__('Legend Text Color :', 'chart-block')}
           value={styles?.legendLabelColor}
           onChange={(bg) => {
             setAttributes({
@@ -91,7 +91,7 @@ const ScatterChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Legend Text Typography :', 'b-chart')}
+          label={__('Legend Text Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -108,7 +108,7 @@ const ScatterChartStyle = ({ attributes, setAttributes }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <ColorControl
-          label={__('Axis Grid Color :', 'b-chart')}
+          label={__('Axis Grid Color :', 'chart-block')}
           value={styles?.axisLineColor}
           onChange={(bg) => {
             setAttributes({
@@ -118,7 +118,7 @@ const ScatterChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Axis Color :', 'b-chart')}
+          label={__('Axis Color :', 'chart-block')}
           value={styles?.valueColor}
           onChange={(bg) => {
             setAttributes({
@@ -128,7 +128,7 @@ const ScatterChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Axis Typography :', 'b-chart')}
+          label={__('Axis Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',

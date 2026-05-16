@@ -35,9 +35,9 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Heatmap Chart Settings', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Heatmap Chart Settings', 'chart-block')} initialOpen={false}>
         <TextControl
-          label={__('Title Name :', 'b-chart')}
+          label={__('Title Name :', 'chart-block')}
           value={options?.chartTitle}
           onChange={(value) =>
             setAttributes({
@@ -49,7 +49,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Title Show/Hide', 'b-chart')}
+          label={__('Title Show/Hide', 'chart-block')}
           checked={options?.groupChartTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -60,7 +60,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Sub Title Name :', 'b-chart')}
+          label={__('Sub Title Name :', 'chart-block')}
           value={options?.chartSubTitle}
           onChange={(value) =>
             setAttributes({
@@ -72,7 +72,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Sub Title Show/Hide', 'b-chart')}
+          label={__('Sub Title Show/Hide', 'chart-block')}
           checked={options?.groupSubTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -85,7 +85,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         <Spacer marginTop={4} marginBottom={4} />
         <hr className="bPlHr" />
         <SelectControl
-          label={__('Cell Shape', 'b-chart')}
+          label={__('Cell Shape', 'chart-block')}
           value={options?.cellShape || 'square'}
           options={cellShape}
           onChange={(val) =>
@@ -99,7 +99,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <RangeControl
-          label={__('Cell Spacing', 'b-chart')}
+          label={__('Cell Spacing', 'chart-block')}
           value={options?.cellSpacing ?? 2}
           onChange={(val) =>
             setAttributes({
@@ -116,7 +116,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
 
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Show X Axis', 'b-chart')}
+          label={__('Show X Axis', 'chart-block')}
           checked={options?.showXAxis !== false}
           onChange={(val) =>
             setAttributes({
@@ -127,7 +127,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Show Y Axis', 'b-chart')}
+          label={__('Show Y Axis', 'chart-block')}
           checked={options?.showYAxis !== false}
           onChange={(val) =>
             setAttributes({
@@ -138,7 +138,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Animate Cells', 'b-chart')}
+          label={__('Animate Cells', 'chart-block')}
           checked={options?.animation !== false}
           onChange={(val) =>
             setAttributes({
@@ -149,7 +149,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <PanelRow>
-          <Label className="">{__('Width(%) :', 'b-chart')}</Label>
+          <Label className="">{__('Width(%) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <UnitControl
@@ -165,7 +165,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
 
         <Spacer marginTop={4} marginBottom={4} />
         <RangeControl
-          label={__('Height(Px) :', 'b-chart')}
+          label={__('Height(Px) :', 'chart-block')}
           value={parseInt(options?.heatmapHeight?.[device]) || (device === 'mobile' ? 320 : device === 'tablet' ? 450 : 600)}
           onChange={(val) => {
             setAttributes({
@@ -176,19 +176,19 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           max={1200}
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Show Values, Value Format, Show Legend, Color Scale, Show Download Button are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Show Values, Value Format, Show Legend, Color Scale, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Heatmap Data', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Heatmap Data', 'chart-block')} initialOpen={false}>
         <div className="bpbcb-uploadAndDownloadButton">
           {/* Upload */}
           <FileUploadUtility
             onDataUpdate={handleDataUpdate}
             validateJSON={themeEightJSON}
             validateCSV={(text) => validateThemeEightCSV(text)}
-            errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, group, value\nMon, Jan, 12`, 'b-chart')}
+            errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, group, value\nMon, Jan, 12`, 'chart-block')}
           />
 
           {/* Download */}

@@ -5,7 +5,7 @@ import { updateData } from '../../../../../utils/functions';
 import Panelitems from '../../../../Panelitems/Panelitems';
 import { radarPointStyle } from '../../../../../utils/options';
 import { useState } from 'react';
-import { validateThemeFiveCSV } from '../../../../../utils/validation/validateThemeFiveCSV ';
+import { validateThemeFiveCSV } from '../../../../../utils/validation/validateThemeFiveCSV';
 import { themeFiveJSON } from '../../../../../utils/validation/themeFiveJSON';
 import DownloadButton from '../../../../../utils/download/DownloadButton';
 
@@ -63,7 +63,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
           if (errors.length === 0) {
             setValidationMessage({
               type: 'success',
-              message: __('✅JSON file successfully upload', 'b-chart'),
+              message: __('✅JSON file successfully upload', 'chart-block'),
             });
           }
 
@@ -78,12 +78,12 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
           if (result.errors.length > 0) {
             messages.push(...result.errors.slice(0, MAX_ERRORS));
             if (result.errors.length > MAX_ERRORS) {
-              messages.push(sprintf(__('...and %d more error(s)', 'b-chart'), result.errors.length - MAX_ERRORS));
+              messages.push(sprintf(__('...and %d more error(s)', 'chart-block'), result.errors.length - MAX_ERRORS));
             }
           }
 
           if (result.successCount === 0) {
-            messages.unshift(__('❌ No valid data found. All rows were skipped.', 'b-chart'));
+            messages.unshift(__('❌ No valid data found. All rows were skipped.', 'chart-block'));
           }
 
           // Set scatterData only if there is valid data
@@ -99,7 +99,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
 
           setValidationMessage({
             type: result.successCount === 0 ? 'error' : result.errors.length > 0 ? 'warning' : 'success',
-            message: finalMessage || __('✅ CSV file loaded successfully', 'b-chart'),
+            message: finalMessage || __('✅ CSV file loaded successfully', 'chart-block'),
           });
 
           const delay = result.successCount === 0 || result.errors.length > 0 ? 15000 : 4000;
@@ -129,9 +129,9 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Radar Chart Header', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Radar Chart Header', 'chart-block')} initialOpen={false}>
         <TextControl
-          label={__('Title:', 'b-chart')}
+          label={__('Title:', 'chart-block')}
           value={options?.chartTitle}
           onChange={(value) =>
             setAttributes({
@@ -143,7 +143,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Title Show/Hide', 'b-chart')}
+          label={__('Title Show/Hide', 'chart-block')}
           checked={options?.groupChartTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -154,7 +154,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Sub Title  :', 'b-chart')}
+          label={__('Sub Title  :', 'chart-block')}
           value={options?.chartSubTitle}
           onChange={(value) =>
             setAttributes({
@@ -166,7 +166,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Sub Title Show/Hide', 'b-chart')}
+          label={__('Sub Title Show/Hide', 'chart-block')}
           checked={options?.groupSubTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -176,14 +176,14 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
           __nextHasNoMarginBottom
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Show Download Button are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Radar Chart Settings', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Radar Chart Settings', 'chart-block')} initialOpen={false}>
         <PanelRow>
-          <Label className="">{__('Size :', 'b-chart')}</Label>
+          <Label className="">{__('Size :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -198,7 +198,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         />
         <Spacer marginTop={4} marginBottom={4} />
         <SelectControl
-          label={__('Point Style :', 'b-chart')}
+          label={__('Point Style :', 'chart-block')}
           value={options?.pointStyle}
           options={radarPointStyle}
           onChange={(val) =>
@@ -211,7 +211,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         />
         <Spacer marginTop={4} marginBottom={4} />
         <RangeControl
-          label={__('Point Size :', 'b-chart')}
+          label={__('Point Size :', 'chart-block')}
           value={options?.pointSize}
           min={2}
           max={10}
@@ -224,7 +224,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         />
         <Spacer marginTop={4} marginBottom={4} />
         <RangeControl
-          label={__('Rotation (Deg) :', 'b-chart')}
+          label={__('Rotation (Deg) :', 'chart-block')}
           value={options?.radarRotation ?? 0}
           min={0}
           max={180}
@@ -237,7 +237,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Polygon Fill', 'b-chart')}
+          label={__('Polygon Fill', 'chart-block')}
           checked={options?.polygonFill}
           onChange={(val) =>
             setAttributes({
@@ -247,12 +247,12 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
           __nextHasNoMarginBottom
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Angular Grid Lines, Radial Grid Lines, Grid Lines are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Angular Grid Lines, Radial Grid Lines, Grid Lines are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('RadarChart Data', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Radar Chart Data', 'chart-block')} initialOpen={false}>
         {validationMessage && (
           <div
             className="bpl-error"
@@ -268,7 +268,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         <div className="bpbcb-uploadAndDownloadButton">
           {/* Upload */}
           <div className="bpchart-upload-section">
-            <label className="bpchart-upload-section">{__('📁 Upload Data (CSV OR JSON):', 'b-chart')}</label>
+            <label className="bpchart-upload-section">{__('📁 Upload Data (CSV OR JSON):', 'chart-block')}</label>
             <input className="bpinput-section" type="file" accept=".csv,.json" onChange={handleFileUpload} />
           </div>
           {/* Download */}

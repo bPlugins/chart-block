@@ -11,9 +11,9 @@ const StackChartGeneral = ({ attributes, setAttributes, device }) => {
   return (
     <>
       <CommonData {...{ attributes, setAttributes, device }} />
-      <PanelBody className="bPlPanelBody" title={__('Stack Chart Settings', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Stack Chart Settings', 'chart-block')} initialOpen={false}>
         <PanelRow>
-          <Label className="">{__('Width(%) :', 'b-chart')}</Label>
+          <Label className="">{__('Width(%) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -28,7 +28,7 @@ const StackChartGeneral = ({ attributes, setAttributes, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <PanelRow>
-          <Label className="">{__('Height(Px) :', 'b-chart')}</Label>
+          <Label className="">{__('Height(Px) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -45,7 +45,7 @@ const StackChartGeneral = ({ attributes, setAttributes, device }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <TextControl
-          label={__('Title Name :', 'b-chart')}
+          label={__('Title Name :', 'chart-block')}
           value={options?.chartTitle}
           onChange={(value) =>
             setAttributes({
@@ -69,7 +69,7 @@ const StackChartGeneral = ({ attributes, setAttributes, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Sub Title Name :', 'b-chart')}
+          label={__('Sub Title Name :', 'chart-block')}
           value={options?.chartSubTitle}
           onChange={(value) =>
             setAttributes({
@@ -91,8 +91,8 @@ const StackChartGeneral = ({ attributes, setAttributes, device }) => {
           }
           __nextHasNoMarginBottom
         />
-        <Notice status="premium" isIcon={true}>
-          {__('Stack Space Show/Hide, Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Stack Space Show/Hide, Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
         <Spacer marginTop={4} marginBottom={4} />
       </PanelBody>

@@ -19,9 +19,9 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Candlestick Chart Settings', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Candlestick Chart Settings', 'chart-block')} initialOpen={false}>
         <SelectControl
-          label={__('Chart Type', 'b-chart')}
+          label={__('Chart Type', 'chart-block')}
           value={options?.candlestickChartType || 'candlestick'}
           options={[
             { label: 'Candlestick', value: 'candlestick' },
@@ -42,7 +42,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
         <Spacer marginTop={4} marginBottom={4} />
         {/* Title Name Control */}
         <TextControl
-          label={__('Title Name :', 'b-chart')}
+          label={__('Title Name :', 'chart-block')}
           value={options?.chartTitle}
           onChange={(value) =>
             setAttributes({
@@ -68,7 +68,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
         <Spacer marginTop={4} marginBottom={4} />
         {/* Sub Title Name Control */}
         <TextControl
-          label={__('Sub Title Name :', 'b-chart')}
+          label={__('Sub Title Name :', 'chart-block')}
           value={options?.chartSubTitle}
           onChange={(value) =>
             setAttributes({
@@ -105,7 +105,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
         <Spacer marginTop={4} marginBottom={4} />
         {/* Up Candle Color Control */}
         <ColorControl
-          label={__('Up Candle Color :', 'b-chart')}
+          label={__('Up Candle Color :', 'chart-block')}
           value={options?.upColor || '#16a34a'}
           onChange={(val) =>
             setAttributes({
@@ -117,7 +117,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
         <Spacer marginTop={4} marginBottom={4} />
         {/* Down Candle Color Control */}
         <ColorControl
-          label={__('Down Candle Color :', 'b-chart')}
+          label={__('Down Candle Color :', 'chart-block')}
           value={options?.downColor || '#dc2626'}
           onChange={(val) =>
             setAttributes({
@@ -130,7 +130,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
         <hr className="bPlHr" />
         <Spacer marginTop={4} marginBottom={4} />
         <PanelRow>
-          <Label className="">{__('Width (%):', 'b-chart')}</Label>
+          <Label className="">{__('Width (%):', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <UnitControl
@@ -147,7 +147,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
         <Spacer marginTop={4} marginBottom={4} />
 
         <PanelRow>
-          <Label className="">{__('Height (Px):', 'b-chart')}</Label>
+          <Label className="">{__('Height (Px):', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -171,19 +171,19 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
           __nextHasNoMarginBottom
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Show Stats, Show Grids, Currency Symbol, Show Download Button are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Show Stats, Show Grids, Currency Symbol, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Candlestick Chart Data', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Candlestick Chart Data', 'chart-block')} initialOpen={false}>
         <div className="bpbcb-uploadAndDownloadButton">
           {/* Upload */}
           <FileUploadUtility
             onDataUpdate={handleDataUpdate}
             validateJSON={themeNineJSON}
             validateCSV={(text) => validateThemeNineCSV(text)}
-            errorExampleMessage={__(`❌ Missing data in file:\nExample fields: d, o, h, l, c\n2026-03-01, 150, 155, 148, 152`, 'b-chart')}
+            errorExampleMessage={__(`❌ Missing data in file:\nExample fields: d, o, h, l, c\n2026-03-01, 150, 155, 148, 152`, 'chart-block')}
           />
 
           {/* Download */}

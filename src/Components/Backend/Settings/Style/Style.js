@@ -11,62 +11,62 @@ import PieChartStyle from './PieChartStyle/PieChartStyle';
 import RaderChartStyle from './RaderChartStyle/RaderChartStyle';
 import ScatterChartStyle from './ScatterChartStyle/ScatterChartStyle';
 
-const Style = ({ attributes, setAttributes, device, premiumProps }) => {
+const Style = ({ attributes, setAttributes, device }) => {
   const { themeStyle, options } = attributes;
 
   return (
     <>
       {themeStyle === 'themeOne' && options?.chartType === 'column' && (
         <>
-          <BarChartStyle {...{ attributes, setAttributes, premiumProps }} />
+          <BarChartStyle {...{ attributes, setAttributes }} />
         </>
       )}
       {themeStyle === 'themeOne' && options?.chartType === 'grouped' && (
         <>
-          <GroupChartStyle {...{ attributes, setAttributes, premiumProps }} />
+          <GroupChartStyle {...{ attributes, setAttributes }} />
         </>
       )}
       {themeStyle === 'themeOne' && options?.chartType === 'stacked' && (
         <>
-          <StackedChartStyle {...{ attributes, setAttributes, premiumProps }} />
+          <StackedChartStyle {...{ attributes, setAttributes }} />
         </>
       )}
       {themeStyle === 'themeTwo' && (
         <>
-          <PieChartStyle {...{ attributes, setAttributes, premiumProps }} />
+          <PieChartStyle {...{ attributes, setAttributes }} />
         </>
       )}
       {themeStyle === 'themeThree' && (
-        <>{options?.lineChartType === 'multi' ? <MultiStyle {...{ attributes, setAttributes, premiumProps }} /> : <SimpleStyle {...{ attributes, setAttributes, premiumProps }} />}</>
+        <>{options?.lineChartType === 'multi' ? <MultiStyle {...{ attributes, setAttributes }} /> : <SimpleStyle {...{ attributes, setAttributes }} />}</>
       )}
       {themeStyle === 'themeFour' && (
         <>
-          <ScatterChartStyle {...{ attributes, setAttributes, premiumProps }} />
+          <ScatterChartStyle {...{ attributes, setAttributes }} />
         </>
       )}
       {themeStyle === 'themeFive' && (
         <>
-          <RaderChartStyle {...{ attributes, setAttributes, premiumProps }} />
+          <RaderChartStyle {...{ attributes, setAttributes }} />
         </>
       )}
       {themeStyle === 'themeSix' && (
         <>
-          <GaugeChartStyle {...{ attributes, setAttributes, premiumProps }} />
+          <GaugeChartStyle {...{ attributes, setAttributes }} />
         </>
       )}
       {themeStyle === 'themeSeven' && (
         <>
-          <FunnelChartStyle {...{ attributes, setAttributes, premiumProps }} />
+          <FunnelChartStyle {...{ attributes, setAttributes }} />
         </>
       )}
       {themeStyle === 'themeEight' && (
         <>
-          <HeatmapChartStyle {...{ attributes, setAttributes, premiumProps }} />
+          <HeatmapChartStyle {...{ attributes, setAttributes }} />
         </>
       )}
       {themeStyle === 'themeNine' && (
         <>
-          <CandlestickChartStyle {...{ attributes, setAttributes, premiumProps, device }} />
+          <CandlestickChartStyle {...{ attributes, setAttributes, device }} />
         </>
       )}
     </>

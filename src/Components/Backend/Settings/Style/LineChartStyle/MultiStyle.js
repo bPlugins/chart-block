@@ -6,9 +6,9 @@ const MultiStyle = ({ attributes, setAttributes }) => {
   const { styles = {}, options = {} } = attributes;
 
   return (
-    <PanelBody className="bPlPanelBody" title={__('Mult Chart Styles', 'b-chart')} initialOpen={true}>
+    <PanelBody className="bPlPanelBody" title={__('Mult Chart Styles', 'chart-block')} initialOpen={true}>
       <SolidBackground
-        label={__('Bg Color :', 'b-chart')}
+        label={__('Bg Color :', 'chart-block')}
         value={styles?.backgroundColor}
         onChange={(bg) => {
           setAttributes({
@@ -20,7 +20,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
       {options?.groupChartTitleShow && (
         <>
           <ColorControl
-            label={__('Title Color :', 'b-chart')}
+            label={__('Title Color :', 'chart-block')}
             value={styles?.titleColor}
             onChange={(bg) => {
               setAttributes({
@@ -30,7 +30,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
           />
           <Spacer marginTop={4} marginBottom={4} />
           <Typography
-            label={__('Title Typography :', 'b-chart')}
+            label={__('Title Typography :', 'chart-block')}
             defaults={{
               fontFamily: 'Manrope',
               fontCategory: 'sans-serif',
@@ -51,7 +51,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
       {options?.groupSubTitleShow && (
         <>
           <ColorControl
-            label={__('Sub Title Color :', 'b-chart')}
+            label={__('Sub Title Color :', 'chart-block')}
             value={styles?.groupSubTitleColor}
             onChange={(bg) => {
               setAttributes({
@@ -61,7 +61,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
           />
           <Spacer marginTop={4} marginBottom={4} />
           <Typography
-            label={__('Sub Title Typography :', 'b-chart')}
+            label={__('Sub Title Typography :', 'chart-block')}
             defaults={{
               fontFamily: 'Manrope',
               fontCategory: 'sans-serif',
@@ -79,7 +79,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
       )}
       <Spacer marginTop={4} marginBottom={4} />
       <ColorControl
-        label={__('Legend Text Color :', 'b-chart')}
+        label={__('Legend Text Color :', 'chart-block')}
         value={styles?.legendLabelColor}
         onChange={(bg) => {
           setAttributes({
@@ -89,7 +89,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
       />
       <Spacer marginTop={4} marginBottom={4} />
       <Typography
-        label={__('Legend Text Typography :', 'b-chart')}
+        label={__('Legend Text Typography :', 'chart-block')}
         defaults={{
           fontFamily: 'Manrope',
           fontCategory: 'sans-serif',
@@ -105,7 +105,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
       />
       <Spacer marginTop={4} marginBottom={4} />
       <ColorControl
-        label={__('Axis Line Color :', 'b-chart')}
+        label={__('Axis Line Color :', 'chart-block')}
         value={styles?.groupAxisLineColor}
         onChange={(bg) => {
           setAttributes({
@@ -115,7 +115,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
       />
       <Spacer marginTop={4} marginBottom={4} />
       <ColorControl
-        label={__('Label Color :', 'b-chart')}
+        label={__('Label Color :', 'chart-block')}
         value={styles?.gridLabelColor}
         onChange={(bg) => {
           setAttributes({
@@ -125,7 +125,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
       />
       <Spacer marginTop={4} marginBottom={4} />
       <Typography
-        label={__('Label Typography :', 'b-chart')}
+        label={__('Label Typography :', 'chart-block')}
         defaults={{
           fontFamily: 'Manrope',
           fontCategory: 'sans-serif',
@@ -141,7 +141,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
       />
       <Spacer marginTop={4} marginBottom={4} />
       <ColorControl
-        label={__('ToolsTip Line Color :', 'b-chart')}
+        label={__('ToolsTip Line Color :', 'chart-block')}
         value={styles?.toolTipLineColor}
         onChange={(bg) => {
           setAttributes({
@@ -150,7 +150,7 @@ const MultiStyle = ({ attributes, setAttributes }) => {
         }}
       />
       <Notice status="info" isIcon={true}>
-        {__('Please check the frontend to view the output.', 'b-chart')}
+        {__('Please check the frontend to view the output.', 'chart-block')}
       </Notice>
 
       <Spacer marginTop={4} marginBottom={4} />

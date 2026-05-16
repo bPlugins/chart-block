@@ -330,7 +330,7 @@ const CommonData = ({ attributes, setAttributes }) => {
     if (!lines.length) {
       return {
         data: { categories: [], series: [], dataPoints: [] },
-        errors: [__('CSV is empty', 'b-chart')],
+        errors: [__('CSV is empty', 'chart-block')],
         skippedCount: 0,
         totalRows: 0,
         successCount: 0,
@@ -346,7 +346,7 @@ const CommonData = ({ attributes, setAttributes }) => {
     if (categoryIndex === -1 || seriesIndex === -1 || valueIndex === -1) {
       return {
         data: { categories: [], series: [], dataPoints: [] },
-        errors: [__('Missing required columns. Use: category, series, value, color', 'b-chart')],
+        errors: [__('Missing required columns. Use: category, series, value, color', 'chart-block')],
         skippedCount: 0,
         totalRows: lines.length - 1,
         successCount: 0,
@@ -367,22 +367,22 @@ const CommonData = ({ attributes, setAttributes }) => {
       const value = Number(rawValue);
 
       if (!category) {
-        errors.push(__(`Row ${rowNumber}: category is required`, 'b-chart'));
+        errors.push(__(`Row ${rowNumber}: category is required`, 'chart-block'));
         skippedCount++;
         return;
       }
       if (!seriesName) {
-        errors.push(__(`Row ${rowNumber}: series is required`, 'b-chart'));
+        errors.push(__(`Row ${rowNumber}: series is required`, 'chart-block'));
         skippedCount++;
         return;
       }
       if (rawValue === '' || Number.isNaN(value)) {
-        errors.push(__(`Row ${rowNumber}: value must be a number`, 'b-chart'));
+        errors.push(__(`Row ${rowNumber}: value must be a number`, 'chart-block'));
         skippedCount++;
         return;
       }
       if (color && !isValidCssColor(color)) {
-        errors.push(__(`Row ${rowNumber}: color must be a valid CSS color`, 'b-chart'));
+        errors.push(__(`Row ${rowNumber}: color must be a valid CSS color`, 'chart-block'));
         skippedCount++;
         return;
       }
@@ -414,23 +414,23 @@ const CommonData = ({ attributes, setAttributes }) => {
     if (!hasStructuredShape && !hasRowShape) {
       if (isObjectRoot) {
         const missingOrInvalid = ['categories', 'series', 'dataPoints'].filter((key) => !Array.isArray(json[key]));
-        errors.push(__('Invalid JSON object format.', 'b-chart'));
-        errors.push(__('Use object format: { categories: [], series: [], dataPoints: [] }', 'b-chart'));
+        errors.push(__('Invalid JSON object format.', 'chart-block'));
+        errors.push(__('Use object format: { categories: [], series: [], dataPoints: [] }', 'chart-block'));
         if (missingOrInvalid.length) {
           errors.push(`Missing or invalid array key(s): ${missingOrInvalid.join(', ')}`);
         }
-        errors.push(__('Or use row-array format: [{ "category":"January", "series":"Electronics", "value":30, "color":"#3b82f6" }]', 'b-chart'));
+        errors.push(__('Or use row-array format: [{ "category":"January", "series":"Electronics", "value":30, "color":"#3b82f6" }]', 'chart-block'));
         return errors;
       }
-      return [__('Invalid JSON root. Use an object or an array.', 'b-chart')];
+      return [__('Invalid JSON root. Use an object or an array.', 'chart-block')];
     }
 
     if (hasStructuredShape) {
       if (json.categories.length === 0) {
-        errors.push(__('categories array should not be empty.', 'b-chart'));
+        errors.push(__('categories array should not be empty.', 'chart-block'));
       }
       if (json.series.length === 0) {
-        errors.push(__('series array should not be empty.', 'b-chart'));
+        errors.push(__('series array should not be empty.', 'chart-block'));
       }
 
       json.categories.forEach((cat, index) => {
@@ -484,7 +484,7 @@ const CommonData = ({ attributes, setAttributes }) => {
 
     if (hasRowShape) {
       if (json.length === 0) {
-        errors.push(__('JSON row array is empty.', 'b-chart'));
+        errors.push(__('JSON row array is empty.', 'chart-block'));
       }
 
       json.forEach((row, index) => {
@@ -526,7 +526,7 @@ const CommonData = ({ attributes, setAttributes }) => {
             onDataUpdate={handleDataUpdate}
             validateJSON={validateCommonJSON}
             validateCSV={(text) => validateCommonCSV(text)}
-            errorExampleMessage={__('Missing data in file. Example columns: category, series, value, color. Example row: January, Electronics, 30, #3b82f6', 'b-chart')}
+            errorExampleMessage={__('Missing data in file. Example columns: category, series, value, color. Example row: January, Electronics, 30, #3b82f6', 'chart-block')}
           />
           {/* Download button */}
           <DownloadButton categories={categories} series={series} dataPoints={dataPoints} themeStyle={themeStyle} options={options} />
@@ -537,37 +537,37 @@ const CommonData = ({ attributes, setAttributes }) => {
         {categories.map((cat, index) => (
           <>
             <PanelRow key={index} components-panel__row>
-              <Label className="chart-bpl-label">{__(`Label ${index + 1} :`, 'b-chart')}</Label>
+              <Label className="chart-bpl-label">{__(`Label ${index + 1} :`, 'chart-block')}</Label>
               <TextControl value={cat.name} onChange={(value) => updateCategory(index, 'name', value)} __next40pxDefaultSize __nextHasNoMarginBottom />
 
-              <Tooltip text={__('Remove this Dataset', 'b-chart')} placement="top" position="top">
+              <Tooltip text={__('Remove this Dataset', 'chart-block')} placement="top" position="top">
                 <Button className="removeDataset" onClick={() => removeCategory(cat.id)}>
                   <Dashicon icon="no" />
                 </Button>
               </Tooltip>
-              <Tooltip text={__('Duplicate this Dataset', 'b-chart')} placement="top" position="top">
-                <Button icon={copyIcon} onClick={() => duplicateCategory(cat.id)} label={__('Duplicate Category', 'b-chart')} className="category-duplicate-button" />
+              <Tooltip text={__('Duplicate this Dataset', 'chart-block')} placement="top" position="top">
+                <Button icon={copyIcon} onClick={() => duplicateCategory(cat.id)} label={__('Duplicate Category', 'chart-block')} className="category-duplicate-button" />
               </Tooltip>
             </PanelRow>
           </>
         ))}
 
         <div className="addItem mt10 mb10">
-          <Button label={__('Add New Dataset', 'b-chart')} onClick={addNewCategory}>
+          <Button label={__('Add New Dataset', 'chart-block')} onClick={addNewCategory}>
             <Dashicon icon="plus" />
-            {__('Add New Dataset', 'b-chart')}
+            {__('Add New Dataset', 'chart-block')}
           </Button>
         </div>
 
         {sortedCategories.map((cat, index) => (
           <div key={cat.id} style={{ marginBottom: '20px' }}>
-            <PanelBody className="bPlPanelBody editItem " title={__(`${cat.name} ${index + 1}:`, 'b-chart')} initialOpen={false}>
+            <PanelBody className="bPlPanelBody editItem " title={__(`${cat.name} ${index + 1}:`, 'chart-block')} initialOpen={false}>
               {sortedSeries.map((ser) => {
                 const value = getDataPointValue(cat.id, ser.id);
                 return (
                   <NumberControl
                     key={`${cat.id}-${ser.id}`}
-                    label={__(`${ser.name} :`, 'b-chart')}
+                    label={__(`${ser.name} :`, 'chart-block')}
                     value={value}
                     onChange={(val) => updateDataPoint(cat.id, ser.id, val)}
                     type="number"
@@ -581,12 +581,12 @@ const CommonData = ({ attributes, setAttributes }) => {
         ))}
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody editItem" title={__(themeStyle === 'themeThree' ? 'Series (Lines)' : 'Series (Bars)', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody editItem" title={__(themeStyle === 'themeThree' ? 'Series (Lines)' : 'Series (Bars)', 'chart-block')} initialOpen={false}>
         {series?.map((ser, index) => (
           <div key={ser?.id} className="series-control-item">
-            <TextControl label={__('Series Name :', 'b-chart')} value={ser.name} onChange={(value) => updateSeries(index, 'name', value)} __next40pxDefaultSize __nextHasNoMarginBottom />
+            <TextControl label={__('Series Name :', 'chart-block')} value={ser.name} onChange={(value) => updateSeries(index, 'name', value)} __next40pxDefaultSize __nextHasNoMarginBottom />
             <ColorControl
-              label={__('Color :', 'b-chart')}
+              label={__('Color :', 'chart-block')}
               value={ser?.color}
               onChange={(vl) =>
                 setAttributes({
@@ -598,35 +598,35 @@ const CommonData = ({ attributes, setAttributes }) => {
             <PanelRow className="itemAction">
               <Button
                 className="removeItem"
-                label={__('Remove', 'b-chart')}
+                label={__('Remove', 'chart-block')}
                 onClick={(e) => {
                   e.preventDefault();
                   removeSeries(ser.id);
                 }}
               >
                 <Dashicon icon="no" />
-                {__('Remove', 'b-chart')}
+                {__('Remove', 'chart-block')}
               </Button>
 
               <Button
                 className="duplicateItem"
-                label={__('Duplicate', 'b-chart')}
+                label={__('Duplicate', 'chart-block')}
                 onClick={(e) => {
                   e.preventDefault();
                   duplicateSeries(ser.id);
                 }}
               >
                 {copyIcon}
-                {__('Duplicate', 'b-chart')}
+                {__('Duplicate', 'chart-block')}
               </Button>
             </PanelRow>
             <Spacer marginTop={4} marginBottom={4} />
           </div>
         ))}
         <div className="addItem mt10 mb10">
-          <Button label={__('Add New Dataset', 'b-chart')} onClick={addNewSeries}>
+          <Button label={__('Add New Dataset', 'chart-block')} onClick={addNewSeries}>
             <Dashicon icon="plus" />
-            {__('Add New Series', 'b-chart')}
+            {__('Add New Series', 'chart-block')}
           </Button>
         </div>
       </PanelBody>

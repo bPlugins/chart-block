@@ -23,6 +23,7 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
   if (newStyle === 'themeOne') {
     setAttributes({
       themeStyle: 'themeOne',
+      type: '', // clear legacy chart.js type so migration doesn't re-trigger
       columnBarData: allStyles[newStyle]?.columnBarData || attributes.columnBarData || [],
       categories: allStyles[newStyle]?.categories || attributes.categories || [],
       series: allStyles[newStyle]?.series || attributes.series || [],
@@ -33,6 +34,7 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
   } else if (newStyle === 'themeTwo') {
     setAttributes({
       themeStyle: 'themeTwo',
+      type: '',
       columnBarData: allStyles[newStyle]?.columnBarData || attributes.columnBarData || [],
       options: allStyles[newStyle]?.options || attributes.options || {},
       styles: allStyles[newStyle]?.styles || attributes.styles || {},
@@ -40,6 +42,7 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
   } else if (newStyle === 'themeThree') {
     setAttributes({
       themeStyle: 'themeThree',
+      type: '',
       columnBarData: allStyles[newStyle]?.columnBarData || attributes.columnBarData || [],
       categories: allStyles[newStyle]?.categories || attributes.categories || [],
       series: allStyles[newStyle]?.series || attributes.series || [],
@@ -50,6 +53,7 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
   } else if (newStyle === 'themeFour') {
     setAttributes({
       themeStyle: 'themeFour',
+      type: '',
       scatterData: allStyles[newStyle]?.scatterData || attributes.scatterData || [],
       options: allStyles[newStyle]?.options || attributes.options || {},
       styles: allStyles[newStyle]?.styles || attributes.styles || {},
@@ -57,6 +61,7 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
   } else if (newStyle === 'themeFive') {
     setAttributes({
       themeStyle: 'themeFive',
+      type: '',
       scatterData: allStyles[newStyle]?.scatterData || attributes.scatterData || [],
       options: allStyles[newStyle]?.options || attributes.options || {},
       styles: allStyles[newStyle]?.styles || attributes.styles || {},
@@ -64,6 +69,7 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
   } else if (newStyle === 'themeSix') {
     setAttributes({
       themeStyle: 'themeSix',
+      type: '',
       gaugeChartData: allStyles[newStyle]?.gaugeChartData || attributes.gaugeChartData || [],
       gaugeChartOptions: allStyles[newStyle]?.gaugeChartOptions || attributes.gaugeChartOptions || {},
       options: allStyles[newStyle]?.options || attributes.options || {},
@@ -72,6 +78,7 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
   } else if (newStyle === 'themeSeven') {
     setAttributes({
       themeStyle: 'themeSeven',
+      type: '',
       columnBarData: allStyles[newStyle]?.columnBarData || attributes.columnBarData || [],
       options: allStyles[newStyle]?.options || attributes.options || {},
       styles: allStyles[newStyle]?.styles || attributes.styles || {},
@@ -79,6 +86,7 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
   } else if (newStyle === 'themeEight') {
     setAttributes({
       themeStyle: 'themeEight',
+      type: '',
       columnBarData: allStyles[newStyle]?.columnBarData || attributes.columnBarData || [],
       options: allStyles[newStyle]?.options || attributes.options || {},
       styles: allStyles[newStyle]?.styles || attributes.styles || {},
@@ -86,16 +94,19 @@ export const updateStyle = (newStyle, attributes, setAttributes, allStyles) => {
   } else if (newStyle === 'themeNine') {
     setAttributes({
       themeStyle: 'themeNine',
+      type: '',
       candlestickData: allStyles[newStyle]?.candlestickData || attributes.candlestickData || [],
       options: allStyles[newStyle]?.options || attributes.options || {},
       styles: allStyles[newStyle]?.styles || attributes.styles || {},
     });
   }
   if (newStyle === 'themeTen') {
+    // themeTen IS the legacy chart.js renderer — type must be a valid chart.js type.
+    // If type was cleared ('') by a previous new-format theme, fall back to 'line'.
     setAttributes({
       themeStyle: 'themeTen',
       data: attributes?.data,
-      type: attributes?.type,
+      type: attributes?.type || 'line',
       width: attributes?.width,
       height: attributes?.height,
       background: attributes?.background,

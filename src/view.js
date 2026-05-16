@@ -1,20 +1,36 @@
 import { createRoot } from 'react-dom/client';
-
 import './style.scss';
 import Style from './Components/Common/Style';
-import RenderChart from './Components/Common/RenderChart';
+import Theme from './Components/Common/theme/Theme';
+
+// All old chart.js types must render via themeTen (legacy chart.js renderer).
+// New blocks have type:'' (cleared by updateStyle), so they won't match.
+const OLD_CHART_JS_TYPES = ['line', 'bar', 'horizontalBar', 'pie', 'radar', 'doughnut', 'polarArea'];
+function migrateAttributes(attributes) {
+  const { themeStyle, type } = attributes;
+  if (themeStyle === 'themeOne' && OLD_CHART_JS_TYPES.includes(type)) {
+    return { ...attributes, themeStyle: 'themeTen' };
+  }
+  return attributes;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
-	const chartEls = document.querySelectorAll('.wp-block-b-chart-chart');
-	chartEls.forEach(chartEl => {
-		const attributes = JSON.parse(chartEl.dataset.attributes);
+  const chartEls = document.querySelectorAll('.wp-block-b-chart-chart');
+  chartEls.forEach((chartEl) => {
+    // const attributes = JSON.parse(chartEl.dataset.attributes);
 
-		createRoot(chartEl).render(<>
-			<Style attributes={attributes} id={chartEl.id} />
+    const rawAttributes = JSON.parse(chartEl.dataset.attributes);
+    const attributes = migrateAttributes(rawAttributes);
+    createRoot(chartEl).render(
+      <>
+        <Style attributes={attributes} id={chartEl.id} />
 
-			<RenderChart attributes={attributes} id={chartEl.id} />
-		</>);
+        <div className="bp-bchart-block">
+          <Theme attributes={attributes} />
+        </div>
+      </>
+    );
 
-		chartEl?.removeAttribute('data-attributes');
-	});
+    chartEl?.removeAttribute('data-attributes');
+  });
 });

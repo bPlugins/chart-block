@@ -28,7 +28,7 @@ const General = ({ attributes, setAttributes, device, activeIndex }) => {
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Chart Type', 'b-chart')} initialOpen={true}>
+      <PanelBody className="bPlPanelBody" title={__('Chart Type', 'chart-block')} initialOpen={true}>
         <SelectControl
           className="help"
           value={themeStyle}
@@ -41,7 +41,7 @@ const General = ({ attributes, setAttributes, device, activeIndex }) => {
         <Notice status="warning">
           {__(
             'If you change a style/text and save it, then switch to another style, and then switch back to that style, you may temporarily revert to the default style/text state. However, these saved changes are not lost and will be restored when the page is reloaded.',
-            'b-chart'
+            'chart-block'
           )}
         </Notice>
       </PanelBody>

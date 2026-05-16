@@ -29,32 +29,32 @@ const validateGaugeJSON = (jsonData) => {
   const requiredKeys = ['min', 'max', 'color', 'label'];
 
   if (!Array.isArray(jsonData)) {
-    return [__('JSON data must be an array', 'b-chart')];
+    return [__('JSON data must be an array', 'chart-block')];
   }
 
   jsonData.forEach((item, index) => {
-    const rowLabel = sprintf(__('Row %d', 'b-chart'), index + 1);
+    const rowLabel = sprintf(__('Row %d', 'chart-block'), index + 1);
     const keys = Object.keys(item || {});
 
     if (keys.length !== requiredKeys.length || !requiredKeys.every((key) => keys.includes(key))) {
-      errors.push(sprintf(__('%s: Properties must be exactly [%s]', 'b-chart'), rowLabel, requiredKeys.join(', ')));
+      errors.push(sprintf(__('%s: Properties must be exactly [%s]', 'chart-block'), rowLabel, requiredKeys.join(', ')));
       return;
     }
 
     if (!Number.isFinite(Number(item.min))) {
-      errors.push(sprintf(__('%s: "min" must be a valid number', 'b-chart'), rowLabel));
+      errors.push(sprintf(__('%s: "min" must be a valid number', 'chart-block'), rowLabel));
     }
 
     if (!Number.isFinite(Number(item.max))) {
-      errors.push(sprintf(__('%s: "max" must be a valid number', 'b-chart'), rowLabel));
+      errors.push(sprintf(__('%s: "max" must be a valid number', 'chart-block'), rowLabel));
     }
 
     if (!item.label || !/[a-zA-Z]/.test(String(item.label))) {
-      errors.push(sprintf(__('%s: "label" must contain text', 'b-chart'), rowLabel));
+      errors.push(sprintf(__('%s: "label" must contain text', 'chart-block'), rowLabel));
     }
 
     if (!isValidGaugeColor(item.color)) {
-      errors.push(sprintf(__('%s: "color" must be a valid hex, rgb/rgba, or named color', 'b-chart'), rowLabel));
+      errors.push(sprintf(__('%s: "color" must be a valid hex, rgb/rgba, or named color', 'chart-block'), rowLabel));
     }
   });
 
@@ -67,7 +67,7 @@ const parseGaugeCSV = (text) => {
   if (!lines.length) {
     return {
       data: [],
-      errors: [__('CSV file is empty', 'b-chart')],
+      errors: [__('CSV file is empty', 'chart-block')],
       successCount: 0,
     };
   }
@@ -79,7 +79,7 @@ const parseGaugeCSV = (text) => {
   if (!isExactMatch) {
     return {
       data: [],
-      errors: [sprintf(__('CSV header column(s) must be exactly:\n%s', 'b-chart'), requiredHeaders.join(','))],
+      errors: [sprintf(__('CSV header column(s) must be exactly:\n%s', 'chart-block'), requiredHeaders.join(','))],
       successCount: 0,
     };
   }
@@ -92,26 +92,26 @@ const parseGaugeCSV = (text) => {
     const rowNumber = index + 1;
 
     if (values.length !== requiredHeaders.length) {
-      errors.push(sprintf(__('Row %d: Column count mismatch. Expected %d values but got %d', 'b-chart'), rowNumber, requiredHeaders.length, values.length));
+      errors.push(sprintf(__('Row %d: Column count mismatch. Expected %d values but got %d', 'chart-block'), rowNumber, requiredHeaders.length, values.length));
       return;
     }
 
     const [label, min, max, color] = values;
 
     if (!label || !/[a-zA-Z]/.test(label)) {
-      errors.push(sprintf(__('Row %d: "label" must contain text', 'b-chart'), rowNumber));
+      errors.push(sprintf(__('Row %d: "label" must contain text', 'chart-block'), rowNumber));
       return;
     }
     if (!Number.isFinite(Number(min))) {
-      errors.push(sprintf(__('Row %d: "min" must be a valid number', 'b-chart'), rowNumber));
+      errors.push(sprintf(__('Row %d: "min" must be a valid number', 'chart-block'), rowNumber));
       return;
     }
     if (!Number.isFinite(Number(max))) {
-      errors.push(sprintf(__('Row %d: "max" must be a valid number', 'b-chart'), rowNumber));
+      errors.push(sprintf(__('Row %d: "max" must be a valid number', 'chart-block'), rowNumber));
       return;
     }
     if (!isValidGaugeColor(color)) {
-      errors.push(sprintf(__('Row %d: "color" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color', 'b-chart'), rowNumber));
+      errors.push(sprintf(__('Row %d: "color" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color', 'chart-block'), rowNumber));
       return;
     }
 
@@ -152,7 +152,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
             let message = errors.slice(0, MAX_ERRORS).join('\n');
 
             if (errors.length > MAX_ERRORS) {
-              message += sprintf(__('\n...and %d more error(s)', 'b-chart'), errors.length - MAX_ERRORS);
+              message += sprintf(__('\n...and %d more error(s)', 'chart-block'), errors.length - MAX_ERRORS);
             }
 
             setValidationMessage({
@@ -166,7 +166,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
           setAttributes({ ...attributes, gaugeChartData: parsed });
           setValidationMessage({
             type: 'success',
-            message: __('JSON file successfully upload', 'b-chart'),
+            message: __('JSON file successfully upload', 'chart-block'),
           });
           setTimeout(() => setValidationMessage(null), 4000);
         } else if (file.name.endsWith('.csv')) {
@@ -177,12 +177,12 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
             messages.push(...result.errors.slice(0, MAX_ERRORS));
 
             if (result.errors.length > MAX_ERRORS) {
-              messages.push(sprintf(__('...and %d more error(s)', 'b-chart'), result.errors.length - MAX_ERRORS));
+              messages.push(sprintf(__('...and %d more error(s)', 'chart-block'), result.errors.length - MAX_ERRORS));
             }
           }
 
           if (result.successCount === 0) {
-            messages.unshift(__('No valid data found. All rows were skipped.', 'b-chart'));
+            messages.unshift(__('No valid data found. All rows were skipped.', 'chart-block'));
           }
 
           if (result.successCount > 0) {
@@ -194,7 +194,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
 
           setValidationMessage({
             type: result.successCount === 0 ? 'error' : result.errors.length > 0 ? 'warning' : 'success',
-            message: messages.join('\n') || __('CSV file loaded successfully', 'b-chart'),
+            message: messages.join('\n') || __('CSV file loaded successfully', 'chart-block'),
           });
 
           const delay = result.successCount === 0 || result.errors.length > 0 ? 15000 : 4000;
@@ -202,7 +202,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         } else {
           setValidationMessage({
             type: 'error',
-            message: __('Upload CSV or JSON files only', 'b-chart'),
+            message: __('Upload CSV or JSON files only', 'chart-block'),
           });
           setTimeout(() => setValidationMessage(null), 4000);
         }
@@ -210,7 +210,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         console.error('Upload error:', err);
         setValidationMessage({
           type: 'error',
-          message: __('Missing data in file:\nExample column: min, max, color, label\n0, 30, #ef4444, Low', 'b-chart'),
+          message: __('Missing data in file:\nExample column: min, max, color, label\n0, 30, #ef4444, Low', 'chart-block'),
         });
         setTimeout(() => setValidationMessage(null), 7000);
       }
@@ -222,9 +222,9 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Gauge Chart Settings', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Gauge Chart Settings', 'chart-block')} initialOpen={false}>
         <PanelRow>
-          <Label className="">{__('Size :', 'b-chart')}</Label>
+          <Label className="">{__('Size :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -240,7 +240,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Title Name :', 'b-chart')}
+          label={__('Title Name :', 'chart-block')}
           value={options?.chartTitle}
           onChange={(value) =>
             setAttributes({
@@ -252,7 +252,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Title Show/Hide', 'b-chart')}
+          label={__('Title Show/Hide', 'chart-block')}
           checked={options?.groupChartTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -263,7 +263,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Sub Title Name :', 'b-chart')}
+          label={__('Sub Title Name :', 'chart-block')}
           value={options?.chartSubTitle}
           onChange={(value) =>
             setAttributes({
@@ -275,7 +275,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Sub Title Show/Hide', 'b-chart')}
+          label={__('Sub Title Show/Hide', 'chart-block')}
           checked={options?.groupSubTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -288,7 +288,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <SelectControl
-          label={__('Gauge Type:', 'b-chart')}
+          label={__('Gauge Type:', 'chart-block')}
           value={gaugeChartOptions?.gaugeType}
           options={gaugeChartType}
           onChange={(val) =>
@@ -301,7 +301,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <SelectControl
-          label={__('Needle Style:', 'b-chart')}
+          label={__('Needle Style:', 'chart-block')}
           value={gaugeChartOptions?.needleStyle}
           options={needleStyle}
           onChange={(val) =>
@@ -314,7 +314,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <NumberControl
-          label={__('MinValue:', 'b-chart')}
+          label={__('MinValue:', 'chart-block')}
           value={gaugeChartOptions?.minValue}
           onChange={(val) =>
             setAttributes({
@@ -326,7 +326,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <NumberControl
-          label={__('MaxValue:', 'b-chart')}
+          label={__('MaxValue:', 'chart-block')}
           value={gaugeChartOptions?.maxValue}
           onChange={(val) =>
             setAttributes({
@@ -337,12 +337,12 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
           step={1}
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Animate Needle/Value, Actual Value, Value Format, Show Value, Show Download Button are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Animate Needle/Value, Actual Value, Value Format, Show Value, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Gauge Chart Data', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Gauge Chart Data', 'chart-block')} initialOpen={false}>
         {validationMessage && (
           <div
             className="bpl-error"
@@ -358,7 +358,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         <div className="bpbcb-uploadAndDownloadButton">
           {/* Upload */}
           <div className="bpchart-upload-section">
-            <label className="bpchart-upload-section">{__('📁 Upload Data (CSV OR JSON):', 'b-chart')}</label>
+            <label className="bpchart-upload-section">{__('📁 Upload Data (CSV OR JSON):', 'chart-block')}</label>
             <input className="bpinput-section" type="file" accept=".csv,.json" onChange={handleFileUpload} />
           </div>
 

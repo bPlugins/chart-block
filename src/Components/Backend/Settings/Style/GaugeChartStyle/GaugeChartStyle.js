@@ -8,9 +8,9 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Gauge Chart Styles', 'b-chart')} initialOpen={true}>
+      <PanelBody className="bPlPanelBody" title={__('Gauge Chart Styles', 'chart-block')} initialOpen={true}>
         <SolidBackground
-          label={__('Bg Color :', 'b-chart')}
+          label={__('Bg Color :', 'chart-block')}
           value={styles?.backgroundColor}
           onChange={(bg) => {
             setAttributes({
@@ -22,7 +22,7 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupChartTitleShow && (
           <>
             <ColorControl
-              label={__('Title Color :', 'b-chart')}
+              label={__('Title Color :', 'chart-block')}
               value={styles?.titleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -32,7 +32,7 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Title Typography :', 'b-chart')}
+              label={__('Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -53,7 +53,7 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupSubTitleShow && (
           <>
             <ColorControl
-              label={__('Sub Title Color :', 'b-chart')}
+              label={__('Sub Title Color :', 'chart-block')}
               value={styles?.groupSubTitleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -63,7 +63,7 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Sub Title Typography :', 'b-chart')}
+              label={__('Sub Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -81,7 +81,7 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
         )}
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Legend Value Color :', 'b-chart')}
+          label={__('Legend Value Color :', 'chart-block')}
           value={styles?.legendValueColor}
           onChange={(bg) => {
             setAttributes({
@@ -91,7 +91,7 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Legend Value Typography :', 'b-chart')}
+          label={__('Legend Value Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -107,7 +107,7 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Legend Text Color :', 'b-chart')}
+          label={__('Legend Text Color :', 'chart-block')}
           value={styles?.legendLabelColor}
           onChange={(bg) => {
             setAttributes({
@@ -117,7 +117,7 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Legend Text Typography :', 'b-chart')}
+          label={__('Legend Text Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -134,7 +134,7 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <Typography
-          label={__('Actual Value Typography :', 'b-chart')}
+          label={__('Actual Value Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -150,7 +150,7 @@ const GaugeChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Actual Value Color :', 'b-chart')}
+          label={__('Actual Value Color :', 'chart-block')}
           value={styles?.valueColor}
           onChange={(bg) => {
             setAttributes({

@@ -49,7 +49,7 @@ export const validateCSVFile = (text) => {
     return {
       data: [],
 
-      errors: [sprintf(__('Missing required column(s): %s', 'b-chart'), missingHeaders.join(', '))],
+      errors: [sprintf(__('Missing required column(s): %s', 'chart-block'), missingHeaders.join(', '))],
       skippedCount: 0,
       totalRows: 0,
       successCount: 0,
@@ -63,7 +63,7 @@ export const validateCSVFile = (text) => {
     return {
       data: [],
 
-      errors: [sprintf(__('CSV header column(s) must be exactly:\n%s', 'b-chart'), requiredFields.join(','))],
+      errors: [sprintf(__('CSV header column(s) must be exactly:\n%s', 'chart-block'), requiredFields.join(','))],
       skippedCount: 0,
       totalRows: 0,
       successCount: 0,
@@ -87,7 +87,7 @@ export const validateCSVFile = (text) => {
 
     //! ==== Column count validation  ==== Start
     if (values.length !== headers.length) {
-      errors.push(sprintf(__('\nRow %d: Column count mismatch. Expected %d values but got %d', 'b-chart'), rowIndex + 1, headers.length, values.length));
+      errors.push(sprintf(__('\nRow %d: Column count mismatch. Expected %d values but got %d', 'chart-block'), rowIndex + 1, headers.length, values.length));
       skippedCount++;
       return;
     }
@@ -96,14 +96,14 @@ export const validateCSVFile = (text) => {
     //! === Name validation - Required field=== Start
     if (!row.name || row.name.trim() === '') {
       // errors.push(__(`Row ${rowIndex + 2}: "name" field is missing`));
-      errors.push(sprintf(__('\nRow %d: "name"text is missing in row', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "name"text is missing in row', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
 
     // Check if name contains at least one letter
     if (!/[a-zA-Z]/.test(row.name)) {
-      errors.push(sprintf(__('\nRow %d: "name" must contain letters (e.g: Product A), not just numbers', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "name" must contain letters (e.g: Product A), not just numbers', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
@@ -114,7 +114,7 @@ export const validateCSVFile = (text) => {
     const colorValue = row.color?.trim().replace(/^"(.*)"$/, '$1');
 
     if (!colorValue) {
-      errors.push(sprintf(__('\nRow %d: "color" field is required', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "color" field is required', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
@@ -132,7 +132,7 @@ export const validateCSVFile = (text) => {
     }
     // Validation
     if (!hexRegex.test(colorValue) && !rgbRegex.test(colorValue) && !isValidCSSColor(colorValue)) {
-      errors.push(sprintf(__('\nRow %d: "color" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "color" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
@@ -143,7 +143,7 @@ export const validateCSVFile = (text) => {
     const xVal = Number(row.x);
     const yVal = Number(row.y);
     if (isNaN(xVal) || isNaN(yVal)) {
-      errors.push(sprintf(__('\nRow %d: "x" and "y" fields must be valid numbers (e.g.: 70, 80)', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "x" and "y" fields must be valid numbers (e.g.: 70, 80)', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
@@ -155,7 +155,7 @@ export const validateCSVFile = (text) => {
 
     // Required check
     if (!sizeRaw) {
-      errors.push(sprintf(__('\nRow %d: "size" field is required and must be a number', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "size" field is required and must be a number', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
@@ -165,7 +165,7 @@ export const validateCSVFile = (text) => {
 
     // Must be valid number
     if (isNaN(sizeVal)) {
-      errors.push(sprintf(__('\nRow %d: "size" must be a valid number (e.g., 1.5/5)', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "size" must be a valid number (e.g., 1.5/5)', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
@@ -182,21 +182,21 @@ export const validateCSVFile = (text) => {
 
     // Check if empty
     if (!labelValue || labelValue === '') {
-      errors.push(sprintf(__('\nRow %d: "label" text is missing in row', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "label" text is missing in row', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
 
     // Check if only numbers (like 60, 123, etc)
     if (/^\d+$/.test(labelValue)) {
-      errors.push(sprintf(__('\nRow %d: "label"  must be text like (iPhone), not a number', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "label"  must be text like (iPhone), not a number', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
 
     //  Check if contains at least one letter (valid text)
     if (!/[a-zA-Z]/.test(labelValue)) {
-      errors.push(sprintf(__('\nRow %d: "label" must contain letters (e.g., "iPhone60" is OK, but "60" is not)', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "label" must contain letters (e.g., "iPhone60" is OK, but "60" is not)', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
@@ -210,7 +210,7 @@ export const validateCSVFile = (text) => {
     if (singleColorValue === '') {
       totalErrorCount++;
 
-      errors.push(sprintf(__('\nRow %d: "singleColor" field is required', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "singleColor" field is required', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }
@@ -234,7 +234,7 @@ export const validateCSVFile = (text) => {
       !isSingleValidCSSColor(singleColorValue)
     ) {
       totalErrorCount++;
-      errors.push(sprintf(__('\nRow %d: "singleColor" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color', 'b-chart'), rowIndex + 1));
+      errors.push(sprintf(__('\nRow %d: "singleColor" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color', 'chart-block'), rowIndex + 1));
       skippedCount++;
       return;
     }

@@ -38,13 +38,15 @@ const RenderChart = ({ attributes, isBackend = false }) => {
 
     const chartCtx = chartCtxWrap.current.querySelector('canvas');
 
-    const bChart = chartCtx && new Chart(chartCtx, chartConfig(attributes));
+    // Guard: chart.js crashes if type is empty — use 'line' as safe fallback
+    const safeAttributes = type ? attributes : { ...attributes, type: 'line' };
+    const bChart = chartCtx && new Chart(chartCtx, chartConfig(safeAttributes));
 
     isDownload &&
       downloadChart?.current.addEventListener('click', () => {
         const a = document.createElement('a');
         a.href = bChart.toBase64Image();
-        a.download = 'b-chart.png';
+        a.download = 'chart-block.png';
         a.click();
       });
   }, dependency);

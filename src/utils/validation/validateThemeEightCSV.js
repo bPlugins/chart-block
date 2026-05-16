@@ -47,7 +47,7 @@ export const validateThemeEightCSV = (text) => {
 
   const missingHeaders = requiredFields.filter((f) => !headers.includes(f));
   if (missingHeaders.length) {
-    errors.push(sprintf(__('Missing required columns: %s', 'b-chart'), missingHeaders.join(', ')));
+    errors.push(sprintf(__('Missing required columns: %s', 'chart-block'), missingHeaders.join(', ')));
     return {
       data: [],
       errors,
@@ -67,14 +67,14 @@ export const validateThemeEightCSV = (text) => {
 
     // Validate label
     if (!row.label || row.label.trim() === '') {
-      errors.push(sprintf(__("Row %d: label must contain text (e.g. 'Mon')", 'b-chart'), rowNum));
+      errors.push(sprintf(__("Row %d: label must contain text (e.g. 'Mon')", 'chart-block'), rowNum));
       skippedCount++;
       return;
     }
 
     // Validate group
     if (!row.group || row.group.trim() === '') {
-      errors.push(sprintf(__("Row %d: group must contain text (e.g. 'Jan')", 'b-chart'), rowNum));
+      errors.push(sprintf(__("Row %d: group must contain text (e.g. 'Jan')", 'chart-block'), rowNum));
       skippedCount++;
       return;
     }
@@ -82,7 +82,7 @@ export const validateThemeEightCSV = (text) => {
     // Validate value
     const val = Number(row.value);
     if (isNaN(val) || row.value.trim() === '') {
-      errors.push(sprintf(__('Row %d: value must be a valid number', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: value must be a valid number', 'chart-block'), rowNum));
       skippedCount++;
       return;
     }

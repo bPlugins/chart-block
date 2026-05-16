@@ -1,17 +1,34 @@
+
 import { useState, useEffect } from 'react';
 import { useBlockProps } from '@wordpress/block-editor';
 import { withSelect } from '@wordpress/data';
 import Theme from '../Common/theme/Theme';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
-
 import ClipBoard from '../../admin/ClipBoard/shortCodeUI/ClipBoard';
+
 const Edit = (props) => {
-  const { attributes, setAttributes, clientId, currentPostId, bpivbType, device } = props; //
+  const { attributes: rawAttributes, setAttributes, clientId, currentPostId, bpivbType, device } = props;
+
+  // Backward compatibility: old blocks used chart.js `type` attr for all charts.
+  // If themeStyle is default "themeOne" but type is not bar, remap to themeTen.
+  const OLD_CHART_JS_TYPES = ['line', 'bar', 'horizontalBar', 'pie', 'radar', 'doughnut', 'polarArea'];
+  const needsThemeMigration = rawAttributes.themeStyle === 'themeOne' && OLD_CHART_JS_TYPES.includes(rawAttributes.type);
+  const attributes = needsThemeMigration ? { ...rawAttributes, themeStyle: 'themeTen' } : rawAttributes;
+
+  // Persist the backward-compat fix once so it survives plugin updates & editor refreshes.
+  // Without this, the remapped themeStyle is only in memory and resets on every reload.
+  useEffect(() => {
+    if (needsThemeMigration) {
+      setAttributes({ themeStyle: 'themeTen' });
+    }
+
+  }, []); // run once on mount only
+
   const { data } = attributes;
 
   const [summary, setSummary] = useState({});
-const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     let total = 0;
@@ -43,6 +60,7 @@ const [activeIndex, setActiveIndex] = useState(0);
   }, [data]);
 
   window['bchart'] = summary;
+
   const isBlockEditor = window?.wp?.blockEditor;
   const id = `block-${clientId}`;
 
@@ -50,7 +68,7 @@ const [activeIndex, setActiveIndex] = useState(0);
     <>
       <Settings attributes={attributes} setAttributes={setAttributes} activeIndex={activeIndex} setActiveIndex={setActiveIndex} device={device} />
 
-      <div {...useBlockProps({ id })}>
+      <div {...useBlockProps()}>
         <Style attributes={attributes} id={id} />
         {isBlockEditor && bpivbType === 'chart_block' && <ClipBoard shortCode={`[chart_block id=${currentPostId}]`} />}
         {/* <RenderChart attributes={attributes} isBackend={true} /> */}

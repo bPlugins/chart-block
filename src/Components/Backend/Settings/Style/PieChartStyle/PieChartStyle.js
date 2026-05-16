@@ -8,9 +8,9 @@ const PieChartStyle = ({ attributes, setAttributes }) => {
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Pie Chart Styles', 'b-chart')} initialOpen={true}>
+      <PanelBody className="bPlPanelBody" title={__('Pie Chart Styles', 'chart-block')} initialOpen={true}>
         <ColorControl
-          label={__('Legend Color :', 'b-chart')}
+          label={__('Legend Color :', 'chart-block')}
           value={styles?.pieLabelColor}
           onChange={(bg) => {
             setAttributes({
@@ -20,7 +20,7 @@ const PieChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Legend Typography :', 'b-chart')}
+          label={__('Legend Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -37,7 +37,7 @@ const PieChartStyle = ({ attributes, setAttributes }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <Typography
-          label={__('Legend Value Typography :', 'b-chart')}
+          label={__('Legend Value Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -55,7 +55,7 @@ const PieChartStyle = ({ attributes, setAttributes }) => {
         {options?.chartTitleShow && (
           <>
             <ColorControl
-              label={__('Title Color :', 'b-chart')}
+              label={__('Title Color :', 'chart-block')}
               value={styles?.titleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -65,7 +65,7 @@ const PieChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Title Typography :', 'b-chart')}
+              label={__('Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -85,7 +85,7 @@ const PieChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupSubTitleShow && (
           <>
             <ColorControl
-              label={__('Sub Title Color :', 'b-chart')}
+              label={__('Sub Title Color :', 'chart-block')}
               value={styles?.groupSubTitleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -95,7 +95,7 @@ const PieChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Sub Title Typography :', 'b-chart')}
+              label={__('Sub Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -113,7 +113,7 @@ const PieChartStyle = ({ attributes, setAttributes }) => {
         )}
         <Spacer marginTop={4} marginBottom={4} />
         <SolidBackground
-          label={__('Legend Bg Color :', 'b-chart')}
+          label={__('Legend Bg Color :', 'chart-block')}
           value={styles?.backgroundColor}
           onChange={(bg) => {
             setAttributes({
@@ -123,7 +123,7 @@ const PieChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Label Color :', 'b-chart')}
+          label={__('Label Color :', 'chart-block')}
           value={styles?.gridLabelColor}
           onChange={(bg) => {
             setAttributes({
@@ -133,7 +133,7 @@ const PieChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Label Typography :', 'b-chart')}
+          label={__('Label Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',

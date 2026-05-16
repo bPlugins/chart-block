@@ -33,9 +33,9 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Pie Chart Header', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Pie Chart Header', 'chart-block')} initialOpen={false}>
         <ToggleControl
-          label={__('Chart Title Show/Hide', 'b-chart')}
+          label={__('Chart Title Show/Hide', 'chart-block')}
           checked={options?.chartTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -47,7 +47,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
         <Spacer marginTop={4} marginBottom={4} />
 
         <TextControl
-          label={__('Chart Title :', 'b-chart')}
+          label={__('Chart Title :', 'chart-block')}
           value={options?.chartTitle}
           onChange={(val) =>
             setAttributes({
@@ -70,7 +70,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Sub Title Name :', 'b-chart')}
+          label={__('Sub Title Name :', 'chart-block')}
           value={options?.chartSubTitle}
           onChange={(value) =>
             setAttributes({
@@ -82,9 +82,9 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
         />
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Pie Chart Settings', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Pie Chart Settings', 'chart-block')} initialOpen={false}>
         <RangeControl
-          label={__('Size', 'b-chart')}
+          label={__('Size', 'chart-block')}
           value={options?.pieChartSize}
           onChange={(val) =>
             setAttributes({
@@ -96,7 +96,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
         />
         <Spacer marginTop={4} marginBottom={4} />
         <PanelRow>
-          <Label className="">{__('Width :', 'b-chart')}</Label>
+          <Label className="">{__('Width :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <UnitControl
@@ -112,7 +112,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
         <Spacer marginTop={4} marginBottom={4} />
         {!options?.isSemiCircle && (
           <RangeControl
-            label={__('Start Angle :', 'b-chart')}
+            label={__('Start Angle :', 'chart-block')}
             value={options?.startAngle}
             onChange={(val) =>
               setAttributes({
@@ -125,7 +125,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
         )}
         <Spacer marginTop={4} marginBottom={4} />
         <RangeControl
-          label={__('Border Spacing :', 'b-chart')}
+          label={__('Border Spacing :', 'chart-block')}
           value={options?.borderSpacing}
           onChange={(val) =>
             setAttributes({
@@ -138,7 +138,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
         <Spacer marginTop={4} marginBottom={4} />
         <SelectControl
           className="help"
-          label={__('Label Position :', 'b-chart')}
+          label={__('Label Position :', 'chart-block')}
           value={options?.labelPosition}
           options={pieChartValueFormat}
           onChange={(val) =>
@@ -150,7 +150,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
           __nextHasNoMarginBottom
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Label className="">{__('Segments Separate :', 'b-chart')}</Label>
+        <Label className="">{__('Segments Separate :', 'chart-block')}</Label>
         <Spacer marginTop={4} marginBottom={4} />
         {columnBarData?.map((item, index) => (
           <CheckboxControl
@@ -171,7 +171,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
         <Spacer marginTop={4} marginBottom={4} />
         {options?.explodedSegments?.length > 0 && (
           <RangeControl
-            label={__('Distance :', 'b-chart')}
+            label={__('Distance :', 'chart-block')}
             value={options?.explodeDistance}
             onChange={(val) =>
               setAttributes({
@@ -183,19 +183,19 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
           />
         )}
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Legend Show/Hide, Value Format, Semi Circle Mode, Legend Show/Hide, Donut Mode Show/Hide Show Download Button are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Legend Show/Hide, Value Format, Semi Circle Mode, Legend Show/Hide, Donut Mode Show/Hide Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Pie Chart Data', 'image-viewer')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Pie Chart Data', 'chart-block')} initialOpen={false}>
         <div className="bpbcb-uploadAndDownloadButton">
           {/* Upload */}
           <FileUploadUtility
             onDataUpdate={handleDataUpdate}
             validateJSON={themeSevenJSON}
             validateCSV={(text) => validateThemeSevenCSV(text)}
-            errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'b-chart')}
+            errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'chart-block')}
           />
           {/* Download */}
           <DownloadButton columnBarData={columnBarData} themeStyle={themeStyle} />

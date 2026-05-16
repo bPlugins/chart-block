@@ -8,9 +8,9 @@ const HeatmapChartStyle = ({ attributes, setAttributes }) => {
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Heatmap Chart Styles', 'b-chart')} initialOpen={true}>
+      <PanelBody className="bPlPanelBody" title={__('Heatmap Chart Styles', 'chart-block')} initialOpen={true}>
         <SolidBackground
-          label={__('Bg Color :', 'b-chart')}
+          label={__('Bg Color :', 'chart-block')}
           value={styles?.backgroundColor}
           onChange={(bg) => {
             setAttributes({
@@ -22,7 +22,7 @@ const HeatmapChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupChartTitleShow && (
           <>
             <ColorControl
-              label={__('Title Color :', 'b-chart')}
+              label={__('Title Color :', 'chart-block')}
               value={styles?.titleColor}
               onChange={(vl) => {
                 setAttributes({
@@ -32,7 +32,7 @@ const HeatmapChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Title Typography :', 'b-chart')}
+              label={__('Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -53,7 +53,7 @@ const HeatmapChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupSubTitleShow && (
           <>
             <ColorControl
-              label={__('Sub Title Color :', 'b-chart')}
+              label={__('Sub Title Color :', 'chart-block')}
               value={styles?.groupSubTitleColor}
               onChange={(vl) => {
                 setAttributes({
@@ -63,7 +63,7 @@ const HeatmapChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Sub Title Typography :', 'b-chart')}
+              label={__('Sub Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -81,7 +81,7 @@ const HeatmapChartStyle = ({ attributes, setAttributes }) => {
         )}
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Axis Label Color :', 'b-chart')}
+          label={__('Axis Label Color :', 'chart-block')}
           value={styles?.legendLabelColor}
           onChange={(vl) => {
             setAttributes({
@@ -91,7 +91,7 @@ const HeatmapChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Axis Label Typography :', 'b-chart')}
+          label={__('Axis Label Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -108,7 +108,7 @@ const HeatmapChartStyle = ({ attributes, setAttributes }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <ColorControl
-          label={__('Cell Value Color :', 'b-chart')}
+          label={__('Cell Value Color :', 'chart-block')}
           value={styles?.valueColor}
           onChange={(vl) => {
             setAttributes({
@@ -118,7 +118,7 @@ const HeatmapChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Cell Value Typography :', 'b-chart')}
+          label={__('Cell Value Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',

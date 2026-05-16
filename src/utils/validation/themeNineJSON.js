@@ -4,7 +4,7 @@ export const themeNineJSON = (json) => {
   const errors = [];
 
   if (!Array.isArray(json)) {
-    return [__('JSON root must be an array', 'b-chart')];
+    return [__('JSON root must be an array', 'chart-block')];
   }
 
   const isValidDate = (str) => {
@@ -37,53 +37,53 @@ export const themeNineJSON = (json) => {
 
     /* ---------------- DATE (d) ---------------- */
     if (!('d' in item)) {
-      errors.push(sprintf(__('Row %1$s: missing required "%2$s" (date) property', 'b-chart'), rowNumber, 'd'));
+      errors.push(sprintf(__('Row %1$s: missing required "%2$s" (date) property', 'chart-block'), rowNumber, 'd'));
     } else if (!isValidDate(item.d)) {
-      errors.push(sprintf(__('Row %1$s: "%2$s" ("%3$s") is not a valid date (e.g. "2026-03-01")', 'b-chart'), rowNumber, 'd', item.d));
+      errors.push(sprintf(__('Row %1$s: "%2$s" ("%3$s") is not a valid date (e.g. "2026-03-01")', 'chart-block'), rowNumber, 'd', item.d));
     }
 
     /* ---------------- OPEN (o) ---------------- */
     if (!('o' in item)) {
-      errors.push(sprintf(__('Row %1$s: missing required "%2$s" (open) property', 'b-chart'), rowNumber, 'o'));
+      errors.push(sprintf(__('Row %1$s: missing required "%2$s" (open) property', 'chart-block'), rowNumber, 'o'));
     } else if (typeof item.o !== 'number' || isNaN(item.o)) {
-      errors.push(sprintf(__('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'o'));
+      errors.push(sprintf(__('Row %1$s: "%2$s" must be a number', 'chart-block'), rowNumber, 'o'));
     }
 
     /* ---------------- HIGH (h) ---------------- */
     if (!('h' in item)) {
-      errors.push(sprintf(__('Row %1$s: missing required "%2$s" (high) property', 'b-chart'), rowNumber, 'h'));
+      errors.push(sprintf(__('Row %1$s: missing required "%2$s" (high) property', 'chart-block'), rowNumber, 'h'));
     } else if (typeof item.h !== 'number' || isNaN(item.h)) {
-      errors.push(sprintf(__('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'h'));
+      errors.push(sprintf(__('Row %1$s: "%2$s" must be a number', 'chart-block'), rowNumber, 'h'));
     }
 
     /* ---------------- LOW (l) ---------------- */
     if (!('l' in item)) {
-      errors.push(sprintf(__('Row %1$s: missing required "%2$s" (low) property', 'b-chart'), rowNumber, 'l'));
+      errors.push(sprintf(__('Row %1$s: missing required "%2$s" (low) property', 'chart-block'), rowNumber, 'l'));
     } else if (typeof item.l !== 'number' || isNaN(item.l)) {
-      errors.push(sprintf(__('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'l'));
+      errors.push(sprintf(__('Row %1$s: "%2$s" must be a number', 'chart-block'), rowNumber, 'l'));
     }
 
     /* ---------------- CLOSE (c) ---------------- */
     if (!('c' in item)) {
-      errors.push(sprintf(__('Row %1$s: missing required "%2$s" (close) property', 'b-chart'), rowNumber, 'c'));
+      errors.push(sprintf(__('Row %1$s: missing required "%2$s" (close) property', 'chart-block'), rowNumber, 'c'));
     } else if (typeof item.c !== 'number' || isNaN(item.c)) {
-      errors.push(sprintf(__('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'c'));
+      errors.push(sprintf(__('Row %1$s: "%2$s" must be a number', 'chart-block'), rowNumber, 'c'));
     }
 
     /* -------- LOGICAL CHECKS (h >= l, h >= o/c, l <= o/c) -------- */
     if (typeof item.h === 'number' && typeof item.l === 'number' && item.h < item.l) {
-      errors.push(sprintf(__('Row %1$s: high (%2$s) must be >= low (%3$s)', 'b-chart'), rowNumber, item.h, item.l));
+      errors.push(sprintf(__('Row %1$s: high (%2$s) must be >= low (%3$s)', 'chart-block'), rowNumber, item.h, item.l));
     }
 
     if (typeof item.h === 'number' && typeof item.o === 'number' && typeof item.c === 'number') {
       if (item.h < item.o || item.h < item.c) {
-        errors.push(sprintf(__('Row %1$s: high (%2$s) must be >= open (%3$s) and close (%4$s)', 'b-chart'), rowNumber, item.h, item.o, item.c));
+        errors.push(sprintf(__('Row %1$s: high (%2$s) must be >= open (%3$s) and close (%4$s)', 'chart-block'), rowNumber, item.h, item.o, item.c));
       }
     }
 
     if (typeof item.l === 'number' && typeof item.o === 'number' && typeof item.c === 'number') {
       if (item.l > item.o || item.l > item.c) {
-        errors.push(sprintf(__('Row %1$s: low (%2$s) must be <= open (%3$s) and close (%4$s)', 'b-chart'), rowNumber, item.l, item.o, item.c));
+        errors.push(sprintf(__('Row %1$s: low (%2$s) must be <= open (%3$s) and close (%4$s)', 'chart-block'), rowNumber, item.l, item.o, item.c));
       }
     }
   });

@@ -5,9 +5,9 @@ const FileUploadUtility = ({
   onDataUpdate,
   validateJSON,
   validateCSV,
-  errorExampleMessage = __(`❌ Missing data in file`, 'b-chart'),
+  errorExampleMessage = __(`❌ Missing data in file`, 'chart-block'),
   accept = '.csv,.json',
-  label = __('📁 Upload Data (CSV OR JSON):', 'b-chart'),
+  label = __('📁 Upload Data (CSV OR JSON):', 'chart-block'),
 }) => {
   const [validationMessage, setValidationMessage] = useState(null);
   const MAX_ERRORS = 3;
@@ -28,7 +28,7 @@ const FileUploadUtility = ({
             if (errors && errors.length > 0) {
               let message = errors.slice(0, MAX_ERRORS).join('\n');
               if (errors.length > MAX_ERRORS) {
-                message += sprintf(__('\n...and %d more error(s)', 'b-chart'), errors.length - MAX_ERRORS);
+                message += sprintf(__('\n...and %d more error(s)', 'chart-block'), errors.length - MAX_ERRORS);
               }
               setValidationMessage({ type: 'error', message });
               setTimeout(() => setValidationMessage(null), 15000);
@@ -37,7 +37,7 @@ const FileUploadUtility = ({
           }
           setValidationMessage({
             type: 'success',
-            message: __('✅ JSON file successfully uploaded', 'b-chart'),
+            message: __('✅ JSON file successfully uploaded', 'chart-block'),
           });
           onDataUpdate(parsed);
           setTimeout(() => setValidationMessage(null), 4000);
@@ -46,12 +46,12 @@ const FileUploadUtility = ({
             const result = validateCSV(text);
 
             if (result.successCount === 0) {
-              let message = __('❌ No valid data found. All rows were skipped.', 'b-chart');
+              let message = __('❌ No valid data found. All rows were skipped.', 'chart-block');
 
               if (result.errors && result.errors.length > 0) {
                 message += '\n' + result.errors.slice(0, MAX_ERRORS).join('\n');
                 if (result.errors.length > MAX_ERRORS) {
-                  message += sprintf(__('\n...and %d more error(s)', 'b-chart'), result.errors.length - MAX_ERRORS);
+                  message += sprintf(__('\n...and %d more error(s)', 'chart-block'), result.errors.length - MAX_ERRORS);
                 }
               }
 
@@ -62,13 +62,13 @@ const FileUploadUtility = ({
 
             onDataUpdate(result.data);
 
-            let msg = sprintf(__('✅ CSV file loaded successfully\n %d valid rows have been imported\n', 'b-chart'), result.successCount);
+            let msg = sprintf(__('✅ CSV file loaded successfully\n %d valid rows have been imported\n', 'chart-block'), result.successCount);
 
             if (result.skippedCount > 0) {
               const skippedPart = result.errors.slice(0, MAX_ERRORS).join('\n');
-              msg += sprintf(__('⚠️ %d rows were skipped.\n%s', 'b-chart'), result.skippedCount, skippedPart);
+              msg += sprintf(__('⚠️ %d rows were skipped.\n%s', 'chart-block'), result.skippedCount, skippedPart);
               if (result.errors.length > MAX_ERRORS) {
-                msg += sprintf(__('\n...and %d more error(s)', 'b-chart'), result.errors.length - MAX_ERRORS);
+                msg += sprintf(__('\n...and %d more error(s)', 'chart-block'), result.errors.length - MAX_ERRORS);
               }
             }
 
@@ -85,7 +85,7 @@ const FileUploadUtility = ({
         } else {
           setValidationMessage({
             type: 'error',
-            message: __(`❌ Upload CSV or JSON files only`, 'b-chart'),
+            message: __(`❌ Upload CSV or JSON files only`, 'chart-block'),
           });
           setTimeout(() => setValidationMessage(null), 4000);
         }

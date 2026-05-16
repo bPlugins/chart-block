@@ -45,7 +45,7 @@ export const validateThemeSevenCSV = (text) => {
 
   const missingHeaders = requiredFields.filter((f) => !headers.includes(f));
   if (missingHeaders.length) {
-    errors.push(sprintf(__('Missing required columns: %s', 'b-chart'), missingHeaders.join(', ')));
+    errors.push(sprintf(__('Missing required columns: %s', 'chart-block'), missingHeaders.join(', ')));
     return {
       data: [],
       errors,
@@ -65,7 +65,7 @@ export const validateThemeSevenCSV = (text) => {
 
     // Validate label
     if (!row.label || row.label.trim() === '' || !/[a-zA-Z]/.test(row.label)) {
-      errors.push(sprintf(__("Row %d: label must contain text (e.g. 'New Product')", 'b-chart'), rowNum));
+      errors.push(sprintf(__("Row %d: label must contain text (e.g. 'New Product')", 'chart-block'), rowNum));
       skippedCount++;
       return;
     }
@@ -73,7 +73,7 @@ export const validateThemeSevenCSV = (text) => {
     // Validate value
     const val = Number(row.value);
     if (isNaN(val) || row.value.trim() === '') {
-      errors.push(sprintf(__('Row %d: value must be a valid number', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: value must be a valid number', 'chart-block'), rowNum));
       skippedCount++;
       return;
     }
@@ -86,7 +86,7 @@ export const validateThemeSevenCSV = (text) => {
       return s.color !== '';
     };
     if (!isValidCSSColor(color)) {
-      errors.push(sprintf(__('Row %d: Invalid CSS color', 'b-chart'), rowNum));
+      errors.push(sprintf(__('Row %d: Invalid CSS color', 'chart-block'), rowNum));
       skippedCount++;
       return;
     }

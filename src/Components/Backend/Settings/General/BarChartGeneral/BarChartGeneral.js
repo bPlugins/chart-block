@@ -19,7 +19,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Bar Chart Type', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Bar Chart Type', 'chart-block')} initialOpen={false}>
         <SelectControl
           className="help"
           value={options?.chartType}
@@ -36,7 +36,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
           <>
             <Spacer marginTop={4} marginBottom={4} />
             <PanelRow>
-              <Label className="">{__('Width :', 'b-chart')}</Label>
+              <Label className="">{__('Width :', 'chart-block')}</Label>
               <Device />
             </PanelRow>
             <UnitControl
@@ -51,7 +51,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
             />
             <Spacer marginTop={4} marginBottom={4} />
             <PanelRow>
-              <Label className="">{__('Height(Px) :', 'b-chart')}</Label>
+              <Label className="">{__('Height(Px) :', 'chart-block')}</Label>
               <Device />
             </PanelRow>
             <RangeControl
@@ -71,9 +71,9 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
 
       {options?.chartType === 'column' && (
         <>
-          <PanelBody className="bPlPanelBody" title={__('Bar Chart Settings', 'b-chart')} initialOpen={false}>
+          <PanelBody className="bPlPanelBody" title={__('Bar Chart Settings', 'chart-block')} initialOpen={false}>
             <SelectControl
-              label={__('Choose Orientation', 'b-chart')}
+              label={__('Choose Orientation', 'chart-block')}
               className="help"
               value={options?.orientation}
               options={barChartOptions}
@@ -88,7 +88,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
             <Spacer marginTop={4} marginBottom={4} />
 
             <ToggleControl
-              label={__('Chart Title Show/Hide', 'b-chart')}
+              label={__('Chart Title Show/Hide', 'chart-block')}
               checked={options?.chartTitleShow}
               onChange={(val) =>
                 setAttributes({
@@ -100,7 +100,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
             <Spacer marginTop={4} marginBottom={4} />
 
             <TextControl
-              label={__('Chart Title :', 'b-chart')}
+              label={__('Chart Title :', 'chart-block')}
               value={options?.chartTitle}
               onChange={(val) =>
                 setAttributes({
@@ -112,7 +112,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
             />
             <Spacer marginTop={4} marginBottom={4} />
             <TextControl
-              label={__('Sub Title Name :', 'b-chart')}
+              label={__('Sub Title Name :', 'chart-block')}
               value={options?.chartSubTitle}
               onChange={(value) =>
                 setAttributes({
@@ -135,7 +135,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
             />
             <Spacer marginTop={4} marginBottom={4} />
             <ToggleControl
-              label={__('Axios Show/Hide', 'b-chart')}
+              label={__('Axios Show/Hide', 'chart-block')}
               checked={options?.chartLabelShow}
               onChange={(val) =>
                 setAttributes({
@@ -146,7 +146,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
             />
             <Spacer marginTop={4} marginBottom={4} />
             <TextControl
-              label={options?.orientation === 'vertical' ? __('X Axis Label :', 'b-chart') : __('Y Axis Label :', 'b-chart')}
+              label={options?.orientation === 'vertical' ? __('X Axis Label :', 'chart-block') : __('Y Axis Label :', 'chart-block')}
               value={options?.xAxisLabel}
               onChange={(val) =>
                 setAttributes({
@@ -158,7 +158,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
             />
             <Spacer marginTop={4} marginBottom={4} />
             <TextControl
-              label={options?.orientation === 'vertical' ? __('Y Axis Label :', 'b-chart') : __('X Axis Label :', 'b-chart')}
+              label={options?.orientation === 'vertical' ? __('Y Axis Label :', 'chart-block') : __('X Axis Label :', 'chart-block')}
               value={options?.yAxisLabel}
               onChange={(val) =>
                 setAttributes({
@@ -169,19 +169,19 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
               __nextHasNoMarginBottom
             />
             <Spacer marginTop={4} marginBottom={4} />
-            <Notice status="premium" isIcon={true}>
-              {__('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart')}
+            <Notice status="info" isIcon={true}>
+              {__('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
             </Notice>
           </PanelBody>
 
-          <PanelBody className="bPlPanelBody" title={__('Bar Chart Data', 'b-chart')} initialOpen={false}>
+          <PanelBody className="bPlPanelBody" title={__('Bar Chart Data', 'chart-block')} initialOpen={false}>
             <div className="bpbcb-uploadAndDownloadButton">
               {/* Upload */}
               <FileUploadUtility
                 onDataUpdate={handleDataUpdate}
                 validateJSON={themeSevenJSON}
                 validateCSV={(text) => validateThemeSevenCSV(text)}
-                errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'b-chart')}
+                errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'chart-block')}
               />
               {/* Download */}
               <DownloadButton

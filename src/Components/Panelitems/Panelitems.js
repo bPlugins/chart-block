@@ -75,7 +75,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           {isProTheme ? (
             <TextControl
               value={columnBarData?.[index]?.label}
-              label={__('Name :', 'b-chart')}
+              label={__('Name :', 'chart-block')}
               placeholder="Enter Your Label"
               onChange={(vl) =>
                 setAttributes({
@@ -88,7 +88,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           ) : (
             <TextControl
               value={columnBarData?.[index]?.label}
-              label={__('Name :', 'b-chart')}
+              label={__('Name :', 'chart-block')}
               placeholder="Enter Your Label"
               onChange={(vl) =>
                 setAttributes({
@@ -105,7 +105,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
             <>
               {isProTheme ? (
                 <TextControl
-                  label={__('Group :', 'b-chart')}
+                  label={__('Group :', 'chart-block')}
                   value={columnBarData?.[index]?.group}
                   placeholder="Enter Group Name"
                   onChange={(vl) =>
@@ -118,7 +118,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
                 />
               ) : (
                 <TextControl
-                  label={__('Group :', 'b-chart')}
+                  label={__('Group :', 'chart-block')}
                   value={columnBarData?.[index]?.group}
                   placeholder="Enter Group Name"
                   onChange={(vl) =>
@@ -135,7 +135,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           )}
           {isProTheme ? (
             <NumberControl
-              label={__('Value :', 'b-chart')}
+              label={__('Value :', 'chart-block')}
               value={columnBarData?.[index]?.value}
               onChange={(vl) =>
                 setAttributes({
@@ -146,7 +146,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
             />
           ) : (
             <NumberControl
-              label={__('Value :', 'b-chart')}
+              label={__('Value :', 'chart-block')}
               value={columnBarData?.[index]?.value}
               onChange={(vl) =>
                 setAttributes({
@@ -161,7 +161,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           {themeStyle !== 'themeEight' &&
             (isProTheme ? (
               <ColorControl
-                label={__('Color :', 'b-chart')}
+                label={__('Color :', 'chart-block')}
                 value={columnBarData?.[index]?.color}
                 onChange={(vl) =>
                   setAttributes({
@@ -174,7 +174,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
             ) : (
               <ColorControl
                 className="mt20"
-                label={__('Color :', 'b-chart')}
+                label={__('Color :', 'chart-block')}
                 value={columnBarData?.[index]?.color}
                 onChange={(vl) =>
                   setAttributes({
@@ -193,7 +193,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
         <>
           <TextControl
             value={scatterData?.[index]?.name}
-            label={__('Name :', 'b-chart')}
+            label={__('Name :', 'chart-block')}
             placeholder="Enter Your Name"
             onChange={(vl) =>
               setAttributes({
@@ -206,7 +206,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           <Spacer marginTop={5} marginBottom={4} />
 
           <ToggleControl
-            label={__(options?.pointColor === false ? 'Separate Color' : 'SingleColor', 'b-chart')}
+            label={__(options?.pointColor === false ? 'Separate Color' : 'SingleColor', 'chart-block')}
             checked={options?.pointColor}
             onChange={(val) =>
               setAttributes({
@@ -217,7 +217,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           />
           <Spacer marginTop={4} marginBottom={4} />
           <ToggleControl
-            label={__('Bubble Mode', 'b-chart')}
+            label={__('Bubble Mode', 'chart-block')}
             checked={options?.bubbleMode}
             onChange={(val) =>
               setAttributes({
@@ -233,7 +233,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               <ColorControl
                 key={pointIndex}
                 className="mt20"
-                label={`${__('Color :', 'b-chart')} ${pointIndex + 1}`}
+                label={`${__('Color :', 'chart-block')} ${pointIndex + 1}`}
                 value={singleData?.singleColor}
                 onChange={(vl) =>
                   setAttributes({
@@ -245,7 +245,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           ) : (
             <ColorControl
               className="mt20"
-              label={__('Color :', 'b-chart')}
+              label={__('Color :', 'chart-block')}
               value={scatterData?.[index]?.color}
               onChange={(vl) =>
                 setAttributes({
@@ -263,7 +263,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               {options?.bubbleMode && (
                 <>
                   <RangeControl
-                    label={__('Bubble Size :', 'b-chart')}
+                    label={__('Bubble Size :', 'chart-block')}
                     min={1}
                     max={5}
                     step={0.1}
@@ -281,7 +281,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               <Spacer marginTop={4} marginBottom={4} />
 
               <NumberControl
-                label={__(`${options?.xAxisLabel} Value ${pointIndex + 1} :`, 'b-chart')}
+                label={__(`${options?.xAxisLabel} Value ${pointIndex + 1} :`, 'chart-block')}
                 value={point.x}
                 onChange={(v) =>
                   setAttributes({
@@ -291,7 +291,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               />
               <Spacer marginTop={4} marginBottom={4} />
               <NumberControl
-                label={__(`${options?.yAxisLabel} Value ${pointIndex + 1} : `, 'b-chart')}
+                label={__(`${options?.yAxisLabel} Value ${pointIndex + 1} : `, 'chart-block')}
                 value={point.y}
                 onChange={(v) =>
                   setAttributes({
@@ -302,7 +302,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               <Spacer marginTop={4} marginBottom={4} />
               <TextControl
                 value={point?.label}
-                label={__('Label :', 'b-chart')}
+                label={__('Label :', 'chart-block')}
                 placeholder="Enter Your Label"
                 onChange={(vl) =>
                   setAttributes({
@@ -315,12 +315,12 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               <Spacer marginTop={5} marginBottom={4} />
               {/* Duplicate / Remove } */}
               <div className="scatter-action-buttons">
-                <Tooltip text={__('Duplicate this Point ', 'b-chart')} placement="top" position="top">
+                <Tooltip text={__('Duplicate this Point ', 'chart-block')} placement="top" position="top">
                   <Button className="category-duplicate-button" icon={copyIcon} onClick={() => duplicatePoint(pointIndex, 'scatter')}>
                     Duplicate
                   </Button>
                 </Tooltip>
-                <Tooltip text={__('Remove this Point', 'b-chart')} placement="top" position="top">
+                <Tooltip text={__('Remove this Point', 'chart-block')} placement="top" position="top">
                   <Button icon={closeIcon} className="removeDataset" onClick={() => removePoint(pointIndex, 'scatter')}>
                     Remove
                   </Button>
@@ -332,7 +332,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           {/* Add Point */}
           <div className="addItem mt10 mb10">
             <Button
-              label={__('Add New Point', 'b-chart')}
+              label={__('Add New Point', 'chart-block')}
               onClick={() =>
                 addChartPoint({
                   type: 'scatter',
@@ -347,7 +347,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               }
             >
               <Dashicon icon="plus" />
-              {__('Add New Point', 'b-chart')}
+              {__('Add New Point', 'chart-block')}
             </Button>
           </div>
           <Spacer marginTop={4} marginBottom={4} />
@@ -358,7 +358,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
       {themeStyle === 'themeFive' && (
         <>
           <TextControl
-            label={__('Name :', 'b-chart')}
+            label={__('Name :', 'chart-block')}
             value={scatterData?.[index]?.name}
             onChange={(v) =>
               setAttributes({
@@ -369,7 +369,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           <Spacer marginTop={5} marginBottom={4} />
           <ColorControl
             className="mt20"
-            label={`${__('Color :', 'b-chart')}`}
+            label={`${__('Color :', 'chart-block')}`}
             value={scatterData?.[index]?.color}
             onChange={(vl) =>
               setAttributes({
@@ -383,7 +383,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
             return (
               <>
                 <TextControl
-                  label={__('Axis Name :', 'b-chart')}
+                  label={__('Axis Name :', 'chart-block')}
                   value={axisName}
                   onChange={(v) =>
                     setAttributes({
@@ -393,7 +393,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
                 />
                 <NumberControl
                   value={data?.value}
-                  label={__('Value :', 'b-chart')}
+                  label={__('Value :', 'chart-block')}
                   onChange={(vl) =>
                     setAttributes({
                       scatterData: updateData(scatterData, vl, index, 'data', radarIndex, 'value'),
@@ -406,12 +406,12 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
                 {/* Duplicate / Remove } */}
                 <div key={radarIndex} className="scatterPointControls">
                   <div className="scatter-action-buttons">
-                    <Tooltip text={__('Duplicate this Point ', 'b-chart')} placement="top" position="top">
+                    <Tooltip text={__('Duplicate this Point ', 'chart-block')} placement="top" position="top">
                       <Button className="category-duplicate-button" icon={copyIcon} onClick={() => duplicatePoint(radarIndex, 'radar')}>
                         Duplicate
                       </Button>
                     </Tooltip>
-                    <Tooltip text={__('Remove this Point', 'b-chart')} placement="top" position="top">
+                    <Tooltip text={__('Remove this Point', 'chart-block')} placement="top" position="top">
                       <Button icon={closeIcon} className="removeDataset" onClick={() => removePoint(radarIndex, 'radar')}>
                         Remove
                       </Button>
@@ -426,7 +426,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           {/* Add Point */}
           <div className="addItem mt10 mb10">
             <Button
-              label={__('Add New Axios', 'b-chart')}
+              label={__('Add New Axios', 'chart-block')}
               onClick={() =>
                 addChartPoint({
                   type: 'radar',
@@ -438,7 +438,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               }
             >
               <Dashicon icon="plus" />
-              {__('Add New Axios', 'b-chart')}
+              {__('Add New Axios', 'chart-block')}
             </Button>
           </div>
           <Spacer marginTop={5} marginBottom={4} />
@@ -451,7 +451,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           <div className="threshold-settings-wrapper" style={{ marginBottom: '20px' }}>
             {/* Label Input */}
             <TextControl
-              label={__('Label', 'b-chart')}
+              label={__('Label', 'chart-block')}
               value={gaugeChartData?.[index]?.label}
               onChange={(val) =>
                 setAttributes({
@@ -465,7 +465,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
             <div style={{ display: 'flex', gap: '10px' }}>
               <TextControl
                 type="number"
-                label={__('Min Value', 'b-chart')}
+                label={__('Min Value', 'chart-block')}
                 value={gaugeChartData?.[index]?.min}
                 onChange={(val) =>
                   setAttributes({
@@ -478,7 +478,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               <Spacer marginTop={4} marginBottom={4} />
               <TextControl
                 type="number"
-                label={__('Max Value', 'b-chart')}
+                label={__('Max Value', 'chart-block')}
                 value={gaugeChartData?.[index]?.max}
                 onChange={(val) =>
                   setAttributes({
@@ -492,7 +492,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
             <Spacer marginTop={4} marginBottom={4} />
             {/* Color Picker / Palette */}
             <ColorControl
-              label={__('Color', 'b-chart')}
+              label={__('Color', 'chart-block')}
               value={gaugeChartData?.[index]?.color}
               onChange={(val) =>
                 setAttributes({

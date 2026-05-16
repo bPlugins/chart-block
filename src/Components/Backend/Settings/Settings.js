@@ -1,6 +1,6 @@
-import { InspectorControls, BlockControls } from '@wordpress/block-editor';
-import { TabPanel} from '@wordpress/components';
-import { BBlocksAds,    HelpPanel } from '../../../../../bpl-tools/Components';
+import { __ } from '@wordpress/i18n';
+import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
+import { TabPanel } from '@wordpress/components';
 import { generalStyleTabs, themePreview } from '../../../utils/options';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 import General from './General/General';
@@ -10,19 +10,11 @@ import { updateStyle } from '../../../utils/functions';
 import { allStyles } from '../../../utils/themeStyle';
 
 const Settings = ({ attributes, setAttributes, activeIndex, device }) => {
-	const { themeStyle } = attributes;
+  const { themeStyle, alignment } = attributes;
 
-
-
-	return (
+  return (
     <>
       <InspectorControls>
-        <div className="bPlInspectorInfo">
-          <BBlocksAds />
-        </div>
-
-        <HelpPanel slug="chart-block" docsLink="https://bblockswp.com/docs/chart-block" />
-
         {/* my Code Start */}
 
         <TabPanel className="bPlTabPanel wp-block-bpbcb-b-chart" activeClass="activeTab" tabs={generalStyleTabs} onSelect={tabController}>
@@ -38,20 +30,20 @@ const Settings = ({ attributes, setAttributes, activeIndex, device }) => {
       </InspectorControls>
 
       <BlockControls>
+        {themeStyle === 'themeTen' && (
+          <AlignmentToolbar
+            value={alignment}
+            onChange={(val) => setAttributes({ alignment: val })}
+            describedBy={__('Chart Alignment')}
+            alignmentControls={[
+              { title: __('Chart in left', 'chart-block'), align: 'left', icon: 'align-left' },
+              { title: __('Chart in center', 'chart-block'), align: 'center', icon: 'align-center' },
+              { title: __('Chart in right', 'chart-block'), align: 'right', icon: 'align-right' },
+            ]}
+          />
+        )}
 
-          {/* <AlignmentToolbar
-          value={alignment}
-          onChange={(val) => setAttributes({ alignment: val })}
-          describedBy={__('Chart Alignment')}
-          alignmentControls={[
-            { title: __('Chart in left', 'chart-block'), align: 'left', icon: 'align-left' },
-            { title: __('Chart in center', 'chart-block'), align: 'center', icon: 'align-center' },
-            { title: __('Chart in right', 'chart-block'), align: 'right', icon: 'align-right' },
-          ]}
-        /> */}
-
-          <BplBlockPreview options={themePreview} value={themeStyle} onChange={(val) => updateStyle(val, attributes, setAttributes, allStyles)} />
-
+        <BplBlockPreview options={themePreview} value={themeStyle} onChange={(val) => updateStyle(val, attributes, setAttributes, allStyles)} />
       </BlockControls>
     </>
   );

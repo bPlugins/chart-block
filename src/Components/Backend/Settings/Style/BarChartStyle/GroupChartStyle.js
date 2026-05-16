@@ -7,9 +7,9 @@ const GroupChartStyle = ({ attributes, setAttributes }) => {
   const { styles, options } = attributes;
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Group Chart Styles', 'b-chart')} initialOpen={true}>
+      <PanelBody className="bPlPanelBody" title={__('Group Chart Styles', 'chart-block')} initialOpen={true}>
         <SolidBackground
-          label={__('Bg Color :', 'b-chart')}
+          label={__('Bg Color :', 'chart-block')}
           value={styles?.backgroundColor}
           onChange={(bg) => {
             setAttributes({
@@ -21,7 +21,7 @@ const GroupChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupChartTitleShow && (
           <>
             <ColorControl
-              label={__('Title Color :', 'b-chart')}
+              label={__('Title Color :', 'chart-block')}
               value={styles?.titleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -31,7 +31,7 @@ const GroupChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Title Typography :', 'b-chart')}
+              label={__('Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -52,7 +52,7 @@ const GroupChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupSubTitleShow && (
           <>
             <ColorControl
-              label={__('Sub Title Color :', 'b-chart')}
+              label={__('Sub Title Color :', 'chart-block')}
               value={styles?.groupSubTitleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -62,7 +62,7 @@ const GroupChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Sub Title Typography :', 'b-chart')}
+              label={__('Sub Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -81,7 +81,7 @@ const GroupChartStyle = ({ attributes, setAttributes }) => {
 
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Label Color :', 'b-chart')}
+          label={__('Label Color :', 'chart-block')}
           value={styles?.gridLabelColor}
           onChange={(bg) => {
             setAttributes({
@@ -91,7 +91,7 @@ const GroupChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Label Typography :', 'b-chart')}
+          label={__('Label Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -108,7 +108,7 @@ const GroupChartStyle = ({ attributes, setAttributes }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <ColorControl
-          label={__('Axis Line Color :', 'b-chart')}
+          label={__('Axis Line Color :', 'chart-block')}
           value={styles?.groupAxisLineColor}
           onChange={(bg) => {
             setAttributes({
@@ -118,7 +118,7 @@ const GroupChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Grid Line Color :', 'b-chart')}
+          label={__('Grid Line Color :', 'chart-block')}
           value={styles?.groupGridLineColor}
           onChange={(bg) => {
             setAttributes({
@@ -129,7 +129,7 @@ const GroupChartStyle = ({ attributes, setAttributes }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <RangeControl
-          label={__('Radius :', 'b-chart')}
+          label={__('Radius :', 'chart-block')}
           value={options?.groupBorderRadius}
           min={0}
           max={100}

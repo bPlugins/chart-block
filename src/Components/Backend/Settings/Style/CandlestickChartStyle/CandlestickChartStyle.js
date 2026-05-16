@@ -7,9 +7,9 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
   const { styles, options } = attributes;
   return (
     <>
-      <PanelBody title={__('Candlestick Style', 'b-chart')}>
+      <PanelBody title={__('Candlestick Style', 'chart-block')}>
         <SolidBackground
-          label={__('Bg Color :', 'b-chart')}
+          label={__('Bg Color :', 'chart-block')}
           value={styles?.backgroundColor}
           onChange={(bg) => {
             setAttributes({
@@ -21,7 +21,7 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupChartTitleShow && (
           <>
             <ColorControl
-              label={__('Title Color :', 'b-chart')}
+              label={__('Title Color :', 'chart-block')}
               value={styles?.titleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -31,7 +31,7 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Title Typography :', 'b-chart')}
+              label={__('Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -51,7 +51,7 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
         {options?.groupSubTitleShow && (
           <>
             <ColorControl
-              label={__('Sub Title Color :', 'b-chart')}
+              label={__('Sub Title Color :', 'chart-block')}
               value={styles?.groupSubTitleColor}
               onChange={(bg) => {
                 setAttributes({
@@ -61,7 +61,7 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Typography
-              label={__('Sub Title Typography :', 'b-chart')}
+              label={__('Sub Title Typography :', 'chart-block')}
               defaults={{
                 fontFamily: 'Manrope',
                 fontCategory: 'sans-serif',
@@ -80,7 +80,7 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
         )}
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Grid Line Color :', 'b-chart')}
+          label={__('Grid Line Color :', 'chart-block')}
           value={styles?.gridColor}
           onChange={(bg) => {
             setAttributes({
@@ -90,7 +90,7 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Axis Text Color :', 'b-chart')}
+          label={__('Axis Text Color :', 'chart-block')}
           value={styles?.candlestickLabelColor}
           onChange={(bg) => {
             setAttributes({
@@ -100,7 +100,7 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <SolidBackground
-          label={__('Stat Bg Color :', 'b-chart')}
+          label={__('Stat Bg Color :', 'chart-block')}
           value={styles?.statBgColor}
           onChange={(bg) => {
             setAttributes({
@@ -110,7 +110,7 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ColorControl
-          label={__('Stat Text Color :', 'b-chart')}
+          label={__('Stat Text Color :', 'chart-block')}
           value={styles?.statTextColor}
           onChange={(bg) => {
             setAttributes({
@@ -120,7 +120,7 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Stat Typography :', 'b-chart')}
+          label={__('Stat Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',
@@ -136,7 +136,7 @@ const CandlestickChartStyle = ({ attributes, setAttributes }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Typography
-          label={__('Stat Value Typography :', 'b-chart')}
+          label={__('Stat Value Typography :', 'chart-block')}
           defaults={{
             fontFamily: 'Manrope',
             fontCategory: 'sans-serif',

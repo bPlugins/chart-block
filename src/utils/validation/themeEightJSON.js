@@ -9,7 +9,7 @@ export const themeEightJSON = (json) => {
   }
 
   if (!Array.isArray(dataToValidate)) {
-    return [__('JSON data must be an array or an object containing a columnBarData array', 'b-chart')];
+    return [__('JSON data must be an array or an object containing a columnBarData array', 'chart-block')];
   }
 
   dataToValidate.forEach((item, index) => {
@@ -17,23 +17,23 @@ export const themeEightJSON = (json) => {
 
     /* ---------------- LABEL ---------------- */
     if (!('label' in item)) {
-      errors.push(sprintf(__('Row %1$s: missing required "%2$s" property', 'b-chart'), rowNumber, 'label'));
+      errors.push(sprintf(__('Row %1$s: missing required "%2$s" property', 'chart-block'), rowNumber, 'label'));
     } else if (typeof item.label !== 'string' || item.label.toString().trim() === '') {
-      errors.push(sprintf(__('Row %1$s: "%2$s" must contain text (e.g. "Mon")', 'b-chart'), rowNumber, 'label'));
+      errors.push(sprintf(__('Row %1$s: "%2$s" must contain text (e.g. "Mon")', 'chart-block'), rowNumber, 'label'));
     }
 
     /* ---------------- GROUP ---------------- */
     if (!('group' in item)) {
-      errors.push(sprintf(__('Row %1$s: missing required "%2$s" property', 'b-chart'), rowNumber, 'group'));
+      errors.push(sprintf(__('Row %1$s: missing required "%2$s" property', 'chart-block'), rowNumber, 'group'));
     } else if (typeof item.group !== 'string' || item.group.toString().trim() === '') {
-      errors.push(sprintf(__('Row %1$s: "%2$s" must contain text (e.g. "Jan")', 'b-chart'), rowNumber, 'group'));
+      errors.push(sprintf(__('Row %1$s: "%2$s" must contain text (e.g. "Jan")', 'chart-block'), rowNumber, 'group'));
     }
 
     /* ---------------- VALUE ---------------- */
     if (!('value' in item)) {
-      errors.push(sprintf(__('Row %1$s: missing required "%2$s" property', 'b-chart'), rowNumber, 'value'));
+      errors.push(sprintf(__('Row %1$s: missing required "%2$s" property', 'chart-block'), rowNumber, 'value'));
     } else if (typeof item.value !== 'number') {
-      errors.push(sprintf(__('Row %1$s: "%2$s" must be a number', 'b-chart'), rowNumber, 'value'));
+      errors.push(sprintf(__('Row %1$s: "%2$s" must be a number', 'chart-block'), rowNumber, 'value'));
     }
   });
 

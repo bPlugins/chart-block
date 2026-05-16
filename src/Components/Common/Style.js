@@ -315,14 +315,18 @@ ${getTypoCSS('', styles?.titleTypo)?.googleFontLink}
     ${getTypoCSS(bcChartStatVal, styles?.statValueTypo)?.styles}
 
 
-
-
-
-		${mainSl}{
-			text-align: ${alignment};
+		${blockSl}{
+			display: flex;
+			justify-content: ${ alignment === 'left' ? 'flex-start' : alignment === 'right' ? 'flex-end' : 'center' };
 		}
 		${chartSl}{
 			height: ${height};
+			margin-left: ${ alignment === 'right' ? 'auto' : alignment === 'center' ? 'auto' : '0' };
+			margin-right: ${ alignment === 'left' ? 'auto' : alignment === 'center' ? 'auto' : '0' };
+		}
+		${bplVerticalWapper}{
+			margin-left: ${ alignment === 'right' ? 'auto' : alignment === 'center' ? 'auto' : '0' };
+			margin-right: ${ alignment === 'left' ? 'auto' : alignment === 'center' ? 'auto' : '0' };
 		}
 		${chartSl},
 		${mainSl} .downloadArea{

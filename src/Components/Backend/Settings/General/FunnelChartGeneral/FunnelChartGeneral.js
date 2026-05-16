@@ -18,9 +18,9 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
 
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Funnel Chart Settings', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Funnel Chart Settings', 'chart-block')} initialOpen={false}>
         <TextControl
-          label={__('Title Name :', 'b-chart')}
+          label={__('Title Name :', 'chart-block')}
           value={options?.chartTitle}
           onChange={(value) =>
             setAttributes({
@@ -32,7 +32,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Title Show/Hide', 'b-chart')}
+          label={__('Title Show/Hide', 'chart-block')}
           checked={options?.groupChartTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -43,7 +43,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Sub Title Name :', 'b-chart')}
+          label={__('Sub Title Name :', 'chart-block')}
           value={options?.chartSubTitle}
           onChange={(value) =>
             setAttributes({
@@ -55,7 +55,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label={__('Sub Title Show/Hide', 'b-chart')}
+          label={__('Sub Title Show/Hide', 'chart-block')}
           checked={options?.groupSubTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -66,7 +66,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
         />
         <Spacer marginTop={4} marginBottom={4} />
         <TextControl
-          label={__('Funnel Down Text', 'b-chart')}
+          label={__('Funnel Down Text', 'chart-block')}
           value={options?.funnelDownText}
           onChange={(value) =>
             setAttributes({
@@ -78,7 +78,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
         />
         <Spacer marginTop={4} marginBottom={4} />
         <PanelRow>
-          <Label className="">{__('Width(%) :', 'b-chart')}</Label>
+          <Label className="">{__('Width(%) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -93,7 +93,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
         />
         <Spacer marginTop={4} marginBottom={4} />
         <PanelRow>
-          <Label className="">{__('Height(Px) :', 'b-chart')}</Label>
+          <Label className="">{__('Height(Px) :', 'chart-block')}</Label>
           <Device />
         </PanelRow>
         <RangeControl
@@ -110,7 +110,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
 
         <Spacer marginTop={4} marginBottom={4} />
         <SelectControl
-          label={__('Orientation', 'b-chart')}
+          label={__('Orientation', 'chart-block')}
           value={options?.funnelOrientation}
           options={[
             { label: 'Vertical', value: 'vertical' },
@@ -125,19 +125,19 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
           __nextHasNoMarginBottom
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Show Labels, Show Percentages, Funnel Gap, Neck Width(%), Show Download Button are available in Premium Version.', 'b-chart')}
+        <Notice status="info" isIcon={true}>
+          {__('Show Labels, Show Percentages, Funnel Gap, Neck Width(%), Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody" title={__('Funnel Chart Stages', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Funnel Chart Stages', 'chart-block')} initialOpen={false}>
         <div className="bpbcb-uploadAndDownloadButton">
           {/* Upload */}
           <FileUploadUtility
             onDataUpdate={handleDataUpdate}
             validateJSON={themeSevenJSON}
             validateCSV={(text) => validateThemeSevenCSV(text)}
-            errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'b-chart')}
+            errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'chart-block')}
           />
 
           {/* Download */}

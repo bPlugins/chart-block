@@ -23,7 +23,7 @@ if ( ! class_exists( 'ChartBlock_Admin_Menu' ) ) {
             'Help And Demo',
             'manage_options',
             'block-dashboard',
-            [$this, 'renderDashboardPage'],
+            [$this, 'chart_block_render_dashboard_page'],
             100
           );
 		}
@@ -31,7 +31,7 @@ if ( ! class_exists( 'ChartBlock_Admin_Menu' ) ) {
 		/**
 		 * Dashboard page render.
 		 */
-		public function renderDashboardPage() {
+		public function chart_block_render_dashboard_page() {
 			?>
 			<div id='ChartBlockDashboard'
 				data-info='<?php echo esc_attr( wp_json_encode( [

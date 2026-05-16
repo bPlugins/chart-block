@@ -1,8 +1,8 @@
 import { __ } from '@wordpress/i18n';
 
 export const generalStyleTabs = [
-  { name: 'general', title: __('General', 'b-chart') },
-  { name: 'style', title: __('Style', 'b-chart') },
+  { name: 'general', title: __('General', 'chart-block') },
+  { name: 'style', title: __('Style', 'chart-block') },
 ];
 
 export const types = [

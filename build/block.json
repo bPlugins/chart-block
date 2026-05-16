@@ -102,7 +102,7 @@
     },
     "width": {
       "type": "string",
-      "default": "100%"
+      "default": "80%"
     },
     "height": {
       "type": "string",
