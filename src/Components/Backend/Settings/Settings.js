@@ -19,12 +19,17 @@ const Settings = ({ attributes, setAttributes, activeIndex, device }) => {
       <InspectorControls>
         {/* my Code Start */}
 
-        <TabPanel className="bPlTabPanel wp-block-bpbcb-b-chart" activeClass="activeTab" tabs={generalStyleTabs} onSelect={tabController}>
+        <TabPanel
+          className="bPlTabPanel wp-block-bpbcb-b-chart"
+          activeClass="activeTab"
+          tabs={themeStyle === 'themeTen' ? generalStyleTabs.filter((tab) => tab.name !== 'style') : generalStyleTabs}
+          onSelect={tabController}
+        >
           {(tab) => (
             <>
               {'general' === tab.name && <General attributes={attributes} setAttributes={setAttributes} activeIndex={activeIndex} device={device} />}
-
-              {'style' === tab.name && <Style attributes={attributes} setAttributes={setAttributes} device={device} />}
+              
+              {'style' === tab.name && themeStyle !== 'themeTen' && <Style attributes={attributes} setAttributes={setAttributes} device={device} />}
             </>
           )}
         </TabPanel>

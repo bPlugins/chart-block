@@ -7,7 +7,7 @@ const BarChartStyle = ({ attributes, setAttributes }) => {
   const { styles, options } = attributes;
   return (
     <>
-      <PanelBody className="bPlPanelBody" title={__('Bar Chart Styles', 'chart-block')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Bar Chart Styles', 'chart-block')} initialOpen={true}>
         <SolidBackground
           label={__('Bg Color :', 'chart-block')}
           value={styles?.backgroundColor}

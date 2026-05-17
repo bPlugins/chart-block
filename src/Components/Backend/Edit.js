@@ -71,7 +71,6 @@ const Edit = (props) => {
       <div {...useBlockProps()}>
         <Style attributes={attributes} id={id} />
         {isBlockEditor && bpivbType === 'chart_block' && <ClipBoard shortCode={`[chart_block id=${currentPostId}]`} />}
-        {/* <RenderChart attributes={attributes} isBackend={true} /> */}
         <div className="bp-bchart-block">
           <Theme {...{ attributes, setAttributes, device, isBackend: true }} />
         </div>

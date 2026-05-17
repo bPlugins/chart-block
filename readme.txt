@@ -16,7 +16,7 @@ Represent your data by symbols, such as bars, lines, or pie charts.
 This plugin can represent tabular numeric data, functions or some kinds of quality structure and provides different info.
 
 
-**[Chart Block]() | [Live Demo]([Demos](https://bblockswp.com/demo/chart/)) | [Support](https://bplugins.com/support/)**
+**[Live Demo]([Demos](https://bblockswp.com/demo/chart/)) | [Support](https://bplugins.com/support/)**
 
 == Key Features – Free Version  ==
 * **9+ Premium Chart Types:** Access advanced visualizations including **Bar, Pie, Line, Scatter, Rader, Gauge, Heatmap, Candlestick, Funnel, Stacked,** and **Grouped Bar** charts.
