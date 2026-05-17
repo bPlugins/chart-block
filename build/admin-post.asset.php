@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array(), 'version' => '32249d0f12678f13b500');
+<?php return array('dependencies' => array(), 'version' => '98d624f3be39a6c97384');

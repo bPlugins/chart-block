@@ -221,37 +221,42 @@ export const demoInfo = {
           type: 'iframe',
           url: 'https://bblockswp.com/demo/area-chart/',
         },
-        {
-          title: 'Line-chart',
-          type: 'iframe',
-          url: 'https://bblockswp.com/demo/line-chart-2/',
-        },
-        {
-          title: 'Bar Chart',
-          type: 'iframe',
-          url: 'https://bblockswp.com/demo/bar-chart/',
-        },
-        {
-          title: 'Pie',
-          type: 'iframe',
-          url: 'https://bblockswp.com/demo/pie-chart-2/',
-        },
-        {
-          title: 'Rader Chart',
-          type: 'iframe',
-          url: 'https://bblockswp.com/demo/radar-chart-2/',
-        },
-        {
-          title: 'Doughnut Chart',
-          type: 'iframe',
-          url: 'https://bblockswp.com/demo/doughnut-chart/',
-        },
-        {
-          title: 'Polar Area Chart',
-          type: 'iframe',
-          url: 'https://bblockswp.com/demo/polar-area-chart/',
-        },
       ],
+    },
+    {
+      icon: '',
+      title: 'Line-chart',
+      type: 'iframe',
+      url: 'https://bblockswp.com/demo/line-chart-2/',
+    },
+    {
+      icon: '',
+      title: 'Bar Chart',
+      type: 'iframe',
+      url: 'https://bblockswp.com/demo/bar-chart/',
+    },
+    {
+      icon: '',
+      title: 'Pie Chart',
+      type: 'iframe',
+      url: 'https://bblockswp.com/demo/pie-chart-2/',
+    },
+    {
+      icon: '',
+      title: 'Rader Chart',
+      type: 'iframe',
+      url: 'https://bblockswp.com/demo/radar-chart-2/',
+    },
+    {
+      title: ' Doughnut Chart',
+      type: 'iframe',
+      url: 'https://bblockswp.com/demo/doughnut-chart/',
+    },
+    {
+      icon: '',
+      title: 'Polar Area Chart',
+      type: 'iframe',
+      url: 'https://bblockswp.com/demo/polar-area-chart/',
     },
   ],
 };
