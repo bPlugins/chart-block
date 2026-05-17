@@ -10,8 +10,6 @@ const GroupChartGeneral = ({ attributes, setAttributes, device }) => {
 
   return (
     <>
-      <CommonData {...{ attributes, setAttributes, device }} />
-
       <PanelBody className="bPlPanelBody" title={__('Group Chart Settings', 'chart-block')} initialOpen={false}>
         <PanelRow>
           <Label className="">{__('Width(%) :', 'chart-block')}</Label>
@@ -93,6 +91,7 @@ const GroupChartGeneral = ({ attributes, setAttributes, device }) => {
           {__('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
+      <CommonData {...{ attributes, setAttributes, device }} />
     </>
   );
 };

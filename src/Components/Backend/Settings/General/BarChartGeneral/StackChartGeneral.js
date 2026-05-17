@@ -10,7 +10,6 @@ const StackChartGeneral = ({ attributes, setAttributes, device }) => {
 
   return (
     <>
-      <CommonData {...{ attributes, setAttributes, device }} />
       <PanelBody className="bPlPanelBody" title={__('Stack Chart Settings', 'chart-block')} initialOpen={false}>
         <PanelRow>
           <Label className="">{__('Width(%) :', 'chart-block')}</Label>
@@ -91,11 +90,24 @@ const StackChartGeneral = ({ attributes, setAttributes, device }) => {
           }
           __nextHasNoMarginBottom
         />
+
+        <Spacer marginTop={4} marginBottom={4} />
+        <ToggleControl
+          label="Stack Space Show/Hide"
+          checked={options?.stackBarSpace}
+          onChange={(val) =>
+            setAttributes({
+              options: updateData(options, val, 'stackBarSpace'),
+            })
+          }
+          __nextHasNoMarginBottom
+        />
         <Notice status="premium" isIcon={true}>
-          {__('Stack Space Show/Hide, Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
+          {__('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
         <Spacer marginTop={4} marginBottom={4} />
       </PanelBody>
+      <CommonData {...{ attributes, setAttributes, device }} />
     </>
   );
 };

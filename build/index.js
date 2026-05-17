@@ -72296,11 +72296,7 @@ const GroupChartGeneral = ({
     options = {}
   } = attributes;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_CommonData_CommonData__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      attributes,
-      setAttributes,
-      device
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
       className: "bPlPanelBody",
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Group Chart Settings', 'chart-block'),
       initialOpen: false,
@@ -72379,6 +72375,10 @@ const GroupChartGeneral = ({
         isIcon: true,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')
       })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_CommonData_CommonData__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      attributes,
+      setAttributes,
+      device
     })]
   });
 };
@@ -72421,11 +72421,7 @@ const StackChartGeneral = ({
     options = {}
   } = attributes;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_CommonData_CommonData__WEBPACK_IMPORTED_MODULE_4__["default"], {
-      attributes,
-      setAttributes,
-      device
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
       className: "bPlPanelBody",
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Stack Chart Settings', 'chart-block'),
       initialOpen: false,
@@ -72499,14 +72495,28 @@ const StackChartGeneral = ({
           options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'groupSubTitleShow')
         }),
         __nextHasNoMarginBottom: true
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
+        marginTop: 4,
+        marginBottom: 4
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ToggleControl, {
+        label: "Stack Space Show/Hide",
+        checked: options?.stackBarSpace,
+        onChange: val => setAttributes({
+          options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(options, val, 'stackBarSpace')
+        }),
+        __nextHasNoMarginBottom: true
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.Notice, {
         status: "premium",
         isIcon: true,
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Stack Space Show/Hide, Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalSpacer, {
         marginTop: 4,
         marginBottom: 4
       })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_CommonData_CommonData__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      attributes,
+      setAttributes,
+      device
     })]
   });
 };
@@ -73937,7 +73947,7 @@ const GaugeGeneral = ({
         marginTop: 4,
         marginBottom: 4
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.Notice, {
-        status: "info",
+        status: "premium",
         isIcon: true,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Animate Needle/Value, Actual Value, Value Format, Show Value, Show Download Button are available in Premium Version.', 'chart-block')
       })]
@@ -74371,7 +74381,7 @@ const HeatmapGeneral = ({
         marginTop: 4,
         marginBottom: 4
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.Notice, {
-        status: "info",
+        status: "premium",
         isIcon: true,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Show Values, Value Format, Show Legend, Color Scale, Show Download Button are available in Premium Version.', 'chart-block')
       })]
@@ -74759,7 +74769,7 @@ const SimpleGeneral = ({
         marginTop: 4,
         marginBottom: 4
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.Notice, {
-        status: "info",
+        status: "premium",
         isIcon: true,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Line Color, Curve Type, Point Style, Point Size, Fill Area are available in Premium Version.', 'chart-block')
       })]
@@ -75001,7 +75011,7 @@ const PieChartGeneral = ({
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
         status: "premium",
         isIcon: true,
-        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Legend Show/Hide, Value Format, Semi Circle Mode, Legend Show/Hide, Donut Mode Show/Hide Show Download Button are available in Premium Version.', 'chart-block')
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Legend Show/Hide, Value Format, Semi Circle Mode, Legend Show/Hide, Donut Mode Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
       className: "bPlPanelBody",
@@ -75315,7 +75325,7 @@ const RadarChartGeneral = ({
         marginTop: 4,
         marginBottom: 4
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_2__.Notice, {
-        status: "info",
+        status: "premium",
         isIcon: true,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Angular Grid Lines, Radial Grid Lines, Grid Lines are available in Premium Version.', 'chart-block')
       })]
@@ -75661,7 +75671,7 @@ const ScatterGeneral = ({
         marginTop: 4,
         marginBottom: 4
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Notice, {
-        status: "info",
+        status: "premium",
         isIcon: true,
         children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Show Line, Grid Line (Y), Grid Line(x) are available in Premium Version.', 'chart-block')
       })]

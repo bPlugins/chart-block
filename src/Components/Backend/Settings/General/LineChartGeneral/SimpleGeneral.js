@@ -77,7 +77,7 @@ const SimpleGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           __next40pxDefaultSize
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="info" isIcon={true}>
+        <Notice status="premium" isIcon={true}>
           {__('Line Color, Curve Type, Point Style, Point Size, Fill Area are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>

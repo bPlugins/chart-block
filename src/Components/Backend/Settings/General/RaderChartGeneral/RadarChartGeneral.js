@@ -247,7 +247,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
           __nextHasNoMarginBottom
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="info" isIcon={true}>
+        <Notice status="premium" isIcon={true}>
           {__('Angular Grid Lines, Radial Grid Lines, Grid Lines are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
