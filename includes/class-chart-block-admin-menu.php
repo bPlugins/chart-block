@@ -35,7 +35,7 @@ if ( ! class_exists( 'ChartBlock_Admin_Menu' ) ) {
 			?>
 			<div id='ChartBlockDashboard'
 				data-info='<?php echo esc_attr( wp_json_encode( [
-            'version' => BCHART_VERSION,
+            'version' => CHART_BLOCK_VERSION,
             'isPremium' => false,
             'hasPro' => false,
             'adminUrl' => admin_url(), 
@@ -50,8 +50,8 @@ if ( ! class_exists( 'ChartBlock_Admin_Menu' ) ) {
 
 		public function chart_block_enqueue_admin_scripts( $screen ) {
 			if ( $screen === 'chart_block_page_block-dashboard' ) {
-				wp_enqueue_style( 'chart-block-admin-dashboard-style', BCHART_DIR_URL . 'build/admin/dashboard.css', [], BCHART_VERSION );
-				wp_enqueue_script( 'chart-block-admin-dashboard-script', BCHART_DIR_URL . 'build/admin/dashboard.js', [ 'wp-element', 'wp-i18n', 'wp-components', 'wp-util' ], BCHART_VERSION, true );
+				wp_enqueue_style( 'chart-block-admin-dashboard-style', CHART_BLOCK_DIR_URL . 'build/admin/dashboard.css', [], CHART_BLOCK_VERSION );
+				wp_enqueue_script( 'chart-block-admin-dashboard-script', CHART_BLOCK_DIR_URL . 'build/admin/dashboard.js', [ 'wp-element', 'wp-i18n', 'wp-components', 'wp-util' ], CHART_BLOCK_VERSION, true );
 			}
 		}
 	} 

@@ -3,7 +3,7 @@ export const chartConfig = (attributes) => {
 
 	return {
 		type,
-		data,
+		data: JSON.parse(JSON.stringify(data)),
 		options: {
 			maintainAspectRatio: false,
 			plugins: {

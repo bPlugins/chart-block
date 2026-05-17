@@ -18,6 +18,8 @@ import { emUnit, perUnit, pxUnit } from '../../../../../../../bpl-tools/utils/op
 import { gearIcon } from '../../../../../../../bpl-tools/utils/icons';
 import { Background, ColorControl, Label } from '../../../../../../../bpl-tools/Components';
 
+import { produce } from 'immer';
+
 const ChartGeneral = ({ attributes, setAttributes }) => {
   const {
     data,
@@ -52,128 +54,77 @@ const ChartGeneral = ({ attributes, setAttributes }) => {
   };
 
   const updateData = (property, index, val, childProp = false, childI = false) => {
-    const newData = { ...data };
-    if (false !== childI && childProp) {
-      newData[property][index][childProp][childI] = val;
-    } else if (childProp) {
-      newData[property][index][childProp] = val;
-    } else {
-      newData[property][index] = val;
-    }
+    const newData = produce(data, (draft) => {
+      if (childProp && false !== childI) {
+        draft[property][index][childProp][childI] = val;
+      } else if (childProp) {
+        draft[property][index][childProp] = val;
+      } else {
+        draft[property][index] = val;
+      }
+    });
     setAttributes({ data: newData });
   };
-  // const updateData = (property, index, val, childProp = false, childI = false) => {
-  // 	const newData = produce(data, draft => {
-  // 		if (childProp && false !== childI) {
-  // 			draft[property][index][childProp][childI] = val;
-  // 		} else if (childProp) {
-  // 			draft[property][index][childProp] = val;
-  // 		} else {
-  // 			draft[property][index] = val;
-  // 		}
-  // 	});
-  // 	setAttributes({ data: newData });
-  // }
 
   const addDataset = () => {
-    let newDatasets = [];
-    for (let i = 0; i < data.datasets.length; i++) {
-      newDatasets.push({
-        label: data.datasets[i].label,
-        data: [...data.datasets[i].data, Math.ceil(Math.random() * 20)],
-        backgroundColor: [...data.datasets[i].backgroundColor, primaryColor300],
-        borderColor: [...data.datasets[i].borderColor, primaryColor],
-        tension: data.datasets[i].tension,
-        borderWidth: data.datasets[i].borderWidth,
-        hoverBorderWidth: data.datasets[i].hoverBorderWidth,
-        pointRadius: data.datasets[i].pointRadius,
-        pointHoverRadius: data.datasets[i].pointHoverRadius,
-        pointStyle: data.datasets[i].pointStyle,
+    const newData = produce(data, (draft) => {
+      draft.labels.push(`Data ${draft.labels.length + 1}`);
+      draft.datasets.forEach((dataset) => {
+        dataset.data.push(Math.ceil(Math.random() * 20));
+        dataset.backgroundColor.push(primaryColor300);
+        dataset.borderColor.push(primaryColor);
       });
-    }
-
-    setAttributes({
-      data: {
-        labels: [...data.labels, `Data ${data.labels.length + 1}`],
-        datasets: [...newDatasets],
-      },
     });
+    setAttributes({ data: newData });
   };
-  const removeDataset = (index) => {
-    let newDatasets = [];
-    for (let i = 0; i < data.datasets.length; i++) {
-      newDatasets.push({
-        label: data.datasets[i].label,
-        data: [...data.datasets[i].data.slice(0, index), ...data.datasets[i].data.slice(index + 1)],
-        backgroundColor: [...data.datasets[i].backgroundColor.slice(0, index), ...data.datasets[i].backgroundColor.slice(index + 1)],
-        borderColor: [...data.datasets[i].borderColor.slice(0, index), ...data.datasets[i].borderColor.slice(index + 1)],
-        tension: data.datasets[i].tension,
-        borderWidth: data.datasets[i].borderWidth,
-        hoverBorderWidth: data.datasets[i].hoverBorderWidth,
-        pointRadius: data.datasets[i].pointRadius,
-        pointHoverRadius: data.datasets[i].pointHoverRadius,
-        pointStyle: data.datasets[i].pointStyle,
-      });
-    }
 
-    setAttributes({
-      data: {
-        labels: [...data.labels.slice(0, index), ...data.labels.slice(index + 1)],
-        datasets: [...newDatasets],
-      },
+  const removeDataset = (index) => {
+    const newData = produce(data, (draft) => {
+      draft.labels.splice(index, 1);
+      draft.datasets.forEach((dataset) => {
+        dataset.data.splice(index, 1);
+        dataset.backgroundColor.splice(index, 1);
+        dataset.borderColor.splice(index, 1);
+      });
     });
+    setAttributes({ data: newData });
   };
 
   const addDatasetValue = () => {
-    let newData = [];
-    let newBackgroundColor = [];
-    let newBorderColor = [];
-    for (let i = 0; i < data.labels.length; i++) {
+    const newData = produce(data, (draft) => {
       const newRandomColor = getRandomColor();
+      const datasetValues = draft.labels.map(() => Math.ceil(Math.random() * 20));
+      const backgroundColors = draft.labels.map(() => `${newRandomColor}33`);
+      const borderColors = draft.labels.map(() => newRandomColor);
 
-      newData.push(Math.ceil(Math.random() * 20));
-      newBackgroundColor.push(`${newRandomColor}33`);
-      newBorderColor.push(newRandomColor);
-    }
-
-    setAttributes({
-      data: {
-        labels: [...data.labels],
-        datasets: [
-          ...data.datasets,
-          {
-            label: `Dataset Value ${data.datasets.length + 1}`,
-            data: newData,
-            backgroundColor: newBackgroundColor,
-            borderColor: newBorderColor,
-            tension: 0.4,
-            borderWidth: 2,
-            hoverBorderWidth: 2,
-            pointRadius: 3,
-            pointHoverRadius: 4,
-            pointStyle: 'rectRounded',
-          },
-        ],
-      },
+      draft.datasets.push({
+        label: `Dataset Value ${draft.datasets.length + 1}`,
+        data: datasetValues,
+        backgroundColor: backgroundColors,
+        borderColor: borderColors,
+        tension: 0.4,
+        borderWidth: 2,
+        hoverBorderWidth: 2,
+        pointRadius: 3,
+        pointHoverRadius: 4,
+        pointStyle: 'rectRounded',
+      });
     });
+    setAttributes({ data: newData });
   };
 
   const removeDatasetValue = (index) => {
-    setAttributes({
-      data: {
-        labels: [...data.labels],
-        datasets: [...data.datasets.slice(0, index), ...data.datasets.slice(index + 1)],
-      },
+    const newData = produce(data, (draft) => {
+      draft.datasets.splice(index, 1);
     });
+    setAttributes({ data: newData });
   };
 
   const duplicateDatasetValue = (index) => {
-    setAttributes({
-      data: {
-        labels: [...data.labels],
-        datasets: [...data.datasets, { ...data.datasets[index] }],
-      },
+    const newData = produce(data, (draft) => {
+      draft.datasets.push({ ...draft.datasets[index] });
     });
+    setAttributes({ data: newData });
   };
 
   return (

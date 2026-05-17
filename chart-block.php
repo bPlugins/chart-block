@@ -11,11 +11,11 @@ if( !class_exists( 'ChartBlock_Plugin' ) ){
 		}
 	
 		function chart_block_enqueueBlockAssets(){
-			wp_register_script( 'chartJS', BCHART_DIR_URL . 'assets/js/chart.min.js', [], '3.5.1', true );
+			wp_register_script( 'chartJS', CHART_BLOCK_DIR_URL . 'assets/js/chart.min.js', [], '3.5.1', true );
 		}
 		function chart_block_enqueueBlockEditorAssets(){
 			wp_add_inline_script( 'wp-data', sprintf(
-					'const bpcbpricingurl = %s;',
+					'const chart_block_pricing_url = %s;',
 					wp_json_encode( admin_url( 'edit.php?post_type=chart_block&page=block-dashboard#/pricing' ) )
 			), 'before' );
 		}

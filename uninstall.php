@@ -1,11 +1,11 @@
 <?php
 /**
- * Uninstall handler for bChart.
+ * Uninstall handler for chart_block.
  *
  * Cleans up plugin data when the plugin is deleted from the admin.
  * Only runs if the user has opted in via the "Delete data on uninstall" setting.
  *
- * @package bChart
+ * @package chart_block
  */
 
 // Exit if not called by WordPress.

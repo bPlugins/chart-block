@@ -20,7 +20,7 @@ const VerticalBarChart = ({ attributes, device }) => {
   });
 
   const [containerWidth, setContainerWidth] = useState(0);
-  
+
   // Container width পরিমাপ করার জন্য ResizeObserver
   useEffect(() => {
     if (!wrapperRef.current) return;
@@ -238,8 +238,7 @@ const VerticalBarChart = ({ attributes, device }) => {
                     </text>
                   )}
                   {/* Label */}
-                  <text x={centerX} y={dimensions?.height - padding.bottom + 25} 
-									textAnchor="middle" fontSize="12" fill={styles?.valueColor} className="barchartLabel">
+                  <text x={centerX} y={dimensions?.height - padding.bottom + 25} textAnchor="middle" fontSize="12" fill={styles?.valueColor} className="barchartLabel">
                     <title>{labelText}</title>
                     {truncatedLabel}
                   </text>
@@ -249,8 +248,7 @@ const VerticalBarChart = ({ attributes, device }) => {
 
             {/* X-Axis Label */}
             {options?.chartLabelShow && (
-              <text x={padding.left + totalChartWidth / 2} y={dimensions?.height - padding.bottom + 55} 
-							textAnchor="middle" fill={styles?.textColor} className="bpbc-barchat-x-axis-label">
+              <text x={padding.left + totalChartWidth / 2} y={dimensions?.height - padding.bottom + 55} textAnchor="middle" fill={styles?.textColor} className="bpbc-barchat-x-axis-label">
                 {options?.xAxisLabel}
               </text>
             )}

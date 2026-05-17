@@ -11,20 +11,20 @@ if ( ! class_exists( 'ChartBlock_Dependencies' ) ) {
 		}
 
 		public function chart_block_load_dependencies() {
-			if ( file_exists( BCHART_DIR_PATH . 'includes/class-chart-block-options.php' ) ) {
-				require_once BCHART_DIR_PATH . 'includes/class-chart-block-options.php';
+			if ( file_exists( CHART_BLOCK_DIR_PATH . 'includes/class-chart-block-options.php' ) ) {
+				require_once CHART_BLOCK_DIR_PATH . 'includes/class-chart-block-options.php';
 			}
-			if ( file_exists( BCHART_DIR_PATH . 'chart-block.php' ) ) {
-				require_once BCHART_DIR_PATH . 'chart-block.php';
+			if ( file_exists( CHART_BLOCK_DIR_PATH . 'chart-block.php' ) ) {
+				require_once CHART_BLOCK_DIR_PATH . 'chart-block.php';
 			}
-			if ( file_exists( BCHART_DIR_PATH . 'includes/class-chart-block-admin-menu.php' ) ) {
-				require_once BCHART_DIR_PATH . 'includes/class-chart-block-admin-menu.php';
+			if ( file_exists( CHART_BLOCK_DIR_PATH . 'includes/class-chart-block-admin-menu.php' ) ) {
+				require_once CHART_BLOCK_DIR_PATH . 'includes/class-chart-block-admin-menu.php';
 			}
-			if ( file_exists( BCHART_DIR_PATH . 'includes/class-chart-block-cpt.php' ) ) {
-				require_once BCHART_DIR_PATH . 'includes/class-chart-block-cpt.php';
+			if ( file_exists( CHART_BLOCK_DIR_PATH . 'includes/class-chart-block-cpt.php' ) ) {
+				require_once CHART_BLOCK_DIR_PATH . 'includes/class-chart-block-cpt.php';
 			}
-			if ( file_exists( BCHART_DIR_PATH . 'includes/class-chart-block-shortcode.php' ) ) {
-				require_once BCHART_DIR_PATH . 'includes/class-chart-block-shortcode.php';
+			if ( file_exists( CHART_BLOCK_DIR_PATH . 'includes/class-chart-block-shortcode.php' ) ) {
+				require_once CHART_BLOCK_DIR_PATH . 'includes/class-chart-block-shortcode.php';
 			}
 		}
 

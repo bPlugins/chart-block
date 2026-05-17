@@ -20,10 +20,21 @@ if ( function_exists( 'chart_block_fs' ) ) {
 } 
 else {
     // Constant
-    define( 'BCHART_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.1.7' );
-    define( 'BCHART_DIR_URL', plugin_dir_url( __FILE__ ) );
-    define( 'BCHART_DIR_PATH', plugin_dir_path( __FILE__ ) );
+    // নতুন কনস্ট্যান্ট (New Prefix)
+    define( 'CHART_BLOCK_VERSION',  ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.1.7' ); 
+    define( 'CHART_BLOCK_DIR_URL', plugin_dir_url( __FILE__ ) );
+    define( 'CHART_BLOCK_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
+    // পুরনো ব্যবহারকারীদের জন্য ব্যাকআপ (Fallback)
+    if ( ! defined( 'BCHART_VERSION' ) ) {
+        define( 'BCHART_VERSION', CHART_BLOCK_VERSION );
+    }
+    if ( ! defined( 'BCHART_DIR_URL' ) ) {
+        define( 'BCHART_DIR_URL', CHART_BLOCK_DIR_URL );
+    }
+    if ( ! defined( 'BCHART_DIR_PATH' ) ) {
+        define( 'BCHART_DIR_PATH', CHART_BLOCK_DIR_PATH );
+    }
 
     if ( ! function_exists( 'chart_block_fs' ) ) {
         // Create a helper function for easy SDK access.

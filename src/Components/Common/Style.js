@@ -6,6 +6,7 @@ const Style = ({ attributes, id }) => {
 
   const mainSl = `#${id}`;
   const chartSl = `${mainSl} .bChart`;
+
   const blockSl = `${mainSl} .bp-bchart-block`;
   const bplVerticalWapper = `${blockSl} .bpl-vertical-wapper`;
   const barchatTitle = `${bplVerticalWapper} .bpbc-barchat-title`;
@@ -162,13 +163,6 @@ const Style = ({ attributes, id }) => {
   const bcCandlestickChartH2 = `${bcCandlestickChartHeader} .chart-h2`;
   const bcCandlestickChartSubtitleH3 = `${bcCandlestickChartHeader} .chart-subtitle-h3`;
 
-  // const bcCandlestickChartSvg = `${bcCandlestickWapper} .candlestick-chart-svg`;
-  // const bcCandlestickChartLabel = `${bcCandlestickChartSvg} .candlestick-label`;
-  // const bcCandlestickChartValue = `${bcCandlestickChartSvg} .candlestick-value`;
-  // const bcCandlestickChartDropRate = `${bcCandlestickChartSvg} .candlestick-drop-rate`;
-
-  // const bcChartArea = `${bcCandlestickWapper} .chart-area`;
-
   const bcChartStats = `${bcCandlestickWapper} .stats`;
   const bcChartStat = `${bcChartStats} .stat`;
   const bcChartStatLabel = `${bcChartStat} .stat-label`;
@@ -314,20 +308,15 @@ ${getTypoCSS('', styles?.titleTypo)?.googleFontLink}
     ${getTypoCSS(bcChartStat, styles?.statTextTypo)?.styles}
     ${getTypoCSS(bcChartStatVal, styles?.statValueTypo)?.styles}
 
-
-		${blockSl}{
-			display: flex;
-			justify-content: ${ alignment === 'left' ? 'flex-start' : alignment === 'right' ? 'flex-end' : 'center' };
+		${mainSl}{
+			text-align: ${alignment};
 		}
 		${chartSl}{
 			height: ${height};
-			margin-left: ${ alignment === 'right' ? 'auto' : alignment === 'center' ? 'auto' : '0' };
-			margin-right: ${ alignment === 'left' ? 'auto' : alignment === 'center' ? 'auto' : '0' };
+			margin-left: ${alignment === 'right' ? 'auto' : alignment === 'center' ? 'auto' : '0'};
+			margin-right: ${alignment === 'left' ? 'auto' : alignment === 'center' ? 'auto' : '0'};
 		}
-		${bplVerticalWapper}{
-			margin-left: ${ alignment === 'right' ? 'auto' : alignment === 'center' ? 'auto' : '0' };
-			margin-right: ${ alignment === 'left' ? 'auto' : alignment === 'center' ? 'auto' : '0' };
-		}
+
 		${chartSl},
 		${mainSl} .downloadArea{
 			width: ${width};
@@ -352,7 +341,6 @@ ${getTypoCSS('', styles?.titleTypo)?.googleFontLink}
 		${columnLegendText}{
 			color:${styles?.valueColor};
 		}
-
 
     ${groupTwoWrapper}{
 		  background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
@@ -612,7 +600,6 @@ ${getTypoCSS('', styles?.titleTypo)?.googleFontLink}
 		}
 
 
-
 		${tabBreakpoint}{
 
 			${groupSvgWrapper}{
@@ -658,6 +645,7 @@ ${getTypoCSS('', styles?.titleTypo)?.googleFontLink}
 		    width:${options?.multiChartWidth?.mobile}%;
 		  }
 		}
+
 
 		`.replace(/\s+/g, ' '),
       }}

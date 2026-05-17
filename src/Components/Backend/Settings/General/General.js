@@ -24,8 +24,7 @@ import HeatmapGeneral from './HeatmapGeneral/HeatmapGeneral';
 import CandlestickChartGeneral from './CandlestickChartGeneral/CandlestickChartGeneral';
 
 const General = ({ attributes, setAttributes, device, activeIndex }) => {
-  const { themeStyle ,options} = attributes;
-
+  const { themeStyle, options} = attributes;
   return (
     <>
       <PanelBody className="bPlPanelBody" title={__('Chart Type', 'chart-block')} initialOpen={true}>

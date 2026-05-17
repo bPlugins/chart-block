@@ -2,7 +2,7 @@
   "name": "chart-block",
   "version": "1.1.7",
   "description": "Represent your data by symbols.",
-  "author": "Wasek Bellah",
+  "author": "Tomor Roy",
   "license": "ISC",
   "main": "build/index.js",
   "scripts": {

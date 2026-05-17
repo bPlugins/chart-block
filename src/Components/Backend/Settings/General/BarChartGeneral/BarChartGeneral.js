@@ -13,6 +13,7 @@ import DownloadButton from '../../../../../utils/download/DownloadButton';
 const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
   const { options, columnBarData, themeStyle } = attributes;
 
+
   const handleDataUpdate = (data) => {
     setAttributes({ ...attributes, columnBarData: data });
   };

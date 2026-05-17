@@ -72,7 +72,7 @@ export const dashboardInfo = (info) => {
 
 export const demoInfo = {
   allInOneLabel: 'See All Demos',
-  allInOneLink: 'https://bblockswp.com/demo/bar-chat-all-demo/',
+  allInOneLink: 'https://bblockswp.com/demo/chart/',
   demos: [
     {
       icon: '',
@@ -220,6 +220,36 @@ export const demoInfo = {
           title: 'Area Chart',
           type: 'iframe',
           url: 'https://bblockswp.com/demo/area-chart/',
+        },
+        {
+          title: 'Line-chart',
+          type: 'iframe',
+          url: 'https://bblockswp.com/demo/line-chart-2/',
+        },
+        {
+          title: 'Bar Chart',
+          type: 'iframe',
+          url: 'https://bblockswp.com/demo/bar-chart/',
+        },
+        {
+          title: 'Pie',
+          type: 'iframe',
+          url: 'https://bblockswp.com/demo/pie-chart-2/',
+        },
+        {
+          title: 'Rader Chart',
+          type: 'iframe',
+          url: 'https://bblockswp.com/demo/radar-chart-2/',
+        },
+        {
+          title: 'Doughnut Chart',
+          type: 'iframe',
+          url: 'https://bblockswp.com/demo/doughnut-chart/',
+        },
+        {
+          title: 'Polar Area Chart',
+          type: 'iframe',
+          url: 'https://bblockswp.com/demo/polar-area-chart/',
         },
       ],
     },

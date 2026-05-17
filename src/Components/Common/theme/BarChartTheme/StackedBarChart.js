@@ -20,7 +20,6 @@ const StackedBarChart = ({ attributes, device }) => {
     return () => ro.disconnect();
   }, []);
 
-  
   const data = useMemo(() => dedupeData(dataPoints), [dataPoints]);
 
   const valueMap = useMemo(() => {

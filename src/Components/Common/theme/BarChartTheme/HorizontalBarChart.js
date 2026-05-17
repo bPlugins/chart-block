@@ -160,26 +160,9 @@ const HorizontalBarChart = ({ attributes }) => {
             return (
               <g key={i}>
                 {options.showGrid && (
-                  <line
-                    x1={x}
-                    y1={padding.top}
-                    x2={x}
-                    y2={chartHeight - padding.bottom}
-                    stroke={styles?.gridColor}
-                    opacity="0.4"
-                    strokeWidth="1"
-                    strokeDasharray="4 4"
-                    className="barchartLabel"
-                  />
+                  <line x1={x} y1={padding.top} x2={x} y2={chartHeight - padding.bottom} stroke={styles?.gridColor} opacity="0.4" strokeWidth="1" strokeDasharray="4 4" className="barchartLabel" />
                 )}
-                <text
-                  x={x}
-                  y={chartHeight - padding.bottom + 18}
-                  textAnchor="middle"
-                  fontSize={axisTickFontSize}
-                  fill={styles?.valueColor}
-                  className="barchartLabel"
-                >
+                <text x={x} y={chartHeight - padding.bottom + 18} textAnchor="middle" fontSize={axisTickFontSize} fill={styles?.valueColor} className="barchartLabel">
                   {Math.round(value)}
                 </text>
               </g>
@@ -189,8 +172,7 @@ const HorizontalBarChart = ({ attributes }) => {
           {/* AXIS */}
           <line x1={padding.left} y1={padding.top} x2={padding.left} y2={chartHeight - padding.bottom} stroke={styles?.axisLineColor} strokeWidth="2" />
 
-          <line x1={padding.left} y1={chartHeight - padding.bottom} x2={padding.left + usableWidth} y2={chartHeight - padding.bottom} 
-					stroke={styles?.axisLineColor} strokeWidth="2" />
+          <line x1={padding.left} y1={chartHeight - padding.bottom} x2={padding.left + usableWidth} y2={chartHeight - padding.bottom} stroke={styles?.axisLineColor} strokeWidth="2" />
 
           {/* BARS */}
           {columnBarData.map((item, index) => {
@@ -204,8 +186,7 @@ const HorizontalBarChart = ({ attributes }) => {
             return (
               <g key={index} onMouseMove={(e) => handleMouseMove(e, item)} onMouseLeave={handleMouseLeave}>
                 {/* LABEL */}
-                <text x={padding.left - 10} y={y + barThickness / 2} textAnchor="end" dominantBaseline="middle" 
-								fontSize="12" fill={styles?.valueColor} className="barchartLabel">
+                <text x={padding.left - 10} y={y + barThickness / 2} textAnchor="end" dominantBaseline="middle" fontSize="12" fill={styles?.valueColor} className="barchartLabel">
                   <title>{labelText}</title>
                   {categoryLabel}
                 </text>
@@ -215,9 +196,7 @@ const HorizontalBarChart = ({ attributes }) => {
 
                 {/* VALUE */}
                 {options.showValues && (
-                  <text x={valueX} y={y + barThickness / 2} textAnchor={valueAnchor} dominantBaseline="middle" fontSize="12" fontWeight="500"
-                    className="barchartLabel"
-                    fill={styles?.valueColor}>
+                  <text x={valueX} y={y + barThickness / 2} textAnchor={valueAnchor} dominantBaseline="middle" fontSize="12" fontWeight="500" className="barchartLabel" fill={styles?.valueColor}>
                     {formatValue(item.value, maxValue, options.valueDisplay)}
                   </text>
                 )}
@@ -229,9 +208,7 @@ const HorizontalBarChart = ({ attributes }) => {
           {options.chartLabelShow && (
             <>
               {/* X Axis Label (bottom center) */}
-              <text x={padding.left + usableWidth / 2} y={chartHeight - padding.top + 35} textAnchor="middle" fill={styles.textColor}
-                className="bpbc-barchat-x-axis-label"
-              >
+              <text x={padding.left + usableWidth / 2} y={chartHeight - padding.top + 35} textAnchor="middle" fill={styles.textColor} className="bpbc-barchat-x-axis-label">
                 {options.xAxisLabel}
               </text>
 
