@@ -31,6 +31,7 @@ export const pointStyles = [
 
 //my code 
 export const themeOptions = [
+  { label: 'Combo Chart', value: 'themeTen' },
   { label: 'Bar Chart', value: 'themeOne' },
   { label: 'Pie Chart', value: 'themeTwo' },
   { label: 'Line Chart', value: 'themeThree' },
@@ -40,11 +41,16 @@ export const themeOptions = [
   { label: 'Funnel Chart', value: 'themeSeven' },
   { label: 'Heatmap Chart', value: 'themeEight' },
   { label: 'Candlestick Chart', value: 'themeNine' },
-  { label: 'Combo Chart', value: 'themeTen' },
 ];
 
 // ThemePreview
 export const themePreview = [
+  {
+    label: 'Combo Chart',
+    value: 'themeTen',
+    height: 'auto',
+    width: '160px',
+  },
   {
     label: 'Bar Chart',
     value: 'themeOne',
@@ -96,12 +102,6 @@ export const themePreview = [
   {
     label: 'Candlestick Chart',
     value: 'themeNine',
-    height: 'auto',
-    width: '160px',
-  },
-  {
-    label: 'Combo Chart',
-    value: 'themeTen',
     height: 'auto',
     width: '160px',
   },

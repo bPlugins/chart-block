@@ -88050,6 +88050,9 @@ const pointStyles = [{
 
 //my code 
 const themeOptions = [{
+  label: 'Combo Chart',
+  value: 'themeTen'
+}, {
   label: 'Bar Chart',
   value: 'themeOne'
 }, {
@@ -88076,13 +88079,15 @@ const themeOptions = [{
 }, {
   label: 'Candlestick Chart',
   value: 'themeNine'
-}, {
-  label: 'Combo Chart',
-  value: 'themeTen'
 }];
 
 // ThemePreview
 const themePreview = [{
+  label: 'Combo Chart',
+  value: 'themeTen',
+  height: 'auto',
+  width: '160px'
+}, {
   label: 'Bar Chart',
   value: 'themeOne',
   height: 'auto',
@@ -88125,11 +88130,6 @@ const themePreview = [{
 }, {
   label: 'Candlestick Chart',
   value: 'themeNine',
-  height: 'auto',
-  width: '160px'
-}, {
-  label: 'Combo Chart',
-  value: 'themeTen',
   height: 'auto',
   width: '160px'
 }];
