@@ -3,6 +3,9 @@
  * Plugin Name: Chart Block
  * Description: Represent your data by symbols, such as bars, lines, or pie charts.
  * Version: 1.1.7
+ * Requires at least: 6.5
+ * Tested up to: 7.0
+ * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
