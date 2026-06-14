@@ -200,6 +200,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+
+
+= 1.1.8 – 17 June 2026 =
+* Improved the admin dashboard UI.
+
 = 1.1.7 – 18 May 2026 =
 * Added New 9 Premium Chart block styles
 * Added ShortCode
@@ -248,6 +253,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.1.8 – 17 June 2026 =
+This version includes improved admin dashboard UI. Please update for the best experience.
+
 
 = 1.1.7 – 18 May 2026 =
 This version includes new premium styles, admin dashboard improvements, and shortcode support. Please update for the best experience.

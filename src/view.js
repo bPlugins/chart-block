@@ -14,6 +14,7 @@ function migrateAttributes(attributes) {
   return attributes;
 }
 
+
 document.addEventListener('DOMContentLoaded', () => {
   const chartEls = document.querySelectorAll('.wp-block-b-chart-chart');
   chartEls.forEach((chartEl) => {

@@ -39,6 +39,7 @@ if ( ! class_exists( 'ChartBlock_Admin_Menu' ) ) {
             'isPremium' => false,
             'hasPro' => false,
             'adminUrl' => admin_url(), 
+            'pluginUrl' => CHART_BLOCK_DIR_URL,
             'deleteDataOnUninstall' => ChartBlock_Options::chart_block_get_options()['delete_data_on_uninstall'],
             'uninstallNonce' => wp_create_nonce('chart_block_uninstall_nonce')
 				] ) ); ?>'
