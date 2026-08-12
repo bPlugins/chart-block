@@ -16,7 +16,7 @@ const Layout = (props) => {
 
 	const location = useLocation();
 
-	return <div className='bPlDashboard'>
+	return <div className='bPlDashboard bPlDashboardV4'>
 		<Header {...props}>
 			<nav className='bPlDashboardNav'>
 				{navigation

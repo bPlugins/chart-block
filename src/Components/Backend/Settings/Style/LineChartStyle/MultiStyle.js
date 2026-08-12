@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, __experimentalSpacer as Spacer } from '@wordpress/components';
-import { ColorControl, Notice, SolidBackground, Typography } from '../../../../../../../bpl-tools/Components';
+import { ColorControl, Notice, SolidBackground, Typography } from '../../../../../../src/utils/bplComponents';
 import { updateData } from '../../../../../utils/functions';
 const MultiStyle = ({ attributes, setAttributes }) => {
   const { styles = {}, options = {} } = attributes;

@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, __experimentalSpacer as Spacer, RangeControl } from '@wordpress/components';
 import { updateData } from '../../../../../utils/functions';
-import { ColorControl, SolidBackground, Typography } from '../../../../../../../bpl-tools/Components';
+import { ColorControl, SolidBackground, Typography } from '../../../../../../src/utils/bplComponents';
 
 const StackedChartStyle = ({ attributes, setAttributes }) => {
   const { styles, options } = attributes;

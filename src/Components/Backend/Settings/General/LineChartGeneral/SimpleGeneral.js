@@ -1,6 +1,6 @@
 import { PanelBody, PanelRow, RangeControl, SelectControl, __experimentalSpacer as Spacer } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { Device, ItemsPanel, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, ItemsPanel, Label, Notice } from '../../../../../../src/utils/bplComponents';
 import Panelitems from '../../../../Panelitems/Panelitems';
 import { updateData } from '../../../../../utils/functions';
 import { lineChartStyle } from '../../../../../utils/options';

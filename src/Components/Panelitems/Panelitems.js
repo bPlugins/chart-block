@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { __experimentalNumberControl as NumberControl, TextControl, __experimentalSpacer as Spacer, ToggleControl, Dashicon, Button, Tooltip, RangeControl } from '@wordpress/components';
 import { updateData } from '../../utils/functions';
-import { ColorControl } from '../../../../bpl-tools/Components';
+import { ColorControl } from '../../../src/utils/bplComponents';
 import { closeIcon, copyIcon } from '../../../../bpl-tools/utils/icons';
 
 const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {

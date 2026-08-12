@@ -1,6 +1,6 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { PanelBody, PanelRow, RangeControl, SelectControl, __experimentalSpacer as Spacer, TextControl, ToggleControl } from '@wordpress/components';
-import { Device, ItemsPanel, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, ItemsPanel, Label, Notice } from '../../../../../../src/utils/bplComponents';
 import { updateData } from '../../../../../utils/functions';
 import Panelitems from '../../../../Panelitems/Panelitems';
 import { radarPointStyle } from '../../../../../utils/options';

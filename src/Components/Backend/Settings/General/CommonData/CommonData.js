@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { Button, Dashicon, PanelBody, PanelRow, __experimentalSpacer as Spacer, TextControl, Tooltip, __experimentalNumberControl as NumberControl } from '@wordpress/components';
 import { copyIcon } from '../../../../../../../bpl-tools/utils/icons';
 import { updateData } from '../../../../../utils/functions';
-import { ColorControl, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { ColorControl, Label, Notice } from '../../../../../../src/utils/bplComponents';
 import FileUploadUtility from '../../../../Common/FileUploadUtility';
 import DownloadButton from '../../../../../utils/download/DownloadButton';
 

@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, PanelRow, RangeControl, __experimentalSpacer as Spacer, TextControl, ToggleControl } from '@wordpress/components';
-import { Device, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, Label, Notice } from '../../../../../../src/utils/bplComponents';
 import { updateData } from '../../../../../utils/functions';
 
 import CommonData from '../CommonData/CommonData';

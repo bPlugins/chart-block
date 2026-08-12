@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, TextControl, ToggleControl, RangeControl, PanelRow, SelectControl, __experimentalSpacer as Spacer, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 import { updateData } from '../../../../../utils/functions';
-import { Device, ItemsPanel, Label, ColorControl, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, ItemsPanel, Label, ColorControl, Notice } from '../../../../../../src/utils/bplComponents';
 import { perUnit, pxUnit, remUnit, vhUnit, vwUnit } from '../../../../../../../bpl-tools/utils/options';
 import CandlestickPanelItems from '../../../../Panelitems/CandlestickPanelItems';
 import FileUploadUtility from '../../../../Common/FileUploadUtility';

@@ -16,7 +16,7 @@ import { pointStyles, types } from '../../../../../utils/options';
 import { primaryColor, primaryColor300, secondaryColor } from '../../../../../../../bpl-tools/utils/data';
 import { emUnit, perUnit, pxUnit } from '../../../../../../../bpl-tools/utils/options';
 import { gearIcon } from '../../../../../../../bpl-tools/utils/icons';
-import { Background, ColorControl, Label } from '../../../../../../../bpl-tools/Components';
+import { Background, ColorControl, Label } from '../../../../../../src/utils/bplComponents';
 
 import { produce } from 'immer';
 

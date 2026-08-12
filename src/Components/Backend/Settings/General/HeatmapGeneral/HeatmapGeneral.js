@@ -1,6 +1,6 @@
 import { PanelBody, __experimentalSpacer as Spacer, __experimentalUnitControl as UnitControl, RangeControl, PanelRow, TextControl, ToggleControl, SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { Device, Label, ItemsPanel,  Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, Label, ItemsPanel,  Notice } from '../../../../../../src/utils/bplComponents';
 import { perUnit, pxUnit, remUnit, vhUnit, vwUnit } from '../../../../../../../bpl-tools/utils/options';
 import { updateData } from '../../../../../utils/functions';
 import Panelitems from '../../../../Panelitems/Panelitems';

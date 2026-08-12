@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 import { __, sprintf } from '@wordpress/i18n';
 import { PanelBody, PanelRow, RangeControl, SelectControl, __experimentalSpacer as Spacer, __experimentalNumberControl as NumberControl, ToggleControl, TextControl } from '@wordpress/components';
-import { Device, ItemsPanel, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, ItemsPanel, Label, Notice } from '../../../../../../src/utils/bplComponents';
 import { updateData } from '../../../../../utils/functions';
 import { gaugeChartType, needleStyle } from '../../../../../utils/options';
 import Panelitems from '../../../../Panelitems/Panelitems';

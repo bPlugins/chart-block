@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, SelectControl, TextControl, ToggleControl, __experimentalSpacer as Spacer, PanelRow, RangeControl } from '@wordpress/components';
 import { updateData } from '../../../../../utils/functions';
-import { Device, ItemsPanel, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, ItemsPanel, Label, Notice } from '../../../../../../src/utils/bplComponents';
 import Panelitems from '../../../../Panelitems/Panelitems';
 
 import FileUploadUtility from '../../../../Common/FileUploadUtility';

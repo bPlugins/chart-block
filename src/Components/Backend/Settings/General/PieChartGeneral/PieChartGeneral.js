@@ -11,7 +11,7 @@ import {
   __experimentalUnitControl as UnitControl,
 } from '@wordpress/components';
 import { updateData } from '../../../../../utils/functions';
-import { Device, ItemsPanel, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, ItemsPanel, Label, Notice } from '../../../../../../src/utils/bplComponents';
 import { perUnit, pxUnit, remUnit, vhUnit, vwUnit } from '../../../../../../../bpl-tools/utils/options';
 import { pieChartValueFormat } from '../../../../../utils/options';
 import Panelitems from '../../../../Panelitems/Panelitems';

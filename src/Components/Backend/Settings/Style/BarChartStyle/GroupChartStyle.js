@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { ColorControl, SolidBackground, Typography } from '../../../../../../../bpl-tools/Components';
+import { ColorControl, SolidBackground, Typography } from '../../../../../../src/utils/bplComponents';
 import { PanelBody, __experimentalSpacer as Spacer, RangeControl } from '@wordpress/components';
 import { updateData } from '../../../../../utils/functions';
 

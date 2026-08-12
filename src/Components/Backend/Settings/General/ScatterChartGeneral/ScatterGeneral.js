@@ -1,7 +1,7 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { PanelBody, PanelRow, RangeControl, SelectControl, __experimentalSpacer as Spacer, TextControl, ToggleControl } from '@wordpress/components';
 import { updateData } from '../../../../../utils/functions';
-import { Device, ItemsPanel, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, ItemsPanel, Label, Notice } from '../../../../../../src/utils/bplComponents';
 import Panelitems from '../../../../Panelitems/Panelitems';
 import { scatterPointStyle } from '../../../../../utils/options';
 import { useState } from 'react';

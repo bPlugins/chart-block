@@ -1,10 +1,10 @@
 === Chart Block - Visualize Data with Bar, Line, Pie Charts ===
-Contributors: bplugins, abuhayat, charlescormier, tomorbplugins
+Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, chart, charts, chart block, Gutenberg block
 Requires at least: 6.5+
 Tested up to: 7.0
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -202,7 +202,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 
-= 1.1.8 – 17 June 2026 =
+= 1.1.8 – 12 August 2026 =
 * Improved the admin dashboard UI.
 
 = 1.1.7 – 18 May 2026 =

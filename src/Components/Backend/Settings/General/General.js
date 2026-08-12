@@ -3,7 +3,7 @@ import { PanelBody, SelectControl } from '@wordpress/components';
 import { themeOptions } from '../../../../utils/options';
 import { updateStyle } from '../../../../utils/functions';
 import { allStyles } from '../../../../utils/themeStyle';
-import { Notice } from '../../../../../../bpl-tools/Components';
+import { Notice } from '../../../../../src/utils/bplComponents';
 // import { allStyles } from '../../../../utils/style';
 // import { updateStyle } from '../../../../utils/functions';
 // import BarChartGeneral from './BarChartGeneral/BarChartGeneral';

@@ -1,7 +1,12 @@
+import chartTypes from './chartTypes';
+import { gsIcons } from '../Components/GettingStartedTabs';
+import { ReactComponent as BannerArt } from '../assets/banner.svg';
+import proThumbnail from '../assets/pro-features.svg';
+
 const slug = 'chart-block';
 
 export const dashboardInfo = (info) => {
-  const { version, isPremium, hasPro, pluginUrl = '', licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
+  const { version, isPremium, hasPro, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
   const proSuffix = isPremium ? ' Pro' : '';
   return {
     slug,
@@ -16,17 +21,85 @@ export const dashboardInfo = (info) => {
     displayName: `Chart Block - Interactive Data Visualization ${proSuffix}`,
     description:
       'Chart Block is a powerful and flexible chart plugin for WordPress that transforms your data into beautiful, interactive visualizations. Chart Block offers over 9 chart types, responsive design, and deep customization—all within the native Gutenberg block editor.',
+    tagline: 'Turn any dataset into a beautiful, interactive chart — right inside the block editor, no code required.',
+    chartTypes,
+    layoutsLabel: 'Chart Types',
+    layouts: ['Combo', 'Bar', 'Pie', 'Line', 'Scatter', 'Radar', 'Gauge', 'Funnel', 'Heatmap', 'Candlestick'],
+    gettingStartedTabs: [
+      {
+        key: 'shortcode',
+        label: 'ShortCode',
+        icon: gsIcons.shortcode,
+        steps: [
+          {
+            num: 1,
+            title: 'Create a Chart',
+            body: 'Go to <code>Chart &rarr; Add New</code>, build your chart with the Chart block, and publish.',
+            link: { url: 'post-new.php?post_type=chart_block', label: 'Add New Chart' },
+          },
+          {
+            num: 2,
+            title: 'Copy the Shortcode',
+            body: 'From the Chart list, copy the <code>[chart_block id="…"]</code> shortcode for your chart.',
+            link: { url: 'edit.php?post_type=chart_block', label: 'View All Charts' },
+          },
+          { num: 3, title: 'Paste It Anywhere', body: 'Drop the shortcode into any post, page, widget area, or theme template to render your chart.' },
+        ],
+      },
+      {
+        key: 'gutenberg',
+        label: 'Gutenberg',
+        icon: gsIcons.gutenberg,
+        steps: [
+          { num: 1, title: 'Open the Block Editor', body: 'Edit any post or page where you want your chart to appear.', link: { url: 'post-new.php?post_type=page', label: 'Open Editor' } },
+          { num: 2, title: 'Insert the Block', body: 'Click <strong>+</strong> (Add block), search for <code>Chart</code>, and insert it.' },
+          { num: 3, title: 'Add Your Data', body: 'Pick a chart type, then edit labels, datasets and colors from the sidebar — every change previews live.' },
+        ],
+      },
+      {
+        key: 'elementor',
+        label: 'Elementor',
+        icon: gsIcons.elementor,
+        steps: [
+          {
+            num: 1,
+            title: 'Create a Chart first',
+            body: 'Build the chart as a ShortCode entry — it carries the data and design across editors.',
+            link: { url: 'post-new.php?post_type=chart_block', label: 'Add New Chart' },
+          },
+          { num: 2, title: 'Open the Elementor Editor', body: 'Edit any page in Elementor where you want the chart.' },
+          { num: 3, title: 'Use the ShortCode Widget', body: 'Drop Elementor\'s ShortCode widget into a section and paste <code>[chart_block id="X"]</code> — your chart renders instantly.' },
+        ],
+      },
+      {
+        key: 'theme',
+        label: 'Theme / PHP',
+        icon: gsIcons.theme,
+        steps: [
+          { num: 1, title: 'Build the Chart', body: 'Create the ShortCode entry as usual, then copy its ID.', link: { url: 'edit.php?post_type=chart_block', label: 'Manage Charts' } },
+          { num: 2, title: 'Drop into a Template File', body: 'In any theme template, call <code>echo do_shortcode(\'[chart_block id="123"]\');</code> where you want the chart.' },
+          { num: 3, title: 'Style if Needed', body: 'Wrap the call in your own container to control width, spacing, or background per template.' },
+        ],
+      },
+    ],
     media: {
       logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
+      // Fully-editable inline vector banner (src/admin/assets/banner.svg), rendered
+      // inline so it stays crisp and uncropped at any size. `thumbnail` is kept as
+      // a raster fallback for any URL-only consumer.
+      svg: BannerArt,
       banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
       thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
-      proThumbnail: `${pluginUrl}assets/chart-block.jpg`,
+      // Bundled artwork (src/admin/assets/pro-features.svg) — the remote
+      // `${slug}-pro.png` on bplugins.com doesn't exist, so the ProAds card was
+      // rendering a broken image.
+      proThumbnail,
       // video: 'https://www.youtube.com/watch?v=milYZrqLJsE',
       isYoutube: false,
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
-      landing: `https://bplugins.com/products/${slug}/`, //Learn More button aer jonno
+      // landing: `https://bplugins.com/products/${slug}/`, //Learn More button aer jonno
       // docs: `https://bplugins.com/docs/${slug}/`,
       pricing: `https://bplugins.com/products/${slug}/pricing`, //Buy Now button aer jonno  Learn More aer pase
     },
@@ -35,127 +108,50 @@ export const dashboardInfo = (info) => {
       plan_id: '29466',
       public_key: 'pk_e8ee503e1b981e8777e10621d3f8a',
     },
+    changelogs: [
+      {
+        type: 'update',
+        version: '1.1.8 - 12 August, 2026',
+        list: ['Improved the admin dashboard UI.'],
+      },
+      {
+        type: 'new',
+        version: '1.1.7 - 18 May, 2026',
+        list: ['Added nine new chart types: Bar, Pie, Line, Grouped Bar, Funnel, Stacked, Heatmap, Candle Stick, and Radar Chart.', 'Added ShortCode and Admin Dashboard.'],
+      },
+      {
+        type: 'update',
+        version: '1.0.1',
+        list: ['Added Pie Chart Option, Improved Settings Panel, More organized Options, Added new Screenshots,Fix mirror issues'],
+      },
+      {
+        type: 'new',
+        version: '1.0.0',
+        list: [' Initial Release'],
+      },
+    ],
+    proFeatures: [
+      'Advanced Controls: Segments Separate, Donut & Semi-circle mode.',
+      'Professional Styling: Toggle Legend, Grid & Axis for all charts.',
+      'Enhanced Visuals: Customize Point Styles, Fill Area and Curve Types.',
+      'Download Button: Toggle show/hide for charts in the frontend UI.',
+      'Animation Controls: Full control over chart animations and speed.',
+      'Advanced Typography: Custom Google Fonts and multi-device sizing.',
+      'Customization: Currency Symbols and Advanced Data Editor.',
+    ],
 
     //Dashboard aer Stat now button ta
     startButton: {
-      label: 'Start Now',
+      label: 'Create Chart',
       url: `wp-admin/post-new.php?post_type=chart_block`,
     },
+    primaryCtaLabel: 'Create Chart',
   };
-};
-
-const gutenbergTabIcon = (
-  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round' style={{ width: 18, height: 18 }}>
-    <rect x='3' y='3' width='7' height='7' rx='1' />
-    <rect x='14' y='3' width='7' height='7' rx='1' />
-    <rect x='3' y='14' width='7' height='7' rx='1' />
-    <rect x='14' y='14' width='7' height='7' rx='1' />
-  </svg>
-);
-
-const shortcodeTabIcon = (
-  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round' style={{ width: 18, height: 18 }}>
-    <polyline points='16 18 22 12 16 6' />
-    <polyline points='8 6 2 12 8 18' />
-  </svg>
-);
-
-export const welcomeInfo = () => ({
-  gettingStarted: {
-    tabs: [
-      {
-        key: 'gutenberg',
-        label: 'Gutenberg',
-        icon: gutenbergTabIcon,
-        steps: [
-          {
-            num: 1,
-            title: 'Insert the Block',
-            body: 'Click <strong>+</strong> in the editor and search for <strong>Chart Block</strong>.',
-            link: { url: 'post-new.php?post_type=page', label: 'Open Editor' },
-          },
-          {
-            num: 2,
-            title: 'Configure Data',
-            body: 'Use the block settings panel and data editor to input your chart values.',
-          },
-          {
-            num: 3,
-            title: 'Publish',
-            body: 'Hit publish to render the interactive chart on your website.',
-          },
-        ],
-      },
-      {
-        key: 'shortcode',
-        label: 'ShortCode',
-        icon: shortcodeTabIcon,
-        steps: [
-          {
-            num: 1,
-            title: 'Create Chart',
-            body: 'Go to <strong>Chart Block › Add New</strong> to design your chart.',
-            link: { url: 'post-new.php?post_type=chart_block', label: 'Create Chart' },
-          },
-          {
-            num: 2,
-            title: 'Configure options',
-            body: 'Configure chart colors, values, and styling from the editor settings.',
-          },
-          {
-            num: 3,
-            title: 'Copy & Paste',
-            body: 'Publish and copy the generated shortcode (e.g. <code>[chart-block id="123"]</code>) and paste it anywhere.',
-          },
-        ],
-      },
-    ],
-  },
-
-  changelogs: [
-    {
-      type: 'update',
-      version: '1.1.8 - 17 June, 2026',
-      list: ['Improved the admin dashboard UI.'],
-    },
-    {
-      type: 'new',
-      version: '1.1.7 - 18 May, 2026',
-      list: ['Added nine new chart types: Bar, Pie, Line, Grouped Bar, Funnel, Stacked, Heatmap, Candle Stick, and Radar Chart.', 'Added ShortCode and Admin Dashboard.'],
-    },
-    {
-      type: 'update',
-      version: '1.0.1',
-      list: ['Added Pie Chart Option, Improved Settings Panel, More organized Options, Added new Screenshots,Fix mirror issues'],
-    },
-    {
-      type: 'new',
-      version: '1.0.0',
-      list: [' Initial Release'],
-    },
-  ],
-  proFeatures: [
-    'Advanced Controls: Segments Separate, Donut & Semi-circle mode.',
-    'Professional Styling: Toggle Legend, Grid & Axis for all charts.',
-    'Enhanced Visuals: Customize Point Styles, Fill Area and Curve Types.',
-    'Download Button: Toggle show/hide for charts in the frontend UI.',
-    'Animation Controls: Full control over chart animations and speed.',
-    'Advanced Typography: Custom Google Fonts and multi-device sizing.',
-    'Customization: Currency Symbols and Advanced Data Editor.',
-  ],
-});
-
-export const settingsInfo = {
-  ajaxAction: 'chart_block_save_uninstall_option',
-  cleanupItems: [
-    'All shortcode posts (chart_block post type)',
-    'Post view tracking data',
-  ],
 };
 
 export const demoInfo = {
   allInOneLabel: 'See All Demos',
-  allInOneLink: 'https://bblockswp.com/demo/chart/',
+  allInOneLink: 'https://bblockswp.com/demo/chart-block-all-demo/',
   demos: [
     {
       icon: '',

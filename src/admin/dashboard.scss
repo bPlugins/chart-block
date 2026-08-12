@@ -11,11 +11,1019 @@
 
 @import "../../../bpl-tools/Admin/style";
 
+// ==============================================================
+// V4 dashboard — Welcome hero, Getting Started tabs, Chart Types,
+// help cards and the sharp-edge variant. Same layout the Pricing
+// Table dashboard ships, themed with the Chart Block palette.
+// ==============================================================
 
-#ChartBlockDashboard .bPlDashboard .bPlDashboardMain .bPlDashboardWelcome .heroRow .bPlDashboardWelcomeOverview .banner img {
-    object-fit: contain;
+// Tighten the dashboard main padding.
+.bPlDashboard .bPlDashboardMain {
+	padding: 28px 24px;
 }
 
-#ChartBlockDashboard .bPlDashboard .bPlDashboardMain .bPlDashboardWelcome .contentRow .bPlDashboardWelcomeProAds figure {
-    height: 355px;
+.bp3dWelcomeLayout {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	width: 100%;
+	max-width: 1440px;
+	margin: 0 auto;
+}
+
+// Video modal — unscoped styles for the custom welcome layout.
+.bp3dWelcomeLayout .bPlVideoModal,
+#ChartBlockDashboard .bPlVideoModal {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	animation: bp3dVideoFadeIn 0.18s ease-out;
+
+	.bPlVideoModalOverlay {
+		position: absolute;
+		inset: 0;
+		background: rgba(15, 23, 42, 0.78);
+		backdrop-filter: blur(6px);
+		cursor: pointer;
+	}
+
+	.bPlVideoModalContent {
+		position: relative;
+		z-index: 2;
+		width: 90%;
+		max-width: 960px;
+		background: #000;
+		border-radius: 14px;
+		overflow: hidden;
+		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+		animation: bp3dVideoPop 0.22s ease-out;
+
+		.closeModal {
+			position: absolute;
+			top: 12px;
+			right: 12px;
+			width: 34px;
+			height: 34px;
+			background: rgba(255, 255, 255, 0.18);
+			border: none;
+			border-radius: 50%;
+			color: #fff;
+			cursor: pointer;
+			z-index: 10;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: background 0.2s ease, transform 0.2s ease;
+
+			svg {
+				width: 18px;
+				height: 18px;
+				fill: currentColor;
+			}
+
+			&:hover {
+				background: #ef4444;
+				transform: rotate(90deg);
+			}
+		}
+
+		.bPlVideoPlayer {
+			aspect-ratio: 16 / 9;
+			width: 100%;
+			height: auto !important;
+		}
+
+		iframe,
+		video {
+			width: 100%;
+			display: block;
+			aspect-ratio: 16 / 9;
+			border: 0;
+		}
+	}
+}
+
+@keyframes bp3dVideoFadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes bp3dVideoPop {
+	from { transform: scale(0.96); opacity: 0; }
+	to { transform: scale(1); opacity: 1; }
+}
+
+.bp3dHeroRow,
+.bp3dContentRow {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 24px;
+
+	@media (max-width: 1024px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.bp3dHeroRow {
+	align-items: stretch;
+
+	> * {
+		height: 100%;
+	}
+}
+
+.bp3dWelcomeCard {
+	padding: 28px;
+	display: flex;
+	flex-direction: column;
+
+	.bp3dWelcomeCardBody {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	h2 {
+		font-size: 24px;
+		line-height: 1.2;
+		font-weight: 700;
+		color: var(--bpl-dashboard-title-color, #070127);
+		margin: 14px 0 8px;
+		letter-spacing: -0.3px;
+	}
+
+	> .bp3dWelcomeCardBody > p {
+		font-size: 15px;
+		line-height: 1.55;
+		color: var(--bpl-dashboard-content-color, #1b2e4b);
+		margin: 0 0 20px;
+	}
+
+	.bp3dWelcomeBanner {
+		position: relative;
+		background: transparent;
+		border-radius: 12px;
+		overflow: hidden;
+		padding: 0;
+		margin-bottom: 14px;
+		// 16:9 box; the banner SVG is authored at 16:9 too, so it fills the
+		// frame edge-to-edge — responsive, with no crop and no letterbox bars.
+		aspect-ratio: 16 / 9;
+
+		// Only darken the banner when it doubles as a video thumbnail.
+		&:has(.playButton)::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(to bottom, transparent 40%, rgba(11, 129, 238, 0.85));
+			z-index: 1;
+			pointer-events: none;
+			border-radius: 12px;
+		}
+
+		// Raster fallback fits inside the fixed-ratio box.
+		img {
+			width: 100%;
+			height: 100%;
+			display: block;
+			object-fit: contain;
+			object-position: center;
+			border-radius: 12px;
+		}
+
+		// Inline SVG: object-fit doesn't apply to inline <svg>, so size it by
+		// width and let the 16:9 viewBox drive the height. width:100% means the
+		// full artwork is always shown — the right edge can never be clipped.
+		.bp3dWelcomeBannerArt {
+			width: 100%;
+			height: auto;
+			display: block;
+			border-radius: 12px;
+		}
+
+		.playButton {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			background: #fff;
+			border: none;
+			border-radius: 50%;
+			width: 52px;
+			height: 52px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			z-index: 2;
+			color: var(--bpl-dashboard-primary-color, #0b81ee);
+			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+			transition: transform 0.2s ease;
+
+			svg {
+				width: 20px;
+				height: 20px;
+				fill: currentColor;
+				margin-left: 2px;
+			}
+
+			&:hover {
+				transform: translate(-50%, -50%) scale(1.08);
+			}
+		}
+
+		.bp3dWelcomeBannerCaption {
+			position: absolute;
+			left: 12px;
+			bottom: 10px;
+			z-index: 2;
+			display: inline-flex;
+			align-items: center;
+			font-size: 12px;
+			font-weight: 600;
+			color: #fff;
+			background: rgba(15, 23, 42, 0.55);
+			backdrop-filter: blur(4px);
+			padding: 5px 10px;
+			border-radius: 6px;
+			letter-spacing: 0.2px;
+		}
+	}
+}
+
+.bp3dWelcomeStatusRow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-bottom: 4px;
+}
+
+.bp3dWelcomeStatus {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.8px;
+	color: #15803d;
+	background: rgba(34, 197, 94, 0.12);
+	padding: 4px 10px 4px 8px;
+	border-radius: 999px;
+}
+
+.bp3dWelcomeStatusDot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #22c55e;
+	position: relative;
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: -3px;
+		border-radius: 50%;
+		background: rgba(34, 197, 94, 0.45);
+		animation: bp3dWelcomePulse 1.8s ease-out infinite;
+	}
+}
+
+.bp3dWelcomePlan {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 11.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.8px;
+	padding: 4px 10px;
+	border-radius: 999px;
+
+	&.isFree {
+		color: var(--bpl-dashboard-content-color, #1b2e4b);
+		background: #f1f3f8;
+	}
+
+	&.isPro {
+		color: #fff;
+		background: linear-gradient(135deg, #0b81ee 0%, #0a4fb8 100%);
+		box-shadow: 0 2px 6px rgba(11, 129, 238, 0.25);
+
+		svg {
+			stroke: #ffd25c;
+		}
+	}
+}
+
+.bp3dWelcomeVer {
+	display: inline-flex;
+	align-items: center;
+	font-size: 11.5px;
+	font-weight: 600;
+	color: var(--bpl-dashboard-content-color, #1b2e4b);
+	background: #f1f3f8;
+	padding: 4px 10px;
+	border-radius: 999px;
+	opacity: 0.85;
+}
+
+.bp3dWelcomeTagline {
+	font-size: 15px;
+	line-height: 1.55;
+	color: var(--bpl-dashboard-content-color, #1b2e4b);
+	margin: 0 0 18px;
+
+	strong {
+		color: var(--bpl-dashboard-title-color, #070127);
+		font-weight: 700;
+	}
+}
+
+.bp3dWelcomeFormats {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 20px;
+}
+
+.bp3dWelcomeFormatsLabel {
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.8px;
+	color: var(--bpl-dashboard-content-color, #1b2e4b);
+	opacity: 0.65;
+	margin-right: 4px;
+}
+
+.bp3dWelcomeFormat {
+	font-size: 11.5px;
+	font-weight: 700;
+	color: var(--bpl-dashboard-primary-color, #0b81ee);
+	background: rgba(11, 129, 238, 0.08);
+	padding: 4px 9px;
+	border-radius: 6px;
+	letter-spacing: 0.3px;
+
+	&.bp3dWelcomeFormatMore {
+		color: var(--bpl-dashboard-content-color, #1b2e4b);
+		background: #f1f3f8;
+	}
+}
+
+.bp3dWelcomeCard .bp3dWelcomeButtons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-top: auto;
+}
+
+.bp3dWelcomeBtn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	padding: 10px 18px !important;
+	border-radius: 9px !important;
+	border: 1.5px solid transparent;
+	text-decoration: none;
+	overflow: hidden;
+	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+	&::before {
+		display: none !important;
+	}
+
+	svg {
+		width: 15px !important;
+		height: 15px !important;
+		fill: none;
+		stroke: currentColor;
+	}
+}
+
+.bp3dWelcomeBtnPrimary {
+	background: var(--bpl-dashboard-primary-color, #0b81ee) !important;
+	color: #fff !important;
+	box-shadow: 0 2px 6px rgba(11, 129, 238, 0.25);
+
+	&:hover,
+	&:focus {
+		background: #0a6bc6 !important;
+		color: #fff !important;
+		transform: translateY(-1px);
+		box-shadow: 0 8px 18px rgba(11, 129, 238, 0.32);
+	}
+}
+
+.bp3dWelcomeBtnSecondary {
+	background: transparent !important;
+	color: var(--bpl-dashboard-primary-color, #0b81ee) !important;
+	border-color: rgba(11, 129, 238, 0.4);
+
+	&:hover,
+	&:focus {
+		background: rgba(11, 129, 238, 0.08) !important;
+		color: var(--bpl-dashboard-primary-color, #0b81ee) !important;
+		border-color: var(--bpl-dashboard-primary-color, #0b81ee);
+	}
+}
+
+.bp3dWelcomeBtnGhost {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--bpl-dashboard-content-color, #1b2e4b);
+	text-decoration: none;
+	padding: 8px 10px;
+	border-radius: 8px;
+	transition: color 0.2s ease, background 0.2s ease;
+
+	svg {
+		width: 13px;
+		height: 13px;
+		stroke: currentColor;
+		fill: none;
+	}
+
+	svg:first-child {
+		color: #f59e0b;
+	}
+
+	&:hover,
+	&:focus {
+		color: var(--bpl-dashboard-primary-color, #0b81ee);
+		background: rgba(11, 129, 238, 0.06);
+	}
+}
+
+@keyframes bp3dWelcomePulse {
+	0% { transform: scale(0.8); opacity: 0.8; }
+	100% { transform: scale(2.2); opacity: 0; }
+}
+
+// ----- Chart Types card -----
+.bp3dChartTypesCard {
+	width: 100%;
+	padding: 25px !important;
+
+	.bp3dChartTypesHeader {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 15px;
+		margin-bottom: 20px;
+
+		h3 {
+			color: var(--bpl-dashboard-title-color, #070127);
+			font-size: 18px;
+			font-weight: 600;
+			margin: 0 0 4px;
+		}
+
+		p {
+			color: var(--bpl-dashboard-content-color, #1b2e4b);
+			font-size: 13.5px;
+			line-height: 1.5;
+			margin: 0;
+			max-width: 70ch;
+		}
+
+		a {
+			font-size: 14px;
+			color: var(--bpl-dashboard-primary-color, #0b81ee);
+			text-decoration: none;
+			white-space: nowrap;
+			transition: all 0.3s ease;
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+	}
+}
+
+.bp3dChartTypesGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+	gap: 10px;
+}
+
+.bp3dChartType {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 14px;
+	background: #f7f8fb;
+	border: 1px solid #eceef3;
+	border-radius: 10px;
+	text-decoration: none;
+	transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+
+	&:hover,
+	&:focus {
+		background: #fff;
+		border-color: rgba(11, 129, 238, 0.4);
+		transform: translateY(-1px);
+
+		.bp3dChartTypeGo {
+			color: var(--bpl-dashboard-primary-color, #0b81ee);
+			transform: translateX(3px);
+		}
+	}
+}
+
+.bp3dChartTypeIcon {
+	flex: 0 0 38px;
+	width: 38px;
+	height: 38px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 9px;
+	background: rgba(11, 129, 238, 0.1);
+	color: var(--bpl-dashboard-primary-color, #0b81ee);
+}
+
+.bp3dChartTypeBody {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	flex: 1;
+}
+
+.bp3dChartTypeTitle {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--bpl-dashboard-title-color, #070127);
+}
+
+.bp3dChartTypeNote {
+	font-size: 12px;
+	line-height: 1.4;
+	color: var(--bpl-dashboard-content-color, #1b2e4b);
+	opacity: 0.75;
+}
+
+.bp3dChartTypeGo {
+	display: inline-flex;
+	align-items: center;
+	color: var(--bpl-dashboard-content-color, #1b2e4b);
+	opacity: 0.7;
+	transition: color 0.18s ease, transform 0.18s ease;
+}
+
+// ----- Help cards -----
+.bp3dHelpRow {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 20px;
+}
+
+.bp3dHelpCard {
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+
+	figure {
+		display: none;
+	}
+
+	h4 {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--bpl-dashboard-title-color, #070127);
+		margin: 0 0 8px;
+	}
+
+	p {
+		color: var(--bpl-dashboard-content-color, #1b2e4b);
+		font-size: 13px;
+		line-height: 1.5;
+		margin: 0 0 14px;
+		flex: 1;
+	}
+
+	.bPlButton {
+		align-self: flex-start;
+		background: transparent !important;
+		color: var(--bpl-dashboard-primary-color, #0b81ee) !important;
+		border: 1.5px solid rgba(11, 129, 238, 0.35);
+		padding: 7px 14px !important;
+		border-radius: 8px !important;
+		font-size: 13px !important;
+		font-weight: 600 !important;
+		text-decoration: none;
+		transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+		overflow: hidden;
+
+		&::before {
+			display: none !important;
+		}
+
+		&:hover,
+		&:focus {
+			background: var(--bpl-dashboard-primary-color, #0b81ee) !important;
+			border-color: var(--bpl-dashboard-primary-color, #0b81ee);
+			color: #fff !important;
+		}
+	}
+}
+
+// =============================================================
+// Getting Started — tabbed slider
+// =============================================================
+.bp3dGettingStarted {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 28px;
+
+	.bp3dGsHeader {
+		h2 {
+			color: var(--bpl-dashboard-title-color, #070127);
+			font-size: 22px;
+			font-weight: 600;
+			margin: 0 0 6px;
+		}
+
+		p {
+			color: var(--bpl-dashboard-content-color, #1b2e4b);
+			font-size: 14px;
+			margin: 0;
+		}
+	}
+
+	.bp3dGsSteps {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	&.bp3dGsTabbed {
+		.bp3dGsTabsNav {
+			display: flex;
+			gap: 4px;
+			padding: 4px;
+			background: #f1f3f8;
+			border-radius: 10px;
+			margin-bottom: 4px;
+		}
+
+		.bp3dGsTab {
+			flex: 1;
+			min-width: 0;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 6px;
+			padding: 9px 8px;
+			border: none;
+			background: transparent;
+			color: var(--bpl-dashboard-content-color, #1b2e4b);
+			font-size: 12.5px;
+			font-weight: 600;
+			white-space: nowrap;
+			border-radius: 7px;
+			cursor: pointer;
+			transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+
+			.bp3dGsTabIcon {
+				display: inline-flex;
+				color: currentColor;
+				opacity: 0.85;
+			}
+
+			&:hover {
+				color: var(--bpl-dashboard-title-color, #070127);
+			}
+
+			&.isActive {
+				background: #fff;
+				color: var(--bpl-dashboard-primary-color, #0b81ee);
+				box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+			}
+		}
+
+		.bp3dGsTabsViewport {
+			overflow: hidden;
+			border-radius: 8px;
+		}
+
+		.bp3dGsTabsTrack {
+			display: flex;
+			width: 100%;
+			transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+		}
+
+		.bp3dGsTabPanel {
+			flex: 0 0 100%;
+			min-width: 0;
+			padding: 2px;
+		}
+	}
+
+	.bp3dGsStep {
+		display: flex;
+		gap: 14px;
+		padding: 16px;
+		background: #f7f8fb;
+		border: 1px solid #eceef3;
+		border-radius: 10px;
+		align-items: flex-start;
+		transition: border-color 0.15s ease, background 0.15s ease;
+
+		&:hover {
+			border-color: rgba(11, 129, 238, 0.4);
+			background: #fff;
+		}
+	}
+
+	.bp3dGsStepNum {
+		flex: 0 0 32px;
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		background: var(--bpl-dashboard-primary-color, #0b81ee);
+		color: #fff;
+		font-weight: 600;
+		font-size: 14px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.bp3dGsStepBody {
+		h3 {
+			color: var(--bpl-dashboard-title-color, #070127);
+			font-size: 15px;
+			font-weight: 600;
+			margin: 4px 0 6px;
+		}
+
+		p {
+			color: var(--bpl-dashboard-content-color, #1b2e4b);
+			font-size: 14px;
+			line-height: 1.5;
+			margin: 0 0 10px;
+		}
+	}
+
+	.bp3dGsLink {
+		color: var(--bpl-dashboard-primary-color, #0b81ee);
+		font-size: 13px;
+		font-weight: 600;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	.bp3dGsDocs {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 18px 20px;
+		border-radius: 10px;
+		background: linear-gradient(135deg, rgba(11, 129, 238, 0.08), rgba(11, 129, 238, 0.02));
+		border: 1px solid rgba(11, 129, 238, 0.18);
+		flex-wrap: wrap;
+
+		h3 {
+			color: var(--bpl-dashboard-title-color, #070127);
+			font-size: 16px;
+			font-weight: 600;
+			margin: 0 0 4px;
+		}
+
+		p {
+			color: var(--bpl-dashboard-content-color, #1b2e4b);
+			font-size: 14px;
+			margin: 0;
+		}
+	}
+
+	.bp3dGsDocsBtn {
+		background: var(--bpl-dashboard-primary-color, #0b81ee);
+		color: #fff;
+		padding: 9px 18px;
+		border-radius: 6px;
+		font-size: 14px;
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+
+		&:hover,
+		&:focus {
+			color: #fff;
+			opacity: 0.92;
+		}
+	}
+}
+
+// ==============================================================
+// V4 — sharp-edge variant
+// ==============================================================
+.bPlDashboardV4,
+.bPlDashboardV4 *,
+.bPlDashboardV4 *::before,
+.bPlDashboardV4 *::after {
+	border-radius: 0 !important;
+}
+
+// V4 — Welcome left, Getting Started right
+.bPlDashboardV4 .bp3dHeroRow {
+	> .bp3dGettingStarted { order: 2; }
+	> .bp3dWelcomeCard { order: 1; }
+}
+
+#bpbcbDashboard {
+
+	.bPlDashboard .bPlDashboardBox {
+		background-color: #fbfbfb;
+	}
+
+	.bPlDashboard .bPlDashboardContainer {
+		max-width: 1500px;
+	}
+
+	.filterDemoModal {
+		border-radius: 8px;
+	}
+
+	.filterItem p {
+		margin-left: 8px;
+	}
+
+	.filterItemImg {
+		border-radius: 8px;
+		object-fit: contain;
+	}
+
+	.filterDemoModal {
+
+		img {
+			border-radius: 5px 5px 0 0;
+		}
+	}
+
+	.overviewBanner img {
+		height: auto;
+		max-width: 100%;
+		width: 100%;
+		background-color: aliceblue;
+	}
+}
+
+
+.bPlBcDashboardSettings {
+	max-width: 1200px;
+	padding: 32px !important;
+	margin: 0 auto;
+
+	h2 {
+		font-size: 24px;
+		font-weight: 600;
+		color: var(--bpl-dashboard-title-color, #001737);
+		margin-bottom: 10px;
+	}
+
+	p {
+		font-size: 16px;
+		max-width: 700px;
+		color: var(--bpl-dashboard-content-color, #1B2E4B);
+		margin-bottom: 24px;
+	}
+
+	ul {
+		list-style: none;
+		padding: 0;
+		margin: 10px 0 24px 0;
+
+		li {
+			font-size: 14px;
+			position: relative;
+			color: rgba(var(--bpl-dashboard-title-color-rgb, #001737), 0.75);
+			background: transparent;
+			border-radius: 5px;
+			padding-left: 22px;
+
+			&::before {
+				content: '';
+				width: 6px;
+				height: 6px;
+				position: absolute;
+				top: 50%;
+				left: 7px;
+				transform: translateY(-50%);
+				background: currentColor;
+				border-radius: 50%;
+			}
+		}
+	}
+
+	.settingsWarning {
+		color: #b45309;
+		font-weight: 500;
+	}
+
+	.settingsControl {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: 16px;
+		padding-top: 16px;
+		border-top: 1px solid #485e9033;
+	}
+
+	.toggleControl {
+		position: relative;
+		display: inline-block;
+		width: 44px;
+		height: 24px;
+		flex-shrink: 0;
+
+		input {
+			opacity: 0;
+			width: 0;
+			height: 0;
+
+			&:checked+.toggleSlider {
+				background: var(--bpl-dashboard-primary-color);
+
+				&::before {
+					transform: translateX(20px);
+				}
+			}
+
+			&:disabled+.toggleSlider {
+				opacity: 0.6;
+			}
+		}
+
+		.toggleSlider {
+			position: absolute;
+			inset: 0;
+			background: #cbd5e1;
+			border-radius: 24px;
+			cursor: pointer;
+			transition: background 0.2s;
+
+			&::before {
+				content: '';
+				position: absolute;
+				width: 18px;
+				height: 18px;
+				left: 3px;
+				bottom: 3px;
+				background: #fff;
+				border-radius: 50%;
+				transition: transform 0.2s;
+			}
+		}
+	}
+
+	.toggleLabel {
+		font-size: 13px;
+		color: var(--bpl-dashboard-content-color);
+	}
+
+	.settingsNotice {
+		margin-top: 14px;
+		padding: 10px 14px;
+		border-radius: 6px;
+		font-size: 13px;
+		font-weight: 500;
+
+		&.success {
+			background: #f0fdf4;
+			color: #166534;
+			border: 1px solid #bbf7d0;
+		}
+
+		&.warning {
+			background: #fffbeb;
+			color: #92400e;
+			border: 1px solid #fde68a;
+		}
+	}
 }
