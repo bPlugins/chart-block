@@ -30,25 +30,31 @@ const Edit = (props) => {
   const [summary, setSummary] = useState({});
   const [activeIndex, setActiveIndex] = useState(0);
 
+  // Dataset values are not always plain numbers: old saved blocks can hold numeric
+  // strings, and scatter/bubble/candlestick datasets hold objects ({x,y}, {o,h,l,c}).
+  // Summing those raw produced a string/object, so `.toFixed()` was not a function.
+  const sumValues = (values) =>
+    (Array.isArray(values) ? values : []).reduce((a, c) => {
+      const n = parseFloat(c);
+
+      return a + (Number.isFinite(n) ? n : 0);
+    }, 0);
+
   useEffect(() => {
     let total = 0;
+    const datasetList = Array.isArray(data?.datasets) ? data.datasets : [];
 
-    const labels = data.labels.map((l, i) => {
-      const sum = parseFloat(
-        data.datasets
-          .map((d) => d.data[i])
-          ?.reduce((a, c) => a + c, 0)
-          ?.toFixed(2)
-      );
+    const labels = (Array.isArray(data?.labels) ? data.labels : []).map((l, i) => {
+      const sum = parseFloat(sumValues(datasetList.map((d) => d?.data?.[i])).toFixed(2));
 
       return { [l]: sum };
     });
 
-    const datasets = data.datasets.map((d) => {
-      const sum = parseFloat(d.data?.reduce((a, c) => a + c, 0)?.toFixed(2));
+    const datasets = datasetList.map((d) => {
+      const sum = parseFloat(sumValues(d?.data).toFixed(2));
       total += sum;
 
-      return { [d.label]: sum };
+      return { [d?.label]: sum };
     });
 
     setSummary((prev) => ({

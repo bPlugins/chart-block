@@ -110,6 +110,11 @@ export const dashboardInfo = (info) => {
     },
     changelogs: [
       {
+        type: 'fix',
+        version: '1.1.9 - 20 August, 2026',
+        list: ['Fix the JavaScript conflict.'],
+      },
+      {
         type: 'update',
         version: '1.1.8 - 12 August, 2026',
         list: ['Improved the admin dashboard UI.'],
