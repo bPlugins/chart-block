@@ -109,6 +109,11 @@ export const dashboardInfo = (info) => {
       public_key: 'pk_e8ee503e1b981e8777e10621d3f8a',
     },
     changelogs: [
+          {
+        type: 'new',
+        version: '1.2.0 - 09 September, 2026',
+        list: ['Live Data Connecting (Google Sheets & WooCommerce Orders)'],
+      },
       {
         type: 'fix',
         version: '1.1.9 - 20 August, 2026',
@@ -143,6 +148,7 @@ export const dashboardInfo = (info) => {
       'Animation Controls: Full control over chart animations and speed.',
       'Advanced Typography: Custom Google Fonts and multi-device sizing.',
       'Customization: Currency Symbols and Advanced Data Editor.',
+      'Live Data Connecting (Google Sheets & WooCommerce Orders)'
     ],
 
     //Dashboard aer Stat now button ta

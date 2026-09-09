@@ -48,10 +48,9 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 * **Animation Controls:** Full control over chart animations and speed.
 * **Advanced Typography:** Custom Google Fonts and multi-device sizing.
 * **Customization:** Currency Symbols and Advanced Data Editor.
+* **Live Data Connecting** (Google Sheets & WooCommerce Orders)
+* **Different Types:** Chart block comes with different types, you can easily switch the type of chart.
 
-= Features =
-- **Fully Customizable**: All the options you need to arrange the showcase to your liking are available here.
-- **Different Types**: Chart block comes with different types, you can easily switch the type of chart.
 
 
 = How to use =
@@ -201,6 +200,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Changelog ==
 
 
+
+= 1.2.0 – 09 September 2026 =
+* Live Data Connecting (Google Sheets & WooCommerce Orders)
+
+= 1.1.9 – 20 August 2026 =
+* Fix the JavaScript conflict.
 
 = 1.1.8 – 12 August 2026 =
 * Improved the admin dashboard UI.
