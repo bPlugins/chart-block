@@ -9,7 +9,7 @@ Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Represent your data by symbols, such as bars, lines, or pie charts.
+Represent your data by symbols, such as bars, lines, or pie charts .
 
 == Description ==
 
