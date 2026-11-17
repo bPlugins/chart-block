@@ -80,8 +80,7 @@ else {
     require_once BCHART_DIR_PATH . 'includes/class-chart-block-dependencies.php';
     require_once BCHART_DIR_PATH . 'includes/class-chart-block-promo-banner.php';
     new ChartBlock_Dependencies();
-
-    function pluginActionLinks( $links, $file ) {
+        function cbpluginActionLinks( $links, $file ) {
     if ( plugin_basename( __FILE__ ) === $file ) {
         $goProLink = 'https://bplugins.com/products/chart-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
 
@@ -100,6 +99,8 @@ else {
     return $links;
 }
 
-add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'pluginActionLinks', 10, 2 );
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'cbpluginActionLinks', 10, 2 );
+
+
 }
 

@@ -1,4 +1,3 @@
-
 <?php
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -224,6 +223,7 @@ if ( ! class_exists( 'chart_PromoBanner' ) ) {
                 font-size: 12px;
                 color: var(--bpl-muted);
                 flex-wrap: wrap;
+                margin-top:10px;
             }
 
             #chart-promo-banner .chart-feature-chips span {
