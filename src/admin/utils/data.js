@@ -6,19 +6,17 @@ import proThumbnail from '../assets/pro-features.svg';
 const slug = 'chart-block';
 
 export const dashboardInfo = (info) => {
-  const { version, isPremium, hasPro, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
-  const proSuffix = isPremium ? ' Pro' : '';
+  const { version, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
+
   return {
     slug,
     version,
-    isPremium,
-    hasPro,
     displayOurPlugins: true,
     licenseActiveNonce,
     deleteDataOnUninstall,
     uninstallNonce,
-    name: `Chart Block ${proSuffix}`,
-    displayName: `Chart Block - Interactive Data Visualization ${proSuffix}`,
+    name: `Chart Block `,
+    displayName: `Chart Block - Interactive Data Visualization `,
     description:
       'Chart Block is a powerful and flexible chart plugin for WordPress that transforms your data into beautiful, interactive visualizations. Chart Block offers over 9 chart types, responsive design, and deep customization—all within the native Gutenberg block editor.',
     tagline: 'Turn any dataset into a beautiful, interactive chart — right inside the block editor, no code required.',
@@ -109,6 +107,11 @@ export const dashboardInfo = (info) => {
       public_key: 'pk_e8ee503e1b981e8777e10621d3f8a',
     },
     changelogs: [
+          {
+        type: 'update',
+        version: '1.2.1 - 17 November, 2026',
+        list: ["Update: Added Black Friday & Cyber Monday (BFCM) promotional banner."],
+      },
           {
         type: 'new',
         version: '1.2.0 - 09 September, 2026',
