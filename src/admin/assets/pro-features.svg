@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="cbProTitle cbProDesc" font-family="'Poppins','Segoe UI',Arial,sans-serif">
+	<title id="cbProTitle">Chart Block Pro features</title>
+	<desc id="cbProDesc">Chart Block Pro unlocks donut and semi-circle modes, legend/grid/axis toggles, animation controls, a frontend download button and advanced typography.</desc>
+
+	<!-- ============================================================
+	     Sits inside the ProAds figure (lavender ground), so the artwork
+	     ships its own white card and a transparent outer background.
+	     Brand: primary #0B81EE, secondary #8C74FD.
+	     ============================================================ -->
+	<defs>
+		<linearGradient id="cbProBadge" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#0b81ee"/>
+			<stop offset="1" stop-color="#8c74fd"/>
+		</linearGradient>
+		<filter id="cbProShadow" x="-10%" y="-15%" width="120%" height="135%">
+			<feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#5b6bd6" flood-opacity="0.16"/>
+		</filter>
+	</defs>
+
+	<!-- ============================================================ LAYER: Card -->
+	<rect x="8" y="8" width="704" height="244" rx="20" fill="#ffffff" filter="url(#cbProShadow)"/>
+
+	<!-- ============================================================ LAYER: Donut chart (Donut & Semi-circle mode) -->
+	<g id="cbPro-donut" data-name="Donut chart" transform="translate(112 130)">
+		<circle r="52" fill="none" stroke="#eef1f6" stroke-width="26"/>
+
+		<!-- segments: 40% / 25% / 20% / 15% of a 326.7 circumference -->
+		<g transform="rotate(-90)" fill="none" stroke-width="26" stroke-linecap="butt">
+			<circle r="52" stroke="#0b81ee" stroke-dasharray="130.7 196" stroke-dashoffset="0"/>
+			<circle r="52" stroke="#8c74fd" stroke-dasharray="81.7 245" stroke-dashoffset="-130.7"/>
+			<circle r="52" stroke="#4fb0ff" stroke-dasharray="65.3 261.4" stroke-dashoffset="-212.4"/>
+			<circle r="52" stroke="#c084fc" stroke-dasharray="49 277.7" stroke-dashoffset="-277.7"/>
+		</g>
+
+		<text y="5" font-size="15" font-weight="700" fill="#0b81ee" text-anchor="middle" letter-spacing="0.5">PRO</text>
+	</g>
+
+	<!-- ============================================================ LAYER: Pro badge -->
+	<g id="cbPro-badge" data-name="Pro badge">
+		<rect x="596" y="26" width="90" height="28" rx="14" fill="url(#cbProBadge)"/>
+		<path d="M609.6 45.4 L608.2 35.4 L613.1 39 L617 33.4 L620.9 39 L625.8 35.4 L624.4 45.4 Z" fill="#ffd25c"/>
+		<text x="658" y="45" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">PRO</text>
+	</g>
+
+	<!-- ============================================================ LAYER: Feature tiles (2 x 2) -->
+	<g id="cbPro-features" data-name="Feature tiles">
+
+		<!-- Legend, Grid & Axis -->
+		<g transform="translate(214 66)">
+			<rect width="230" height="76" rx="12" fill="#f7f8fb" stroke="#eceef3"/>
+			<rect x="16" y="22" width="32" height="32" rx="9" fill="#0b81ee" opacity="0.1"/>
+			<g transform="translate(24 30)" fill="none" stroke="#0b81ee" stroke-width="1.8" stroke-linecap="round">
+				<rect x="0.5" y="2.5" width="15" height="9" rx="4.5"/>
+				<circle cx="11" cy="7" r="2.6" fill="#0b81ee" stroke="none"/>
+			</g>
+			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Legend, Grid &amp; Axis</text>
+			<text x="58" y="55" font-size="11" fill="#64748b">Toggle on every chart type</text>
+		</g>
+
+		<!-- Animation Controls -->
+		<g transform="translate(458 66)">
+			<rect width="230" height="76" rx="12" fill="#f7f8fb" stroke="#eceef3"/>
+			<rect x="16" y="22" width="32" height="32" rx="9" fill="#8c74fd" opacity="0.12"/>
+			<g transform="translate(24 30)" fill="none" stroke="#8c74fd" stroke-width="1.8" stroke-linecap="round">
+				<path d="M1 12.5A7.5 7.5 0 1 1 15 8.8"/>
+				<polyline points="15.5 4 15.5 9 10.5 9"/>
+			</g>
+			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Animation Controls</text>
+			<text x="58" y="55" font-size="11" fill="#64748b">Full control over speed</text>
+		</g>
+
+		<!-- Download Button -->
+		<g transform="translate(214 158)">
+			<rect width="230" height="76" rx="12" fill="#f7f8fb" stroke="#eceef3"/>
+			<rect x="16" y="22" width="32" height="32" rx="9" fill="#0b81ee" opacity="0.1"/>
+			<g transform="translate(24 30)" fill="none" stroke="#0b81ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M8 1v9"/>
+				<polyline points="4.5 6.5 8 10 11.5 6.5"/>
+				<path d="M1.5 12.5h13"/>
+			</g>
+			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Download Button</text>
+			<text x="58" y="55" font-size="11" fill="#64748b">Export charts from the front end</text>
+		</g>
+
+		<!-- Advanced Typography -->
+		<g transform="translate(458 158)">
+			<rect width="230" height="76" rx="12" fill="#f7f8fb" stroke="#eceef3"/>
+			<rect x="16" y="22" width="32" height="32" rx="9" fill="#8c74fd" opacity="0.12"/>
+			<text x="32" y="45" font-size="15" font-weight="700" fill="#8c74fd" text-anchor="middle">Aa</text>
+			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Advanced Typography</text>
+			<text x="58" y="55" font-size="11" fill="#64748b">Google Fonts &amp; device sizing</text>
+		</g>
+	</g>
+
+	<!-- ============================================================ LAYER: Donut caption -->
+	<text x="112" y="212" font-size="12" font-weight="600" fill="#34425e" text-anchor="middle">Donut &amp; Semi-circle</text>
+	<text x="112" y="229" font-size="11" fill="#64748b" text-anchor="middle">Segments separate</text>
+</svg>

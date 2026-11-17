@@ -1,0 +1,39 @@
+.bPlBlockPreviewWrapper {
+	display: flex;
+	align-items: center;
+
+	.bPl-previewBtn {
+
+		&.bPl-activeBtn {
+			background: #4527a4;
+			color: #fff;
+		}
+	}
+
+	.bPl-previewBtn {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.labelPro {
+		background-color: #4527a4;
+		color: #fff;
+		font-size: 10px;
+		font-weight: 700;
+		padding: 2px 4px;
+		border-radius: 4px;
+		text-transform: uppercase;
+	}
+
+	.labelProActive {
+		color: #4527a4;
+		background-color: #fff;
+		font-size: 10px;
+		font-weight: 700;
+		padding: 2px 4px;
+		border-radius: 4px;
+		text-transform: uppercase;
+	}
+}

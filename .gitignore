@@ -1,3 +1,8 @@
 node_modules
 .env
 *.zip
+.history
+
+# Source maps are only produced by `npm start` (development). They must never be
+# committed or shipped - they added ~6.5MB to the build folder.
+build/**/*.map

@@ -7,12 +7,25 @@ $secondaryColor: #FF7A00;
 }
 
 // Chart
-.wp-block-b-chart-chart {
-	* {
-		box-sizing: border-box;
-	}
 
-	.bChart {
+
+.wp-block-b-chart-chart {
+  box-sizing: border-box;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .icon {
+    font-style: inherit;
+  }
+
+  img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+	.chart-block {
 		max-width: 100%;
 		display: inline-block;
 
@@ -46,4 +59,2049 @@ $secondaryColor: #FF7A00;
 			}
 		}
 	}
+
+
+  .bp-bchart-block {
+    p {
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    //!barchart css
+    //title
+    .bpbc-barchat-title {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+    }
+    //Subtitle
+    .bar-subtitle-h3 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    //legend Css
+    .column-legend {
+      display: flex;
+      justify-content: center;
+      gap: 13px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      padding: 8px;
+      margin-top: 16px;
+
+      .column-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .column-legend-color {
+          width: 16px;
+          height: 16px;
+          border-radius: 4px;
+        }
+
+        .column-legend-text {
+          font-size: 14px;
+          font-weight: 500;
+        }
+      }
+    }
+
+    /* wrapper row */
+    .chart-download-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    /*  select  */
+    .chart-download-select {
+      min-width: 150px;
+      padding: 8px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background-color: #fff;
+      cursor: pointer;
+    }
+
+    /* select focus */
+    .chart-download-select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    /* button */
+    .chart-download-btn {
+      padding: 8px 16px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: none;
+      background-color: #2563eb;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    /* hover */
+    .chart-download-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* disabled state */
+    .chart-download-btn:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .bpl-vertical-wapper {
+      border-radius: 5px;
+      padding: 6px;
+
+      .bpl-chart-Width {
+        .bpbc-barchat-x-axis-label {
+          font-size: 14px;
+          font-weight: 600;
+        }
+
+        .bpbc-barchat-y-axis-label {
+          font-size: 14px;
+          font-weight: 600;
+        }
+
+        svg {
+          rect {
+            transition:
+              fill 0.3s ease,
+              opacity 0.3s ease,
+              filter 0.3s ease;
+            cursor: pointer;
+
+            &:hover {
+              opacity: 0.9;
+              filter: brightness(1.1);
+            }
+          }
+        }
+
+        .tools-tip-wapper {
+          position: absolute;
+          background-color: rgba(0, 0, 0, 0.85);
+          color: #fff;
+          padding: 8px 12px;
+          border-radius: 6px;
+          font-size: 14px;
+          pointer-events: none;
+          transform: translate(-50%, -100%);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+          white-space: nowrap;
+          z-index: 100;
+          transition:
+            left 0.15s ease-out,
+            top 0.15s ease-out,
+            opacity 0.2s ease-in-out;
+          opacity: 1;
+
+          &.hiding {
+            opacity: 0;
+          }
+
+          .tools-top-label {
+            font-weight: 700;
+          }
+
+          .tools-top-value-section {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            margin-top: 5px;
+
+            .tools-top-value-checkBox {
+              width: 16px;
+              height: 16px;
+              border-radius: 4px;
+              border: 2px solid #fff;
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+            }
+          }
+        }
+      }
+    }
+
+    //! GroupBar chart css
+    .group-two-wrapper {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 5px;
+
+      .chart-container {
+        margin: 0 auto;
+        padding: 12px;
+        border-radius: 5px;
+
+        .chart-header {
+          text-align: center;
+
+          .chart-h2 {
+            text-align: center;
+            margin-bottom: 13px;
+            margin-top: 0;
+          }
+
+          h3 {
+            margin: 0;
+          }
+
+          .chart-subtitle-h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+          }
+
+          .legend {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 3px;
+
+            .legend-item {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+
+              .legend-color {
+                width: 16px;
+                height: 16px;
+                border-radius: 4px;
+              }
+
+              .legend-series-name {
+                font-size: 15px;
+                font-weight: 500;
+              }
+            }
+          }
+
+          /* wrapper row */
+          .chart-download-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 16px;
+          }
+
+          /*  select  */
+          .chart-download-select {
+            min-width: 150px;
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background-color: #fff;
+            cursor: pointer;
+          }
+
+          /* select focus */
+          .chart-download-select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+          }
+
+          /* button */
+          .chart-download-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: none;
+            background-color: #2563eb;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+          }
+
+          /* hover */
+          .chart-download-btn:hover {
+            background-color: #1d4ed8;
+          }
+
+          /* disabled state */
+          .chart-download-btn:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+          }
+        }
+
+        .group-svg-wrapper {
+          position: relative;
+          width: 100%;
+          margin: 0 auto;
+
+          .chart-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+
+            .axis-line {
+              stroke: #e5e7eb;
+              stroke-width: 2;
+            }
+
+            .grid-line {
+              stroke: #9da6b9;
+              stroke-dasharray: 4 4;
+              stroke-width: 1;
+              opacity: 0.3;
+            }
+
+            .y-label {
+              fill: #4b5563;
+              font-size: 0.875rem;
+            }
+
+            .bar {
+              opacity: 1;
+              cursor: pointer;
+            }
+
+            .x-axis-title,
+            .y-axis-title {
+              fill: #374151;
+              font-weight: 700;
+            }
+
+            .category-label {
+              fill: #374151;
+              font-weight: 600;
+            }
+
+            /* Tablet only */
+            @media (min-width: 641px) and (max-width: 1024px) {
+              .category-label {
+                transform: rotate(-30deg);
+                transform-origin: top right;
+                transform-box: fill-box;
+                text-anchor: end;
+              }
+            }
+
+            @media (max-width: 640px) {
+              .category-label {
+                transform: rotate(-45deg);
+                transform-origin: top right;
+                transform-box: fill-box;
+                text-anchor: end;
+              }
+            }
+          }
+
+          /* TOOLTIP */
+          .group-tooltip {
+            position: fixed;
+            background: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            width: 170px;
+            pointer-events: none;
+            transition:
+              left 0.1s ease-out,
+              top 0.1s ease-out;
+            z-index: 9999;
+
+            .group-tools-wapper {
+              display: flex;
+              align-items: center;
+
+              .group-tooltip-title {
+                font-size: 18px;
+                font-weight: 600;
+              }
+
+              .group-tooltip-checkbox {
+                width: 15px;
+                height: 15px;
+                display: inline-block;
+                margin-right: 6px;
+              }
+            }
+
+            .group-labelsValue {
+              font-size: 14px;
+              font-weight: 500;
+            }
+          }
+        }
+      }
+    }
+
+    //!Stacked chart Css
+    .bchart-stacked-main-wapper {
+      padding: 12px;
+      border-radius: 5px;
+
+      .stack-svg-wapper {
+        overflow-x: auto;
+        overflow-y: hidden;
+        margin: 0 auto;
+        position: relative;
+        width: 100%;
+        //toolsTip
+        .stack-tooltip {
+          position: absolute;
+          background: rgba(5, 3, 3, 0.9);
+          color: #fff;
+          padding: 10px 12px;
+          border-radius: 8px;
+          font-size: 12px;
+          min-width: 160px;
+          pointer-events: none;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+          z-index: 999;
+        }
+
+        .stack-tooltip-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+          font-size: 13px;
+        }
+
+        .stack-tooltip-row {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          margin-top: 4px;
+        }
+
+        .stack-tooltip-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 2px;
+          display: inline-block;
+        }
+
+        .stack-tooltip-name {
+          flex: 1;
+          opacity: 0.9;
+        }
+
+        .stack-tooltip-value {
+          font-weight: 600;
+        }
+      }
+    }
+
+    .stacked-chart-title {
+      margin: 0 0 0.5rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1e1e1e;
+      text-align: center;
+    }
+
+    .stacked-subtitle-h3 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .stacked-chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      margin-top: 1rem;
+      .stacked-chart-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+
+        .stacked-chart-legend-color {
+          display: inline-block;
+          width: 16px;
+          height: 16px;
+          border-radius: 3px;
+          flex-shrink: 0;
+        }
+
+        .stacked-chart-legend-label {
+          color: #4a4a4a;
+          font-weight: 500;
+        }
+      }
+    }
+
+    //!PieCharts Css
+    .bc-PieChartswrapper {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 20px;
+      max-width: 1340px;
+      margin: 0 auto;
+
+      .pieChartSection {
+        width: 100%;
+
+        .pieChartSvg {
+          width: 100%;
+          height: auto;
+
+          .pieChartSvgbar {
+            cursor: pointer;
+          }
+
+          .pieChartPath {
+            cursor: pointer;
+            transition: all 300ms ease;
+          }
+
+          .pieChartPath:hover {
+            opacity: 0.8;
+          }
+
+          .bc-legend-label {
+            font-family: inherit;
+
+            .bc-legend-label-text {
+              font-size: 16px;
+              font-weight: 600;
+            }
+
+            .tspanValue {
+              font-size: 14px;
+              font-weight: 500;
+            }
+          }
+        }
+      }
+
+      /* toolstipcss */
+      .pie-custom-tooltip {
+        position: absolute; /* এখন এটি .bc-PieChartswrapper এর সাপেক্ষে বসবে */
+        background-color: rgba(0, 0, 0, 0.85);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 4px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -100%); /* টুলটিপকে মাউসের ঠিক মাঝখানে উপরে দেখাবে */
+        transition: opacity 0.2s ease-in-out;
+        white-space: nowrap;
+
+        .tools-top-value-section {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+
+          .toolstip-value {
+            font-size: 12px;
+            font-weight: 500;
+          }
+
+          .tools-top-value-pie-checkBox {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+          }
+        }
+
+        .pie-tooltip-data {
+          font-weight: 700;
+          font-size: 15px;
+          margin-bottom: 4px;
+        }
+      }
+
+      //Legend
+      .bc-PieChartsLegend {
+        flex: 1 1 250px;
+        display: flex;
+        flex-direction: column;
+        max-height: 450px;
+
+        .bc-PieChartsLegendHeader {
+          padding-bottom: 10px;
+          text-align: center;
+
+          .bc-PieChartsLegendH2 {
+            margin: 0;
+            font-size: 20px;
+            color: #1e293b;
+          }
+
+          .bc-PieChartsLegendSub {
+            margin: 0;
+            font-size: 14px;
+            color: #1e293b;
+            padding: 10px 0;
+          }
+          //download css
+          .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 16px;
+            margin-bottom: 20px;
+          }
+        }
+
+        .bc-PieChartsLegendScroll {
+          overflow-y: auto;
+          flex: 1;
+          padding: 10px 5px;
+          scrollbar-width: thin;
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 12px;
+          justify-content: center;
+
+          .bc-PieChartsLegendlist {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1.5px solid #edf2f7;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            min-width: 140px;
+
+            &:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+              border-color: #e2e8f0;
+            }
+
+            .bc-legendSection {
+              display: flex;
+              align-items: center;
+              gap: 14px;
+              width: 100%;
+
+              .bc-legendSectionColor {
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                flex-shrink: 0;
+                box-shadow:
+                  0 0 0 2px rgba(255, 255, 255, 1),
+                  0 0 0 4px rgba(0, 0, 0, 0.05);
+              }
+
+              .bc-legendSectionText {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+
+                .bc-legendSectionLabel {
+                  font-size: 14px;
+                  font-weight: 600;
+                  color: #2d3748;
+                  white-space: nowrap;
+                }
+
+                .bc-legendSectionValue {
+                  font-size: 13px;
+                  font-weight: 500;
+                  color: #718096;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    //!Multline chart
+    .bclineChartMinWapper {
+      width: 100%;
+      min-height: 400px;
+      background: #fbfbfb;
+      padding: 10px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      position: relative;
+
+      .line-chart-header {
+        text-align: center;
+
+        .line-chart-h2 {
+          text-align: center;
+          margin-bottom: 13px;
+          margin-top: 0;
+        }
+
+        h3 {
+          margin: 0;
+        }
+
+        .line-chart-subtitle-h3 {
+          font-size: 15px;
+          margin-bottom: 12px;
+        }
+
+        .legend {
+          display: flex;
+          justify-content: center;
+          gap: 14px;
+          flex-wrap: wrap;
+          margin-top: 3px;
+
+          .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .legend-color {
+              width: 16px;
+              height: 16px;
+              border-radius: 4px;
+            }
+
+            .legend-series-name {
+              font-size: 15px;
+              font-weight: 500;
+            }
+          }
+        }
+
+        /* wrapper row */
+        .chart-download-row {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          justify-content: center;
+          margin-top: 16px;
+        }
+
+        /*  select  */
+        .chart-download-select {
+          min-width: 150px;
+          padding: 8px 12px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: 1px solid #d1d5db;
+          background-color: #fff;
+          cursor: pointer;
+        }
+
+        /* select focus */
+        .chart-download-select:focus {
+          outline: none;
+          border-color: #2563eb;
+          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        /* button */
+        .chart-download-btn {
+          padding: 8px 16px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: none;
+          background-color: #2563eb;
+          color: #fff;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+        }
+
+        /* hover */
+        .chart-download-btn:hover {
+          background-color: #1d4ed8;
+        }
+
+        /* disabled state */
+        .chart-download-btn:disabled {
+          background-color: #9ca3af;
+          cursor: not-allowed;
+        }
+      }
+      //legend
+      .line-column-legend {
+        display: flex;
+        justify-content: center;
+        gap: 13px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        padding: 8px;
+        margin-top: 16px;
+
+        .column-legend-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          .column-legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+          }
+
+          .column-legend-text {
+            font-size: 14px;
+            font-weight: 500;
+          }
+        }
+      }
+
+      /* Download */
+      .chart-download-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 16px;
+        margin-bottom: 20px;
+
+        /*  select  */
+        .chart-download-select {
+          min-width: 150px;
+          padding: 8px 12px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: 1px solid #d1d5db;
+          background-color: #fff;
+          cursor: pointer;
+        }
+
+        /* button */
+        .chart-download-btn {
+          padding: 8px 16px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: none;
+          background-color: #2563eb;
+          color: #fff;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+        }
+
+        /* hover */
+        .chart-download-btn:hover {
+          background-color: #1d4ed8;
+        }
+
+        /* disabled state */
+        .chart-download-btn:disabled {
+          background-color: #9ca3af;
+          cursor: not-allowed;
+        }
+      }
+
+      .lineChartSvgWapper {
+        overflow-x: auto;
+        overflow-y: hidden;
+        margin: 0 auto;
+        position: relative;
+        -webkit-overflow-scrolling: touch;
+
+        .lineChartSvg {
+          display: block;
+
+          .lineChartAxios {
+            shape-rendering: crispedges !important;
+            stroke-width: 1px !important;
+            vector-effect: non-scaling-stroke !important;
+          }
+
+          .lineChartAxisText {
+            font-size: 12px;
+            fill: #888;
+            font-family: sans-serif;
+            font-weight: 500;
+          }
+        }
+
+        .bcToolstipShowWapper {
+          position: absolute;
+          background-color: rgba(255, 255, 255, 0.95);
+          border: 1px solid #ccc;
+          padding: 8px;
+          border-radius: 4px;
+          pointer-events: none;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+          z-index: 9999;
+          min-width: 150px;
+          display: block;
+          transition:
+            left 0.2s ease-out,
+            top 0.2s ease-out;
+
+          .bctoolstipData {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            gap: 10px;
+
+            .bctoolsValue {
+              font-weight: 600;
+            }
+          }
+        }
+      }
+    }
+
+    //!Single Chart
+    .bcSingleLineChartwapper {
+      width: 100%;
+      background: #91a1a000;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 0 auto;
+      //Header title/Subtitle
+      .line-chart-header {
+        text-align: center;
+
+        .line-chart-h2 {
+          text-align: center;
+          margin-bottom: 13px;
+          margin-top: 0;
+        }
+
+        h3 {
+          margin: 0;
+        }
+
+        .line-chart-subtitle-h3 {
+          font-size: 15px;
+          margin-bottom: 12px;
+        }
+
+        .legend {
+          display: flex;
+          justify-content: center;
+          gap: 14px;
+          flex-wrap: wrap;
+          margin-top: 3px;
+
+          .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .legend-color {
+              width: 16px;
+              height: 16px;
+              border-radius: 4px;
+            }
+
+            .legend-series-name {
+              font-size: 15px;
+              font-weight: 500;
+            }
+          }
+        }
+
+        /* wrapper row */
+        .chart-download-row {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          justify-content: center;
+          margin-top: 16px;
+        }
+
+        /*  select  */
+        .chart-download-select {
+          min-width: 150px;
+          padding: 8px 12px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: 1px solid #d1d5db;
+          background-color: #fff;
+          cursor: pointer;
+        }
+
+        /* select focus */
+        .chart-download-select:focus {
+          outline: none;
+          border-color: #2563eb;
+          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        /* button */
+        .chart-download-btn {
+          padding: 8px 16px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: none;
+          background-color: #2563eb;
+          color: #fff;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+        }
+
+        /* hover */
+        .chart-download-btn:hover {
+          background-color: #1d4ed8;
+        }
+
+        /* disabled state */
+        .chart-download-btn:disabled {
+          background-color: #9ca3af;
+          cursor: not-allowed;
+        }
+      }
+      //legend
+      .line-column-legend {
+        display: flex;
+        justify-content: center;
+        gap: 13px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        padding: 8px;
+        margin-top: 16px;
+
+        .column-legend-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          .column-legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+          }
+
+          .column-legend-text {
+            font-size: 14px;
+            font-weight: 500;
+          }
+        }
+      }
+
+      /* Download */
+      .chart-download-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 16px;
+        margin-bottom: 20px;
+
+        /*  select  */
+        .chart-download-select {
+          min-width: 150px;
+          padding: 8px 12px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: 1px solid #d1d5db;
+          background-color: #fff;
+          cursor: pointer;
+        }
+
+        /* button */
+        .chart-download-btn {
+          padding: 8px 16px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: none;
+          background-color: #2563eb;
+          color: #fff;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+        }
+
+        /* hover */
+        .chart-download-btn:hover {
+          background-color: #1d4ed8;
+        }
+
+        /* disabled state */
+        .chart-download-btn:disabled {
+          background-color: #9ca3af;
+          cursor: not-allowed;
+        }
+      }
+
+      .bcSingleSvgWapper {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        position: relative;
+
+        .bcSingleValue {
+          fill: #999;
+        }
+
+        .bcSingleToolsWapper {
+          position: absolute;
+          background: rgba(255, 255, 255, 0.98);
+          padding: 10px;
+          border-radius: 8px;
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+          pointer-events: none;
+          z-index: 1000;
+          font-size: 12px;
+          white-space: nowrap;
+          transition: all 0.1s ease-out;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+
+          .bcSingleToolsLabel {
+            font-weight: 700;
+            color: #333;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 4px;
+          }
+
+          .bcSingleToolsPointWapper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+
+            .bcSingleToolsPoint {
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+            }
+
+            .bcSingleToolsValue {
+              color: #666;
+            }
+
+            .bcSingleToolsValueText {
+              color: #333;
+            }
+          }
+        }
+      }
+    }
+
+    //! Scatter Chart
+    .bcScatterChartMainWapper {
+      padding: 5px;
+      border-radius: 5px;
+      //Header title/Subtitle
+      .scatter-chart-header {
+        text-align: center;
+
+        .line-chart-h2 {
+          text-align: center;
+          margin-bottom: 13px;
+          margin-top: 0;
+        }
+
+        h3 {
+          margin: 0;
+        }
+
+        .line-chart-subtitle-h3 {
+          font-size: 15px;
+          margin-bottom: 12px;
+        }
+
+        .legend {
+          display: flex;
+          justify-content: center;
+          gap: 14px;
+          flex-wrap: wrap;
+          margin-top: 3px;
+
+          .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .legend-color {
+              width: 16px;
+              height: 16px;
+              border-radius: 4px;
+            }
+
+            .legend-series-name {
+              font-size: 15px;
+              font-weight: 500;
+            }
+          }
+        }
+
+        /* wrapper row */
+        .chart-download-row {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          justify-content: center;
+          margin-top: 16px;
+        }
+
+        /*  select  */
+        .chart-download-select {
+          min-width: 150px;
+          padding: 8px 12px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: 1px solid #d1d5db;
+          background-color: #fff;
+          cursor: pointer;
+        }
+
+        /* select focus */
+        .chart-download-select:focus {
+          outline: none;
+          border-color: #2563eb;
+          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        /* button */
+        .chart-download-btn {
+          padding: 8px 16px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: none;
+          background-color: #2563eb;
+          color: #fff;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+        }
+
+        /* hover */
+        .chart-download-btn:hover {
+          background-color: #1d4ed8;
+        }
+
+        /* disabled state */
+        .chart-download-btn:disabled {
+          background-color: #9ca3af;
+          cursor: not-allowed;
+        }
+      }
+      //Legend
+      .bcScatterColumnlegend {
+        display: flex;
+        justify-content: center;
+        gap: 13px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        padding: 8px;
+        margin-top: 16px;
+
+        .column-legend-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          .column-legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 100%;
+          }
+
+          .column-legend-text {
+            font-size: 14px;
+            font-weight: 500;
+          }
+        }
+      }
+
+      .bcSvgScatterMainWapper {
+        margin: 0 auto;
+        width: 100%;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+
+        .bcSvgSection {
+          .bcScatterYAxisLabel {
+            font-family: Manrope, sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+          }
+
+          .bcScatterXAxisLabel {
+            font-family: Manrope, sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+          }
+        }
+        // Scatter Chart Tooltip
+        .scatter-tooltip {
+          animation: tooltipFadeIn 0.15s ease-in-out;
+          z-index: 1000;
+
+          .scatter-tooltip-content {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 12px 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            min-width: 180px;
+            font-family: Manrope, sans-serif;
+
+            .scatter-tooltip-series {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              margin-bottom: 8px;
+
+              .scatter-tooltip-color {
+                width: 12px;
+                height: 12px;
+                border-radius: 2px;
+                flex-shrink: 0;
+              }
+
+              .scatter-tooltip-name {
+                font-weight: 600;
+                font-size: 13px;
+                color: #1f2937;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              }
+            }
+
+            .scatter-tooltip-values {
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+
+              .scatter-tooltip-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                font-size: 12px;
+
+                .scatter-tooltip-label {
+                  color: #6b7280;
+                  font-weight: 600;
+                }
+
+                .scatter-tooltip-value {
+                  color: #1f2937;
+                  font-weight: 600;
+                }
+              }
+            }
+          }
+        }
+
+        @keyframes tooltipFadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-4px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+    }
+
+    //!Radar Chart Css
+    .bcRadarChartMainWapper {
+      margin: 0 auto;
+      padding: 20px 16px;
+      box-sizing: border-box;
+      .bcSVGMainWapper {
+        border-radius: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        user-select: none;
+        //Header title/Subtitle
+        .radarScatter-chart-header {
+          text-align: center;
+          .line-chart-h2 {
+            text-align: center;
+            margin-bottom: 13px;
+            margin-top: 0;
+          }
+          h3 {
+            margin: 0;
+          }
+          .line-chart-subtitle-h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+          }
+          .legend {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 3px;
+            .legend-item {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              .legend-color {
+                width: 16px;
+                height: 16px;
+                border-radius: 4px;
+              }
+              .legend-series-name {
+                font-size: 15px;
+                font-weight: 500;
+              }
+            }
+          }
+          /* wrapper row */
+          .chart-download-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 16px;
+          }
+
+          /*  select  */
+          .chart-download-select {
+            min-width: 150px;
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background-color: #fff;
+            cursor: pointer;
+          }
+
+          /* select focus */
+          .chart-download-select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+          }
+
+          /* button */
+          .chart-download-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: none;
+            background-color: #2563eb;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+          }
+
+          /* hover */
+          .chart-download-btn:hover {
+            background-color: #1d4ed8;
+          }
+
+          /* disabled state */
+          .chart-download-btn:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+          }
+        }
+        .bcSVGRanderMainWapper {
+          display: block;
+          cursor: crosshair;
+          touch-action: none;
+          .bcTooltipWapper {
+            background: rgba(10, 15, 30, 0.95);
+            border-radius: 6px;
+            text-align: center;
+            overflow-y: auto;
+            word-wrap: break-word;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-sizing: border-box;
+            max-height: 150px;
+          }
+        }
+        .bcLegendMainWapper {
+          margin-top: 10px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          .bcLegendNameText {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            .bcLegendPonit {
+              width: 22px;
+              height: 3px;
+              border-radius: 2px;
+            }
+            .bcLegendText {
+              color: rgba(11, 11, 11, 0.6);
+              font-weight: 500;
+            }
+          }
+        }
+      }
+    }
+
+    //!GaugeChart CSS
+    .bcGaugeChartWapper {
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      margin: 0px auto;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+      //title
+      h2 {
+        margin-bottom: 0px;
+      }
+      .bpbc-barchat-title {
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+      }
+      //Subtitle
+      .bar-subtitle-h3 {
+        font-size: 15px;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .bcGaugeChartSvg {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        height: auto;
+        .bcActualValue {
+          font-size: 2.25rem;
+          font-weight: 700;
+          fill: #1f2937;
+          color: #1f2937;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .bcGaugeChartlegendTitle {
+          font-size: 32px;
+          font-weight: 600;
+          fill: #374151;
+        }
+        .bcGaugeChartlegendText {
+          font-size: 20px;
+          fill: #4b5563;
+          font-weight: 600;
+        }
+      }
+
+      .bcGaugeChartAnimated {
+        .bcGaugeChartlegendAnimated {
+          font-size: 3rem;
+          line-height: 1;
+          font-weight: 700;
+          color: #1f2937;
+          margin-bottom: 16px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 4px;
+        }
+      }
+
+      .bcGaugeChartlegend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 14px;
+        margin-top: 6px;
+        .bcGaugeChartlegendWapper {
+          display: flex;
+          gap: 6px;
+          align-items: center;
+          .bcGaugeChartlegendthreshold {
+            width: 1rem;
+            max-width: 100%;
+            height: 1rem;
+            border-radius: 0.25rem;
+          }
+          .bcGaugeChartlegendLabel {
+            white-space: normal;
+            word-break: break-word;
+          }
+        }
+      }
+    }
+
+    //Funnel Chart Css
+    .bcFunnelChartWapper {
+      border-radius: 0.5rem;
+      //title
+      .chart-header {
+        text-align: center;
+
+        .chart-h2 {
+          text-align: center;
+          margin-bottom: 13px;
+          margin-top: 0;
+        }
+
+        h3 {
+          margin: 0;
+        }
+
+        .chart-subtitle-h3 {
+          font-size: 15px;
+          margin-bottom: 12px;
+        }
+      }
+      .funnel-chart-svg {
+        overflow: visible;
+        min-width: 100%;
+        display: block;
+        .funnel-label {
+          pointer-events: none;
+        }
+        .funnel-value {
+          pointer-events: none;
+        }
+        .funnel-drop-rate {
+          pointer-events: none;
+        }
+      }
+    }
+
+    //Heatmap Chart Css
+    .bcHeatmapChartWapper {
+      border-radius: 0.5rem;
+      box-sizing: border-box;
+      position: relative;
+      max-width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+      .chart-header {
+        text-align: center;
+
+        .chart-h2 {
+          text-align: center;
+          margin-bottom: 13px;
+          margin-top: 0;
+        }
+
+        h3 {
+          margin: 0;
+        }
+
+        .chart-subtitle-h3 {
+          font-size: 15px;
+          margin-bottom: 12px;
+        }
+
+        /* wrapper row */
+        .chart-download-row {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          justify-content: center;
+          margin-top: 16px;
+          margin-bottom: 12px;
+        }
+
+        /*  select  */
+        .chart-download-select {
+          min-width: 150px;
+          padding: 8px 12px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: 1px solid #d1d5db;
+          background-color: #fff;
+          cursor: pointer;
+        }
+
+        /* select focus */
+        .chart-download-select:focus {
+          outline: none;
+          border-color: #2563eb;
+          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        /* button */
+        .chart-download-btn {
+          padding: 8px 16px;
+          font-size: 14px;
+          border-radius: 6px;
+          border: none;
+          background-color: #2563eb;
+          color: #fff;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+        }
+
+        /* hover */
+        .chart-download-btn:hover {
+          background-color: #1d4ed8;
+        }
+
+        /* disabled state */
+        .chart-download-btn:disabled {
+          background-color: #9ca3af;
+          cursor: not-allowed;
+        }
+      }
+
+      .heatmap-scroll-container {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: #93c5fd #f1f5f9;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 6px;
+
+        &::-webkit-scrollbar {
+          height: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: #f1f5f9;
+          border-radius: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #93c5fd;
+          border-radius: 4px;
+          transition: background 0.2s ease;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+          background: #3b82f6;
+        }
+      }
+
+      .heatmap-chart-svg {
+        display: block;
+        height: auto;
+        overflow: visible;
+
+        .heatmap-y-label {
+          font-size: 12px;
+          fill: #374151;
+          font-family: Manrope, sans-serif;
+          font-weight: 500;
+        }
+
+        .heatmap-x-label {
+          font-size: 12px;
+          fill: #374151;
+          font-family: Manrope, sans-serif;
+          font-weight: 500;
+        }
+
+        .heatmap-cell {
+          cursor: pointer;
+          transition:
+            opacity 0.2s ease,
+            filter 0.2s ease;
+        }
+
+        .heatmap-cell:hover {
+          filter: brightness(1.15);
+        }
+
+        .heatmap-cell-value {
+          pointer-events: none;
+        }
+
+        .heatmap-legend-label {
+          font-size: 11px;
+          fill: #6b7280;
+          font-family: Manrope, sans-serif;
+        }
+      }
+
+      .heatmap-tooltip {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.97);
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 10px 14px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        pointer-events: none;
+        z-index: 1000;
+        font-family: Manrope, sans-serif;
+        white-space: nowrap;
+        animation: heatmapTooltipFadeIn 0.15s ease-in-out;
+
+        .heatmap-tooltip-row {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          margin-bottom: 4px;
+        }
+
+        .heatmap-tooltip-label {
+          font-size: 12px;
+          color: #6b7280;
+          font-weight: 500;
+        }
+
+        .heatmap-tooltip-sep {
+          font-size: 11px;
+          color: #9ca3af;
+        }
+
+        .heatmap-tooltip-value {
+          font-size: 18px;
+          font-weight: 700;
+          color: #1f2937;
+        }
+      }
+
+      @keyframes heatmapTooltipFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    // Currency icon (SVG from IconLibrary) — shared by tooltip + stats
+    .currency-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin-right: 4px;
+      line-height: 0;
+      svg {
+        width: 1.1em;
+        height: 1.1em;
+        fill: currentColor;
+        display: block;
+      }
+    }
+
+    //Candlestick Chart Css
+
+    .chart-candlestick-wrap {
+      padding: 1rem 0;
+      margin: 0 auto;
+      border-radius: 5px;
+      .chart-header {
+        text-align: center;
+        margin-bottom: 20px;
+        .chart-h2 {
+          color: #1f2937;
+          margin: 0 0 8px 0;
+        }
+        .chart-subtitle-h3 {
+          margin: 0;
+          font-size: 15px;
+          margin-bottom: 12px;
+          color: #1f2937;
+          font-weight: 400;
+        }
+      }
+
+      .chart-area {
+        margin: 0 auto;
+        overflow: auto hidden;
+        .canvas-wapper {
+          position: relative;
+          height: 100%;
+          min-width: 100%;
+
+          .canvas-svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+          }
+        }
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+        margin-left: 5px;
+        margin-right: 5px;
+        border-radius: 5px;
+        @media screen and (max-width: 768px) {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media screen and (max-width: 480px) {
+          grid-template-columns: 1fr;
+        }
+        .stat {
+          background: #f8fafc;
+          border-radius: 6px;
+          padding: 10px 12px;
+        }
+
+        .stat-label {
+          margin-bottom: 2px;
+          text-align: center;
+        }
+
+        .stat-val {
+          font-size: 15px;
+          font-weight: 500;
+          text-align: center;
+          .closeChangeValue {
+            font-size: 12px;
+          }
+        }
+      }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      color: #666;
+      margin-right: 4px;
+    }
+
+    .btn {
+      padding: 6px 14px;
+      font-size: 13px;
+      border: 0.5px solid #ccc;
+      border-radius: 6px;
+      background: transparent;
+      color: #333;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn:hover {
+      background: #f0f0f0;
+    }
+
+    .btn.active {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      font-weight: 500;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #fff;
+      border: 0.5px solid #ccc;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.8;
+      z-index: 10;
+      min-width: 130px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .tt-date {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 2px;
+      font-weight: 500;
+    }
+
+    .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tt-label {
+      color: #666;
+    }
+
+    .tt-val {
+      font-weight: 500;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    .desc {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 12px;
+      line-height: 1.6;
+      padding: 10px;
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+
+    //FrontEnd upgrade Button Css
+    .upgrade-button-section {
+      position: relative;
+      .button-blured {
+        filter: blur(2px);
+        pointer-events: none;
+      }
+      .upgrade-button-wapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+        .upgrade-button {
+          padding: 12px 7px;
+          font-size: 16px;
+          font-weight: bold;
+          background-color: #0ea5e9;
+          color: #fff;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          z-index: 20;
+          outline: none;
+        }
+      }
+    }
+  }
 }
+
+
+

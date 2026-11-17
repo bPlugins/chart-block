@@ -1,47 +1,96 @@
+
 import { useState, useEffect } from 'react';
 import { useBlockProps } from '@wordpress/block-editor';
-
+import { withSelect } from '@wordpress/data';
+import Theme from '../Common/theme/Theme';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
-import RenderChart from '../Common/RenderChart';
+import ClipBoard from '../../admin/ClipBoard/shortCodeUI/ClipBoard';
 
-const Edit = props => {
-	const { attributes, setAttributes, clientId } = props;
-	const { data } = attributes;
+const Edit = (props) => {
+  const { attributes: rawAttributes, setAttributes, clientId, currentPostId, bpivbType, device } = props;
 
-	const [summary, setSummary] = useState({});
+  // Backward compatibility: old blocks used chart.js `type` attr for all charts.
+  // If themeStyle is default "themeOne" but type is not bar, remap to themeTen.
+  const OLD_CHART_JS_TYPES = ['line', 'bar', 'horizontalBar', 'pie', 'radar', 'doughnut', 'polarArea'];
+  const needsThemeMigration = rawAttributes.themeStyle === 'themeOne' && OLD_CHART_JS_TYPES.includes(rawAttributes.type);
+  const attributes = needsThemeMigration ? { ...rawAttributes, themeStyle: 'themeTen' } : rawAttributes;
 
-	useEffect(() => {
-		let total = 0;
+  // Persist the backward-compat fix once so it survives plugin updates & editor refreshes.
+  // Without this, the remapped themeStyle is only in memory and resets on every reload.
+  useEffect(() => {
+    if (needsThemeMigration) {
+      setAttributes({ themeStyle: 'themeTen' });
+    }
 
-		const labels = data.labels.map((l, i) => {
-			const sum = parseFloat(data.datasets.map(d => d.data[i])?.reduce((a, c) => a + c, 0)?.toFixed(2));
+  }, []); // run once on mount only
 
-			return { [l]: sum }
-		})
+  const { data } = attributes;
 
-		const datasets = data.datasets.map(d => {
-			const sum = parseFloat(d.data?.reduce((a, c) => a + c, 0)?.toFixed(2));
-			total += sum;
+  const [summary, setSummary] = useState({});
+  const [activeIndex, setActiveIndex] = useState(0);
 
-			return { [d.label]: sum }
-		});
+  // Dataset values are not always plain numbers: old saved blocks can hold numeric
+  // strings, and scatter/bubble/candlestick datasets hold objects ({x,y}, {o,h,l,c}).
+  // Summing those raw produced a string/object, so `.toFixed()` was not a function.
+  const sumValues = (values) =>
+    (Array.isArray(values) ? values : []).reduce((a, c) => {
+      const n = parseFloat(c);
 
-		setSummary(prev => ({ ...prev, datasets, labels, total: parseFloat(total.toFixed(2)) }));
-	}, [data]);
+      return a + (Number.isFinite(n) ? n : 0);
+    }, 0);
 
-	window['bchart'] = summary;
+  useEffect(() => {
+    let total = 0;
+    const datasetList = Array.isArray(data?.datasets) ? data.datasets : [];
 
-	const id = `block-${clientId}`;
+    const labels = (Array.isArray(data?.labels) ? data.labels : []).map((l, i) => {
+      const sum = parseFloat(sumValues(datasetList.map((d) => d?.data?.[i])).toFixed(2));
 
-	return <>
-		<Settings attributes={attributes} setAttributes={setAttributes} />
+      return { [l]: sum };
+    });
 
-		<div {...useBlockProps()}>
-			<Style attributes={attributes} id={id} />
+    const datasets = datasetList.map((d) => {
+      const sum = parseFloat(sumValues(d?.data).toFixed(2));
+      total += sum;
 
-			<RenderChart attributes={attributes} id={id} isBackend={true} />
-		</div>
-	</>;
+      return { [d?.label]: sum };
+    });
+
+    setSummary((prev) => ({
+      ...prev,
+      datasets,
+      labels,
+      total: parseFloat(total.toFixed(2)),
+    }));
+  }, [data]);
+
+  window['bchart'] = summary;
+
+  const isBlockEditor = window?.wp?.blockEditor;
+  const id = `block-${clientId}`;
+
+  return (
+    <>
+      <Settings attributes={attributes} setAttributes={setAttributes} activeIndex={activeIndex} setActiveIndex={setActiveIndex} device={device} />
+
+      <div {...useBlockProps()}>
+        <Style attributes={attributes} id={id} />
+        {isBlockEditor && bpivbType === 'chart_block' && <ClipBoard shortCode={`[chart_block id=${currentPostId}]`} />}
+        <div className="bp-bchart-block">
+          <Theme {...{ attributes, setAttributes, device, isBackend: true }} />
+        </div>
+      </div>
+    </>
+  );
 };
-export default Edit;
+export default withSelect((select) => {
+  const { getDeviceType } = select('core/editor');
+  const currentPostId = select('core/editor').getCurrentPostId();
+  const bpivbType = select('core/editor').getCurrentPostType?.();
+  return {
+    device: getDeviceType()?.toLowerCase(),
+    currentPostId,
+    bpivbType,
+  };
+})(Edit);
