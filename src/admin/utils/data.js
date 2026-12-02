@@ -1,3 +1,5 @@
+import { __, sprintf } from '@wordpress/i18n';
+
 import chartTypes from './chartTypes';
 import { gsIcons } from '../Components/GettingStartedTabs';
 import { ReactComponent as BannerArt } from '../assets/banner.svg';
@@ -108,6 +110,11 @@ export const dashboardInfo = (info) => {
     },
     changelogs: [
           {
+        type: 'new',
+        version: '1.2.2 - 02 December, 2026',
+        list: ["New: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it."],
+      },
+          {
         type: 'update',
         version: '1.2.1 - 17 November, 2026',
         list: ["Update: Added Black Friday & Cyber Monday (BFCM) promotional banner."],
@@ -160,6 +167,55 @@ export const dashboardInfo = (info) => {
       url: `wp-admin/post-new.php?post_type=chart_block`,
     },
     primaryCtaLabel: 'Create Chart',
+  };
+};
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (ChartBlock\Admin\Deal).
+export const dealPageInfo = (info) => {
+  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+  return {
+    name: 'Chart Block',
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __('Black Friday · Cyber Monday', 'chart-block'),
+      licenses: [1, 3, null],
+      featured: 'unlimited',
+      cycles: ['lifetime'],
+      hero: {
+        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock donut & semi-circle layouts, per-segment styling and device-based typography.', 'chart-block'),
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: 'lifetime',
+        items: [
+          { title: __('Donut & Semi-circle Chart Layouts', 'chart-block'), description: __('Turn pie charts into donut or semi-circle shapes', 'chart-block') },
+          { title: __('Individual Segment Customization', 'chart-block'), description: __('Style and separate each slice or segment', 'chart-block') },
+          { title: __('Show/Hide Legend, Grid & Axis', 'chart-block'), description: __('Clean, focused charts with one toggle each', 'chart-block') },
+          { title: __('Area Fill & Curve Style Options', 'chart-block'), description: __('Filled areas and smooth or stepped line curves', 'chart-block') },
+          { title: __('Device-based Typography Controls', 'chart-block'), description: __('Font sizes per desktop, tablet and mobile', 'chart-block') },
+          { title: __('Powerful Data Management Editor', 'chart-block'), description: __('Edit, reorder and format chart data with ease', 'chart-block') },
+        ],
+      },
+      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+      supportUrl: 'https://bplugins.com/support/',
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __('Sale ends %s. Prices are in USD.', 'chart-block'),
+        endDate
+      ),
+    },
   };
 };
 
