@@ -1,0 +1,108 @@
+# Runs WordPress Plugin Check and PHP_CodeSniffer on the files that ship in the
+# release zip (the same list as `npm run zip`). Nothing is built here: build/ is
+# committed, and src/ needs the private sibling bpl-tools folder to compile.
+name: Plugin Check & PHPCS
+
+on:
+  push:
+    branches: [ development, test, main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # wordpress.org slug.
+  PLUGIN_SLUG: chart-block
+  # Shipped files, as in `npm run zip` (plus assets/ and uninstall.php).
+  RELEASE_FILES: assets build includes languages vendor index.php plugin.php uninstall.php readme.txt
+  # Shipped PHP for phpcs (vendor/ is third-party and left out).
+  PHP_FILES: index.php plugin.php uninstall.php includes build/render.php
+
+jobs:
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Copy the release files into dist/
+        run: |
+          mkdir -p "dist/$PLUGIN_SLUG"
+          cp -r $RELEASE_FILES "dist/$PLUGIN_SLUG/"
+
+      - name: Run Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/${{ env.PLUGIN_SLUG }}
+          slug: ${{ env.PLUGIN_SLUG }}
+
+  phpcs:
+    name: PHPCS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+
+      # No phpcs config in the repo: the standards are installed in a temp folder
+      # and every rule is given on the command line below.
+      - name: Install PHP_CodeSniffer, WPCS and PHPCompatibilityWP
+        run: |
+          mkdir -p "$RUNNER_TEMP/phpcs"
+          cd "$RUNNER_TEMP/phpcs"
+          cat > composer.json <<'JSON'
+          {
+            "require-dev": {
+              "wp-coding-standards/wpcs": "^3.1",
+              "phpcompatibility/phpcompatibility-wp": "^2.1",
+              "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+            },
+            "config": {
+              "allow-plugins": {
+                "dealerdirect/phpcodesniffer-composer-installer": true
+              }
+            }
+          }
+          JSON
+          composer install --no-interaction --no-progress
+          echo "PHPCS=$RUNNER_TEMP/phpcs/vendor/bin/phpcs" >> "$GITHUB_ENV"
+
+      # "Requires PHP: 7.4" in plugin.php and readme.txt. Fails on errors only.
+      - name: PHP compatibility (7.4+)
+        run: >
+          "$PHPCS" -s --extensions=php
+          --standard=PHPCompatibilityWP
+          --runtime-set testVersion 7.4-
+          --runtime-set ignore_warnings_on_exit 1
+          $PHP_FILES
+
+      # Escaping, nonces, input sanitising and SQL. Fails on errors only.
+      - name: WordPress security sniffs
+        if: ${{ !cancelled() }}
+        run: >
+          "$PHPCS" -s --extensions=php
+          --standard=WordPress
+          --sniffs=WordPress.Security.EscapeOutput,WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput,WordPress.Security.SafeRedirect,WordPress.DB.PreparedSQL,WordPress.DB.PreparedSQLPlaceholders
+          --runtime-set ignore_warnings_on_exit 1
+          $PHP_FILES
+
+      # Full WordPress-Extra standard as a report only; the existing code has
+      # thousands of formatting violations, so this step never fails the job.
+      - name: WordPress-Extra (report only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: >
+          "$PHPCS" --extensions=php
+          --standard=WordPress-Extra
+          --report=summary
+          $PHP_FILES
