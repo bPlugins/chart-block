@@ -5,7 +5,7 @@ const FileUploadUtility = ({
   onDataUpdate,
   validateJSON,
   validateCSV,
-  errorExampleMessage = __(`❌ Missing data in file`, 'chart-block'),
+  errorExampleMessage = __('❌ Missing data in file', 'chart-block'),
   accept = '.csv,.json',
   label = __('📁 Upload Data (CSV OR JSON):', 'chart-block'),
 }) => {
@@ -85,7 +85,7 @@ const FileUploadUtility = ({
         } else {
           setValidationMessage({
             type: 'error',
-            message: __(`❌ Upload CSV or JSON files only`, 'chart-block'),
+            message: __('❌ Upload CSV or JSON files only', 'chart-block'),
           });
           setTimeout(() => setValidationMessage(null), 4000);
         }

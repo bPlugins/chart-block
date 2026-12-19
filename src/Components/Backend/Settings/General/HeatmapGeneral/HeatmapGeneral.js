@@ -188,7 +188,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
             onDataUpdate={handleDataUpdate}
             validateJSON={themeEightJSON}
             validateCSV={(text) => validateThemeEightCSV(text)}
-            errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, group, value\nMon, Jan, 12`, 'chart-block')}
+            errorExampleMessage={__('❌ Missing data in file:\nExample fields: label, group, value\nMon, Jan, 12', 'chart-block')}
           />
 
           {/* Download */}

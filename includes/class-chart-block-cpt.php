@@ -11,7 +11,7 @@ if ( ! class_exists( 'ChartBlock_CPT' ) ) {
 			add_action( 'init', [ $this, 'chart_block_register_cpt' ] );
 			add_filter( 'manage_chart_block_posts_columns', [ $this, 'chart_block_manage_columns' ], 10 );
 			add_action( 'manage_chart_block_posts_custom_column', [ $this, 'chart_block_manage_custom_columns' ], 10, 2 );
-			add_action( 'admin_head', [ $this, 'chart_block_hide_view_links' ] );
+			add_action( 'admin_enqueue_scripts', [ $this, 'chart_block_hide_view_links' ] );
 		}
 
 		/**
@@ -61,15 +61,15 @@ if ( ! class_exists( 'ChartBlock_CPT' ) ) {
 		public function chart_block_manage_custom_columns( $column_name, $post_id ) {
 			if ( 'shortcode' === $column_name ) {
 				echo '<div class="chartBlockAdminShortcode" id="chartBlockAdminShortcode-' . esc_attr( $post_id ) . '">
-						<input value="[chart_block id=' . esc_attr( $post_id ) . ']"
-						onclick="copyChartBlockAdminShortcode(\'' . esc_attr( $post_id ) . '\')" readonly>
+						<input value="[chart_block id=' . esc_attr( $post_id ) . ']" readonly>
 						<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'chart-block' ) . '</span>
 					 </div>';
 			}
 		}
 
 		/**
-		 * Hides all "View" links for this CPT.
+		 * Hides all "View" links for this CPT (the chart posts have no front-end page).
+		 * Added as inline CSS of a registered stylesheet instead of a printed <style> tag.
 		 */
 		public function chart_block_hide_view_links() {
 			if ( ! function_exists( 'get_current_screen' ) ) {
@@ -80,22 +80,17 @@ if ( ! class_exists( 'ChartBlock_CPT' ) ) {
 
 			// Only apply on the chart_block post type screen to prevent CSS leakage
 			if ( $screen && 'chart_block' === $screen->post_type ) {
-				?>
-				<style id="chart-block-hide-view-links-css">
-					/* Hide "View" link in List Table */
-					.post-type-chart_block .row-actions .view,
-					/* Hide Preview/View in Gutenberg Header */
-					.post-type-chart_block .editor-post-preview,
-					.post-type-chart_block .editor-post-view,
-					.post-type-chart_block .edit-post-header__settings a[href*="post="],
-					/* Hide View link in snackbar notices */
-					.post-type-chart_block .components-snackbar__content a,
-					/* Hide View submenu item */
-					#adminmenu .wp-submenu li a[href*="post_type=chart_block"] + li {
-						display: none !important;
-					}
-				</style>
-				<?php
+				$css = '.post-type-chart_block .row-actions .view,'
+					. '.post-type-chart_block .editor-post-preview,'
+					. '.post-type-chart_block .editor-post-view,'
+					. '.post-type-chart_block .edit-post-header__settings a[href*="post="],'
+					. '.post-type-chart_block .components-snackbar__content a,'
+					. '#adminmenu .wp-submenu li a[href*="post_type=chart_block"] + li'
+					. '{display:none !important;}';
+
+				wp_register_style( 'chart-block-hide-view-links', false, [], CHART_BLOCK_VERSION );
+				wp_enqueue_style( 'chart-block-hide-view-links' );
+				wp_add_inline_style( 'chart-block-hide-view-links', $css );
 			}
 		}
 	}

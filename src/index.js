@@ -1,3 +1,5 @@
+// Must run first: sets bpl-tools' Google Fonts switch from the "Load Google Fonts" setting.
+import './utils/googleFonts';
 import { registerBlockType } from '@wordpress/blocks';
 
 import './editor.scss';

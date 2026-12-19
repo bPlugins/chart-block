@@ -182,7 +182,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
                 onDataUpdate={handleDataUpdate}
                 validateJSON={themeSevenJSON}
                 validateCSV={(text) => validateThemeSevenCSV(text)}
-                errorExampleMessage={__(`❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff `, 'chart-block')}
+                errorExampleMessage={__('❌ Missing data in file:\nExample fields: label, value, color \nNew Product, 50, #f63b95ff ', 'chart-block')}
               />
               {/* Download */}
               <DownloadButton

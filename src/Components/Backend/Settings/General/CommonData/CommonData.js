@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { Button, Dashicon, PanelBody, PanelRow, __experimentalSpacer as Spacer, TextControl, Tooltip, __experimentalNumberControl as NumberControl } from '@wordpress/components';
 import { copyIcon } from '../../../../../../../bpl-tools/utils/icons';
 import { updateData } from '../../../../../utils/functions';
@@ -367,22 +367,22 @@ const CommonData = ({ attributes, setAttributes }) => {
       const value = Number(rawValue);
 
       if (!category) {
-        errors.push(__(`Row ${rowNumber}: category is required`, 'chart-block'));
+        errors.push(sprintf(/* translators: %s: row number. */ __('Row %s: category is required', 'chart-block'), String(rowNumber)));
         skippedCount++;
         return;
       }
       if (!seriesName) {
-        errors.push(__(`Row ${rowNumber}: series is required`, 'chart-block'));
+        errors.push(sprintf(/* translators: %s: row number. */ __('Row %s: series is required', 'chart-block'), String(rowNumber)));
         skippedCount++;
         return;
       }
       if (rawValue === '' || Number.isNaN(value)) {
-        errors.push(__(`Row ${rowNumber}: value must be a number`, 'chart-block'));
+        errors.push(sprintf(/* translators: %s: row number. */ __('Row %s: value must be a number', 'chart-block'), String(rowNumber)));
         skippedCount++;
         return;
       }
       if (color && !isValidCssColor(color)) {
-        errors.push(__(`Row ${rowNumber}: color must be a valid CSS color`, 'chart-block'));
+        errors.push(sprintf(/* translators: %s: row number. */ __('Row %s: color must be a valid CSS color', 'chart-block'), String(rowNumber)));
         skippedCount++;
         return;
       }
@@ -519,7 +519,7 @@ const CommonData = ({ attributes, setAttributes }) => {
 
   return (
     <>
-      <PanelBody className="bPlPanelBody addRemoveDatasets" title={__('Add or Remove Datasets', 'grouped-bar-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody addRemoveDatasets" title={__('Add or Remove Datasets', 'chart-block')} initialOpen={false}>
         <div className="bpbcb-uploadAndDownloadButton">
           {/* Upload */}
           <FileUploadUtility
@@ -537,7 +537,7 @@ const CommonData = ({ attributes, setAttributes }) => {
         {categories.map((cat, index) => (
           <>
             <PanelRow key={index} components-panel__row>
-              <Label className="chart-bpl-label">{__(`Label ${index + 1} :`, 'chart-block')}</Label>
+              <Label className="chart-bpl-label">{sprintf(/* translators: %s: label number. */ __('Label %s :', 'chart-block'), String(index + 1))}</Label>
               <TextControl value={cat.name} onChange={(value) => updateCategory(index, 'name', value)} __next40pxDefaultSize __nextHasNoMarginBottom />
 
               <Tooltip text={__('Remove this Dataset', 'chart-block')} placement="top" position="top">
@@ -561,13 +561,13 @@ const CommonData = ({ attributes, setAttributes }) => {
 
         {sortedCategories.map((cat, index) => (
           <div key={cat.id} style={{ marginBottom: '20px' }}>
-            <PanelBody className="bPlPanelBody editItem " title={__(`${cat.name} ${index + 1}:`, 'chart-block')} initialOpen={false}>
+            <PanelBody className="bPlPanelBody editItem " title={`${cat.name} ${index + 1}:`} initialOpen={false}>
               {sortedSeries.map((ser) => {
                 const value = getDataPointValue(cat.id, ser.id);
                 return (
                   <NumberControl
                     key={`${cat.id}-${ser.id}`}
-                    label={__(`${ser.name} :`, 'chart-block')}
+                    label={`${ser.name} :`}
                     value={value}
                     onChange={(val) => updateDataPoint(cat.id, ser.id, val)}
                     type="number"

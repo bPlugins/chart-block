@@ -183,7 +183,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
             onDataUpdate={handleDataUpdate}
             validateJSON={themeNineJSON}
             validateCSV={(text) => validateThemeNineCSV(text)}
-            errorExampleMessage={__(`❌ Missing data in file:\nExample fields: d, o, h, l, c\n2026-03-01, 150, 155, 148, 152`, 'chart-block')}
+            errorExampleMessage={__('❌ Missing data in file:\nExample fields: d, o, h, l, c\n2026-03-01, 150, 155, 148, 152', 'chart-block')}
           />
 
           {/* Download */}

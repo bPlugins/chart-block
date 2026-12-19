@@ -107,14 +107,14 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         } else {
           setValidationMessage({
             type: 'error',
-            message: __(`❌ Upload CSV or JSON files only`),
+            message: __('❌ Upload CSV or JSON files only', 'chart-block'),
           });
           setTimeout(() => setValidationMessage(null), 4000);
         }
       } catch (err) {
         setValidationMessage({
           type: 'error',
-          message: __(`❌ Missing data in file:\nExample column: name, color, axiosData, value \nNew Team A, #3b82f6,Battery,80 `),
+          message: __('❌ Missing data in file:\nExample column: name, color, axiosData, value \nNew Team A, #3b82f6,Battery,80 ', 'chart-block'),
         });
         setTimeout(() => {
           setValidationMessage(null);

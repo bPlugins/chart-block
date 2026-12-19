@@ -4,11 +4,10 @@
  * Description: Represent your data by symbols, such as bars, lines, or pie charts.
  * Version: 1.2.2
  * Requires at least: 6.5
- * Tested up to: 7.1
  * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: chart-block
  */
@@ -17,18 +16,38 @@
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
+if ( ! function_exists( 'chart_block_is_pro_active' ) ) {
+    /**
+     * Whether Chart Block Pro is active on this site (single site or network-wide).
+     * Pro replaces this free plugin, so while it is active the free code does not load.
+     * (Earlier versions did this through the Freemius SDK, which is no longer bundled.)
+     *
+     * @return bool
+     */
+    function chart_block_is_pro_active() {
+        $chart_block_active = (array) get_option( 'active_plugins', [] );
 
-if ( function_exists( 'chart_block_fs' ) ) {
-    chart_block_fs()->set_basename( true, __FILE__ );
-} 
-else {
+        if ( is_multisite() ) {
+            $chart_block_active = array_merge( $chart_block_active, array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) ) );
+        }
+
+        foreach ( $chart_block_active as $chart_block_plugin ) {
+            if ( is_string( $chart_block_plugin ) && 0 === strpos( $chart_block_plugin, 'chart-block-pro/' ) ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+if ( ! function_exists( 'chart_block_fs' ) && ! defined( 'CHART_BLOCK_VERSION' ) && ! chart_block_is_pro_active() ) {
     // Constant
-    // নতুন কনস্ট্যান্ট (New Prefix)
-    define( 'CHART_BLOCK_VERSION',  ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.2.2' ); 
+    define( 'CHART_BLOCK_VERSION', '1.2.2' );
     define( 'CHART_BLOCK_DIR_URL', plugin_dir_url( __FILE__ ) );
     define( 'CHART_BLOCK_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
-    // পুরনো ব্যবহারকারীদের জন্য ব্যাকআপ (Fallback)
+    // Old constant names, kept for code that still uses them.
     if ( ! defined( 'BCHART_VERSION' ) ) {
         define( 'BCHART_VERSION', CHART_BLOCK_VERSION );
     }
@@ -39,82 +58,27 @@ else {
         define( 'BCHART_DIR_PATH', CHART_BLOCK_DIR_PATH );
     }
 
-    if ( ! function_exists( 'chart_block_fs' ) ) {
-        // Create a helper function for easy SDK access.
-        function chart_block_fs() {
-           global $chart_block_fs;
- 
+    require_once CHART_BLOCK_DIR_PATH . 'includes/class-chart-block-dependencies.php';
 
-            if ( ! isset( $chart_block_fs ) ) {
-                // Include Freemius SDK.
-                require_once BCHART_DIR_PATH . 'vendor/freemius-lite/start.php';
-
-                $chart_block_fs =fs_lite_dynamic_init([
-                    'id'                  => '17726',
-                    'slug'                => 'chart-block',
-                    'premium_slug'        => 'chart-block-pro',
-                    'type'                => 'plugin',
-                    'public_key'          => 'pk_e8ee503e1b981e8777e10621d3f8a',
-                    'is_premium'          => false,
-                    'premium_suffix'      => 'Pro',
-                    'has_premium_version' => true,
-                    'has_addons'          => false,
-                    'has_paid_plans'      => true,
-                    'menu'                => array(
-                        'slug'           => 'chart-block',
-                        'first-path'     => 'edit.php?post_type=chart_block&page=block-dashboard#/welcome',
-                        'support'        => false,
-                    ),
-                ]);
-            }
-
-            return $chart_block_fs;
-        }
-
-        // Init Freemius.
-        chart_block_fs();
-        // Signal that SDK was initiated.
-        do_action( 'chart_block_fs_loaded' );
-    }
-    // ... Your plugin's main file logic ...
-    require_once BCHART_DIR_PATH . 'includes/class-chart-block-dependencies.php';
-    require_once BCHART_DIR_PATH . 'includes/class-chart-block-promo-banner.php';
-    require_once CHART_BLOCK_DIR_PATH . 'includes/admin/Deal.php';
-    new ChartBlock_Dependencies();
-        function cbpluginActionLinks( $links, $file ) {
-    if ( plugin_basename( __FILE__ ) === $file ) {
-        if ( \ChartBlock\Admin\Deal::isActive() ) {
-            $links['bfcm-deal'] = sprintf(
-                '<a href="%s" style="%s">%s</a>',
-                esc_url( \ChartBlock\Admin\Deal::url() ),
-                'color: #dc2626; font-weight: 700;',
-                sprintf(
-                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-                    __( 'Get Pro Now and Save %s in this BFCM!', 'chart-block' ),
-                    \ChartBlock\Admin\Deal::offText()
-                )
+    /**
+     * Adds the "Upgrade to Pro" link to this plugin's row on the Plugins screen.
+     *
+     * @param array  $links Action links.
+     * @param string $file  Plugin basename of the row.
+     * @return array
+     */
+    function chart_block_plugin_action_links( $links, $file ) {
+        if ( plugin_basename( __FILE__ ) === $file ) {
+            $links['help-and-demos'] = sprintf(
+                '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+                esc_url( 'https://bplugins.com/products/chart-block/pricing/?utm_source=admin&utm_medium=plugins' ),
+                esc_attr( 'color:#d63638;font-weight:bold;' ),
+                esc_html__( 'Upgrade to Pro', 'chart-block' )
             );
-
-            return $links;
         }
 
-        $goProLink = 'https://bplugins.com/products/chart-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
-
-        $linkText = __( 'Upgrade to Pro', 'chart-block' );
-
-        $links['help-and-demos'] = sprintf(
-            '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
-            esc_url( $goProLink ),
-            'color:#d63638;font-weight:bold;',
-            $linkText
-        );
+        return $links;
     }
 
-    return $links;
+    add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'chart_block_plugin_action_links', 10, 2 );
 }
-
-add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'cbpluginActionLinks', 10, 2 );
-
-
-}
-

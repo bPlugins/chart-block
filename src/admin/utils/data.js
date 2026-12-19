@@ -1,22 +1,27 @@
-import { __, sprintf } from '@wordpress/i18n';
-
 import chartTypes from './chartTypes';
 import { gsIcons } from '../Components/GettingStartedTabs';
 import { ReactComponent as BannerArt } from '../assets/banner.svg';
 import proThumbnail from '../assets/pro-features.svg';
+// Plugin icon bundled with the plugin (no request to ps.w.org).
+import pluginIcon from '../assets/icon-128x128.png';
 
 const slug = 'chart-block';
 
 export const dashboardInfo = (info) => {
-  const { version, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
+  const { version, adminUrl = '', deleteDataOnUninstall = false, uninstallNonce = '', googleFonts = false, googleFontsNonce = '' } = info;
 
   return {
     slug,
     version,
-    displayOurPlugins: true,
-    licenseActiveNonce,
     deleteDataOnUninstall,
     uninstallNonce,
+    googleFonts,
+    googleFontsNonce,
+    // Product and plan ids for the Feature Comparison buy links (Freemius hosted checkout, opened in a new tab on click).
+    freemius: {
+      product_id: '17726',
+      plan_id: '29466',
+    },
     name: `Chart Block `,
     displayName: `Chart Block - Interactive Data Visualization `,
     description:
@@ -83,30 +88,20 @@ export const dashboardInfo = (info) => {
       },
     ],
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
+      logo: pluginIcon,
       // Fully-editable inline vector banner (src/admin/assets/banner.svg), rendered
-      // inline so it stays crisp and uncropped at any size. `thumbnail` is kept as
-      // a raster fallback for any URL-only consumer.
+      // inline so it stays crisp and uncropped at any size.
       svg: BannerArt,
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-      thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
       // Bundled artwork (src/admin/assets/pro-features.svg) — the remote
       // `${slug}-pro.png` on bplugins.com doesn't exist, so the ProAds card was
       // rendering a broken image.
       proThumbnail,
-      // video: 'https://www.youtube.com/watch?v=milYZrqLJsE',
-      isYoutube: false,
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
       // landing: `https://bplugins.com/products/${slug}/`, //Learn More button aer jonno
       // docs: `https://bplugins.com/docs/${slug}/`,
       pricing: `https://bplugins.com/products/${slug}/pricing`, //Buy Now button aer jonno  Learn More aer pase
-    },
-    freemius: {
-      product_id: '17726',
-      plan_id: '29466',
-      public_key: 'pk_e8ee503e1b981e8777e10621d3f8a',
     },
     changelogs: [
           {
@@ -152,70 +147,21 @@ export const dashboardInfo = (info) => {
     ],
     proFeatures: [
       'Advanced Controls: Segments Separate, Donut & Semi-circle mode.',
-      'Professional Styling: Toggle Legend, Grid & Axis for all charts.',
-      'Enhanced Visuals: Customize Point Styles, Fill Area and Curve Types.',
-      'Download Button: Toggle show/hide for charts in the frontend UI.',
+      'Professional Styling: Toggle Legend, Grid & Axis on the Bar, Pie, Line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.',
+      'Enhanced Visuals: Point Styles, Fill Area and Curve Types for Line charts.',
+      'Download Button: Show or hide it on the Bar, Pie, Line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.',
       'Animation Controls: Full control over chart animations and speed.',
-      'Advanced Typography: Custom Google Fonts and multi-device sizing.',
-      'Customization: Currency Symbols and Advanced Data Editor.',
+      'Customization: Currency Symbols, Heatmap color scales and Advanced Data Editor.',
       'Live Data Connecting (Google Sheets & WooCommerce Orders)'
     ],
 
     //Dashboard aer Stat now button ta
     startButton: {
       label: 'Create Chart',
-      url: `wp-admin/post-new.php?post_type=chart_block`,
+      // Built from the admin URL WordPress gives (works in sub-folder installs and on multisite).
+      url: `${adminUrl}post-new.php?post_type=chart_block`,
     },
     primaryCtaLabel: 'Create Chart',
-  };
-};
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (ChartBlock\Admin\Deal).
-export const dealPageInfo = (info) => {
-  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-  const { media, freemius } = dashboardInfo({ version });
-  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-  return {
-    name: 'Chart Block',
-    version,
-    media,
-    freemius,
-    deal: {
-      endTime,
-      discount,
-      upTo,
-      coupon,
-      label: __('Black Friday · Cyber Monday', 'chart-block'),
-      licenses: [1, 3, null],
-      featured: 'unlimited',
-      cycles: ['lifetime'],
-      hero: {
-        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock donut & semi-circle layouts, per-segment styling and device-based typography.', 'chart-block'),
-      },
-      spotlight: {
-        licenses: 1,
-        cycle: 'lifetime',
-        items: [
-          { title: __('Donut & Semi-circle Chart Layouts', 'chart-block'), description: __('Turn pie charts into donut or semi-circle shapes', 'chart-block') },
-          { title: __('Individual Segment Customization', 'chart-block'), description: __('Style and separate each slice or segment', 'chart-block') },
-          { title: __('Show/Hide Legend, Grid & Axis', 'chart-block'), description: __('Clean, focused charts with one toggle each', 'chart-block') },
-          { title: __('Area Fill & Curve Style Options', 'chart-block'), description: __('Filled areas and smooth or stepped line curves', 'chart-block') },
-          { title: __('Device-based Typography Controls', 'chart-block'), description: __('Font sizes per desktop, tablet and mobile', 'chart-block') },
-          { title: __('Powerful Data Management Editor', 'chart-block'), description: __('Edit, reorder and format chart data with ease', 'chart-block') },
-        ],
-      },
-      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-      supportUrl: 'https://bplugins.com/support/',
-      dashboardUrl,
-      terms: sprintf(
-        /* translators: %s: Last day of the sale. */
-        __('Sale ends %s. Prices are in USD.', 'chart-block'),
-        endDate
-      ),
-    },
   };
 };
 
@@ -411,7 +357,6 @@ export const demoInfo = {
 };
 
 export const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
   pluginId: 17726,
   planId: 29466,
   licenses: [1, 3, null],

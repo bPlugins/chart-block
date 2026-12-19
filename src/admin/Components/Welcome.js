@@ -9,19 +9,6 @@ import supportThumbnail from '../../../../bpl-tools/Admin/assets/image/support.p
 import { closeIcon, playIcon } from '../../../../bpl-tools/utils/icons';
 
 
-const getYoutubeEmbedSrc = (url) => {
-    const regRegular = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-    const regShort = /youtu\.be\/([^#&?]+)/;
-    let videoId = '';
-    const match = url.match(regRegular);
-    if (match && match[2]?.length === 11) videoId = match[2];
-    else {
-        const shortMatch = url.match(regShort);
-        if (shortMatch && shortMatch[1]?.length === 11) videoId = shortMatch[1];
-    }
-    return videoId ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1` : url;
-};
-
 const PlusIcon = () => <svg viewBox='0 0 24 24' width={15} height={15} fill='none' stroke='currentColor' strokeWidth={2.4} strokeLinecap='round' strokeLinejoin='round'>
     <line x1='12' y1='5' x2='12' y2='19' />
     <line x1='5' y1='12' x2='19' y2='12' />
@@ -102,11 +89,10 @@ const Welcome = (props) => {
         gettingStartedTabs,
         helpItems,
         children,
-        site,
         currentUser
     } = props;
 
-    const { thumbnail, video, isYoutube, svg: BannerArt } = media || {};
+    const { thumbnail, video, svg: BannerArt } = media || {};
 
     const [showVideo, setShowVideo] = useState(false);
 
@@ -166,7 +152,7 @@ const Welcome = (props) => {
                     <div className='bp3dWelcomeButtons'>
                         {startButton?.url && startButton?.label && <Button
                             className='bp3dWelcomeBtn bp3dWelcomeBtnPrimary'
-                            href={site?.url ? `${site.url}/${startButton.url}` : startButton.url}
+                            href={startButton.url}
                             target='_blank'
                             rel='noopener noreferrer'
                         >
@@ -219,14 +205,7 @@ const Welcome = (props) => {
                     {closeIcon}
                 </button>
 
-                {isYoutube ? <iframe
-                    key={video}
-                    src={getYoutubeEmbedSrc(video)}
-                    title='Product walkthrough'
-                    frameBorder={0}
-                    allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
-                    allowFullScreen
-                /> : <video key={video} src={video} autoPlay controls playsInline />}
+                <video key={video} src={video} autoPlay controls playsInline />
             </div>
 
             <div className='bPlVideoModalOverlay' onClick={() => setShowVideo(false)} />

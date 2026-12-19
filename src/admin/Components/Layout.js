@@ -7,12 +7,11 @@ const navigation = [
 	{ name: 'Demos', href: '/demos' },
 	{ name: 'Pricing', href: '/pricing' },
 	{ name: 'Feature Comparison', href: '/feature-comparison' },
-	{ name: 'Activation', href: '/activation' },
 	{ name: 'Settings', href: '/settings' }
 ];
 
 const Layout = (props) => {
-	const { isPremium, hasPro } = props;
+	const { isPremium } = props;
 
 	const location = useLocation();
 
@@ -20,7 +19,6 @@ const Layout = (props) => {
 		<Header {...props}>
 			<nav className='bPlDashboardNav'>
 				{navigation
-					?.filter(item => item.href !== '/activation' || hasPro) // Hide activation link for non-pro users
 					?.filter(item => !isPremium || !['/purchase', '/pricing', '/feature-comparison'].includes(item.href)) // Hide link for premium users
 					?.map((item, index) => <Link
 						key={index}

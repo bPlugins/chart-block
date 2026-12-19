@@ -20,8 +20,8 @@ env:
   # wordpress.org slug.
   PLUGIN_SLUG: chart-block
   # Shipped files, as in `npm run zip` (plus assets/, chart-block.php and uninstall.php).
-  RELEASE_FILES: assets build includes languages vendor index.php plugin.php chart-block.php uninstall.php readme.txt
-  # Shipped PHP for phpcs (vendor/ is third-party and left out).
+  RELEASE_FILES: assets build includes languages index.php plugin.php chart-block.php uninstall.php readme.txt
+  # Shipped PHP for phpcs.
   PHP_FILES: index.php plugin.php chart-block.php uninstall.php includes build/render.php
 
 jobs:

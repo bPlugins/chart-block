@@ -1,9 +1,9 @@
-=== Chart Block - Visualize Data with Bar, Line, Pie Charts ===
+=== Chart Block ===
 Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, chart, charts, chart block, Gutenberg block
-Requires at least: 6.5+
-Tested up to: 7.1
+Requires at least: 6.5
+Tested up to: 7.2
 Stable tag: 1.2.2
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -16,40 +16,30 @@ Represent your data by symbols, such as bars, lines, or pie charts .
 This plugin can represent tabular numeric data, functions or some kinds of quality structure and provides different info.
 
 
-**[Live Demo]([Demos](https://bblockswp.com/demo/chart/)) | [Support](https://bplugins.com/support/)**
+**[Live Demo](https://bblockswp.com/demo/chart/) | [Support](https://bplugins.com/support/)**
 
-== Key Features – Free Version  ==
-* **9+ Premium Chart Types:** Access advanced visualizations including **Bar, Pie, Line, Scatter, Rader, Gauge, Heatmap, Candlestick, Funnel, Stacked,** and **Grouped Bar** charts.
-* **Custom Dimensions:** Easily set the chart width and height for perfect layout integration.
+== Key Features – Free Version ==
+* **10 Chart Types:** Bar (column, grouped and stacked; vertical or horizontal), Pie, Line (single and multi-line), Scatter / Bubble, Radar, Gauge, Funnel, Heatmap and Candlestick charts, plus the Combo chart (Chart.js) used by charts made with earlier versions.
+* **Switch Chart Type:** Change the chart type at any time from the block settings or the toolbar.
+* **Titles & Labels:** Chart title, subtitle and axis labels, each with show/hide options.
+* **Custom Dimensions:** Set the chart width and height, separately for desktop, tablet and mobile.
 
-* **Visual Customization:**
-    - **Pointer Styles:** Choose from 10+ pointer styles (Circle, Cross, Star, Triangle, and more).
-    - **Pointer Size:** Customize pointer size and hover radius for better interactivity.
-    - **Grid Controls:** Set custom grid line colors and label colors to match your site's theme.
+* **Data Management:**
+    - **Manual Data:** Add, edit, sort and remove data directly in the block editor.
+    - **CSV & JSON Import:** Import datasets from CSV or JSON files, with downloadable sample files.
 
-* **Advanced Data Management:**
-    - **CSV & JSON Import:** Effortlessly import large datasets directly from CSV or JSON files.
-    - **Export Capability:** Export your charts as high-resolution **PNG images** or download data in **CSV/JSON** formats.
-   - **Manual data:**Manual data entry and editing directly from the Gutenberg editor.
-    - **Advanced Typography:** Full control over Google Fonts, font weights, and responsive font sizes for titles, labels, and legends.
-    - **Custom Currency Support:** Add any currency symbol ($, €, £, etc.) and format data for global financial reporting.
-    - **Specialized Scales:** Custom color scales and diverging palettes for Heatmaps and multi-series charts.
+* **Styling:** Colors, backgrounds and typography (font family, weight and responsive font sizes) for titles, labels and values.
+* **Shortcode Support:** Create charts under Chart > Add New Chart and show them anywhere with the `[chart_block id="123"]` shortcode.
+* **Responsive Design:** All charts are fully responsive and work on all devices.
 
-* **Legend Options:** Control legend position (Top, Left, Bottom, Right) and customize label colors.
-* **Shortcode Support:** Use charts anywhere in your site using the easy-to-use shortcode generator.
-* **Responsive Design:** All charts are fully responsive and work perfectly on all devices.
-* **Priority Support:** Get direct access to our technical support team for fast troubleshooting and feature requests.
-
-== Pro Version – Unlock Premium  ==
-* **Advanced Controls:**  Segments Separate, Donut & Semi-circle mode.
-* **Professional Styling:** Toggle Legend, Grid & Axis for all charts.
-* **Enhanced Visuals:** Customize Point Styles, Fill Area, and Curve Types.
-* **Download Button:** Toggle show/hide for charts in the frontend UI.
+== Pro Version ==
+* **Advanced Controls:** Segments Separate, Donut & Semi-circle mode.
+* **Professional Styling:** Toggle Legend, Grid & Axis on the Bar, Pie, Line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.
+* **Enhanced Visuals:** Point Styles, Fill Area and Curve Types for Line charts.
+* **Download Button:** Show or hide it on the Bar, Pie, Line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.
 * **Animation Controls:** Full control over chart animations and speed.
-* **Advanced Typography:** Custom Google Fonts and multi-device sizing.
-* **Customization:** Currency Symbols and Advanced Data Editor.
+* **Customization:** Currency Symbols, Heatmap color scales and Advanced Data Editor.
 * **Live Data Connecting** (Google Sheets & WooCommerce Orders)
-* **Different Types:** Chart block comes with different types, you can easily switch the type of chart.
 
 
 
@@ -87,30 +77,44 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 
 == External Services ==
 
-This plugin connects to the following external services from the admin dashboard:
+Chart Block works without any external service. Nothing is sent anywhere on activation or when a page with a chart is viewed, except in the cases below.
 
-= bPlugins API =
+= Google Fonts =
 
-* **Service URL:** [https://api.bplugins.com](https://api.bplugins.com)
-* **Purpose:** The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details.
-* **Data Sent:** Only the plugin slug is transmitted; no personal or site data is collected.
-* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
-* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
+* **When:** Only after an administrator turns on **Chart > Help And Demo > Settings > Load Google Fonts** (off by default), and only for a chart whose title or subtitle uses a Google font in the block's Typography settings. Sites that already showed such a font before this setting existed start with it on, so their charts look the same after the update. The default chart font, Manrope, is bundled with the plugin and never loaded from Google.
+* **What:** The chart page (and the block editor) loads the font's stylesheet from fonts.googleapis.com and the font files from fonts.gstatic.com. Each visitor's browser sends its IP address, user agent and the requested font to Google.
+* **Terms of Service:** [https://policies.google.com/terms](https://policies.google.com/terms)
+* **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
-= WordPress.org Plugins API =
+= Freemius checkout =
 
-* **Service URL:** [https://api.wordpress.org/plugins/info/1.2/](https://api.wordpress.org/plugins/info/1.2/)
-* **Purpose:** The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
-* **Data Sent:** Plugin slugs and author name; no personal or site data is collected.
-* **Terms of Service:** [https://wordpress.org/about/tos/](https://wordpress.org/about/tos/)
-* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
+* **When:** Only when an administrator clicks a buy button on the plugin's **Help And Demo > Pricing** page. The checkout opens in a new browser tab at checkout.freemius.com; nothing is loaded before the click.
+* **What:** The product and plan chosen, and the details the buyer enters on the checkout page.
+* **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
+* **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
 
-= Third-Party Libraries / bpl tools =
+The plans and prices on the Pricing and Feature Comparison pages are bundled with the plugin. The links on the Help And Demo pages (demos on bblockswp.com, documentation and support on bplugins.com) are ordinary links: nothing is requested until you click one.
 
-* **Source / GitHub:** https://github.com/bPlugins/bpl-tools
-* **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+== Source Code & Build ==
+
+The JavaScript and CSS in the `build/` folder are compiled. The human-readable source is included in the plugin's `src/` folder and is also public:
+
+* **Chart Block:** [https://github.com/bPlugins/chart-block](https://github.com/bPlugins/chart-block)
+* **bpl-tools** (shared bPlugins editor and dashboard components, version 3.0.0): [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
+
+To build:
+
+1. Clone both repositories into the same parent folder, so that `bpl-tools/` sits next to `chart-block/`.
+2. In `chart-block/`, run `npm ci`, then `npm run build`. The output is written to `build/`.
+
+== Third-Party Libraries ==
+
+* **Chart.js** 3.5.1 – MIT License – [https://www.chartjs.org](https://www.chartjs.org) (`assets/js/chart.min.js`, used by the Combo chart)
+* **React Router** – MIT License – [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router) (admin dashboard)
+* **Immer** – MIT License – [https://github.com/immerjs/immer](https://github.com/immerjs/immer)
+* **bpl-tools** – GPL-2.0-or-later – [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
+* **Manrope** font – SIL Open Font License 1.1 – [https://github.com/googlefonts/manrope](https://github.com/googlefonts/manrope) (bundled default chart font)
+* **Lato** and **Roboto** fonts – SIL Open Font License 1.1 – (bundled for the admin dashboard)
 
 == Installation ==
 

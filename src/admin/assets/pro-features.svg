@@ -54,7 +54,7 @@
 				<circle cx="11" cy="7" r="2.6" fill="#0b81ee" stroke="none"/>
 			</g>
 			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Legend, Grid &amp; Axis</text>
-			<text x="58" y="55" font-size="11" fill="#64748b">Toggle on every chart type</text>
+			<text x="58" y="55" font-size="11" fill="#64748b">Toggle on 9 chart types</text>
 		</g>
 
 		<!-- Animation Controls -->
@@ -82,13 +82,13 @@
 			<text x="58" y="55" font-size="11" fill="#64748b">Export charts from the front end</text>
 		</g>
 
-		<!-- Advanced Typography -->
+		<!-- Advanced Data Editor -->
 		<g transform="translate(458 158)">
 			<rect width="230" height="76" rx="12" fill="#f7f8fb" stroke="#eceef3"/>
 			<rect x="16" y="22" width="32" height="32" rx="9" fill="#8c74fd" opacity="0.12"/>
 			<text x="32" y="45" font-size="15" font-weight="700" fill="#8c74fd" text-anchor="middle">Aa</text>
-			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Advanced Typography</text>
-			<text x="58" y="55" font-size="11" fill="#64748b">Google Fonts &amp; device sizing</text>
+			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Advanced Data Editor</text>
+			<text x="58" y="55" font-size="11" fill="#64748b">Currency symbols &amp; more</text>
 		</g>
 	</g>
 

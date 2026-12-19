@@ -105,14 +105,14 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         } else {
           setValidationMessage({
             type: 'error',
-            message: __(`❌ Upload CSV or JSON files only`),
+            message: __('❌ Upload CSV or JSON files only', 'chart-block'),
           });
           setTimeout(() => setValidationMessage(null), 4000);
         }
       } catch (err) {
         setValidationMessage({
           type: 'error',
-          message: __(`❌ Missing data in file:\nExample column: name, color, x, y, size, label, singleColor \nProduct A, #3b82f6,23, 45, 1.5, iPhone, red `),
+          message: __('❌ Missing data in file:\nExample column: name, color, x, y, size, label, singleColor \nProduct A, #3b82f6,23, 45, 1.5, iPhone, red ', 'chart-block'),
         });
         setTimeout(() => {
           setValidationMessage(null);

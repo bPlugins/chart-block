@@ -1,16 +1,15 @@
 import { createRoot } from 'react-dom/client';
 
-import DealPage from '../../../bpl-tools/Admin/DealPage';
-
+// Bundled admin fonts (Lato/Roboto), so the dashboard makes no request to Google Fonts.
+import './fonts.scss';
 import './dashboard.scss';
 import App from './Components/App';
-import { dashboardInfo, dealPageInfo } from './utils/data';
+import { dashboardInfo } from './utils/data';
 
 // Reads the JSON printed on the container, renders into it, then removes the attribute
 const mount = ( id, render ) => {
 	const el = document.getElementById( id );
 
-	// Freemius opt-in/licence screens render on these pages in place of the container
 	if ( ! el ) {
 		return;
 	}
@@ -33,7 +32,4 @@ const mount = ( id, render ) => {
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	mount( 'ChartBlockDashboard', ( info ) => <App { ...dashboardInfo( info ) } /> );
-
-	// The sale page, shown under its own submenu while a sale runs
-	mount( 'ChartBlockDeal', ( info ) => <DealPage { ...dealPageInfo( info ) } /> );
 } );

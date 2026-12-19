@@ -1,3 +1,5 @@
+@use "sass:meta";
+
 :root {
 	--bpl-dashboard-primary-color: #0B81EE;
 	--bpl-dashboard-primary-color-rgb: 11, 129, 238;
@@ -9,7 +11,7 @@
 	--bpl-dashboard-content-color-rgb: 27, 46, 75;
 }
 
-@import "../../../bpl-tools/Admin/style";
+@include meta.load-css("../../../bpl-tools/Admin/style");
 
 // ==============================================================
 // V4 dashboard — Welcome hero, Getting Started tabs, Chart Types,

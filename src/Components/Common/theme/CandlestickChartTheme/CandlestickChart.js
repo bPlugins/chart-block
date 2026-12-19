@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { generateDummyData, getHeikinAshiData, UP, DOWN, PAD } from './CandlestickUtils';
 import { drawChart } from './CandlestickRenderer';
+import { sanitizeMarkup } from '../../../../utils/sanitizeMarkup';
 import { downloadCSV, downloadJSON } from '../../../../utils/barchatFunction';
 
 const ChartExplorer = ({ attributes, device }) => {
@@ -14,7 +15,8 @@ const ChartExplorer = ({ attributes, device }) => {
   const currencySymbol = options?.currencySymbol || '';
 
   // Render SVG icon from IconLibrary
-  const CurrencyIcon = () => currencySymbol ? <span className="currency-icon" dangerouslySetInnerHTML={{ __html: currencySymbol }} /> : null;
+  // sanitizeMarkup keeps text, entities and SVG icons but drops anything that can run script.
+  const CurrencyIcon = () => currencySymbol ? <span className="currency-icon" dangerouslySetInnerHTML={{ __html: sanitizeMarkup(currencySymbol) }} /> : null;
 
   const [hoveredIdx, setHoveredIdx] = useState(-1);
   const [data, setData] = useState([]);

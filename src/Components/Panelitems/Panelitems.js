@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { __experimentalNumberControl as NumberControl, TextControl, __experimentalSpacer as Spacer, ToggleControl, Dashicon, Button, Tooltip, RangeControl } from '@wordpress/components';
 import { updateData } from '../../utils/functions';
 import { ColorControl } from '../../../src/utils/bplComponents';
@@ -281,7 +281,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               <Spacer marginTop={4} marginBottom={4} />
 
               <NumberControl
-                label={__(`${options?.xAxisLabel} Value ${pointIndex + 1} :`, 'chart-block')}
+                label={sprintf(/* translators: 1: x-axis label, 2: point number. */ __('%1$s Value %2$s :', 'chart-block'), String(options?.xAxisLabel), String(pointIndex + 1))}
                 value={point.x}
                 onChange={(v) =>
                   setAttributes({
@@ -291,7 +291,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               />
               <Spacer marginTop={4} marginBottom={4} />
               <NumberControl
-                label={__(`${options?.yAxisLabel} Value ${pointIndex + 1} : `, 'chart-block')}
+                label={sprintf(/* translators: 1: y-axis label, 2: point number. */ __('%1$s Value %2$s : ', 'chart-block'), String(options?.yAxisLabel), String(pointIndex + 1))}
                 value={point.y}
                 onChange={(v) =>
                   setAttributes({

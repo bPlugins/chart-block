@@ -22,16 +22,11 @@ import GaugeGeneral from './GaugeChartGeneral/GaugeGeneral';
 import FunnelChartGeneral from './FunnelChartGeneral/FunnelChartGeneral';
 import HeatmapGeneral from './HeatmapGeneral/HeatmapGeneral';
 import CandlestickChartGeneral from './CandlestickChartGeneral/CandlestickChartGeneral';
-import AdvertiseCard from '../../../../../../bpl-tools/ProControls/AdvertiseCard';
 
 const General = ({ attributes, setAttributes, device, activeIndex }) => {
   const { themeStyle, options} = attributes;
   return (
     <>
-    <PanelBody className="bPlPanelBody" title={__('Live Data Hub', 'chart-block')} initialOpen={true}>
-      <AdvertiseCard planLink="/wp-admin/edit.php?post_type=chart_block&page=block-dashboard#/pricing" />
-
-    </PanelBody>
       <PanelBody className="bPlPanelBody" title={__('Chart Type', 'chart-block')} initialOpen={false}>
         <SelectControl
           className="help"

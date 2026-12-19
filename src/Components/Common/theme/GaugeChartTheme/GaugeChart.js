@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { getFrontendDevice } from '../../../../utils/stackedFunction';
 import { downloadCSV, downloadJSON, downloadPNG } from '../../../../utils/barchatFunction';
+import { sanitizeMarkup } from '../../../../utils/sanitizeMarkup';
 
 export function GaugeChart({ attributes, device }) {
   const { gaugeChartOptions, gaugeChartData, themeStyle, options } = attributes;
@@ -183,7 +184,8 @@ export function GaugeChart({ attributes, device }) {
   // Render SVG icon from IconLibrary
   const CurrencyIcon = () => {
     if (!currencySymbol || !isIcon) return null;
-    return <span className="currency-icon" dangerouslySetInnerHTML={{ __html: currencySymbol }} />;
+    // sanitizeMarkup keeps the SVG icon but drops anything that can run script.
+    return <span className="currency-icon" dangerouslySetInnerHTML={{ __html: sanitizeMarkup(currencySymbol) }} />;
   };
 
   const formatValue = (val, showSymbol = true) => {

@@ -8,7 +8,7 @@ import Style from './Style/Style';
 import BplBlockPreview from '../../Backend/Settings/BlockPreview/BplBlockPreview';
 import { updateStyle } from '../../../utils/functions';
 import { allStyles } from '../../../utils/themeStyle';
-import { AdvertiseCard } from '../../../../../bpl-tools/ProControls';
+import AdvertiseCard from '../../../../../bpl-tools/ProControls/AdvertiseCard';
 import { pricingUrl } from '../../../utils/data';
 
 const Settings = ({ attributes, setAttributes, activeIndex, device }) => {
@@ -42,7 +42,7 @@ const Settings = ({ attributes, setAttributes, activeIndex, device }) => {
           <AlignmentToolbar
             value={alignment}
             onChange={(val) => setAttributes({ alignment: val })}
-            describedBy={__('Chart Alignment')}
+            describedBy={__('Chart Alignment', 'chart-block')}
             alignmentControls={[
               { title: __('Chart in left', 'chart-block'), align: 'left', icon: 'align-left' },
               { title: __('Chart in center', 'chart-block'), align: 'center', icon: 'align-center' },

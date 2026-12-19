@@ -1,3 +1,5 @@
+// Must run first: sets bpl-tools' Google Fonts switch from the "Load Google Fonts" setting.
+import './utils/googleFonts';
 import { createRoot } from 'react-dom/client';
 import './style.scss';
 import Style from './Components/Common/Style';

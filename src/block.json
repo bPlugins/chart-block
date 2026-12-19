@@ -512,9 +512,9 @@
       "preview": true
     }
   },
-  "editorScript": ["file:./index.js", "chartJS"],
+  "editorScript": ["file:./index.js", "chart-block-chartjs"],
   "editorStyle": "file:./index.css",
   "style": "file:./view.css",
   "render": "file:./render.php",
-  "viewScript": ["file:./view.js", "chartJS"]
+  "viewScript": ["file:./view.js", "chart-block-chartjs"]
 }

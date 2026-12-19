@@ -17,9 +17,8 @@
     "i18n-mo": "wp i18n make-mo languages/",
     "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
     "plugin-zip": "wp-scripts plugin-zip",
-    "zip": "zip -r chart-block.zip build includes languages public vendor index.php plugin.php readme.txt",
-    "bundle": "gulp clean && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip",
-    "fs-deploy": "gulp freemius-deploy"
+    "zip": "zip -r chart-block.zip assets build includes languages index.php plugin.php chart-block.php uninstall.php readme.txt",
+    "bundle": "rm -rf ./*.zip build && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip"
   },
   "dependencies": {
     "immer": "^11.1.8",

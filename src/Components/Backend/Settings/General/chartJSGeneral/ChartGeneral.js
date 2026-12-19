@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
   PanelBody,
   PanelRow,
@@ -132,7 +132,7 @@ const ChartGeneral = ({ attributes, setAttributes }) => {
       <PanelBody className="bPlPanelBody addRemoveDatasets" title={__('Add or Remove Datasets', 'chart-block')}>
         {data?.labels?.map((label, labelIndex) => (
           <PanelRow key={labelIndex}>
-            <Label className="">{__(`Label ${labelIndex + 1}:`, 'chart-block')}</Label>
+            <Label className="">{sprintf(/* translators: %s: label number. */ __('Label %s:', 'chart-block'), String(labelIndex + 1))}</Label>
             <TextControl value={label} onChange={(val) => updateData('labels', labelIndex, val)} />
 
             <Tooltip text={__('Remove this Dataset', 'chart-block')} placement="top" position="top">
@@ -157,7 +157,7 @@ const ChartGeneral = ({ attributes, setAttributes }) => {
         </div>
 
         {data?.datasets?.map((dataset, datasetIndex) => (
-          <PanelBody key={datasetIndex} className="bPlPanelBody editItem" title={__(`Dataset Value ${datasetIndex + 1}:`, 'chart-block')} initialOpen={0 !== datasetIndex ? false : true}>
+          <PanelBody key={datasetIndex} className="bPlPanelBody editItem" title={sprintf(/* translators: %s: dataset number. */ __('Dataset Value %s:', 'chart-block'), String(datasetIndex + 1))} initialOpen={0 !== datasetIndex ? false : true}>
             <PanelRow>
               <Label className="">{__('Label:', 'chart-block')}</Label>
               <TextControl value={dataset.label} onChange={(val) => updateData('datasets', datasetIndex, val, 'label')} />
@@ -165,7 +165,7 @@ const ChartGeneral = ({ attributes, setAttributes }) => {
 
             {data?.labels?.map((label, labelIndex) => (
               <PanelRow key={labelIndex} className="bChartDatasetEdit">
-                <Label className="">{__(`${label}:`, 'chart-block')}</Label>
+                <Label className="">{`${label}:`}</Label>
 
                 <NumberControl className="chartDataValue" value={dataset.data[labelIndex]} onChange={(val) => updateData('datasets', datasetIndex, parseFloat(val), 'data', labelIndex)} />
 
@@ -186,7 +186,7 @@ const ChartGeneral = ({ attributes, setAttributes }) => {
 
             <NumberControl
               className="mt20"
-              label={__('Border Width:')}
+              label={__('Border Width:', 'chart-block')}
               labelPosition="left"
               value={dataset.borderWidth}
               onChange={(val) => {
@@ -203,7 +203,7 @@ const ChartGeneral = ({ attributes, setAttributes }) => {
 
             <NumberControl
               className="mt15"
-              label={__('Point Size:')}
+              label={__('Point Size:', 'chart-block')}
               labelPosition="left"
               value={dataset.pointRadius}
               onChange={(val) => updateData('datasets', datasetIndex, parseFloat(val), 'pointRadius')}
@@ -211,7 +211,7 @@ const ChartGeneral = ({ attributes, setAttributes }) => {
 
             <NumberControl
               className="mt15"
-              label={__('Point Hover Size:')}
+              label={__('Point Hover Size:', 'chart-block')}
               labelPosition="left"
               value={dataset.pointHoverRadius}
               onChange={(val) => updateData('datasets', datasetIndex, parseFloat(val), 'pointHoverRadius')}
@@ -263,7 +263,7 @@ const ChartGeneral = ({ attributes, setAttributes }) => {
           <Label className="">{__('Type:', 'chart-block')}</Label>
           <SelectControl value={type} onChange={(val) => setAttributes({ type: val })} options={types} />
         </PanelRow>
-        <small>{__(`Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'`, 'chart-block')}</small>
+        <small>{__("Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'", 'chart-block')}</small>
 
         <UnitControl
           className="mt20"
