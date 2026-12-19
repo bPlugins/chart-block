@@ -2,7 +2,6 @@
 
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-if( !class_exists( 'ChartBlock_Plugin' ) ){
 	class ChartBlock_Plugin {
 		function __construct(){
 			add_action( 'init', [$this, 'chart_block_onInit'] );
@@ -15,13 +14,13 @@ if( !class_exists( 'ChartBlock_Plugin' ) ){
 		 */
 		function chart_block_registerChartJS(){
 			if ( ! wp_script_is( 'chart-block-chartjs', 'registered' ) ) {
-				wp_register_script( 'chart-block-chartjs', CHART_BLOCK_DIR_URL . 'assets/js/chart.min.js', [], '3.5.1', true );
+				wp_register_script( 'chart-block-chartjs', CHART_BLOCK_DIR_URL . 'assets/js/chart.min.js', [], '4.6.3', true );
 			}
 
 			// The old handle, kept as an alias for custom code that enqueues "chartJS". It is only
 			// added when nothing else registered that name, so another plugin's Chart.js is never replaced.
 			if ( ! wp_script_is( 'chartJS', 'registered' ) ) {
-				wp_register_script( 'chartJS', false, [ 'chart-block-chartjs' ], '3.5.1', true );
+				wp_register_script( 'chartJS', false, [ 'chart-block-chartjs' ], '4.6.3', true );
 			}
 		}
 
@@ -64,4 +63,3 @@ if( !class_exists( 'ChartBlock_Plugin' ) ){
 		}
 	}
 	new ChartBlock_Plugin();
-}

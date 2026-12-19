@@ -77,7 +77,6 @@ const Welcome = (props) => {
         name,
         version,
         slug,
-        isPremium,
         media,
         pages,
         chartTypes,
@@ -118,9 +117,8 @@ const Welcome = (props) => {
                             Plugin active
                         </span>
 
-                        <span className={`bp3dWelcomePlan ${isPremium ? 'isPro' : 'isFree'}`}>
-                            {isPremium && <CrownIcon />}
-                            {isPremium ? 'Pro Plan' : 'Free Plan'}
+                        <span className='bp3dWelcomePlan isFree'>
+                            Free Plan
                         </span>
 
                         {version && <span className='bp3dWelcomeVer'>v{version}</span>}
@@ -165,11 +163,11 @@ const Welcome = (props) => {
                             View Demos
                         </Button>
 
-                        {!isPremium && <a className='bp3dWelcomeBtnGhost' href='#pricing'>
+                        <a className='bp3dWelcomeBtnGhost' href='#pricing'>
                             <CrownIcon />
                             Upgrade to Pro
                             <ArrowRightIcon />
-                        </a>}
+                        </a>
                     </div>
                 </div>
             </div>
@@ -182,7 +180,7 @@ const Welcome = (props) => {
 
         <div className='bp3dContentRow'>
             <Changelog {...props} />
-            {!isPremium && <ProAds {...props} />}
+            <ProAds {...props} />
         </div>
 
         <div className='bp3dHelpRow'>

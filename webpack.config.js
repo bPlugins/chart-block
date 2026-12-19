@@ -22,6 +22,12 @@ module.exports = {
     'admin/dashboard': './src/admin/dashboard.js',
     'admin-post': './src/admin/shortcode/post.js',
   },
+  // bpl-tools (../bpl-tools) is source only: its packages (immer, @dnd-kit) come from this plugin's
+  // node_modules, so a clean checkout builds after `npm ci` here and every build bundles the same versions.
+  resolve: {
+    ...defaultConfig.resolve,
+    modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
+  },
   module: {
     ...defaultConfig.module,
     rules: [

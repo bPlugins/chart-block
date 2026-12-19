@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, chart, charts, chart block, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -21,7 +21,7 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 == Key Features – Free Version ==
 * **10 Chart Types:** Bar (column, grouped and stacked; vertical or horizontal), Pie, Line (single and multi-line), Scatter / Bubble, Radar, Gauge, Funnel, Heatmap and Candlestick charts, plus the Combo chart (Chart.js) used by charts made with earlier versions.
 * **Switch Chart Type:** Change the chart type at any time from the block settings or the toolbar.
-* **Titles & Labels:** Chart title, subtitle and axis labels, each with show/hide options.
+* **Titles & Labels:** Chart title and subtitle, each with a show/hide option; axis labels and an axis show/hide toggle on the Bar chart; axis show/hide on the Heatmap and Candlestick charts; Curve Type on multi-line charts; segment separation on the Pie chart.
 * **Custom Dimensions:** Set the chart width and height, separately for desktop, tablet and mobile.
 
 * **Data Management:**
@@ -33,11 +33,11 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 * **Responsive Design:** All charts are fully responsive and work on all devices.
 
 == Pro Version ==
-* **Advanced Controls:** Segments Separate, Donut & Semi-circle mode.
-* **Professional Styling:** Toggle Legend, Grid & Axis on the Bar, Pie, Line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.
-* **Enhanced Visuals:** Point Styles, Fill Area and Curve Types for Line charts.
-* **Download Button:** Show or hide it on the Bar, Pie, Line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.
-* **Animation Controls:** Full control over chart animations and speed.
+* **Advanced Controls:** Donut & Semi-circle mode on the Pie chart.
+* **Professional Styling:** Toggle the Legend on the Bar, Pie, multi-line, Scatter and Heatmap charts, and the Grid on the Bar, Scatter, Radar and Candlestick charts; value labels and value format on the Bar, Pie, Gauge and Heatmap charts; Scatter axis labels and lines; Funnel labels, percentages, gap and neck width; Candlestick stats.
+* **Enhanced Visuals:** Point Styles and Fill Area for Line charts; Line Color and Curve Type for single-line charts.
+* **Download Button:** Show or hide it on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.
+* **Animation Controls:** Animated gauge needle and value.
 * **Customization:** Currency Symbols, Heatmap color scales and Advanced Data Editor.
 * **Live Data Connecting** (Google Sheets & WooCommerce Orders)
 
@@ -97,21 +97,22 @@ The plans and prices on the Pricing and Feature Comparison pages are bundled wit
 
 == Source Code & Build ==
 
-The JavaScript and CSS in the `build/` folder are compiled. The human-readable source is included in the plugin's `src/` folder and is also public:
+The JavaScript and CSS in the `build/` folder are compiled. The human-readable source is public on GitHub:
 
-* **Chart Block:** [https://github.com/bPlugins/chart-block](https://github.com/bPlugins/chart-block)
-* **bpl-tools** (shared bPlugins editor and dashboard components, version 3.0.0): [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
+* **Chart Block:** [https://github.com/bPlugins/chart-block](https://github.com/bPlugins/chart-block) (this release: tag `v1.2.3`, [https://github.com/bPlugins/chart-block/tree/v1.2.3](https://github.com/bPlugins/chart-block/tree/v1.2.3))
+* **bpl-tools** (shared bPlugins editor and dashboard components, tag `v3.0.0`): [https://github.com/bPlugins/bpl-tools/tree/v3.0.0](https://github.com/bPlugins/bpl-tools/tree/v3.0.0)
 
 To build:
 
-1. Clone both repositories into the same parent folder, so that `bpl-tools/` sits next to `chart-block/`.
+1. Clone both repositories at the tags above into the same parent folder, so that `bpl-tools/` sits next to `chart-block/`. bpl-tools needs no install of its own.
 2. In `chart-block/`, run `npm ci`, then `npm run build`. The output is written to `build/`.
 
 == Third-Party Libraries ==
 
-* **Chart.js** 3.5.1 – MIT License – [https://www.chartjs.org](https://www.chartjs.org) (`assets/js/chart.min.js`, used by the Combo chart)
+* **Chart.js** 4.6.3 – MIT License – [https://www.chartjs.org](https://www.chartjs.org) (`assets/js/chart.min.js`, used by the Combo chart)
 * **React Router** – MIT License – [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router) (admin dashboard)
 * **Immer** – MIT License – [https://github.com/immerjs/immer](https://github.com/immerjs/immer)
+* **dnd kit** (@dnd-kit/core, sortable, utilities, modifiers) – MIT License – [https://github.com/clauderic/dnd-kit](https://github.com/clauderic/dnd-kit) (drag-and-drop sorting in the block settings)
 * **bpl-tools** – GPL-2.0-or-later – [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
 * **Manrope** font – SIL Open Font License 1.1 – [https://github.com/googlefonts/manrope](https://github.com/googlefonts/manrope) (bundled default chart font)
 * **Lato** and **Roboto** fonts – SIL Open Font License 1.1 – (bundled for the admin dashboard)
@@ -198,10 +199,24 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 37. Rader Chart without Title
 38. Doughnut Chart
 39. Polar Area Chart
+40. (Pro) Live Data Hub – Google Sheets: connect a public sheet
+41. (Pro) Live Data Hub – Google Sheets: connect a private sheet with a service account
+42. (Pro) Live Data Hub – WooCommerce reports settings
+43. (Pro) Live Data Hub – setup guidelines
+44. (Pro) Live Data Hub – block settings
 
 
 
 == Changelog ==
+
+= 1.2.3 – 19 December 2026 =
+* **Security**: Values saved in a chart's settings are now escaped and sanitised before they are printed (currency symbol, CSS values, shortcode output).
+* **Privacy**: The plugin no longer contacts bPlugins servers. Pricing and plan data are bundled, and Google Fonts load only after an administrator turns them on (sites that already used them keep them on).
+* **Update**: The default chart font (Manrope) and the dashboard fonts are bundled with the plugin.
+* **Update**: Chart.js updated from 3.5.1 to 4.6.3. Charts made with earlier versions look the same.
+* **Removed**: Freemius SDK, the promotional banner, the Black Friday deal page and the Our Plugins page.
+* **Fix**: The Free and Pro feature lists now match what each version includes.
+* **Dev**: The source builds from a clean checkout (`npm ci && npm run build`).
 
 = 1.2.2 – 02 December 2026 =
 * **New**: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
@@ -267,6 +282,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 1.2.3 =
+Security and privacy release: escapes saved chart settings, removes the Freemius SDK and promotions, and stops loading remote fonts and data without your consent. Please update.
 
 = 1.1.8 – 17 June 2026 =
 This version includes improved admin dashboard UI. Please update for the best experience.

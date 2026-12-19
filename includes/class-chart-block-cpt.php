@@ -4,7 +4,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'ChartBlock_CPT' ) ) {
 
 	class ChartBlock_CPT {
 		public function __construct() {
@@ -95,4 +94,3 @@ if ( ! class_exists( 'ChartBlock_CPT' ) ) {
 		}
 	}
 	new ChartBlock_CPT();
-}

@@ -8,9 +8,6 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
   const { options, themeStyle } = attributes;
   const columnBarData = attributes[arrKey];
 
-  // Only apply Pro restrictions for specific themes
-  const proThemes = ['themeSeven', 'themeEight'];
-  const isProTheme = proThemes.includes(themeStyle);
 
   //akne scatter data aer radar data ace
   const scatterData = attributes[arrKey];
@@ -72,119 +69,63 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
     <>
       {(options?.chartType === 'column' || themeStyle === 'themeTwo' || themeStyle === 'themeSeven' || themeStyle === 'themeEight' || options?.lineChartType === 'simple') && (
         <>
-          {isProTheme ? (
-            <TextControl
-              value={columnBarData?.[index]?.label}
-              label={__('Name :', 'chart-block')}
-              placeholder="Enter Your Label"
-              onChange={(vl) =>
-                setAttributes({
-                  columnBarData: updateData(columnBarData, vl, index, 'label'),
-                })
-              }
-              __next40pxDefaultSize
-              __nextHasNoMarginBottom
-            />
-          ) : (
-            <TextControl
-              value={columnBarData?.[index]?.label}
-              label={__('Name :', 'chart-block')}
-              placeholder="Enter Your Label"
-              onChange={(vl) =>
-                setAttributes({
-                  columnBarData: updateData(columnBarData, vl, index, 'label'),
-                })
-              }
-              __next40pxDefaultSize
-              __nextHasNoMarginBottom
-            />
-          )}
+          <TextControl
+            value={columnBarData?.[index]?.label}
+            label={__('Name :', 'chart-block')}
+            placeholder="Enter Your Label"
+            onChange={(vl) =>
+              setAttributes({
+                columnBarData: updateData(columnBarData, vl, index, 'label'),
+              })
+            }
+            __next40pxDefaultSize
+            __nextHasNoMarginBottom
+          />
           <Spacer marginTop={4} marginBottom={4} />
 
           {themeStyle === 'themeEight' && (
             <>
-              {isProTheme ? (
-                <TextControl
-                  label={__('Group :', 'chart-block')}
-                  value={columnBarData?.[index]?.group}
-                  placeholder="Enter Group Name"
-                  onChange={(vl) =>
-                    setAttributes({
-                      columnBarData: updateData(columnBarData, vl, index, 'group'),
-                    })
-                  }
-                  __next40pxDefaultSize
-                  __nextHasNoMarginBottom
-                />
-              ) : (
-                <TextControl
-                  label={__('Group :', 'chart-block')}
-                  value={columnBarData?.[index]?.group}
-                  placeholder="Enter Group Name"
-                  onChange={(vl) =>
-                    setAttributes({
-                      columnBarData: updateData(columnBarData, vl, index, 'group'),
-                    })
-                  }
-                  __next40pxDefaultSize
-                  __nextHasNoMarginBottom
-                />
-              )}
+              <TextControl
+                label={__('Group :', 'chart-block')}
+                value={columnBarData?.[index]?.group}
+                placeholder="Enter Group Name"
+                onChange={(vl) =>
+                  setAttributes({
+                    columnBarData: updateData(columnBarData, vl, index, 'group'),
+                  })
+                }
+                __next40pxDefaultSize
+                __nextHasNoMarginBottom
+              />
               <Spacer marginTop={4} marginBottom={4} />
             </>
           )}
-          {isProTheme ? (
-            <NumberControl
-              label={__('Value :', 'chart-block')}
-              value={columnBarData?.[index]?.value}
-              onChange={(vl) =>
-                setAttributes({
-                  columnBarData: updateData(columnBarData, Number(vl), index, 'value'),
-                })
-              }
-              __next40pxDefaultSize
-            />
-          ) : (
-            <NumberControl
-              label={__('Value :', 'chart-block')}
-              value={columnBarData?.[index]?.value}
-              onChange={(vl) =>
-                setAttributes({
-                  columnBarData: updateData(columnBarData, Number(vl), index, 'value'),
-                })
-              }
-              __next40pxDefaultSize
-            />
-          )}
+          <NumberControl
+            label={__('Value :', 'chart-block')}
+            value={columnBarData?.[index]?.value}
+            onChange={(vl) =>
+              setAttributes({
+                columnBarData: updateData(columnBarData, Number(vl), index, 'value'),
+              })
+            }
+            __next40pxDefaultSize
+          />
           <Spacer marginTop={4} marginBottom={4} />
 
-          {themeStyle !== 'themeEight' &&
-            (isProTheme ? (
-              <ColorControl
-                label={__('Color :', 'chart-block')}
-                value={columnBarData?.[index]?.color}
-                onChange={(vl) =>
-                  setAttributes({
-                    columnBarData: updateData(columnBarData, vl, index, 'color'),
-                  })
-                }
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-              />
-            ) : (
-              <ColorControl
-                className="mt20"
-                label={__('Color :', 'chart-block')}
-                value={columnBarData?.[index]?.color}
-                onChange={(vl) =>
-                  setAttributes({
-                    columnBarData: updateData(columnBarData, vl, index, 'color'),
-                  })
-                }
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-              />
-            ))}
+          {themeStyle !== 'themeEight' && (
+            <ColorControl
+              className={themeStyle === 'themeSeven' ? undefined : 'mt20'}
+              label={__('Color :', 'chart-block')}
+              value={columnBarData?.[index]?.color}
+              onChange={(vl) =>
+                setAttributes({
+                  columnBarData: updateData(columnBarData, vl, index, 'color'),
+                })
+              }
+              __next40pxDefaultSize
+              __nextHasNoMarginBottom
+            />
+          )}
         </>
       )}
 

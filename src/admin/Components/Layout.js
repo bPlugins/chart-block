@@ -11,15 +11,12 @@ const navigation = [
 ];
 
 const Layout = (props) => {
-	const { isPremium } = props;
-
 	const location = useLocation();
 
 	return <div className='bPlDashboard bPlDashboardV4'>
 		<Header {...props}>
 			<nav className='bPlDashboardNav'>
 				{navigation
-					?.filter(item => !isPremium || !['/purchase', '/pricing', '/feature-comparison'].includes(item.href)) // Hide link for premium users
 					?.map((item, index) => <Link
 						key={index}
 						to={item.href}

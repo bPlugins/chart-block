@@ -3,7 +3,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if (!class_exists('ChartBlock_ShortCode')) {
   class ChartBlock_ShortCode{
     public function __construct(){
       add_shortcode('chart_block', [$this, 'chart_block_shortcode']);
@@ -82,4 +81,3 @@ if (!class_exists('ChartBlock_ShortCode')) {
 	  }
   }
   new ChartBlock_ShortCode();
-}

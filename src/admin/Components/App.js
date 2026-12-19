@@ -10,8 +10,6 @@ import Settings from './Settings';
 import GoogleFontsSetting from './GoogleFontsSetting';
 
 const App = (props) => {
-	const { isPremium } = props;
-
 	return (
     <Router>
       <Routes>
@@ -22,9 +20,9 @@ const App = (props) => {
 
           <Route path="demos" element={<Demos demoInfo={demoInfo} {...props} />} />
 
-          {!isPremium && <Route path="pricing" element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />}
+          <Route path="pricing" element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />
 
-          {!isPremium && <Route path="feature-comparison" element={<FeatureCompare plans={['free', 'pro']} {...props} />} />}
+          <Route path="feature-comparison" element={<FeatureCompare plans={['free', 'pro']} {...props} />} />
 
           <Route path="settings" element={<><Settings {...props} /><GoogleFontsSetting {...props} /></>} />
 

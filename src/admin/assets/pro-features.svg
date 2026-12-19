@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="cbProTitle cbProDesc" font-family="'Poppins','Segoe UI',Arial,sans-serif">
 	<title id="cbProTitle">Chart Block Pro features</title>
-	<desc id="cbProDesc">Chart Block Pro unlocks donut and semi-circle modes, legend/grid/axis toggles, animation controls, a frontend download button and advanced typography.</desc>
+	<desc id="cbProDesc">Chart Block Pro adds donut and semi-circle modes, legend and grid toggles, an animated gauge needle, a frontend download button and an advanced data editor.</desc>
 
 	<!-- ============================================================
 	     Sits inside the ProAds figure (lavender ground), so the artwork
@@ -53,8 +53,8 @@
 				<rect x="0.5" y="2.5" width="15" height="9" rx="4.5"/>
 				<circle cx="11" cy="7" r="2.6" fill="#0b81ee" stroke="none"/>
 			</g>
-			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Legend, Grid &amp; Axis</text>
-			<text x="58" y="55" font-size="11" fill="#64748b">Toggle on 9 chart types</text>
+			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Legend &amp; Grid</text>
+			<text x="58" y="55" font-size="11" fill="#64748b">Toggle on most chart types</text>
 		</g>
 
 		<!-- Animation Controls -->
@@ -66,7 +66,7 @@
 				<polyline points="15.5 4 15.5 9 10.5 9"/>
 			</g>
 			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Animation Controls</text>
-			<text x="58" y="55" font-size="11" fill="#64748b">Full control over speed</text>
+			<text x="58" y="55" font-size="11" fill="#64748b">Animated gauge needle</text>
 		</g>
 
 		<!-- Download Button -->
@@ -94,5 +94,5 @@
 
 	<!-- ============================================================ LAYER: Donut caption -->
 	<text x="112" y="212" font-size="12" font-weight="600" fill="#34425e" text-anchor="middle">Donut &amp; Semi-circle</text>
-	<text x="112" y="229" font-size="11" fill="#64748b" text-anchor="middle">Segments separate</text>
+	<text x="112" y="229" font-size="11" fill="#64748b" text-anchor="middle">Pie chart layouts</text>
 </svg>

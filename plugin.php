@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Chart Block
  * Description: Represent your data by symbols, such as bars, lines, or pie charts.
- * Version: 1.2.2
+ * Version: 1.2.3
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -16,34 +16,31 @@
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-if ( ! function_exists( 'chart_block_is_pro_active' ) ) {
-    /**
-     * Whether Chart Block Pro is active on this site (single site or network-wide).
-     * Pro replaces this free plugin, so while it is active the free code does not load.
-     * (Earlier versions did this through the Freemius SDK, which is no longer bundled.)
-     *
-     * @return bool
-     */
-    function chart_block_is_pro_active() {
-        $chart_block_active = (array) get_option( 'active_plugins', [] );
+/*
+ * Whether Chart Block Pro is active on this site (single site or network-wide).
+ * Pro replaces this free plugin, so while it is active the free code does not load.
+ * (Earlier versions did this through the Freemius SDK, which is no longer bundled.)
+ * A closure, so the plugin declares no global function just for this check.
+ */
+$chart_block_pro_active = ( static function () {
+    $active = (array) get_option( 'active_plugins', [] );
 
-        if ( is_multisite() ) {
-            $chart_block_active = array_merge( $chart_block_active, array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) ) );
-        }
-
-        foreach ( $chart_block_active as $chart_block_plugin ) {
-            if ( is_string( $chart_block_plugin ) && 0 === strpos( $chart_block_plugin, 'chart-block-pro/' ) ) {
-                return true;
-            }
-        }
-
-        return false;
+    if ( is_multisite() ) {
+        $active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) ) );
     }
-}
 
-if ( ! function_exists( 'chart_block_fs' ) && ! defined( 'CHART_BLOCK_VERSION' ) && ! chart_block_is_pro_active() ) {
+    foreach ( $active as $plugin ) {
+        if ( is_string( $plugin ) && 0 === strpos( $plugin, 'chart-block-pro/' ) ) {
+            return true;
+        }
+    }
+
+    return false;
+} )();
+
+if ( ! function_exists( 'chart_block_fs' ) && ! defined( 'CHART_BLOCK_VERSION' ) && ! $chart_block_pro_active ) {
     // Constant
-    define( 'CHART_BLOCK_VERSION', '1.2.2' );
+    define( 'CHART_BLOCK_VERSION', '1.2.3' );
     define( 'CHART_BLOCK_DIR_URL', plugin_dir_url( __FILE__ ) );
     define( 'CHART_BLOCK_DIR_PATH', plugin_dir_path( __FILE__ ) );
 

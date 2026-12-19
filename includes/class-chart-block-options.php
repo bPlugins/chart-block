@@ -3,7 +3,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'ChartBlock_Options' ) ) {
 	/**
 	 * Options class
 	 * Handles plugin options and related AJAX requests.
@@ -205,5 +204,4 @@ if ( ! class_exists( 'ChartBlock_Options' ) ) {
 
 	}
 	new ChartBlock_Options();
-}
 

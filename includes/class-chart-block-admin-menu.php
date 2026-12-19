@@ -4,7 +4,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'ChartBlock_Admin_Menu' ) ) {
 
 	class ChartBlock_Admin_Menu {
 
@@ -37,7 +36,6 @@ if ( ! class_exists( 'ChartBlock_Admin_Menu' ) ) {
 			<div id='ChartBlockDashboard'
 				data-info='<?php echo esc_attr( wp_json_encode( [
 					'version'               => CHART_BLOCK_VERSION,
-					'isPremium'             => false,
 					'hasPro'                => false,
 					'adminUrl'              => admin_url(),
 					'pluginUrl'             => CHART_BLOCK_DIR_URL,
@@ -73,4 +71,3 @@ if ( ! class_exists( 'ChartBlock_Admin_Menu' ) ) {
 		}
 	}
 	new ChartBlock_Admin_Menu();
-}

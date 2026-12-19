@@ -104,6 +104,18 @@ export const dashboardInfo = (info) => {
       pricing: `https://bplugins.com/products/${slug}/pricing`, //Buy Now button aer jonno  Learn More aer pase
     },
     changelogs: [
+      {
+        type: 'update',
+        version: '1.2.3 - 19 December, 2026',
+        list: [
+          'Security: Values saved in a chart\'s settings are now escaped and sanitised before they are printed.',
+          'Privacy: No requests to bPlugins servers; pricing data is bundled and Google Fonts load only after an administrator turns them on.',
+          'Update: The default chart font (Manrope) and the dashboard fonts are bundled with the plugin.',
+          'Update: Chart.js updated from 3.5.1 to 4.6.3; charts made with earlier versions look the same.',
+          'Removed: Freemius SDK, the promotional banner, the Black Friday deal page and the Our Plugins page.',
+          'Fix: The Free and Pro feature lists now match what each version includes.',
+        ],
+      },
           {
         type: 'new',
         version: '1.2.2 - 02 December, 2026',
@@ -146,11 +158,11 @@ export const dashboardInfo = (info) => {
       },
     ],
     proFeatures: [
-      'Advanced Controls: Segments Separate, Donut & Semi-circle mode.',
-      'Professional Styling: Toggle Legend, Grid & Axis on the Bar, Pie, Line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.',
-      'Enhanced Visuals: Point Styles, Fill Area and Curve Types for Line charts.',
-      'Download Button: Show or hide it on the Bar, Pie, Line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.',
-      'Animation Controls: Full control over chart animations and speed.',
+      'Advanced Controls: Donut & Semi-circle mode on the Pie chart.',
+      'Professional Styling: Toggle the Legend and Grid, value labels and value format on most chart types.',
+      'Enhanced Visuals: Point Styles and Fill Area for Line charts; Line Color and Curve Type for single-line charts.',
+      'Download Button: Show or hide it on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.',
+      'Animation Controls: Animated gauge needle and value.',
       'Customization: Currency Symbols, Heatmap color scales and Advanced Data Editor.',
       'Live Data Connecting (Google Sheets & WooCommerce Orders)'
     ],

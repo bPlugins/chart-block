@@ -3,7 +3,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'ChartBlock_Dependencies' ) ) {
 	class ChartBlock_Dependencies {
 
 		public function __construct() {
@@ -31,4 +30,3 @@ if ( ! class_exists( 'ChartBlock_Dependencies' ) ) {
 
 	}
 	new ChartBlock_Dependencies();
-}

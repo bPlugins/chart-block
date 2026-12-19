@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 import { chartConfig } from '../../utils/config';
+import { applyLegacyCompat } from '../../utils/chartjsLegacyCompat';
 
 const RenderChart = ({ attributes, isBackend = false }) => {
   const {
@@ -40,7 +41,8 @@ const RenderChart = ({ attributes, isBackend = false }) => {
 
     // Guard: chart.js crashes if type is empty — use 'line' as safe fallback
     const safeAttributes = type ? attributes : { ...attributes, type: 'line' };
-    const bChart = chartCtx && new Chart(chartCtx, chartConfig(safeAttributes));
+    // applyLegacyCompat keeps Chart.js 4 output identical to the Chart.js 3.5.1 these blocks were made with.
+    const bChart = chartCtx && new Chart(chartCtx, applyLegacyCompat(chartConfig(safeAttributes), window.Chart));
 
     isDownload &&
       downloadChart?.current.addEventListener('click', () => {
