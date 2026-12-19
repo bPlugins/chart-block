@@ -109,7 +109,7 @@ export const dashboardInfo = (info) => {
         version: '1.2.3 - 19 December, 2026',
         list: [
           'Security: Values saved in a chart\'s settings are now escaped and sanitised before they are printed.',
-          'Privacy: No requests to bPlugins servers; pricing data is bundled and Google Fonts load only after an administrator turns them on.',
+          'Privacy: No requests to bPlugins servers; pricing data is bundled. Google Fonts stay on for sites that already use them in a chart; on new sites an administrator turns them on in Settings > Load Google Fonts.',
           'Update: The default chart font (Manrope) and the dashboard fonts are bundled with the plugin.',
           'Update: Chart.js updated from 3.5.1 to 4.6.3; charts made with earlier versions look the same.',
           'Removed: Freemius SDK, the promotional banner, the Black Friday deal page and the Our Plugins page.',
@@ -129,7 +129,7 @@ export const dashboardInfo = (info) => {
           {
         type: 'new',
         version: '1.2.0 - 09 September, 2026',
-        list: ['Live Data Connecting (Google Sheets & WooCommerce Orders)'],
+        list: ['(Pro) Live Data Connecting (Google Sheets & WooCommerce Orders)'],
       },
       {
         type: 'fix',

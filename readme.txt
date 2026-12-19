@@ -39,7 +39,7 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 * **Download Button:** Show or hide it on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.
 * **Animation Controls:** Animated gauge needle and value.
 * **Customization:** Currency Symbols, Heatmap color scales and Advanced Data Editor.
-* **Live Data Connecting** (Google Sheets & WooCommerce Orders)
+* **Live Data Hub:** Fill charts from Google Sheets (public or private sheets) or WooCommerce order reports, refreshed as often as you choose.
 
 
 
@@ -162,37 +162,37 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 1. Bar Chart Preview
 2. Bar Chart Settings One
-3. Bar Chart Settings Two
-4. Bar Chart Settings Three
-5. Bar Chart Settings Four
+3. Bar Chart Settings Two (Pro: Value, Grid and Legend Show/Hide, Value Format, Download Button)
+4. Bar Chart Settings Three (Pro: Value, Grid and Legend Show/Hide, Download Button)
+5. Bar Chart Settings Four (Pro: Value, Grid and Legend Show/Hide, Value Format, Download Button)
 6. Pie Chart Preview
-7. Pie Chart Settings One
+7. Pie Chart Settings One (Pro: Value Format, Legend, Semi Circle, Donut, Download Button)
 8. Pie Chart Settings Two
 9. Line Chart Types: MultLine/Single
-10. Line Chart Settings One
-11. Line Chart Settings Two
+10. Line Chart Settings One (Pro: Line Color, Curve Type, Point Style, Point Size, Fill Area)
+11. Line Chart Settings Two (Pro: Point Style, Point Size, Fill Area, Legend, Download Button)
 12. Line Chart Settings Three
 13. Scatter Chart Preview
-14. Scatter Chart Settings One
+14. Scatter Chart Settings One (Pro: Legend, Download Button, Grid Lines, Show Line, Axis Labels)
 15. Scatter Chart Settings Two
 16. Radar Chart Preview
-17. Radar Chart Settings One
-18. Radar Chart Settings Two
+17. Radar Chart Settings One (Pro: Download Button)
+18. Radar Chart Settings Two (Pro: Radial Grid Lines)
 19. Gauge Chart Types
-20. Gauge Chart Settings One
-21. Gauge Chart Settings Two
+20. Gauge Chart Settings One (Pro: Download Button)
+21. Gauge Chart Settings Two (Pro: Show Value, Value Format, Actual Value, Animate Needle/Value)
 22. Funnel Chart Types: Horizantal/ Vertical
-23. Funnel Chart Settings One
+23. Funnel Chart Settings One (Pro: Download Button, Neck Width, Funnel Gap, Show Percentages, Show Labels)
 24. Funnel Chart Settings Two
 25. Heatmap Chart Preview
-26. Heatmap Chart Settings One
+26. Heatmap Chart Settings One (Pro: Show Values, Value Format, Show Legend, Download Button)
 27. Heatmap Chart Settings Two
 28. Candlestick Chart Types: Candlestick/Hollow
 29. Candlestick Chart Types: HLC/OHLC
 30. Candlestick Chart Types: Heikin-Aswhi/Line
 31. Candlestick Chart Types: Area
-32. Candlestick Chart Settings One
-33. Candlestick Chart Settings Two
+32. Candlestick Chart Settings One (Pro: Currency Symbol, Show Grids)
+33. Candlestick Chart Settings Two (Pro: Show Stats, Download Button)
 34. Line Chart
 35. Bar Chart with Subtitle
 36. Pie Chart with Text, Background and Grid line color
@@ -226,7 +226,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 = 1.2.0 – 09 September 2026 =
-* Live Data Connecting (Google Sheets & WooCommerce Orders)
+* (Pro) Live Data Connecting (Google Sheets & WooCommerce Orders)
 
 = 1.1.9 – 20 August 2026 =
 * Fix the JavaScript conflict.
@@ -284,7 +284,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Upgrade Notice ==
 
 = 1.2.3 =
-Security and privacy release: escapes saved chart settings, removes the Freemius SDK and promotions, and stops loading remote fonts and data without your consent. Please update.
+Security and privacy release: escapes saved chart settings, removes the Freemius SDK and promotions, and bundles the default font and pricing data. Google Fonts: sites that already use one in a chart keep it on; on new sites an admin turns it on in Settings > Load Google Fonts. Please update.
 
 = 1.1.8 – 17 June 2026 =
 This version includes improved admin dashboard UI. Please update for the best experience.

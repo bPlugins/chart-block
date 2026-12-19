@@ -8,7 +8,7 @@ import Style from './Style/Style';
 import BplBlockPreview from '../../Backend/Settings/BlockPreview/BplBlockPreview';
 import { updateStyle } from '../../../utils/functions';
 import { allStyles } from '../../../utils/themeStyle';
-import AdvertiseCard from '../../../../../bpl-tools/ProControls/AdvertiseCard';
+import AdvertiseCard from './AdvertiseCard';
 import { pricingUrl } from '../../../utils/data';
 
 const Settings = ({ attributes, setAttributes, activeIndex, device }) => {
