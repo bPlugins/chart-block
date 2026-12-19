@@ -19,10 +19,10 @@ concurrency:
 env:
   # wordpress.org slug.
   PLUGIN_SLUG: chart-block
-  # Shipped files, as in `npm run zip` (plus assets/ and uninstall.php).
-  RELEASE_FILES: assets build includes languages vendor index.php plugin.php uninstall.php readme.txt
+  # Shipped files, as in `npm run zip` (plus assets/, chart-block.php and uninstall.php).
+  RELEASE_FILES: assets build includes languages vendor index.php plugin.php chart-block.php uninstall.php readme.txt
   # Shipped PHP for phpcs (vendor/ is third-party and left out).
-  PHP_FILES: index.php plugin.php uninstall.php includes build/render.php
+  PHP_FILES: index.php plugin.php chart-block.php uninstall.php includes build/render.php
 
 jobs:
   plugin-check:
