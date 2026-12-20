@@ -210,7 +210,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Changelog ==
 
 = 1.2.3 – 19 December 2026 =
-* **Security**: Values saved in a chart's settings are now escaped and sanitised before they are printed (currency symbol, CSS values, shortcode output).
+* **Security**: Values saved in a chart's settings are now escaped and sanitised before they are printed (currency symbol, CSS values, chart colours, shortcode output).
 * **Privacy**: The plugin no longer contacts bPlugins servers. Pricing and plan data are bundled, and Google Fonts load only after an administrator turns them on (sites that already used them keep them on).
 * **Update**: The default chart font (Manrope) and the dashboard fonts are bundled with the plugin.
 * **Update**: Chart.js updated from 3.5.1 to 4.6.3. Charts made with earlier versions look the same.

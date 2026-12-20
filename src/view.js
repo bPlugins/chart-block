@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import './style.scss';
 import Style from './Components/Common/Style';
 import Theme from './Components/Common/theme/Theme';
+import { sanitizeColors } from './utils/sanitizeColors';
 
 // All old chart.js types must render via themeTen (legacy chart.js renderer).
 // New blocks have type:'' (cleared by updateStyle), so they won't match.
@@ -23,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // const attributes = JSON.parse(chartEl.dataset.attributes);
 
     const rawAttributes = JSON.parse(chartEl.dataset.attributes);
-    const attributes = migrateAttributes(rawAttributes);
+    const attributes = sanitizeColors(migrateAttributes(rawAttributes));
     createRoot(chartEl).render(
       <>
         <Style attributes={attributes} id={chartEl.id} />

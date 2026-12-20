@@ -11,10 +11,6 @@ $secondaryColor: #FF7A00;
     box-sizing: border-box;
   }
 
-  .icon {
-    font-style: inherit;
-  }
-
   img {
     width: 100%;
     max-width: 100%;
@@ -237,58 +233,6 @@ $secondaryColor: #FF7A00;
           position: relative;
           width: 100%;
           margin: 0 auto;
-
-          .chart-svg {
-            width: 100%;
-            height: auto;
-            display: block;
-
-            .axis-line {
-              stroke: #e5e7eb;
-              stroke-width: 2;
-            }
-
-            .grid-line {
-              stroke: #9da6b9;
-              stroke-dasharray: 4 4;
-              stroke-width: 1;
-              opacity: 0.3;
-            }
-
-            .y-label {
-              fill: #4b5563;
-              font-size: 0.875rem;
-            }
-
-            .bar {
-              opacity: 1;
-              cursor: pointer;
-            }
-
-            .category-label {
-              fill: #374151;
-              font-weight: 600;
-            }
-
-            /* Tablet only */
-            @media (min-width: 641px) and (max-width: 1024px) {
-              .category-label {
-                transform: rotate(-30deg);
-                transform-origin: top right;
-                transform-box: fill-box;
-                text-anchor: end;
-              }
-            }
-
-            @media (max-width: 640px) {
-              .category-label {
-                transform: rotate(-45deg);
-                transform-origin: top right;
-                transform-box: fill-box;
-                text-anchor: end;
-              }
-            }
-          }
 
           /* TOOLTIP */
           .group-tooltip {
@@ -537,15 +481,6 @@ $secondaryColor: #FF7A00;
             font-size: 14px;
             color: #1e293b;
             padding: 10px 0;
-          }
-          //download css
-          .row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 16px;
-            margin-bottom: 20px;
           }
         }
 
@@ -1487,41 +1422,6 @@ $secondaryColor: #FF7A00;
           }
         }
       }
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 1rem;
-      align-items: center;
-    }
-
-    .toolbar label {
-      font-size: 13px;
-      color: #666;
-      margin-right: 4px;
-    }
-
-    .btn {
-      padding: 6px 14px;
-      font-size: 13px;
-      border: 0.5px solid #ccc;
-      border-radius: 6px;
-      background: transparent;
-      color: #333;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .btn:hover {
-      background: #f0f0f0;
-    }
-
-    .btn.active {
-      background: #e2e8f0;
-      border-color: #94a3b8;
-      font-weight: 500;
     }
 
     canvas {

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { withSelect } from '@wordpress/data';
 import Button from '../../../../bpl-tools/Components/Button/Button';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
@@ -6,7 +5,6 @@ import ProAds from '../../../../bpl-tools/Admin/Welcome/ProAds';
 import ChartTypesCard from './ChartTypesCard';
 import GettingStartedTabs from './GettingStartedTabs';
 import supportThumbnail from '../../../../bpl-tools/Admin/assets/image/support.png';
-import { closeIcon, playIcon } from '../../../../bpl-tools/utils/icons';
 
 
 const PlusIcon = () => <svg viewBox='0 0 24 24' width={15} height={15} fill='none' stroke='currentColor' strokeWidth={2.4} strokeLinecap='round' strokeLinejoin='round'>
@@ -91,9 +89,7 @@ const Welcome = (props) => {
         currentUser
     } = props;
 
-    const { thumbnail, video, svg: BannerArt } = media || {};
-
-    const [showVideo, setShowVideo] = useState(false);
+    const { thumbnail, svg: BannerArt } = media || {};
 
     const firstName = currentUser?.name ? currentUser.name.split(/\s+/)[0] : '';
 
@@ -134,12 +130,6 @@ const Welcome = (props) => {
                         {BannerArt
                             ? <BannerArt className='bcDashWelcomeBannerArt' role='img' aria-label={name} />
                             : <img src={thumbnail} alt={name} />}
-
-                        {video && <button className='playButton' onClick={() => setShowVideo(true)} aria-label='Play product walkthrough'>
-                            {playIcon}
-                        </button>}
-
-                        {video && <span className='bcDashWelcomeBannerCaption'>Watch quick start · 2 min</span>}
                     </div>}
 
                     {layouts?.length > 0 && <div className='bcDashWelcomeFormats'>
@@ -196,18 +186,6 @@ const Welcome = (props) => {
                 <Button href={item.link} target='_blank' rel='noopener noreferrer'>{item.linkText}</Button>
             </div>)}
         </div>
-
-        {showVideo && video && <div className='bPlVideoModal'>
-            <div className='bPlVideoModalContent'>
-                <button className='closeModal' onClick={() => setShowVideo(false)} aria-label='Close video'>
-                    {closeIcon}
-                </button>
-
-                <video key={video} src={video} autoPlay controls playsInline />
-            </div>
-
-            <div className='bPlVideoModalOverlay' onClick={() => setShowVideo(false)} />
-        </div>}
     </div>;
 };
 

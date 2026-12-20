@@ -6,6 +6,7 @@ import Theme from '../Common/theme/Theme';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import ClipBoard from '../../admin/ClipBoard/shortCodeUI/ClipBoard';
+import { sanitizeColors } from '../../utils/sanitizeColors';
 
 const Edit = (props) => {
   const { attributes: rawAttributes, setAttributes, clientId, currentPostId, bpivbType, device } = props;
@@ -14,7 +15,8 @@ const Edit = (props) => {
   // If themeStyle is default "themeOne" but type is not bar, remap to themeTen.
   const OLD_CHART_JS_TYPES = ['line', 'bar', 'horizontalBar', 'pie', 'radar', 'doughnut', 'polarArea'];
   const needsThemeMigration = rawAttributes.themeStyle === 'themeOne' && OLD_CHART_JS_TYPES.includes(rawAttributes.type);
-  const attributes = needsThemeMigration ? { ...rawAttributes, themeStyle: 'themeTen' } : rawAttributes;
+  // Saved colours are cleaned before the chart and the inspector use them (same objects when nothing changes).
+  const attributes = sanitizeColors(needsThemeMigration ? { ...rawAttributes, themeStyle: 'themeTen' } : rawAttributes);
 
   // Persist the backward-compat fix once so it survives plugin updates & editor refreshes.
   // Without this, the remapped themeStyle is only in memory and resets on every reload.

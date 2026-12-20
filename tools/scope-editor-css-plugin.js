@@ -12,6 +12,9 @@
  * - The `.gap*` / `.mt*` / `.mb*` / `.ml*` / `.mr*` utilities and `.components-button.has-icon .dashicon`
  *   only inside the block's inspector tabs and bpl-tools popovers. `:where()` keeps their specificity.
  * - bpl-tools' unused sale rules (`.bPlInspectorInfo` / `.onSale`) are dropped: nothing in this plugin renders them.
+ * - Other bpl-tools rules for components this plugin does not render (UNUSED below) are dropped from
+ *   index.css and admin/dashboard.css, but only when the class name does not occur in the matching
+ *   built JS (index.js / admin/dashboard.js), so a class that starts being used keeps its rules.
  * - SolidBackground's `.panel-custom-*` / `.custom-single-tab` / `.active` names get a `bcb` prefix; the
  *   same rename is applied to its markup by tools/rename-bpl-classes-loader.js.
  *
@@ -20,6 +23,28 @@
 const postcss = require('postcss');
 
 const FILES = ['index.css', 'index-rtl.css'];
+
+// bpl-tools classes whose rules ship although the plugin renders none of them (checked against the JS).
+const UNUSED = {
+	'index.js': /^(bPlNowEditing|CalendarDay\w*|DayPickerNavigation\w*|helpItem|helpTooltip|rateUs|bPlMediaArea\w*|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|bplMediaAreaErrorMessage|bPlMediaPlaceholder\w*|bPlUrlInput|bPlToolbar|bPlColorPopover|bPlCustomPopover\w*|bPlAutoTab|bcbPanelColorTab|bcbPanelColorSingleTab|bcbPanelColorActive|(gap|mt|mb|ml|mr)\d+|flex\d+)$/,
+	'admin/dashboard.js': /^(bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|bPlVideoPlayer|bPlVideoModal\w*|closeModal|linkButton|pricingLicense\w*|pricingMultiPlanFeatures|pricingFeatureCheck)$/,
+};
+const UNUSED_FILES = { 'index.css': 'index.js', 'index-rtl.css': 'index.js', 'admin/dashboard.css': 'admin/dashboard.js', 'admin/dashboard-rtl.css': 'admin/dashboard.js' };
+
+const usedIn = (js, cls) => new RegExp(`(^|[^\\w-])${cls}($|[^\\w-])`).test(js);
+
+// Removes every selector that names an UNUSED class missing from the JS; a rule left with no selector goes.
+const dropUnused = (css, js, pattern) => {
+	const root = postcss.parse(css);
+	root.walkRules((rule) => {
+		if (rule.parent?.type === 'atrule' && /keyframes/i.test(rule.parent.name)) return;
+		const keep = rule.selectors.filter((sel) => ![...sel.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].some(([, cls]) => pattern.test(cls) && !usedIn(js, cls)));
+		if (!keep.length) rule.remove();
+		else if (keep.length !== rule.selectors.length) rule.selectors = keep;
+	});
+	root.walkAtRules((at) => { if (at.nodes && !at.nodes.length) at.remove(); });
+	return root.toString();
+};
 const INSIDE = ':where(.bPlTabPanel,.bPlDropdownPopover)';
 const UTILITY = /^\.(gap|mt|mb|ml|mr)\d+$/;
 const RENAMES = [
@@ -65,6 +90,11 @@ class ScopeEditorCssPlugin {
 						const css = assets[name].source().toString();
 						const scoped = scopeCss(css);
 						if (scoped !== css) compilation.updateAsset(name, new sources.RawSource(scoped));
+					});
+					Object.entries(UNUSED_FILES).filter(([name, jsName]) => assets[name] && assets[jsName]).forEach(([name, jsName]) => {
+						const css = assets[name].source().toString();
+						const cleaned = dropUnused(css, assets[jsName].source().toString(), UNUSED[jsName]);
+						if (cleaned !== css) compilation.updateAsset(name, new sources.RawSource(cleaned));
 					});
 				}
 			);
