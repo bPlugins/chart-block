@@ -147,7 +147,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           <Spacer marginTop={5} marginBottom={4} />
 
           <ToggleControl
-            label={__(options?.pointColor === false ? 'Separate Color' : 'SingleColor', 'chart-block')}
+            label={options?.pointColor === false ? __('Separate Color', 'chart-block') : __('SingleColor', 'chart-block')}
             checked={options?.pointColor}
             onChange={(val) =>
               setAttributes({

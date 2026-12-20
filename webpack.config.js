@@ -4,6 +4,8 @@ const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const StripNoticeHidingRulePlugin = require('./tools/strip-notice-hiding-rule-plugin');
 const AssetPhpGuardPlugin = require('./tools/asset-php-guard-plugin');
+const ScopeEditorCssPlugin = require('./tools/scope-editor-css-plugin');
+const DropUnusedRtlCssPlugin = require('./tools/drop-unused-rtl-css-plugin');
 
 // Bundled Manrope (default chart font), see src/utils/localFonts.js.
 const MANROPE = /src[\\/]fonts[\\/]manrope[\\/].*\.woff2$/;
@@ -63,6 +65,13 @@ module.exports = {
         enforce: 'pre',
         use: [path.resolve(__dirname, 'tools/static-product-data-loader.js')],
       },
+      // Prefixed class name for bpl-tools SolidBackground's popover. See tools/rename-bpl-classes-loader.js.
+      {
+        test: /bpl-tools[\\/]Components[\\/]SolidBackground[\\/]SolidBackground\.js$/,
+        exclude: /node_modules/,
+        enforce: 'pre',
+        use: [path.resolve(__dirname, 'tools/rename-bpl-classes-loader.js')],
+      },
       // Neutral upgrade texts instead of bpl-tools' "unlock" wording. See tools/reword-bpl-tools-loader.js.
       {
         test: /bpl-tools[\\/](ProControls[\\/]AdvertiseCard|Admin[\\/]Welcome[\\/]ProAds|Admin[\\/]FeatureCompare)[\\/]index\.js$/,
@@ -97,6 +106,10 @@ module.exports = {
     new StripNoticeHidingRulePlugin(),
     // ABSPATH guard in every generated *.asset.php.
     new AssetPhpGuardPlugin(),
+    // bpl-tools' global editor rules scoped to this block. See tools/scope-editor-css-plugin.js.
+    new ScopeEditorCssPlugin(),
+    // RTL copies of the admin styles are never loaded. See tools/drop-unused-rtl-css-plugin.js.
+    new DropUnusedRtlCssPlugin(),
   ],
   optimization: {},
 };

@@ -159,10 +159,10 @@ export const dashboardInfo = (info) => {
     ],
     proFeatures: [
       'Advanced Controls: Donut & Semi-circle mode on the Pie chart.',
-      'Professional Styling: Toggle the Legend and Grid, value labels and value format on the 9 new chart types.',
-      'Enhanced Visuals: Point Styles and Fill Area for Line charts; Line Color and Curve Type for single-line charts.',
+      'Professional Styling: Show/hide switches for the Legend, Grid and value labels, and a value format, on the new chart types.',
+      'Enhanced Visuals: Point Style, Point Size and Fill Area on the new single-line and multi-line charts; Line Color and Curve Type on the single-line chart.',
       'Download Button: Show or hide it on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.',
-      'Animation Controls: Animated gauge needle and value.',
+      'Animation Controls: Turn the gauge needle and value animation on or off.',
       'Customization: Currency Symbols, Heatmap color scales and Advanced Data Editor.',
       'Live Data Connecting (Google Sheets & WooCommerce Orders)'
     ],

@@ -19,7 +19,9 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 
 			// The old handle, kept as an alias for custom code that enqueues "chartJS". It is only
 			// added when nothing else registered that name, so another plugin's Chart.js is never replaced.
-			if ( ! wp_script_is( 'chartJS', 'registered' ) ) {
+			// Sites that do not need it can turn it off:
+			// add_filter( 'chart_block_register_chartjs_alias', '__return_false' );
+			if ( apply_filters( 'chart_block_register_chartjs_alias', true ) && ! wp_script_is( 'chartJS', 'registered' ) ) {
 				wp_register_script( 'chartJS', false, [ 'chart-block-chartjs' ], '4.6.3', true );
 			}
 		}
@@ -31,7 +33,7 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 		function chart_block_enqueueBlockEditorAssets(){
 			wp_add_inline_script( 'wp-data', sprintf(
 					'const chart_block_pricing_url = %s;',
-					wp_json_encode( admin_url( 'edit.php?post_type=chart_block&page=block-dashboard#/pricing' ) )
+					wp_json_encode( admin_url( 'edit.php?post_type=chart_block&page=chart-block-dashboard#/pricing' ) )
 			), 'before' );
 		}
 
@@ -58,7 +60,7 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 
 			wp_add_inline_script( 'b-chart-chart-editor-script', 'window.chartBlockGoogleFonts = ' . wp_json_encode( [
 				'enabled'     => $chart_block_google_fonts,
-				'settingsUrl' => ! $chart_block_google_fonts && current_user_can( 'manage_options' ) ? admin_url( 'edit.php?post_type=chart_block&page=block-dashboard#/settings' ) : '',
+				'settingsUrl' => ! $chart_block_google_fonts && current_user_can( 'manage_options' ) ? admin_url( 'edit.php?post_type=chart_block&page=chart-block-dashboard#/settings' ) : '',
 			] ) . ';', 'before' );
 		}
 	}

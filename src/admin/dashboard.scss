@@ -24,7 +24,7 @@
 	padding: 28px 24px;
 }
 
-.bp3dWelcomeLayout {
+.bcDashWelcomeLayout {
 	display: flex;
 	flex-direction: column;
 	gap: 24px;
@@ -34,7 +34,7 @@
 }
 
 // Video modal — unscoped styles for the custom welcome layout.
-.bp3dWelcomeLayout .bPlVideoModal,
+.bcDashWelcomeLayout .bPlVideoModal,
 #ChartBlockDashboard .bPlVideoModal {
 	position: fixed;
 	inset: 0;
@@ -42,7 +42,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	animation: bp3dVideoFadeIn 0.18s ease-out;
+	animation: bcDashVideoFadeIn 0.18s ease-out;
 
 	.bPlVideoModalOverlay {
 		position: absolute;
@@ -61,7 +61,7 @@
 		border-radius: 14px;
 		overflow: hidden;
 		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-		animation: bp3dVideoPop 0.22s ease-out;
+		animation: bcDashVideoPop 0.22s ease-out;
 
 		.closeModal {
 			position: absolute;
@@ -108,18 +108,18 @@
 	}
 }
 
-@keyframes bp3dVideoFadeIn {
+@keyframes bcDashVideoFadeIn {
 	from { opacity: 0; }
 	to { opacity: 1; }
 }
 
-@keyframes bp3dVideoPop {
+@keyframes bcDashVideoPop {
 	from { transform: scale(0.96); opacity: 0; }
 	to { transform: scale(1); opacity: 1; }
 }
 
-.bp3dHeroRow,
-.bp3dContentRow {
+.bcDashHeroRow,
+.bcDashContentRow {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 24px;
@@ -129,7 +129,7 @@
 	}
 }
 
-.bp3dHeroRow {
+.bcDashHeroRow {
 	align-items: stretch;
 
 	> * {
@@ -137,12 +137,12 @@
 	}
 }
 
-.bp3dWelcomeCard {
+.bcDashWelcomeCard {
 	padding: 28px;
 	display: flex;
 	flex-direction: column;
 
-	.bp3dWelcomeCardBody {
+	.bcDashWelcomeCardBody {
 		display: flex;
 		flex-direction: column;
 		height: 100%;
@@ -157,14 +157,14 @@
 		letter-spacing: -0.3px;
 	}
 
-	> .bp3dWelcomeCardBody > p {
+	> .bcDashWelcomeCardBody > p {
 		font-size: 15px;
 		line-height: 1.55;
 		color: var(--bpl-dashboard-content-color, #1b2e4b);
 		margin: 0 0 20px;
 	}
 
-	.bp3dWelcomeBanner {
+	.bcDashWelcomeBanner {
 		position: relative;
 		background: transparent;
 		border-radius: 12px;
@@ -199,7 +199,7 @@
 		// Inline SVG: object-fit doesn't apply to inline <svg>, so size it by
 		// width and let the 16:9 viewBox drive the height. width:100% means the
 		// full artwork is always shown — the right edge can never be clipped.
-		.bp3dWelcomeBannerArt {
+		.bcDashWelcomeBannerArt {
 			width: 100%;
 			height: auto;
 			display: block;
@@ -237,7 +237,7 @@
 			}
 		}
 
-		.bp3dWelcomeBannerCaption {
+		.bcDashWelcomeBannerCaption {
 			position: absolute;
 			left: 12px;
 			bottom: 10px;
@@ -256,7 +256,7 @@
 	}
 }
 
-.bp3dWelcomeStatusRow {
+.bcDashWelcomeStatusRow {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -264,7 +264,7 @@
 	margin-bottom: 4px;
 }
 
-.bp3dWelcomeStatus {
+.bcDashWelcomeStatus {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -278,7 +278,7 @@
 	border-radius: 999px;
 }
 
-.bp3dWelcomeStatusDot {
+.bcDashWelcomeStatusDot {
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
@@ -291,11 +291,11 @@
 		inset: -3px;
 		border-radius: 50%;
 		background: rgba(34, 197, 94, 0.45);
-		animation: bp3dWelcomePulse 1.8s ease-out infinite;
+		animation: bcDashWelcomePulse 1.8s ease-out infinite;
 	}
 }
 
-.bp3dWelcomePlan {
+.bcDashWelcomePlan {
 	display: inline-flex;
 	align-items: center;
 	gap: 5px;
@@ -312,7 +312,7 @@
 	}
 }
 
-.bp3dWelcomeVer {
+.bcDashWelcomeVer {
 	display: inline-flex;
 	align-items: center;
 	font-size: 11.5px;
@@ -324,7 +324,7 @@
 	opacity: 0.85;
 }
 
-.bp3dWelcomeTagline {
+.bcDashWelcomeTagline {
 	font-size: 15px;
 	line-height: 1.55;
 	color: var(--bpl-dashboard-content-color, #1b2e4b);
@@ -336,7 +336,7 @@
 	}
 }
 
-.bp3dWelcomeFormats {
+.bcDashWelcomeFormats {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
@@ -344,7 +344,7 @@
 	margin-bottom: 20px;
 }
 
-.bp3dWelcomeFormatsLabel {
+.bcDashWelcomeFormatsLabel {
 	font-size: 12px;
 	font-weight: 600;
 	text-transform: uppercase;
@@ -354,7 +354,7 @@
 	margin-right: 4px;
 }
 
-.bp3dWelcomeFormat {
+.bcDashWelcomeFormat {
 	font-size: 11.5px;
 	font-weight: 700;
 	color: var(--bpl-dashboard-primary-color, #0b81ee);
@@ -363,13 +363,13 @@
 	border-radius: 6px;
 	letter-spacing: 0.3px;
 
-	&.bp3dWelcomeFormatMore {
+	&.bcDashWelcomeFormatMore {
 		color: var(--bpl-dashboard-content-color, #1b2e4b);
 		background: #f1f3f8;
 	}
 }
 
-.bp3dWelcomeCard .bp3dWelcomeButtons {
+.bcDashWelcomeCard .bcDashWelcomeButtons {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -377,7 +377,7 @@
 	margin-top: auto;
 }
 
-.bp3dWelcomeBtn {
+.bcDashWelcomeBtn {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -403,7 +403,7 @@
 	}
 }
 
-.bp3dWelcomeBtnPrimary {
+.bcDashWelcomeBtnPrimary {
 	background: var(--bpl-dashboard-primary-color, #0b81ee) !important;
 	color: #fff !important;
 	box-shadow: 0 2px 6px rgba(11, 129, 238, 0.25);
@@ -417,7 +417,7 @@
 	}
 }
 
-.bp3dWelcomeBtnSecondary {
+.bcDashWelcomeBtnSecondary {
 	background: transparent !important;
 	color: var(--bpl-dashboard-primary-color, #0b81ee) !important;
 	border-color: rgba(11, 129, 238, 0.4);
@@ -430,7 +430,7 @@
 	}
 }
 
-.bp3dWelcomeBtnGhost {
+.bcDashWelcomeBtnGhost {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -461,17 +461,17 @@
 	}
 }
 
-@keyframes bp3dWelcomePulse {
+@keyframes bcDashWelcomePulse {
 	0% { transform: scale(0.8); opacity: 0.8; }
 	100% { transform: scale(2.2); opacity: 0; }
 }
 
 // ----- Chart Types card -----
-.bp3dChartTypesCard {
+.bcDashChartTypesCard {
 	width: 100%;
 	padding: 25px !important;
 
-	.bp3dChartTypesHeader {
+	.bcDashChartTypesHeader {
 		display: flex;
 		align-items: flex-start;
 		justify-content: space-between;
@@ -508,13 +508,13 @@
 	}
 }
 
-.bp3dChartTypesGrid {
+.bcDashChartTypesGrid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
 	gap: 10px;
 }
 
-.bp3dChartType {
+.bcDashChartType {
 	display: flex;
 	align-items: center;
 	gap: 12px;
@@ -531,14 +531,14 @@
 		border-color: rgba(11, 129, 238, 0.4);
 		transform: translateY(-1px);
 
-		.bp3dChartTypeGo {
+		.bcDashChartTypeGo {
 			color: var(--bpl-dashboard-primary-color, #0b81ee);
 			transform: translateX(3px);
 		}
 	}
 }
 
-.bp3dChartTypeIcon {
+.bcDashChartTypeIcon {
 	flex: 0 0 38px;
 	width: 38px;
 	height: 38px;
@@ -550,28 +550,28 @@
 	color: var(--bpl-dashboard-primary-color, #0b81ee);
 }
 
-.bp3dChartTypeBody {
+.bcDashChartTypeBody {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
 	flex: 1;
 }
 
-.bp3dChartTypeTitle {
+.bcDashChartTypeTitle {
 	font-size: 14px;
 	font-weight: 600;
 	line-height: 1.35;
 	color: var(--bpl-dashboard-title-color, #070127);
 }
 
-.bp3dChartTypeNote {
+.bcDashChartTypeNote {
 	font-size: 12px;
 	line-height: 1.4;
 	color: var(--bpl-dashboard-content-color, #1b2e4b);
 	opacity: 0.75;
 }
 
-.bp3dChartTypeGo {
+.bcDashChartTypeGo {
 	display: inline-flex;
 	align-items: center;
 	color: var(--bpl-dashboard-content-color, #1b2e4b);
@@ -580,13 +580,13 @@
 }
 
 // ----- Help cards -----
-.bp3dHelpRow {
+.bcDashHelpRow {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 	gap: 20px;
 }
 
-.bp3dHelpCard {
+.bcDashHelpCard {
 	display: flex;
 	flex-direction: column;
 	padding: 20px;
@@ -642,13 +642,13 @@
 // =============================================================
 // Getting Started — tabbed slider
 // =============================================================
-.bp3dGettingStarted {
+.bcDashGettingStarted {
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
 	padding: 28px;
 
-	.bp3dGsHeader {
+	.bcDashGsHeader {
 		h2 {
 			color: var(--bpl-dashboard-title-color, #070127);
 			font-size: 22px;
@@ -663,14 +663,14 @@
 		}
 	}
 
-	.bp3dGsSteps {
+	.bcDashGsSteps {
 		display: flex;
 		flex-direction: column;
 		gap: 12px;
 	}
 
-	&.bp3dGsTabbed {
-		.bp3dGsTabsNav {
+	&.bcDashGsTabbed {
+		.bcDashGsTabsNav {
 			display: flex;
 			gap: 4px;
 			padding: 4px;
@@ -679,7 +679,7 @@
 			margin-bottom: 4px;
 		}
 
-		.bp3dGsTab {
+		.bcDashGsTab {
 			flex: 1;
 			min-width: 0;
 			display: inline-flex;
@@ -697,7 +697,7 @@
 			cursor: pointer;
 			transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 
-			.bp3dGsTabIcon {
+			.bcDashGsTabIcon {
 				display: inline-flex;
 				color: currentColor;
 				opacity: 0.85;
@@ -714,25 +714,25 @@
 			}
 		}
 
-		.bp3dGsTabsViewport {
+		.bcDashGsTabsViewport {
 			overflow: hidden;
 			border-radius: 8px;
 		}
 
-		.bp3dGsTabsTrack {
+		.bcDashGsTabsTrack {
 			display: flex;
 			width: 100%;
 			transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 		}
 
-		.bp3dGsTabPanel {
+		.bcDashGsTabPanel {
 			flex: 0 0 100%;
 			min-width: 0;
 			padding: 2px;
 		}
 	}
 
-	.bp3dGsStep {
+	.bcDashGsStep {
 		display: flex;
 		gap: 14px;
 		padding: 16px;
@@ -748,7 +748,7 @@
 		}
 	}
 
-	.bp3dGsStepNum {
+	.bcDashGsStepNum {
 		flex: 0 0 32px;
 		width: 32px;
 		height: 32px;
@@ -762,7 +762,7 @@
 		justify-content: center;
 	}
 
-	.bp3dGsStepBody {
+	.bcDashGsStepBody {
 		h3 {
 			color: var(--bpl-dashboard-title-color, #070127);
 			font-size: 15px;
@@ -778,7 +778,7 @@
 		}
 	}
 
-	.bp3dGsLink {
+	.bcDashGsLink {
 		color: var(--bpl-dashboard-primary-color, #0b81ee);
 		font-size: 13px;
 		font-weight: 600;
@@ -789,7 +789,7 @@
 		}
 	}
 
-	.bp3dGsDocs {
+	.bcDashGsDocs {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -814,7 +814,7 @@
 		}
 	}
 
-	.bp3dGsDocsBtn {
+	.bcDashGsDocsBtn {
 		background: var(--bpl-dashboard-primary-color, #0b81ee);
 		color: #fff;
 		padding: 9px 18px;
@@ -843,9 +843,9 @@
 }
 
 // V4 — Welcome left, Getting Started right
-.bPlDashboardV4 .bp3dHeroRow {
-	> .bp3dGettingStarted { order: 2; }
-	> .bp3dWelcomeCard { order: 1; }
+.bPlDashboardV4 .bcDashHeroRow {
+	> .bcDashGettingStarted { order: 2; }
+	> .bcDashWelcomeCard { order: 1; }
 }
 
 #bpbcbDashboard {

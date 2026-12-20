@@ -65,7 +65,7 @@ const ScatterCharts = ({ attributes, device }) => {
     return innerHeight - ((value - yMin) / (yMax - yMin)) * innerHeight;
   };
 
-  //!single Line Art
+  //single Line Art
   const combinedLineData = useMemo(() => {
     if (!options?.showLines) return [];
 

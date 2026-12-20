@@ -1,4 +1,4 @@
-export const chartIcon = <svg xmlns='http://www.w3.org/2000/svg' className='bPlBlockIcon' viewBox='0 0 256 256' >
+export const chartIcon = <svg xmlns='http://www.w3.org/2000/svg' className='bPlBlockIcon bcChartBlockIcon' viewBox='0 0 256 256' >
 	<g transform='translate(128 128) scale(0.72 0.72)'>
 		<g transform='translate(-175.05 -175.05000000000004) scale(3.89 3.89)'>
 			<path d='M 87.994 0 H 69.342 c -1.787 0 -2.682 2.16 -1.418 3.424 l 5.795 5.795 l -33.82 33.82 L 28.056 31.196 l -3.174 -3.174 c -1.074 -1.074 -2.815 -1.074 -3.889 0 L 0.805 48.209 c -1.074 1.074 -1.074 2.815 0 3.889 l 3.174 3.174 c 1.074 1.074 2.815 1.074 3.889 0 l 15.069 -15.069 l 14.994 14.994 c 1.074 1.074 2.815 1.074 3.889 0 l 1.614 -1.614 c 0.083 -0.066 0.17 -0.125 0.247 -0.202 l 37.1 -37.1 l 5.795 5.795 C 87.84 23.34 90 22.445 90 20.658 V 2.006 C 90 0.898 89.102 0 87.994 0 z' />

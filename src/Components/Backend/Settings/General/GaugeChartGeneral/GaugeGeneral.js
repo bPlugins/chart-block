@@ -337,8 +337,19 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
           step={1}
         />
         <Spacer marginTop={4} marginBottom={4} />
+        <NumberControl
+          label={__('Actual Value:', 'chart-block')}
+          value={gaugeChartOptions?.actualValue}
+          onChange={(val) =>
+            setAttributes({
+              gaugeChartOptions: updateData(gaugeChartOptions || {}, Number(val), 'actualValue'),
+            })
+          }
+          step={1}
+        />
+        <Spacer marginTop={4} marginBottom={4} />
         <Notice status="premium" isIcon={true}>
-          {__('Animate Needle/Value, Actual Value, Value Format, Show Value, Show Download Button are available in Premium Version.', 'chart-block')}
+          {__('Animate Needle/Value, Value Format, Show Value, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 

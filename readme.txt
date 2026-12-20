@@ -21,7 +21,7 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 == Key Features – Free Version ==
 * **10 Chart Types:** Bar (column, grouped and stacked; vertical or horizontal), Pie, Line (single and multi-line), Scatter / Bubble, Radar, Gauge, Funnel, Heatmap and Candlestick charts, plus the Combo chart (Chart.js) used by charts made with earlier versions.
 * **Switch Chart Type:** Change the chart type at any time from the block settings or the toolbar.
-* **Titles & Labels:** Chart title and subtitle, each with a show/hide option; axis labels and an axis show/hide toggle on the Bar chart; axis show/hide on the Heatmap and Candlestick charts; Curve Type on multi-line charts; segment separation on the Pie chart.
+* **Titles & Labels:** Chart title and subtitle, each with a show/hide option; axis labels and an axis show/hide toggle on the Bar chart; axis labels on the Scatter chart; the needle value, minimum and maximum on the Gauge chart; axis show/hide on the Heatmap and Candlestick charts; Curve Type on multi-line charts; segment separation on the Pie chart.
 * **Custom Dimensions:** Set the chart width and height, separately for desktop, tablet and mobile.
 
 * **Data Management:**
@@ -34,10 +34,10 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 
 == Pro Version ==
 * **Advanced Controls:** Donut & Semi-circle mode on the Pie chart.
-* **Professional Styling:** Toggle the Legend on the Bar, Pie, multi-line, Scatter and Heatmap charts, and the Grid on the Bar, Scatter, Radar and Candlestick charts; value labels and value format on the Bar, Pie, Gauge and Heatmap charts; Scatter axis labels and lines; Funnel labels, percentages, gap and neck width; Candlestick stats.
-* **Enhanced Visuals:** Point Styles and Fill Area for Line charts; Line Color and Curve Type for single-line charts.
+* **Professional Styling:** Show/hide switches for the Legend on the Bar, Pie, multi-line, Scatter and Heatmap charts and for the Grid on the Bar, Scatter, Radar and Candlestick charts; show/hide switches for value labels, and a value format, on the Bar, Pie, Gauge and Heatmap charts; Scatter lines; show/hide switches for Funnel labels and percentages, plus Funnel gap and neck width; a show/hide switch for Candlestick stats.
+* **Enhanced Visuals:** Point Style, Point Size and Fill Area on the new single-line and multi-line charts; Line Color and Curve Type on the single-line chart.
 * **Download Button:** Show or hide it on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.
-* **Animation Controls:** Animated gauge needle and value.
+* **Animation Controls:** Turn the gauge needle and value animation on or off.
 * **Customization:** Currency Symbols, Heatmap color scales and Advanced Data Editor.
 * **Live Data Hub:** Fill charts from Google Sheets (public or private sheets) or WooCommerce order reports, refreshed as often as you choose.
 
@@ -166,21 +166,21 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 4. Bar Chart Settings Three (Pro: Value, Grid and Legend Show/Hide, Download Button)
 5. Bar Chart Settings Four (Pro: Value, Grid and Legend Show/Hide, Value Format, Download Button)
 6. Pie Chart Preview
-7. Pie Chart Settings One (Pro: Value Format, Legend, Semi Circle, Donut, Download Button)
+7. Pie Chart Settings One (Pro: Value Format, Label Show/Hide, Legend Show/Hide, Semi Circle, Donut, Download Button)
 8. Pie Chart Settings Two
 9. Line Chart Types: MultLine/Single
 10. Line Chart Settings One (Pro: Line Color, Curve Type, Point Style, Point Size, Fill Area)
-11. Line Chart Settings Two (Pro: Point Style, Point Size, Fill Area, Legend, Download Button)
+11. Line Chart Settings Two (Pro: Point Style, Point Size, Fill Area, Legend Show/Hide, Download Button)
 12. Line Chart Settings Three
 13. Scatter Chart Preview
-14. Scatter Chart Settings One (Pro: Legend, Download Button, Grid Lines, Show Line, Axis Labels)
+14. Scatter Chart Settings One (Pro: Legend Show/Hide, Download Button, Grid Lines Show/Hide, Show Line)
 15. Scatter Chart Settings Two
 16. Radar Chart Preview
 17. Radar Chart Settings One (Pro: Download Button)
-18. Radar Chart Settings Two (Pro: Radial Grid Lines)
+18. Radar Chart Settings Two (Pro: Radial Grid Lines Show/Hide)
 19. Gauge Chart Types
 20. Gauge Chart Settings One (Pro: Download Button)
-21. Gauge Chart Settings Two (Pro: Show Value, Value Format, Actual Value, Animate Needle/Value)
+21. Gauge Chart Settings Two (Pro: Show Value, Value Format, Animate Needle/Value)
 22. Funnel Chart Types: Horizantal/ Vertical
 23. Funnel Chart Settings One (Pro: Download Button, Neck Width, Funnel Gap, Show Percentages, Show Labels)
 24. Funnel Chart Settings Two
@@ -235,7 +235,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Improved the admin dashboard UI.
 
 = 1.1.7 – 18 May 2026 =
-* Added New 9 Premium Chart block styles
+* Added 9 new chart types: Bar, Pie, Line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick
 * Added ShortCode
 * Added Admin Dashboard
 
@@ -291,4 +291,4 @@ This version includes improved admin dashboard UI. Please update for the best ex
 
 
 = 1.1.7 – 18 May 2026 =
-This version includes new premium styles, admin dashboard improvements, and shortcode support. Please update for the best experience.
+This version includes 9 new chart types, admin dashboard improvements, and shortcode support. Please update for the best experience.

@@ -1,11 +1,9 @@
 $primaryColor: #4527a4;
 
-// Dashicons in the block's editor controls (inspector, toolbar and their popovers). It used to be a global
+// Dashicons in the block's own editor controls (its inspector tabs and their popovers). It used to be a global
 // rule in style.scss, which also changed every .dashicons element on the front end.
-.block-editor-block-inspector .dashicons,
-.block-editor-block-toolbar .dashicons,
-.block-editor-block-contextual-toolbar .dashicons,
-.components-popover .dashicons,
+.bPlTabPanel .dashicons,
+.bPlDropdownPopover .dashicons,
 .bPlPanelBody .dashicons {
 	font-family: dashicons !important;
 }

@@ -10,6 +10,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 		public function __construct() {
 			add_action( 'admin_menu', [ $this, 'chart_block_register_admin_menu' ] );
 			add_action( 'admin_enqueue_scripts', [ $this, 'chart_block_enqueue_admin_scripts' ] );
+			// admin_menu runs before WordPress checks that the requested page exists.
+			add_action( 'admin_menu', [ $this, 'chart_block_redirect_old_dashboard_url' ], 1 );
+		}
+
+		/**
+		 * The dashboard page was called "block-dashboard" up to 1.2.3. Old links and bookmarks
+		 * (edit.php?post_type=chart_block&page=block-dashboard) are sent to the new page; the browser
+		 * keeps the #/tab part of the address.
+		 */
+		public function chart_block_redirect_old_dashboard_url() {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only redirect of an old address, no data is changed.
+			$chart_block_page      = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+			$chart_block_post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '';
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+			if ( 'block-dashboard' === $chart_block_page && 'chart_block' === $chart_block_post_type ) {
+				wp_safe_redirect( admin_url( 'edit.php?post_type=chart_block&page=chart-block-dashboard' ) );
+				exit;
+			}
 		}
 
 		/**
@@ -21,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				__( 'Help And Demo', 'chart-block' ),
 				__( 'Help And Demo', 'chart-block' ),
 				'manage_options',
-				'block-dashboard',
+				'chart-block-dashboard',
 				[ $this, 'chart_block_render_dashboard_page' ],
 				100
 			);
@@ -51,7 +69,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 		public function chart_block_enqueue_admin_scripts( $screen ) {
-			if ( 'chart_block_page_block-dashboard' === $screen ) {
+			if ( 'chart_block_page_chart-block-dashboard' === $screen ) {
 				$asset = require CHART_BLOCK_DIR_PATH . 'build/admin/dashboard.asset.php';
 
 				wp_enqueue_style( 'chart-block-admin-dashboard-style', CHART_BLOCK_DIR_URL . 'build/admin/dashboard.css', [], $asset['version'] );

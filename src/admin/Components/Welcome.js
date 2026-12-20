@@ -105,51 +105,51 @@ const Welcome = (props) => {
 
     const resolvedHelpItems = helpItems || defaultHelpItems({ slug, name });
 
-    return <div className='bp3dWelcomeLayout bp3dWelcomeLayoutV3'>
-        <div className='bp3dHeroRow'>
+    return <div className='bcDashWelcomeLayout bcDashWelcomeLayoutV3'>
+        <div className='bcDashHeroRow'>
             <GettingStartedTabs pages={pages} tabs={gettingStartedTabs} />
 
-            <div className='bp3dWelcomeCard bPlDashboardCard'>
-                <div className='bp3dWelcomeCardBody'>
-                    <div className='bp3dWelcomeStatusRow'>
-                        <span className='bp3dWelcomeStatus'>
-                            <span className='bp3dWelcomeStatusDot' aria-hidden='true' />
+            <div className='bcDashWelcomeCard bPlDashboardCard'>
+                <div className='bcDashWelcomeCardBody'>
+                    <div className='bcDashWelcomeStatusRow'>
+                        <span className='bcDashWelcomeStatus'>
+                            <span className='bcDashWelcomeStatusDot' aria-hidden='true' />
                             Plugin active
                         </span>
 
-                        <span className='bp3dWelcomePlan isFree'>
+                        <span className='bcDashWelcomePlan isFree'>
                             Free Plan
                         </span>
 
-                        {version && <span className='bp3dWelcomeVer'>v{version}</span>}
+                        {version && <span className='bcDashWelcomeVer'>v{version}</span>}
                     </div>
 
                     {name && <h2>Welcome to {name}</h2>}
 
-                    <p className='bp3dWelcomeTagline'>
+                    <p className='bcDashWelcomeTagline'>
                         {firstName ? <>Hi <strong>{firstName}</strong>, {resolvedTagline}</> : resolvedTagline}
                     </p>
 
-                    {(BannerArt || thumbnail) && <div className='bp3dWelcomeBanner'>
+                    {(BannerArt || thumbnail) && <div className='bcDashWelcomeBanner'>
                         {BannerArt
-                            ? <BannerArt className='bp3dWelcomeBannerArt' role='img' aria-label={name} />
+                            ? <BannerArt className='bcDashWelcomeBannerArt' role='img' aria-label={name} />
                             : <img src={thumbnail} alt={name} />}
 
                         {video && <button className='playButton' onClick={() => setShowVideo(true)} aria-label='Play product walkthrough'>
                             {playIcon}
                         </button>}
 
-                        {video && <span className='bp3dWelcomeBannerCaption'>Watch quick start · 2 min</span>}
+                        {video && <span className='bcDashWelcomeBannerCaption'>Watch quick start · 2 min</span>}
                     </div>}
 
-                    {layouts?.length > 0 && <div className='bp3dWelcomeFormats'>
-                        <span className='bp3dWelcomeFormatsLabel'>{layoutsLabel}</span>
-                        {layouts.map((f) => <span key={f} className='bp3dWelcomeFormat'>{f}</span>)}
+                    {layouts?.length > 0 && <div className='bcDashWelcomeFormats'>
+                        <span className='bcDashWelcomeFormatsLabel'>{layoutsLabel}</span>
+                        {layouts.map((f) => <span key={f} className='bcDashWelcomeFormat'>{f}</span>)}
                     </div>}
 
-                    <div className='bp3dWelcomeButtons'>
+                    <div className='bcDashWelcomeButtons'>
                         {startButton?.url && startButton?.label && <Button
-                            className='bp3dWelcomeBtn bp3dWelcomeBtnPrimary'
+                            className='bcDashWelcomeBtn bcDashWelcomeBtnPrimary'
                             href={startButton.url}
                             target='_blank'
                             rel='noopener noreferrer'
@@ -158,12 +158,12 @@ const Welcome = (props) => {
                             {primaryCtaLabel}
                         </Button>}
 
-                        <Button className='bp3dWelcomeBtn bp3dWelcomeBtnSecondary' href='#/demos'>
+                        <Button className='bcDashWelcomeBtn bcDashWelcomeBtnSecondary' href='#/demos'>
                             <GridIcon />
                             View Demos
                         </Button>
 
-                        <a className='bp3dWelcomeBtnGhost' href='#pricing'>
+                        <a className='bcDashWelcomeBtnGhost' href='#pricing'>
                             <CrownIcon />
                             Upgrade to Pro
                             <ArrowRightIcon />
@@ -173,18 +173,18 @@ const Welcome = (props) => {
             </div>
         </div>
 
-        <div className='bp3dExtraRow'>
+        <div className='bcDashExtraRow'>
             <ChartTypesCard chartTypes={chartTypes} seeAllLink='#/demos' />
             {children}
         </div>
 
-        <div className='bp3dContentRow'>
+        <div className='bcDashContentRow'>
             <Changelog {...props} />
             <ProAds {...props} />
         </div>
 
-        <div className='bp3dHelpRow'>
-            {resolvedHelpItems.map((item, index) => item.link && <div key={index} className='bp3dHelpCard bPlDashboardCard'>
+        <div className='bcDashHelpRow'>
+            {resolvedHelpItems.map((item, index) => item.link && <div key={index} className='bcDashHelpCard bPlDashboardCard'>
                 {item.image && <figure>
                     <img src={item.image} alt={item.title} />
                 </figure>}

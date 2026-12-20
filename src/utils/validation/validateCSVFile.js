@@ -36,7 +36,7 @@ export const validateCSVFile = (text) => {
   let skippedCount = 0;
   let totalErrorCount = 0;
 
-  //!  ===== HEADER VALIDATION HERE =====
+  //  ===== HEADER VALIDATION HERE =====
   const requiredFields = ['name', 'color', 'x', 'y', 'size', 'label', 'singleColor'];
 
   //Clean headers (remove space + \r)
@@ -70,7 +70,7 @@ export const validateCSVFile = (text) => {
     };
   }
 
-  //! ===== HEADER VALIDATION END =====
+  // ===== HEADER VALIDATION END =====
 
   const rows = lines.slice(1).map((line) => {
     const values = smartSplit(line);
@@ -85,7 +85,7 @@ export const validateCSVFile = (text) => {
   rows.forEach((row, rowIndex) => {
     const values = smartSplit(lines[rowIndex + 1]); // row value array
 
-    //! ==== Column count validation  ==== Start
+    // ==== Column count validation  ==== Start
     if (values.length !== headers.length) {
       errors.push(sprintf(__('\nRow %d: Column count mismatch. Expected %d values but got %d', 'chart-block'), rowIndex + 1, headers.length, values.length));
       skippedCount++;
@@ -93,7 +93,7 @@ export const validateCSVFile = (text) => {
     }
     // ==== Column count validation  ==== End
 
-    //! === Name validation - Required field=== Start
+    // === Name validation - Required field=== Start
     if (!row.name || row.name.trim() === '') {
       // errors.push(__(`Row ${rowIndex + 2}: "name" field is missing`));
       errors.push(sprintf(__('\nRow %d: "name"text is missing in row', 'chart-block'), rowIndex + 1));
@@ -109,7 +109,7 @@ export const validateCSVFile = (text) => {
     }
     // === Name validation - Required field=== End
 
-    //! === Color validation - Required field Start===
+    // === Color validation - Required field Start===
     // Remove quotes and trim
     const colorValue = row.color?.trim().replace(/^"(.*)"$/, '$1');
 
@@ -138,7 +138,7 @@ export const validateCSVFile = (text) => {
     }
     // === Color validation - Required field End ===
 
-    //!=== Numbers X/Y Skip if x or y are NaN (not valid numbers)===START
+    //=== Numbers X/Y Skip if x or y are NaN (not valid numbers)===START
 
     const xVal = Number(row.x);
     const yVal = Number(row.y);
@@ -149,7 +149,7 @@ export const validateCSVFile = (text) => {
     }
     //=== Numbers X/Y Skip if x or y are NaN (not valid numbers)===END
 
-    //!=== size validation === START
+    //=== size validation === START
     // Remove quotes and trim
     let sizeRaw = row.size?.trim().replace(/^"(.*)"$/, '');
 
@@ -177,7 +177,7 @@ export const validateCSVFile = (text) => {
 
     //=== size validation === END
 
-    //!===Label validation === START
+    //===Label validation === START
     let labelValue = row.label.trim().replace(/^"(.*)"$/, '$1');
 
     // Check if empty
@@ -203,7 +203,7 @@ export const validateCSVFile = (text) => {
 
     //===Label validation === END
 
-    //! === SingleColor validation - Required field ===START
+    // === SingleColor validation - Required field ===START
     const singleColorValue = (row.singleColor ?? '').trim().replace(/^"(.*)"$/, '$1');
 
     //  Only required check if truly empty
@@ -239,7 +239,7 @@ export const validateCSVFile = (text) => {
       return;
     }
 
-    //! === SingleColor validation - Required field ===END
+    // === SingleColor validation - Required field ===END
 
     if (!grouped[row.name]) {
       grouped[row.name] = {

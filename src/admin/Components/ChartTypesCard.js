@@ -14,8 +14,8 @@ import { arrowRightIcon } from '../utils/icons';
 const ChartTypesCard = ({ chartTypes, cardTitle = 'Chart Types', seeAllLink = '#/demos' }) => {
 	if (!chartTypes?.length) return null;
 
-	return <div className='bp3dChartTypesCard bPlDashboardCard'>
-		<div className='bp3dChartTypesHeader'>
+	return <div className='bcDashChartTypesCard bPlDashboardCard'>
+		<div className='bcDashChartTypesHeader'>
 			<div>
 				<h3>{cardTitle}</h3>
 				<p>Every chart type the Chart block can render — pick one from the block sidebar and feed it your data.</p>
@@ -24,20 +24,20 @@ const ChartTypesCard = ({ chartTypes, cardTitle = 'Chart Types', seeAllLink = '#
 			<a href={seeAllLink}>View All</a>
 		</div>
 
-		<div className='bp3dChartTypesGrid'>
+		<div className='bcDashChartTypesGrid'>
 			{chartTypes.map((type) => {
 				const Tile = type.demo ? 'a' : 'div';
 				const linkProps = type.demo ? { href: type.demo, target: '_blank', rel: 'noopener noreferrer' } : {};
 
-				return <Tile key={type.value} className='bp3dChartType' {...linkProps}>
-					<span className='bp3dChartTypeIcon'>{type.icon}</span>
+				return <Tile key={type.value} className='bcDashChartType' {...linkProps}>
+					<span className='bcDashChartTypeIcon'>{type.icon}</span>
 
-					<span className='bp3dChartTypeBody'>
-						<span className='bp3dChartTypeTitle'>{type.title}</span>
-						{type.note && <span className='bp3dChartTypeNote'>{type.note}</span>}
+					<span className='bcDashChartTypeBody'>
+						<span className='bcDashChartTypeTitle'>{type.title}</span>
+						{type.note && <span className='bcDashChartTypeNote'>{type.note}</span>}
 					</span>
 
-					{type.demo && <span className='bp3dChartTypeGo'>{arrowRightIcon}</span>}
+					{type.demo && <span className='bcDashChartTypeGo'>{arrowRightIcon}</span>}
 				</Tile>;
 			})}
 		</div>

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T10:00:39+00:00\n"
+"POT-Creation-Date: 2026-12-19T11:35:09+00:00\n"
 "Project-Id-Version: Chart Block 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chart-block\n"
 "X-Domain: chart-block\n"
@@ -34,8 +34,8 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: includes/class-chart-block-admin-menu.php:21
-#: includes/class-chart-block-admin-menu.php:22
+#: includes/class-chart-block-admin-menu.php:39
+#: includes/class-chart-block-admin-menu.php:40
 msgid "Help And Demo"
 msgstr ""
 
@@ -574,639 +574,647 @@ msgstr ""
 msgid "Google Fonts are off: nothing is loaded from Google"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "General"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Style"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Line"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Bar"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Pie"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Radar"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Doughnut"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Polar Area"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Circle"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Cross"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Cross Rot"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Dash"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Rect"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Rect Rounded"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Rect Rot"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Star"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Triangle"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Palette"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Custom"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Global Colors"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Customize"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Theme Colors"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Reset"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Color:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Enter URL"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Solid"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Gradient"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Image"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Default"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Initial"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Scroll"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Fixed"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Local"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "No Repeat"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Repeat"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Repeat X"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Repeat Y"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Cover"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Auto"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Contain"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Background"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Type:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Clear"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Position"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Attachment:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Repeat:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Size:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Overlay Color:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Duplicate"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Remove"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Item"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%1$s %2$d:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Add New %s"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Button Group"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Button %d"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Normal"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Hover"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Dashed"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Dotted"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Double"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Groove"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Inset"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Outset"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Ridge"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "All Sides"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Top"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Right"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Bottom"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Top Right"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Top Bottom"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Top Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Top Right Bottom"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Top Right Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Top Bottom Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Right Bottom"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Right Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Right Bottom Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Bottom Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Rose Pink"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Sky Blue"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Sunset Orange"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Emerald Green"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Lavender Red"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Violet Purple"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Hidden"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Visible"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "None"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Fade Up"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Fade Down"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Fade Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Fade Right"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Fade Up Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Fade Up Right"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Fade Down Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Fade Down Right"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Flip Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Flip Right"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Flip Up"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Flip Down"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Zoom In"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Zoom In Up"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Zoom In Down"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Zoom In Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Zoom In Right"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Zoom Out"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Zoom Out Up"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Zoom Out Down"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Zoom Out Right"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Zoom Out Left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Italic"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Oblique"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Capitalize"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Uppercase"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Lowercase"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Underline"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Overline"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Line Through"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Google Fonts are off."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "This font shows only if your theme or the visitor's device has it."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Turn on Google Fonts"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Ask an administrator to turn on Google Fonts."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Typography:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Font Family:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Weight:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Search Font"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Load Google Font"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Font Size:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Font Style:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Text Transform:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Text Decoration:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Line Height:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Letter Spacing:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Name :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Group :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Value :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
+msgid "Separate Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "SingleColor"
+msgstr ""
+
+#: build/index.js:1
 msgid "Bubble Mode"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Bubble Size :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%1$s Value %2$s :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%1$s Value %2$s : "
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Label :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Duplicate this Point "
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Remove this Point"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Add New Point"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Axis Name :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Add New Axios"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Label"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Min Value"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Max Value"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "❌ Missing data in file"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "📁 Upload Data (CSV OR JSON):"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "...and %d more error(s)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "✅ JSON file successfully uploaded"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "❌ No valid data found. All rows were skipped."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "✅ CSV file loaded successfully\n"
@@ -1214,516 +1222,520 @@ msgid ""
 ""
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "⚠️ %d rows were skipped.\n"
 "%s"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "❌ Upload CSV or JSON files only"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" must contain text (e.g. \"New Product\")"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: missing required \"%2$s\" property"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" must be a number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" must be a valid string"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" (\"%3$s\") is not a valid color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "JSON root must be an array"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Missing required columns: %s"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: label must contain text (e.g. 'New Product')"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: value must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: Invalid CSS color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Bar Chart Type"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Width :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Height(Px) :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Bar Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Choose Orientation"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Chart Title Show/Hide"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Chart Title :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Sub Title Name :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Axios Show/Hide"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "X Axis Label :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Y Axis Label :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Bar Chart Data"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid ""
 "❌ Missing data in file:\n"
 "Example fields: label, value, color \n"
 "New Product, 50, #f63b95ff "
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Add or Remove Datasets"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Invalid JSON object format."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Use object format: { categories: [], series: [], dataPoints: [] }"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Or use row-array format: [{ \"category\":\"January\", \"series\":\"Electronics\", \"value\":30, \"color\":\"#3b82f6\" }]"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Invalid JSON root. Use an object or an array."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "categories array should not be empty."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "series array should not be empty."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "JSON row array is empty."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "CSV is empty"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Missing required columns. Use: category, series, value, color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %s: value must be a number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %s: color must be a valid CSS color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %s: series is required"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %s: category is required"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Missing data in file. Example columns: category, series, value, color. Example row: January, Electronics, 30, #3b82f6"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Label %s :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Remove this Dataset"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Duplicate this Dataset"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Duplicate Category"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Add New Dataset"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
+msgid "Series (Lines)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Series (Bars)"
+msgstr ""
+
+#: build/index.js:1
 msgid "Series Name :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Add New Series"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Group Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Width(%) :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Title Name :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Stack Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Label %s:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Dataset Value %s:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Label:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Dataset Background Color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Dataset Border Color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Border Width:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Point Size:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Point Hover Size:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Point Style:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Add Dataset Value"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Use single dataset value for 'Pie', 'Doughnut', and 'Polar Area'"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Width:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Height:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Background:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Text Color:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show X Scale"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show X Grid Line"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show Y Scale"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show Y Grid Line"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Grid Line Color:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Title & Subtitle Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show Title"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Title:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Title Font Size:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Title Color:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show Subtitle"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Subtitle:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Subtitle Font Size:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Subtitle Color:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Download Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Download Button"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Pie Chart Header"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Pie Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Size"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Start Angle :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Border Spacing :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Label Position :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Segments Separate :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Distance :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Legend Show/Hide, Value Format, Semi Circle Mode, Legend Show/Hide, Donut Mode Show/Hide, Show Download Button are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Pie Chart Data"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Line Chart Type"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Legend Show/Hide, Show Download Button are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Mult Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Line Style :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Line Width :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Curve Type :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Tension :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Point Style, Point Size, Fill Area are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Simple Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Line Color, Curve Type, Point Style, Point Size, Fill Area are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Single Chart Data"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Scatter Chart Header"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Title Show/Hide"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Sub Title Show/Hide"
 msgstr ""
 
-#: build/index.js:2
-msgid "Y Axis Label, X Axis Label, Legend Show/Hide, Show Download Button are available in Premium Version."
-msgstr ""
-
-#: build/index.js:2
+#: build/index.js:1
 msgid "Scatter Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Point Style :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Point Size :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show Line, Grid Line (Y), Grid Line(x) are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%s: Properties must be exactly [%s]"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Column %d: \"name\" must be text (e.g. \"Product A\")"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%s: \"data\" must be an array"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%s: 'x' must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%s: 'y' must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%s: size must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%s: \"label\" must contain text"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "%s:\n"
@@ -1731,12 +1743,12 @@ msgid ""
 "\"singleColor\" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%s: \"singleColor\" field is required"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "Column \"%s\":\n"
@@ -1744,834 +1756,838 @@ msgid ""
 "color must be a valid hex, rgb, rgba or named color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Column \"%s\": \"color\" field is required"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "✅JSON file successfully upload"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Missing required column(s): %s"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "CSV header column(s) must be exactly:\n"
 "%s"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: Column count mismatch. Expected %d values but got %d"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"name\"text is missing in row"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"name\" must contain letters (e.g: Product A), not just numbers"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"color\" field is required"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"color\" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"x\" and \"y\" fields must be valid numbers (e.g.: 70, 80)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"size\" field is required and must be a number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"size\" must be a valid number (e.g., 1.5/5)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"label\" text is missing in row"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"label\"  must be text like (iPhone), not a number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"label\" must contain letters (e.g., \"iPhone60\" is OK, but \"60\" is not)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"singleColor\" field is required"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid ""
 "\n"
 "Row %d: \"singleColor\" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid ""
 "❌ Missing data in file:\n"
 "Example column: name, color, x, y, size, label, singleColor \n"
 "Product A, #3b82f6,23, 45, 1.5, iPhone, red "
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Radar Chart Header"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Sub Title  :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show Download Button are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Radar Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Size :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Rotation (Deg) :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Polygon Fill"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Angular Grid Lines, Radial Grid Lines, Grid Lines are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Radar Chart Data"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" must be a string"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" cannot be empty"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: missing required \"%2$s\" property in the JSON file"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" (\"%3$s\") is not a valid color (use hex, rgb, rgba or color name)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" must be an array"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s[%3$s]\" axis must be a string"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s[%3$s]\" axis cannot be empty"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s[%3$s]\" missing \"axis\""
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s[%3$s]\" value cannot be empty"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s[%3$s]\" value must be a number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s[%3$s]\" missing \"value\""
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" and \"%3$s\" length must be equal"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: Invalid name (name is required)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: Invalid color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: Invalid axiosData (axis name is required)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: value must be a number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "N.B: Group \"%s\" skipped because it has less than 2 data points."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "...and %d more error(s)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "✅ CSV file loaded successfully"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid ""
 "❌ Missing data in file:\n"
 "Example column: name, color, axiosData, value \n"
 "New Team A, #3b82f6,Battery,80 "
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Gauge Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Gauge Type:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Needle Style:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "MinValue:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "MaxValue:"
 msgstr ""
 
-#: build/index.js:2
-msgid "Animate Needle/Value, Actual Value, Value Format, Show Value, Show Download Button are available in Premium Version."
+#: build/index.js:1
+msgid "Actual Value:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
+msgid "Animate Needle/Value, Value Format, Show Value, Show Download Button are available in Premium Version."
+msgstr ""
+
+#: build/index.js:1
 msgid "Gauge Chart Data"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%s: \"min\" must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%s: \"max\" must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "%s: \"color\" must be a valid hex, rgb/rgba, or named color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "JSON data must be an array"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "JSON file successfully upload"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "CSV file is empty"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: Column count mismatch. Expected %d values but got %d"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: \"color\" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: \"max\" must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: \"min\" must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: \"label\" must contain text"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "No valid data found. All rows were skipped."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "CSV file loaded successfully"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Upload CSV or JSON files only"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid ""
 "Missing data in file:\n"
 "Example column: min, max, color, label\n"
 "0, 30, #ef4444, Low"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Funnel Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Funnel Down Text"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Orientation"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show Labels, Show Percentages, Funnel Gap, Neck Width(%), Show Download Button are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Funnel Chart Stages"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" must contain text (e.g. \"Mon\")"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" must contain text (e.g. \"Jan\")"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "JSON data must be an array or an object containing a columnBarData array"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Heatmap Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Cell Shape"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Cell Spacing"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show X Axis"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show Y Axis"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Animate Cells"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show Values, Value Format, Show Legend, Color Scale, Show Download Button are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Heatmap Data"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: label must contain text (e.g. 'Mon')"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: group must contain text (e.g. 'Jan')"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid ""
 "❌ Missing data in file:\n"
 "Example fields: label, group, value\n"
 "Mon, Jan, 12"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Date :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Open :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "High :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Low :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Close :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: \"%2$s\" (\"%3$s\") is not a valid date (e.g. \"2026-03-01\")"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: missing required \"%2$s\" (date) property"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: missing required \"%2$s\" (open) property"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: missing required \"%2$s\" (high) property"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: missing required \"%2$s\" (low) property"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: missing required \"%2$s\" (close) property"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: high (%2$s) must be >= low (%3$s)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: high (%2$s) must be >= open (%3$s) and close (%4$s)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %1$s: low (%2$s) must be <= open (%3$s) and close (%4$s)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Candlestick Chart Settings"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Chart Type"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Up Candle Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Down Candle Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Width (%):"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Height (Px):"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Show Stats, Show Grids, Currency Symbol, Show Download Button are available in Premium Version."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Candlestick Chart Data"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: \"d\" must be a valid date (e.g. \"2026-03-01\")"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: \"o\" (open) must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: \"h\" (high) must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: \"l\" (low) must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: \"c\" (close) must be a valid number"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: high (%s) must be >= low (%s)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: high (%s) must be >= open (%s) and close (%s)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 #, js-format
 msgid "Row %d: low (%s) must be <= open (%s) and close (%s)"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid ""
 "❌ Missing data in file:\n"
 "Example fields: d, o, h, l, c\n"
 "2026-03-01, 150, 155, 148, 152"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "If you change a style/text and save it, then switch to another style, and then switch back to that style, you may temporarily revert to the default style/text state. However, these saved changes are not lost and will be restored when the page is reloaded."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Bar Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Bg Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Heading Title Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Heading Title Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Sub Title Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Sub Title Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Grid Line Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Axis line Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Axis Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Axis Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Text Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Text Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Radius :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Group Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Title Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Title Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Label Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Label Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Axis Line Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Stack Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Candlestick Style"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Axis Text Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Stat Bg Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Stat Text Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Stat Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Stat Value Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Funnel Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Legend Text Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Legend Text Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Legend Value Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Legend Value Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Drop Rate Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Drop Rate Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Gauge Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Actual Value Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Actual Value Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Heatmap Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Axis Label Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Axis Label Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Cell Value Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Cell Value Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Mult Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "ToolsTip Line Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Please check the frontend to view the output."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Simple Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Pie Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Legend Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Legend Typography :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Legend Bg Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Radar Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Axis Grid Color :"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Scatter Chart Styles"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Recommended"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Go for Pro Plan"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "More chart options, controls and styles in Chart Block Pro."
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Get Pro Access"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Chart Alignment"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Chart in left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Chart in center"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:1
 msgid "Chart in right"
 msgstr ""
 

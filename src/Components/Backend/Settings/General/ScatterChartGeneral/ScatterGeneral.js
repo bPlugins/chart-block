@@ -204,8 +204,32 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           __nextHasNoMarginBottom
         />
         <Spacer marginTop={4} marginBottom={4} />
+        <TextControl
+          label={__('X Axis Label :', 'chart-block')}
+          value={options?.xAxisLabel}
+          onChange={(val) =>
+            setAttributes({
+              options: updateData(options, val, 'xAxisLabel'),
+            })
+          }
+          __next40pxDefaultSize
+          __nextHasNoMarginBottom
+        />
+        <Spacer marginTop={4} marginBottom={4} />
+        <TextControl
+          label={__('Y Axis Label :', 'chart-block')}
+          value={options?.yAxisLabel}
+          onChange={(val) =>
+            setAttributes({
+              options: updateData(options, val, 'yAxisLabel'),
+            })
+          }
+          __next40pxDefaultSize
+          __nextHasNoMarginBottom
+        />
+        <Spacer marginTop={4} marginBottom={4} />
         <Notice status="info" isIcon={true}>
-          {__('Y Axis Label, X Axis Label, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
+          {__('Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 

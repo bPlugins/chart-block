@@ -27,7 +27,7 @@ const Edit = (props) => {
 
   const { data } = attributes;
 
-  const [summary, setSummary] = useState({});
+  const [, setSummary] = useState({});
   const [activeIndex, setActiveIndex] = useState(0);
 
   // Dataset values are not always plain numbers: old saved blocks can hold numeric
@@ -64,8 +64,6 @@ const Edit = (props) => {
       total: parseFloat(total.toFixed(2)),
     }));
   }, [data]);
-
-  window['bchart'] = summary;
 
   const isBlockEditor = window?.wp?.blockEditor;
   const id = `block-${clientId}`;
