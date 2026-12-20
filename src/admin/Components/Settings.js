@@ -28,7 +28,7 @@ const Settings = ({ deleteDataOnUninstall, uninstallNonce }) => {
     // Show confirm dialog when enabling (destructive action)
     if (newValue) {
       const confirmed = window.confirm(
-        __('Are you sure? This will permanently delete all bChart shortcode posts and post view tracking data when the plugin is uninstalled.', 'chart-block')
+        __('Are you sure? This will permanently delete all bChart shortcode posts when the plugin is uninstalled.', 'chart-block')
       );
 
       if (!confirmed) return;
@@ -46,7 +46,6 @@ const Settings = ({ deleteDataOnUninstall, uninstallNonce }) => {
 
       <ul>
         <li>{__('All shortcode posts (chart_block post type)', 'chart-block')}</li>
-        <li>{__('Post view tracking data', 'chart-block')}</li>
       </ul>
 
       <p className="settingsWarning">{__('⚠️ This action cannot be undone. Your data will be safe if you only deactivate the plugin.', 'chart-block')}</p>

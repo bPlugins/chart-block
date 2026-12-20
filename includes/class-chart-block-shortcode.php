@@ -73,9 +73,13 @@ if ( ! defined( 'ABSPATH' ) ) {
           return;
         }
 
-        wp_enqueue_style( 'chart-block-admin-post', CHART_BLOCK_DIR_URL . 'build/admin-post.css', [], CHART_BLOCK_VERSION );
-        // admin-post.js calls wp.i18n.__() for its copy tooltip, so it needs wp-i18n.
-        wp_enqueue_script( 'chart-block-admin-post', CHART_BLOCK_DIR_URL . 'build/admin-post.js', [ 'wp-i18n' ], CHART_BLOCK_VERSION, true );
+        // Dependencies (wp-i18n for the copy tooltip) and version come from the build's asset file.
+        $chart_block_asset = file_exists( CHART_BLOCK_DIR_PATH . 'build/admin-post.asset.php' ) ? include CHART_BLOCK_DIR_PATH . 'build/admin-post.asset.php' : [];
+        $chart_block_deps  = array_unique( array_merge( [ 'wp-i18n' ], $chart_block_asset['dependencies'] ?? [] ) );
+        $chart_block_ver   = $chart_block_asset['version'] ?? CHART_BLOCK_VERSION;
+
+        wp_enqueue_style( 'chart-block-admin-post', CHART_BLOCK_DIR_URL . 'build/admin-post.css', [], $chart_block_ver );
+        wp_enqueue_script( 'chart-block-admin-post', CHART_BLOCK_DIR_URL . 'build/admin-post.js', $chart_block_deps, $chart_block_ver, true );
         wp_set_script_translations( 'chart-block-admin-post', 'chart-block', CHART_BLOCK_DIR_PATH . 'languages' );
       }
 	  }

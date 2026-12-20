@@ -1,4 +1,3 @@
-import { downloadPNG } from '../../../../utils/groupchartFunction';
 
 /**
  * Heatmap Chart Helper Functions
@@ -133,27 +132,7 @@ export const getHeatmapMetrics = (device, isRotated = false, topPadding = null) 
 /**
  * Determine color stops based on scale type
  */
-export const getHeatmapColorStops = (options) => {
-  const scale = (options?.colorScale || 'sequential').toLowerCase();
-
-  if (scale === 'sequential') {
-    return ['#dbeafe', '#93c5fd', '#1d4ed8'];
-  }
-
-  if (scale === 'diverging') {
-    return ['#3b82f6', '#D4D4D4', '#ef4444'];
-  }
-
-  if (scale === 'custom') {
-    if (options?.heatmapColors && options.heatmapColors.length >= 3) {
-      return options.heatmapColors;
-    }
-    // Fallback if no custom colors are set yet
-    return ['#3b82f6', '#8EF527', '#7043f0'];
-  }
-
-  return ['#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8', '#1e3a5f'];
-};
+export const getHeatmapColorStops = () => ['#dbeafe', '#93c5fd', '#1d4ed8'];
 
 /**
  * Calculate all dimensions for the heatmap layout
@@ -201,42 +180,4 @@ export const calculateHeatmapLayout = ({ options, styles, currentDevice, contain
     innerHeight: Math.max(calculatedInnerH, 20),
     yLabelWidth,
   };
-};
-
-/**
- * Handle different download types
- */
-export const handleHeatmapDownload = (downloadType, columnBarData, svgRef) => {
-  if (!downloadType) return;
-
-  if (downloadType === 'csv') {
-    const headers = ['label', 'group', 'value'];
-    const rows = (columnBarData || []).map((d) => [
-      `"${(d.label || '').toString().replace(/"/g, '""')}"`,
-      `"${(d.group || '').toString().replace(/"/g, '""')}"`,
-      `"${(d.value || '').toString().replace(/"/g, '""')}"`,
-    ]);
-    const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.setAttribute('download', 'heatmap-chart.csv');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-
-  if (downloadType === 'png') {
-    downloadPNG(svgRef.current, 'heatmap');
-  }
-
-  if (downloadType === 'json') {
-    const blob = new Blob([JSON.stringify({ columnBarData }, null, 2)], {
-      type: 'application/json',
-    });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = 'heatmap-chart.json';
-    link.click();
-  }
 };

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getFrontendDevice } from '../../../../utils/stackedFunction';
-import { getUniqueAxes, getHeatmapColor, getContrastTextColor, getHeatmapMetrics, getHeatmapColorStops, calculateHeatmapLayout, handleHeatmapDownload } from './heatmapHelpers';
+import { getUniqueAxes, getHeatmapColor, getContrastTextColor, getHeatmapMetrics, getHeatmapColorStops, calculateHeatmapLayout } from './heatmapHelpers';
 
 const HeatmapChart = ({ attributes = {}, device }) => {
   const { columnBarData = [], options = {}, styles = {} } = attributes;
@@ -13,10 +13,9 @@ const HeatmapChart = ({ attributes = {}, device }) => {
   const [containerWidth, setContainerWidth] = useState(0);
   const [tooltip, setTooltip] = useState(null);
   const [animate, setAnimate] = useState(false);
-  const [downloadType, setDownloadType] = useState('');
 
   // Colors for gradient (from options or default)
-  const colorStops = useMemo(() => getHeatmapColorStops(options), [options?.heatmapColors, options?.colorScale]);
+  const colorStops = useMemo(() => getHeatmapColorStops(), []);
 
   // Unique ID for gradient to avoid conflicts in editor
   const gradientId = useMemo(() => `heatmapGradient-${Math.random().toString(36).substr(2, 9)}`, [colorStops]);
@@ -123,9 +122,6 @@ const HeatmapChart = ({ attributes = {}, device }) => {
     return map;
   }, [processedData]);
 
-  // Download logic
-  const handleDownload = () => handleHeatmapDownload(downloadType, columnBarData, svgRef);
-
   // Tooltip handlers
   const handleCellEnter = (xCat, yCat, value, e) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -152,20 +148,7 @@ const HeatmapChart = ({ attributes = {}, device }) => {
   const isCircle = options?.cellShape === 'circle';
   const isRounded = options?.cellShape === 'rounded';
 
-  const valueFormat = options?.valueFormat || 'number';
-
-  // Format cell value based on selected format
-  const getFormattedValue = (rawValue) => {
-    if (valueFormat === 'percent') {
-      const range = maxValue - minValue;
-      const pct = range > 0 ? ((rawValue - minValue) / range) * 100 : 0;
-      return `${Math.round(pct)}%`;
-    }
-    return rawValue;
-  };
-
-  const showLegend = options?.showLegend !== false;
-  const svgHeightTotal = showLegend ? chartHeight + 60 : chartHeight;
+  const svgHeightTotal = chartHeight + 60;
 
   const svgContent = (
     <svg
@@ -237,7 +220,7 @@ const HeatmapChart = ({ attributes = {}, device }) => {
 
             const valFs = styles?.valueTypo?.fontSize?.[currentDevice] || helperMetrics.fontSize.cellValue;
             const fontH = parseInt(valFs);
-            const displayValue = getFormattedValue(dataPoint.value);
+            const displayValue = dataPoint.value;
             const fontW = fontH * 0.7 * displayValue.toString().length;
 
             return (
@@ -253,7 +236,7 @@ const HeatmapChart = ({ attributes = {}, device }) => {
                 onMouseLeave={handleCellLeave}
               >
                 <rect x={xi * cellWidth + spacing / 2} y={yi * cellHeight + spacing / 2} width={Math.max(rectW, 1)} height={Math.max(rectH, 1)} rx={rx} fill={bgColor} className="heatmap-cell" />
-                {options?.showValues !== false && rectW > fontW && rectH > fontH + 4 && (
+                {rectW > fontW && rectH > fontH + 4 && (
                   <text
                     x={xi * cellWidth + cellWidth / 2}
                     y={yi * cellHeight + cellHeight / 2}
@@ -271,17 +254,15 @@ const HeatmapChart = ({ attributes = {}, device }) => {
         )}
 
         {/* Legend */}
-        {showLegend && (
-          <g transform={`translate(0, ${yCategories.length * cellHeight + 40})`}>
-            <text x={0} y={15} className="heatmap-x-label" textAnchor="start">
-              {minValue}
-            </text>
-            <rect x={40} y={0} width={Math.max(svgWidth - yLabelWidth - 120, 100)} height={15} fill={`url(#${gradientId})`} rx={2} />
-            <text x={Math.max(svgWidth - yLabelWidth - 75, 145)} y={15} className="heatmap-x-label" textAnchor="start">
-              {maxValue}
-            </text>
-          </g>
-        )}
+        <g transform={`translate(0, ${yCategories.length * cellHeight + 40})`}>
+          <text x={0} y={15} className="heatmap-x-label" textAnchor="start">
+            {minValue}
+          </text>
+          <rect x={40} y={0} width={Math.max(svgWidth - yLabelWidth - 120, 100)} height={15} fill={`url(#${gradientId})`} rx={2} />
+          <text x={Math.max(svgWidth - yLabelWidth - 75, 145)} y={15} className="heatmap-x-label" textAnchor="start">
+            {maxValue}
+          </text>
+        </g>
       </g>
     </svg>
   );
@@ -300,21 +281,6 @@ const HeatmapChart = ({ attributes = {}, device }) => {
         {options?.groupChartTitleShow && <h2 className="chart-h2">{options?.chartTitle}</h2>}
         {options?.groupSubTitleShow && <h3 className="chart-subtitle-h3">{options?.chartSubTitle}</h3>}
 
-        {options?.downloadButton && (
-          <div className="chart-download-row">
-            <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-              <option disabled value="">
-                Select Format
-              </option>
-              <option value="csv">CSV</option>
-              <option value="png">PNG</option>
-              <option value="json">JSON</option>
-            </select>
-            <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-              Download
-            </button>
-          </div>
-        )}
       </div>
 
       {needsScroll ? (
@@ -341,7 +307,7 @@ const HeatmapChart = ({ attributes = {}, device }) => {
             <span className="heatmap-tooltip-sep">×</span>
             <span className="heatmap-tooltip-label">{tooltip.yCat}</span>
           </div>
-          <div className="heatmap-tooltip-value">{getFormattedValue(tooltip.value)}</div>
+          <div className="heatmap-tooltip-value">{tooltip.value}</div>
         </div>
       )}
     </div>

@@ -1,10 +1,10 @@
 $primaryColor: #4527a4;
 
-// Dashicons in the block's own editor controls (its inspector tabs and their popovers). It used to be a global
-// rule in style.scss, which also changed every .dashicons element on the front end.
-.bPlTabPanel .dashicons,
-.bPlDropdownPopover .dashicons,
-.bPlPanelBody .dashicons {
+// Dashicons in the block's own editor controls: its inspector tabs (.wp-block-bpbcb-b-chart, Settings.js) and
+// the bpl-tools popovers opened from them, only while this block's inspector is on screen. It used to be a
+// global rule in style.scss, which also changed every .dashicons element on the front end.
+.wp-block-bpbcb-b-chart .dashicons,
+body:has(.wp-block-bpbcb-b-chart) .bPlDropdownPopover .dashicons {
 	font-family: dashicons !important;
 }
 
@@ -26,102 +26,4 @@ $primaryColor: #4527a4;
 			margin: 0 5px;
 		}
 	}
-}
-
-
-
-.bBlocksInspectorInfo {
-  padding: 6px;
-
-  a {
-    text-decoration: none;
-    font-weight: 700;
-  }
-}
-
-.wp-block-b-chart-chart {
-  .selectHelp {
-    color: #616063;
-  }
-
-  .components-panel__row {
-    .chart-bpl-label {
-      margin-right: 6px;
-    }
-  }
-
-  .bPlPanelBody .components-checkbox-control .components-base-control__field {
-    margin-bottom: 6px;
-  }
-
-  .bPlPanelBody .bPlItemsPanel .bPlSortablePanelItem .itemsPanelBody .scatterPointControls .scatter-action-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 10px;
-    gap: 5px;
-
-    .category-duplicate-button {
-      font-weight: 500;
-      font-size: 13px;
-      margin-bottom: -5px;
-      border: 1px solid #146ef5;
-    }
-
-    .removeDataset {
-      font-weight: 500;
-      font-size: 13px;
-      margin-bottom: -5px;
-      border: 1px solid red;
-    }
-
-    .category-duplicate-button:hover {
-      color: #146ef5;
-    }
-
-    .removeDataset:hover {
-      color: red;
-    }
-  }
-
-  .bPlPanelBody {
-
-    .bpbcb-uploadAndDownloadButton{
-       border: 1px solid #ccc; 
-       border-radius: 4px; 
-       padding: 3px 1px 3px 1px ;
-       .bPlNotice {
-        margin-top: 5px !important;
-        margin-left: 3px;
-       }
-    }
-    .bpchart-upload-section {
-      .bpchart-upload-section {
-        display: block;
-        font-weight: 700 !important;
-        font-size: 14.9px !important;
-      }
-
-      .bpinput-section {
-        padding-top: 6px;
-        width: 220px;
-        padding-left: 2px;
-      }
-    }
-
-    .bpl-error {
-      padding: 10px;
-      margin-bottom: 15px;
-      border-radius: 4px;
-      font-family: monospace;
-      font-size: 12px;
-
-      .bpl-errorText {
-        text-align: left;
-        word-wrap: break-word;
-        white-space: pre-line;
-      }
-    }
-  }
-
 }

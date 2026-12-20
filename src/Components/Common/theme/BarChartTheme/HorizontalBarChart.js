@@ -1,8 +1,8 @@
 import { useRef, useEffect, useState } from 'react';
-import { downloadCSV, downloadJSON, downloadPNG, formatValue, useFrontendDevice } from '../../../../utils/barchatFunction';
+import { formatValue, useFrontendDevice } from '../../../../utils/barchatFunction';
 
 const HorizontalBarChart = ({ attributes }) => {
-  const { columnBarData = [], options = {}, styles = {}, themeStyle } = attributes;
+  const { columnBarData = [], options = {}, styles = {} } = attributes;
   const svgRef = useRef(null);
   const wrapperRef = useRef(null);
   const tooltipRef = useRef(null);
@@ -41,29 +41,6 @@ const HorizontalBarChart = ({ attributes }) => {
   const gridCount = isMobile ? 4 : isTablet ? 6 : 10;
   const axisTickFontSize = isMobile ? 10 : 11;
   const categoryLabelMaxLength = isMobile ? 12 : isTablet ? 15 : 20;
-  //download
-  const [downloadType, setDownloadType] = useState('');
-  const handleDownload = () => {
-    if (!downloadType) return;
-
-    switch (downloadType) {
-      case 'csv':
-        downloadCSV(columnBarData, themeStyle, 'bar');
-        break;
-
-      case 'json':
-        downloadJSON(columnBarData, 'bar');
-        break;
-
-      case 'png':
-        downloadPNG(svgRef, 'bar');
-        break;
-
-      default:
-        break;
-    }
-  };
-
   //Tooltip Function
   const [tooltip, setTooltip] = useState({
     visible: false,
@@ -123,33 +100,14 @@ const HorizontalBarChart = ({ attributes }) => {
       {/* SUBTILE */}
       {options?.groupSubTitleShow && <h3 className="bar-subtitle-h3">{options?.chartSubTitle}</h3>}
       {/*label Show*/}
-      {options?.showLegend && (
-        <div className="column-legend">
-          {columnBarData?.map((data, index) => (
-            <div key={index} className="column-legend-item">
-              <div className="column-legend-color" style={{ backgroundColor: data.color }} />
-              <span className="column-legend-text">{data.label}</span>
-            </div>
-          ))}
-        </div>
-      )}
-      {/* Download  */}
-      {options?.downloadButton && (
-        <div className="chart-download-row">
-          <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-            <option disabled value="">
-              Select Format
-            </option>
-            <option value="csv">CSV</option>
-            <option value="png">PNG</option>
-            <option value="json">JSON</option>
-          </select>
-
-          <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-            Download
-          </button>
-        </div>
-      )}
+      <div className="column-legend">
+        {columnBarData?.map((data, index) => (
+          <div key={index} className="column-legend-item">
+            <div className="column-legend-color" style={{ backgroundColor: data.color }} />
+            <span className="column-legend-text">{data.label}</span>
+          </div>
+        ))}
+      </div>
       <div ref={wrapperRef} style={{ overflowX: 'auto', position: 'relative', margin: '0 auto' }} className="bpl-chart-Width">
         <svg ref={svgRef} width={svgWidth} height={chartHeight}>
           {/* GRID + VALUES */}
@@ -159,9 +117,7 @@ const HorizontalBarChart = ({ attributes }) => {
 
             return (
               <g key={i}>
-                {options.showGrid && (
-                  <line x1={x} y1={padding.top} x2={x} y2={chartHeight - padding.bottom} stroke={styles?.gridColor} opacity="0.4" strokeWidth="1" strokeDasharray="4 4" className="barchartLabel" />
-                )}
+                <line x1={x} y1={padding.top} x2={x} y2={chartHeight - padding.bottom} stroke={styles?.gridColor} opacity="0.4" strokeWidth="1" strokeDasharray="4 4" className="barchartLabel" />
                 <text x={x} y={chartHeight - padding.bottom + 18} textAnchor="middle" fontSize={axisTickFontSize} fill={styles?.valueColor} className="barchartLabel">
                   {Math.round(value)}
                 </text>
@@ -195,11 +151,9 @@ const HorizontalBarChart = ({ attributes }) => {
                 <rect x={padding.left} y={y} width={barLength} height={barThickness} fill={item.color} rx={Number(options?.borderRadius) || 0} />
 
                 {/* VALUE */}
-                {options.showValues && (
-                  <text x={valueX} y={y + barThickness / 2} textAnchor={valueAnchor} dominantBaseline="middle" fontSize="12" fontWeight="500" className="barchartLabel" fill={styles?.valueColor}>
-                    {formatValue(item.value, maxValue, options.valueDisplay)}
-                  </text>
-                )}
+                <text x={valueX} y={y + barThickness / 2} textAnchor={valueAnchor} dominantBaseline="middle" fontSize="12" fontWeight="500" className="barchartLabel" fill={styles?.valueColor}>
+                  {formatValue(item.value, maxValue)}
+                </text>
               </g>
             );
           })}
@@ -241,7 +195,7 @@ const HorizontalBarChart = ({ attributes }) => {
           <div className="tools-top-label">{tooltip.label}</div>
           <div className="tools-top-value-section">
             <div className="tools-top-value-checkBox" style={{ backgroundColor: tooltip.color }} />
-            <div>{formatValue(tooltip?.value, maxValue, options?.valueDisplay)}</div>
+            <div>{formatValue(tooltip?.value, maxValue)}</div>
           </div>
         </div>
       </div>

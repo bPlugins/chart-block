@@ -54,7 +54,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div id='ChartBlockDashboard'
 				data-info='<?php echo esc_attr( wp_json_encode( [
 					'version'               => CHART_BLOCK_VERSION,
-					'hasPro'                => false,
 					'adminUrl'              => admin_url(),
 					'pluginUrl'             => CHART_BLOCK_DIR_URL,
 					'deleteDataOnUninstall' => $chart_block_options['delete_data_on_uninstall'],

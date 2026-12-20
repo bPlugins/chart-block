@@ -119,10 +119,9 @@ export const calculateDropRate = (index, columnBarData) => {
   return ((columnBarData[index - 1].value - columnBarData[index].value) / columnBarData[index - 1].value) * 100;
 };
 
-export const renderLabel = ({ stage, value, conversionRate, x, y, maxChars = 18, reservedStageLines, labelLineHeight, valueLineHeight, anchor = 'middle', options }) => {
-  if (options?.funnelShowLabels === false) return null;
+export const renderLabel = ({ stage, value, conversionRate, x, y, maxChars = 18, reservedStageLines, labelLineHeight, valueLineHeight, anchor = 'middle' }) => {
   const stageLines = wrapText(stage, maxChars);
-  const valueText = `${value.toLocaleString()}${options?.funnelShowPercentages ? ` (${conversionRate.toFixed(1)}%)` : ''}`;
+  const valueText = `${value.toLocaleString()} (${conversionRate.toFixed(1)}%)`;
   const valueLines = wrapText(valueText, Math.max(maxChars, 10));
   const valueY = y + (reservedStageLines || stageLines.length) * labelLineHeight + 8;
 

@@ -3,7 +3,6 @@ import { getHorizontalMinWidth, getResponsiveMetrics } from './funnelHelpers';
 import VerticalFunnel from './renderVerticalFunnel';
 import HorizontalFunnel from './renderHorizontalFunnel';
 import { getFrontendDevice } from '../../../../utils/stackedFunction';
-import { downloadPNG } from '../../../../utils/groupchartFunction';
 
 const FunnelChart = ({ attributes = {}, device }) => {
   const { columnBarData, options, styles } = attributes;
@@ -19,8 +18,8 @@ const FunnelChart = ({ attributes = {}, device }) => {
 
   const [animate, setAnimate] = useState(false);
   const funnelOrientation = options?.funnelOrientation?.toLowerCase() === 'vertical' ? 'vertical' : 'horizontal';
-  const neckWidth = Number(options?.neckWidth ?? 5);
-  const funnelGap = Number(options?.funnelGap ?? 1);
+  const neckWidth = 5;
+  const funnelGap = 3;
 
   useEffect(() => {
     const resizeObserver = new ResizeObserver((entries) => {
@@ -102,39 +101,7 @@ const FunnelChart = ({ attributes = {}, device }) => {
   const innerWidth = Math.max(chartDimensions.width - chartDimensions.padding.left - chartDimensions.padding.right, 20);
   const innerHeight = Math.max(chartDimensions.height - chartDimensions.padding.top - chartDimensions.padding.bottom, 20);
 
-  /* DOWNLOAD */
-  const [downloadType, setDownloadType] = useState('');
 
-  const handleDownload = () => {
-    if (!downloadType) return;
-
-    if (downloadType === 'csv') {
-      const headers = ['Label', 'Value', 'Color'];
-      const rows = columnBarData.map((d) => [`"${(d.label || '').replace(/"/g, '""')}"`, d.value, d.color]);
-      const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-      const blob = new Blob([csvContent], {
-        type: 'text/csv;charset=utf-8;',
-      });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.setAttribute('download', 'funnel-chart.csv');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    if (downloadType === 'png') {
-      downloadPNG(svgRef.current, 'funnel');
-    }
-
-    if (downloadType === 'json') {
-      const blob = new Blob([JSON.stringify({ funnelData: columnBarData }, null, 2)], { type: 'application/json' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'funnel-chart.json';
-      link.click();
-    }
-  };
 
   return (
     <div
@@ -158,23 +125,6 @@ const FunnelChart = ({ attributes = {}, device }) => {
         )}
         {/* SUBTILE */}
         {options?.groupSubTitleShow && <h3 className="chart-subtitle-h3">{options?.chartSubTitle}</h3>}
-        {/* Download  */}
-        {options?.downloadButton && (
-          <div className="chart-download-row">
-            <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-              <option disabled value="">
-                Select Format
-              </option>
-              <option value="csv">CSV</option>
-              <option value="png">PNG</option>
-              <option value="json">JSON</option>
-            </select>
-
-            <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-              Download
-            </button>
-          </div>
-        )}
       </div>
       <svg
         ref={svgRef}

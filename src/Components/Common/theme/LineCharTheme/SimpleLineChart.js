@@ -1,9 +1,8 @@
 import { useMemo, useState, useEffect, useRef } from 'react';
-import { downloadCSV, downloadJSON, downloadPNG } from '../../../../utils/barchatFunction';
 import { getFrontendDevice } from '../../../../utils/stackedFunction';
 
 const SimpleLineChart = ({ columnBarData, attributes, device }) => {
-  const { options, styles, themeStyle } = attributes;
+  const { options, styles } = attributes;
   const containerRef = useRef(null);
   const svgRef = useRef(null);
 
@@ -66,73 +65,8 @@ const SimpleLineChart = ({ columnBarData, attributes, device }) => {
       y: innerHeight - (d.value - minValue) * yScale,
     }));
 
-    if (options?.curveType === 'step') {
-      return points
-        .map((point, i) => {
-          if (i === 0) return `M ${point.x} ${point.y}`;
-          return `H ${point.x} V ${point.y}`;
-        })
-        .join(' ');
-    }
-
-    if (options?.curveType === 'smooth') {
-      let path = `M ${points[0].x} ${points[0].y}`;
-      const tension = options?.tension || 0.4;
-      for (let i = 0; i < points.length - 1; i++) {
-        const curr = points[i],
-          next = points[i + 1];
-        const cX1 = curr.x + (next.x - curr.x) * tension;
-        const cX2 = next.x - (next.x - curr.x) * tension;
-        path += ` C ${cX1} ${curr.y}, ${cX2} ${next.y}, ${next.x} ${next.y}`;
-      }
-      return path;
-    }
     // Default Linear Path
     return points.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
-  };
-
-  // Area Fill Generate
-  // const generateFillPath = () => {
-  //   if (config.fillArea === 'none' || columnBarData.length === 0) return '';
-  //   const linePath = generatePath();
-  //   const lastX = (columnBarData.length - 1) * xScale;
-  //   return `${linePath} L ${lastX} ${innerHeight} L 0 ${innerHeight} Z`;
-  // };
-
-  const generateFillPath = () => {
-    if (options?.fillArea === 'none' || !columnBarData.length) return '';
-
-    //  same points logic as line
-    const points = columnBarData.map((d, i) => ({
-      x: i * xScale,
-      y: innerHeight - (d.value - minValue) * yScale,
-    }));
-
-    const linePath = generatePath();
-    const firstX = points[0].x;
-    const lastX = points[points.length - 1].x;
-
-    //  Fill from line to bottom
-    if (options?.fillArea === 'start') {
-      return `
-        ${linePath}
-        L ${lastX} ${innerHeight}
-        L ${firstX} ${innerHeight}
-        Z
-      `;
-    }
-
-    //  Fill from line to top
-    if (options?.fillArea === 'end') {
-      return `
-        ${linePath}
-        L ${lastX} 0
-        L ${firstX} 0
-        Z
-      `;
-    }
-
-    return '';
   };
 
   //Grid Value
@@ -146,70 +80,8 @@ const SimpleLineChart = ({ columnBarData, attributes, device }) => {
   const getPointY = (value) => {
     return innerHeight - (value - minValue) * yScale;
   };
-  const renderPoint = (x, y, color, key) => {
-    if (options?.pointStyle === 'none') return null;
+  const renderPoint = (x, y, color, key) => <circle key={key} cx={x} cy={y} r={5} fill={color} stroke="#fff" strokeWidth="2" />;
 
-    const size = options?.pointSize || 5;
-
-    switch (options?.pointStyle) {
-      case 'square':
-        return <rect key={key} x={x - size} y={y - size} width={size * 2} height={size * 2} fill={color} stroke="#fff" strokeWidth="2" />;
-
-      case 'triangle': {
-        const h = size * 1.5;
-        const points = `${x},${y - h} ${x - size},${y + h / 2} ${x + size},${y + h / 2}`;
-        return <polygon key={key} points={points} fill={color} stroke="#fff" strokeWidth="2" />;
-      }
-
-      case 'plus':
-        return (
-          <g key={key}>
-            <line x1={x - size} y1={y} x2={x + size} y2={y} stroke={color} strokeWidth="3" strokeLinecap="round" />
-            <line x1={x} y1={y - size} x2={x} y2={y + size} stroke={color} strokeWidth="3" strokeLinecap="round" />
-          </g>
-        );
-
-      case 'star': {
-        const outer = size;
-        const inner = size * 0.4;
-        const star = Array.from({ length: 5 }, (_, i) => {
-          const a = (i * 2 * Math.PI) / 5 - Math.PI / 2;
-          const b = a + Math.PI / 5;
-          return [`${x + outer * Math.cos(a)},${y + outer * Math.sin(a)}`, `${x + inner * Math.cos(b)},${y + inner * Math.sin(b)}`];
-        })
-          .flat()
-          .join(' ');
-        return <polygon key={key} points={star} fill={color} stroke={color} strokeWidth="2" />;
-      }
-
-      case 'circle':
-      default:
-        return <circle key={key} cx={x} cy={y} r={size} fill={color} stroke="#fff" strokeWidth="2" />;
-    }
-  };
-
-  /*  DOWNLOAD  */
-  const [downloadType, setDownloadType] = useState('');
-  const handleDownload = () => {
-    if (!downloadType) return;
-
-    switch (downloadType) {
-      case 'csv':
-        downloadCSV(columnBarData, themeStyle, 'single');
-        break;
-
-      case 'json':
-        downloadJSON(columnBarData, 'single');
-        break;
-
-      case 'png':
-        downloadPNG(svgRef, 'single');
-        break;
-
-      default:
-        break;
-    }
-  };
 
   //Toolstip Function
   const [tooltip, setTooltip] = useState({
@@ -261,35 +133,16 @@ const SimpleLineChart = ({ columnBarData, attributes, device }) => {
         {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
       </div>
 
-      {/* Download  */}
-      {options?.downloadButton && (
-        <div className="chart-download-row">
-          <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-            <option disabled value="">
-              Select Format
-            </option>
-            <option value="csv">CSV</option>
-            <option value="png">PNG</option>
-            <option value="json">JSON</option>
-          </select>
-
-          <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-            Download
-          </button>
-        </div>
-      )}
 
       {/* Legend */}
-      {options?.showLegend && (
-        <div className="line-column-legend">
-          {columnBarData?.map((data, index) => (
-            <div key={index} className="column-legend-item">
-              <div className="column-legend-color" style={{ backgroundColor: data.color }} />
-              <span className="column-legend-text">{data.label}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="line-column-legend">
+        {columnBarData?.map((data, index) => (
+          <div key={index} className="column-legend-item">
+            <div className="column-legend-color" style={{ backgroundColor: data.color }} />
+            <span className="column-legend-text">{data.label}</span>
+          </div>
+        ))}
+      </div>
 
       <div className="bcSingleSvgWapper">
         <svg ref={svgRef} width={finalSvgWidth} height={chartHeight} viewBox={`0 0 ${finalSvgWidth} ${chartHeight}`}>
@@ -322,13 +175,12 @@ const SimpleLineChart = ({ columnBarData, attributes, device }) => {
             })}
 
             {/* Area Fill */}
-            {options?.fillArea !== 'none' && <path d={generateFillPath()} fill={options?.lineColor || '#4f46e5'} opacity={options?.fillOpacity} />}
 
             {/* Main LinePath  */}
             <path
               d={generatePath()}
               fill="none"
-              stroke={options?.lineColor || '#4f46e5'}
+              stroke="#1a13e0"
               strokeWidth={options?.lineWidth || 3}
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
@@ -380,7 +232,7 @@ const SimpleLineChart = ({ columnBarData, attributes, device }) => {
               ${tooltip.x - padding.left > innerWidth - 100 ? '-110%' : '10%'},
               ${tooltip.y < 100 ? '10%' : '-110%'}
             )`,
-              border: `1px solid ${options?.lineColor || '#4f46e5'}`,
+              border: '1px solid #1a13e0',
             }}
           >
             <div className="bcSingleToolsLabel">{tooltip.data.label}</div>

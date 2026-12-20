@@ -1,6 +1,6 @@
-// Scoped to the block's own containers (inspector tab panel and the chart wrapper), so these
-// generic class names never style another plugin's markup. :where() keeps the old specificity.
-:where(.bPlTabPanel, .wp-block-b-chart-chart) {
+// Scoped to the block's own containers (its inspector tab panel, .wp-block-bpbcb-b-chart in Settings.js, and the
+// chart wrapper), so these generic class names never style another plugin's markup. :where() keeps the old specificity.
+:where(.wp-block-bpbcb-b-chart, .wp-block-b-chart-chart) {
   .download-dropdown-container {
     position: relative;
     display: block;

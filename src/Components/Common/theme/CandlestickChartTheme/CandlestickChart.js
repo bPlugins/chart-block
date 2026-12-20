@@ -1,8 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { generateDummyData, getHeikinAshiData, UP, DOWN, PAD } from './CandlestickUtils';
 import { drawChart } from './CandlestickRenderer';
-import { sanitizeMarkup } from '../../../../utils/sanitizeMarkup';
-import { downloadCSV, downloadJSON } from '../../../../utils/barchatFunction';
 
 const ChartExplorer = ({ attributes, device }) => {
   const canvasRef = useRef(null);
@@ -12,17 +10,10 @@ const ChartExplorer = ({ attributes, device }) => {
   const candlestickData = attributes?.candlestickData || [];
   const upCol = options?.upColor || UP;
   const downCol = options?.downColor || DOWN;
-  const currencySymbol = options?.currencySymbol || '';
-
-  // Render SVG icon from IconLibrary
-  // sanitizeMarkup keeps text, entities and SVG icons but drops anything that can run script.
-  const CurrencyIcon = () => currencySymbol ? <span className="currency-icon" dangerouslySetInnerHTML={{ __html: sanitizeMarkup(currencySymbol) }} /> : null;
-
   const [hoveredIdx, setHoveredIdx] = useState(-1);
   const [data, setData] = useState([]);
   const [tooltip, setTooltip] = useState({ show: false, x: 0, y: 0, d: null });
   const [containerWidth, setContainerWidth] = useState(0);
-  const [downloadType, setDownloadType] = useState('');
 
   // Dynamic Height based on device
   const currentDevice = device ? device.toLowerCase() : 'desktop';
@@ -125,53 +116,12 @@ const ChartExplorer = ({ attributes, device }) => {
   const prev = plotData[plotData.length - 2] || {};
   const change = last.c ? (((last.c - prev.c) / prev.c) * 100).toFixed(2) : 0;
 
-  // Download function
-  const handleDownload = () => {
-    if (!downloadType) return;
-    switch (downloadType) {
-      case 'csv':
-        downloadCSV(candlestickData, 'themeNine', 'candlestick');
-        break;
-      case 'json':
-        downloadJSON(candlestickData, 'candlestick');
-        break;
-      case 'png': {
-        const cv = canvasRef.current;
-        if (!cv) return;
-        const pngUrl = cv.toDataURL('image/png');
-        const link = document.createElement('a');
-        link.href = pngUrl;
-        link.download = 'candlestick-chart-data.png';
-        link.click();
-        break;
-      }
-      default:
-        break;
-    }
-  };
 
   return (
     <div className="chart-candlestick-wrap" ref={containerRef}>
       <div className="chart-header">
         {options?.groupChartTitleShow !== false && <h2 className="chart-h2">{options?.chartTitle || 'Product Sales Comparison'}</h2>}
         {options?.groupSubTitleShow !== false && <h3 className="chart-subtitle-h3">{options?.chartSubTitle || 'Comparison of Electronics, Clothing, and Home products'}</h3>}
-        {/* Download */}
-        {options?.downloadButton && (
-          <div className="chart-download-row row">
-            <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-              <option disabled value="">
-                Select Format
-              </option>
-              <option value="csv">CSV</option>
-              <option value="png">PNG</option>
-              <option value="json">JSON</option>
-            </select>
-
-            <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-              Download
-            </button>
-          </div>
-        )}
       </div>
 
       {/* canvas */}
@@ -192,55 +142,53 @@ const ChartExplorer = ({ attributes, device }) => {
               <div className="tt-date">{tooltip.d.t.toLocaleDateString()}</div>
               <div className="tt-row">
                 <span className="tt-label">Open</span>
-                <span className="tt-val"><CurrencyIcon />{tooltip.d.o}</span>
+                <span className="tt-val">{tooltip.d.o}</span>
               </div>
               <div className="tt-row">
                 <span className="tt-label">High</span>
                 <span className="tt-val" style={{ color: upCol }}>
-                  <CurrencyIcon />{tooltip.d.h}
+                  {tooltip.d.h}
                 </span>
               </div>
               <div className="tt-row">
                 <span className="tt-label">Low</span>
                 <span className="tt-val" style={{ color: downCol }}>
-                  <CurrencyIcon />{tooltip.d.l}
+                  {tooltip.d.l}
                 </span>
               </div>
               <div className="tt-row">
                 <span className="tt-label">Close</span>
-                <span className="tt-val"><CurrencyIcon />{tooltip.d.c}</span>
+                <span className="tt-val">{tooltip.d.c}</span>
               </div>
             </div>
           )}
         </div>
       </div>
 
-      {options?.showStats !== false && (
-        <div className="stats">
-          <div className="stat">
-            <div className="stat-label">Open</div>
-            <div className="stat-val"><CurrencyIcon />{last.o}</div>
-          </div>
-          <div className="stat">
-            <div className="stat-label">High</div>
-            <div className="stat-val" style={{ color: upCol }}>
-              <CurrencyIcon />{last.h}
-            </div>
-          </div>
-          <div className="stat">
-            <div className="stat-label">Low</div>
-            <div className="stat-val" style={{ color: downCol }}>
-              <CurrencyIcon />{last.l}
-            </div>
-          </div>
-          <div className="stat">
-            <div className="stat-label">Close / Change</div>
-            <div className="stat-val" style={{ color: last.c >= last.o ? upCol : downCol }}>
-              <CurrencyIcon />{last.c} <span className="closeChangeValue">({change}%)</span>
-            </div>
+      <div className="stats">
+        <div className="stat">
+          <div className="stat-label">Open</div>
+          <div className="stat-val">{last.o}</div>
+        </div>
+        <div className="stat">
+          <div className="stat-label">High</div>
+          <div className="stat-val" style={{ color: upCol }}>
+            {last.h}
           </div>
         </div>
-      )}
+        <div className="stat">
+          <div className="stat-label">Low</div>
+          <div className="stat-val" style={{ color: downCol }}>
+            {last.l}
+          </div>
+        </div>
+        <div className="stat">
+          <div className="stat-label">Close / Change</div>
+          <div className="stat-val" style={{ color: last.c >= last.o ? upCol : downCol }}>
+            {last.c} <span className="closeChangeValue">({change}%)</span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

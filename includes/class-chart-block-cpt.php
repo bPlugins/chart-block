@@ -83,8 +83,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					. '.post-type-chart_block .editor-post-preview,'
 					. '.post-type-chart_block .editor-post-view,'
 					. '.post-type-chart_block .edit-post-header__settings a[href*="post="],'
-					. '.post-type-chart_block .components-snackbar__content a,'
-					. '#adminmenu .wp-submenu li a[href*="post_type=chart_block"] + li'
+					. '.post-type-chart_block .components-snackbar__content a'
 					. '{display:none !important;}';
 
 				wp_register_style( 'chart-block-hide-view-links', false, [], CHART_BLOCK_VERSION );

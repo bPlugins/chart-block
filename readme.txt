@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, chart, charts, chart block, Gutenberg block
-Requires at least: 6.5
+Requires at least: 6.6
 Tested up to: 7.2
 Stable tag: 1.2.3
 Requires PHP: 7.4
@@ -22,7 +22,7 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 * **10 Chart Types:** Bar (column, grouped and stacked; vertical or horizontal), Pie, Line (single and multi-line), Scatter / Bubble, Radar, Gauge, Funnel, Heatmap and Candlestick charts, plus the Combo chart (Chart.js) used by charts made with earlier versions.
 * **Switch Chart Type:** Change the chart type at any time from the block settings or the toolbar.
 * **Titles & Labels:** Chart title and subtitle, each with a show/hide option; axis labels and an axis show/hide toggle on the Bar chart; axis labels on the Scatter chart; the needle value, minimum and maximum on the Gauge chart; axis show/hide on the Heatmap and Candlestick charts; Curve Type on multi-line charts; segment separation on the Pie chart.
-* **Custom Dimensions:** Set the chart width and height, separately for desktop, tablet and mobile.
+* **Custom Dimensions:** Set the chart width and height, with separate values for desktop, tablet and mobile on most chart types (the Combo chart uses one width and height for all devices).
 
 * **Data Management:**
     - **Manual Data:** Add, edit, sort and remove data directly in the block editor.
@@ -38,7 +38,7 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 * **Enhanced Visuals:** Point Style, Point Size and Fill Area on the new single-line and multi-line charts; Line Color and Curve Type on the single-line chart.
 * **Download Button:** Show or hide it on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.
 * **Animation Controls:** Turn the gauge needle and value animation on or off.
-* **Customization:** Currency Symbols, Heatmap color scales and Advanced Data Editor.
+* **Customization:** Currency Symbols, Heatmap color scales and custom Low/Medium/High heatmap colors.
 * **Live Data Hub:** Fill charts from Google Sheets (public or private sheets) or WooCommerce order reports, refreshed as often as you choose.
 
 
@@ -88,7 +88,7 @@ Chart Block works without any external service. Nothing is sent anywhere on acti
 
 = Freemius checkout =
 
-* **When:** Only when an administrator clicks a buy button on the plugin's **Help And Demo > Pricing** page. The checkout opens in a new browser tab at checkout.freemius.com; nothing is loaded before the click.
+* **When:** Only when an administrator clicks a buy button on the plugin's **Help And Demo > Pricing** or **Help And Demo > Feature Comparison** page. The checkout opens in a new browser tab at checkout.freemius.com; nothing is loaded before the click.
 * **What:** The product and plan chosen, and the details the buyer enters on the checkout page.
 * **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
 * **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)

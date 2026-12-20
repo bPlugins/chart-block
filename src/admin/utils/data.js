@@ -163,7 +163,7 @@ export const dashboardInfo = (info) => {
       'Enhanced Visuals: Point Style, Point Size and Fill Area on the new single-line and multi-line charts; Line Color and Curve Type on the single-line chart.',
       'Download Button: Show or hide it on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.',
       'Animation Controls: Turn the gauge needle and value animation on or off.',
-      'Customization: Currency Symbols, Heatmap color scales and Advanced Data Editor.',
+      'Customization: Currency Symbols, Heatmap color scales and custom Low/Medium/High heatmap colors.',
       'Live Data Connecting (Google Sheets & WooCommerce Orders)'
     ],
 
@@ -187,22 +187,18 @@ export const demoInfo = {
       children: [
         {
           title: 'Vertical Bar Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/b-chart/',
         },
         {
           title: 'Horizontal Bar Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/horizontal-bar-chart/',
         },
         {
           title: 'Grouped Bar Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/grouped-bar-chart/',
         },
         {
           title: 'Stacked Bar Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/stacked-bar-chart/',
         },
       ],
@@ -210,7 +206,6 @@ export const demoInfo = {
     {
       icon: '',
       title: 'Pie Chart',
-      type: 'iframe',
       url: 'https://bblockswp.com/demo/pie-chart/',
     },
     {
@@ -219,12 +214,10 @@ export const demoInfo = {
       children: [
         {
           title: 'Multiple Line Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/multiple-line-chart/',
         },
         {
           title: 'Single Line Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/single-line-chart/',
         },
       ],
@@ -232,13 +225,11 @@ export const demoInfo = {
     {
       icon: '',
       title: 'Scatter Chart',
-      type: 'iframe',
       url: 'https://bblockswp.com/demo/scatter-chart/',
     },
     {
       icon: '',
       title: 'Radar Chart',
-      type: 'iframe',
       url: 'https://bblockswp.com/demo/radar-chart/',
     },
     {
@@ -247,22 +238,18 @@ export const demoInfo = {
       children: [
         {
           title: 'Full Gauge Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/full-gauge-chart/',
         },
         {
           title: 'Half Circle Gauge Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/half-circle-gauge-chart/',
         },
         {
           title: 'Quarter Circle Gauge Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/quarter-circle-gauge-chart/',
         },
         {
           title: 'Semi Circle Gauge Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/semi-circle-gauge-chart/',
         },
       ],
@@ -273,12 +260,10 @@ export const demoInfo = {
       children: [
         {
           title: 'Vertical Funnel Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/vertical-funnel-chart/',
         },
         {
           title: 'Horizontal Funnel Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/horizontal-funnel-chart/',
         },
       ],
@@ -286,7 +271,6 @@ export const demoInfo = {
     {
       icon: '',
       title: 'Heatmap Chart',
-      type: 'iframe',
       url: 'https://bblockswp.com/demo/heatmap-chart/',
     },
     {
@@ -295,37 +279,30 @@ export const demoInfo = {
       children: [
         {
           title: 'Candlestick Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/candlestick-chart/',
         },
         {
           title: 'Hollow Candlestick Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/hollow-candlestick-chart/',
         },
         {
           title: 'OHLC Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/ohlc-chart/',
         },
         {
           title: 'Heikin-Ashi Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/heikin-ashi-chart/',
         },
         {
           title: 'HLC Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/hlc-chart/',
         },
         {
           title: 'Line Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/line-chart/',
         },
         {
           title: 'Area Chart',
-          type: 'iframe',
           url: 'https://bblockswp.com/demo/area-chart/',
         },
       ],
@@ -333,36 +310,30 @@ export const demoInfo = {
     {
       icon: '',
       title: 'Line-chart',
-      type: 'iframe',
       url: 'https://bblockswp.com/demo/line-chart-2/',
     },
     {
       icon: '',
       title: 'Bar Chart',
-      type: 'iframe',
       url: 'https://bblockswp.com/demo/bar-chart/',
     },
     {
       icon: '',
       title: 'Pie Chart',
-      type: 'iframe',
       url: 'https://bblockswp.com/demo/pie-chart-2/',
     },
     {
       icon: '',
       title: 'Rader Chart',
-      type: 'iframe',
       url: 'https://bblockswp.com/demo/radar-chart-2/',
     },
     {
       title: ' Doughnut Chart',
-      type: 'iframe',
       url: 'https://bblockswp.com/demo/doughnut-chart/',
     },
     {
       icon: '',
       title: 'Polar Area Chart',
-      type: 'iframe',
       url: 'https://bblockswp.com/demo/polar-area-chart/',
     },
   ],

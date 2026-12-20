@@ -1,10 +1,8 @@
 import { useEffect, useState, useRef } from 'react';
 import { getFrontendDevice } from '../../../../utils/stackedFunction';
-import { downloadCSV, downloadJSON, downloadPNG } from '../../../../utils/barchatFunction';
-import { sanitizeMarkup } from '../../../../utils/sanitizeMarkup';
 
 export function GaugeChart({ attributes, device }) {
-  const { gaugeChartOptions, gaugeChartData, themeStyle, options } = attributes;
+  const { gaugeChartOptions, gaugeChartData, options } = attributes;
   if (!gaugeChartOptions) return null;
   const resolvedConfig = gaugeChartOptions;
   const resolvedValue = resolvedConfig?.actualValue;
@@ -23,27 +21,23 @@ export function GaugeChart({ attributes, device }) {
   const [containerWidth, setContainerWidth] = useState(0);
 
   useEffect(() => {
-    if (mergedConfig.animation) {
-      const duration = 1000;
-      const steps = 60;
-      const increment = (safeValue - animatedValue) / steps;
-      let currentStep = 0;
+    const duration = 1000;
+    const steps = 60;
+    const increment = (safeValue - animatedValue) / steps;
+    let currentStep = 0;
 
-      const timer = setInterval(() => {
-        currentStep++;
-        if (currentStep >= steps) {
-          setAnimatedValue(safeValue);
-          clearInterval(timer);
-        } else {
-          setAnimatedValue((prev) => prev + increment);
-        }
-      }, duration / steps);
+    const timer = setInterval(() => {
+      currentStep++;
+      if (currentStep >= steps) {
+        setAnimatedValue(safeValue);
+        clearInterval(timer);
+      } else {
+        setAnimatedValue((prev) => prev + increment);
+      }
+    }, duration / steps);
 
-      return () => clearInterval(timer);
-    } else {
-      setAnimatedValue(safeValue);
-    }
-  }, [safeValue, mergedConfig.animation]);
+    return () => clearInterval(timer);
+  }, [safeValue]);
 
   const currentDevice = device ? device.toLowerCase() : getFrontendDevice();
   const sizeConfig = mergedConfig.chartSize || mergedConfig.gaugeChartSize;
@@ -178,29 +172,9 @@ export function GaugeChart({ attributes, device }) {
     }
   };
 
-  const currencySymbol = mergedConfig?.currencySymbol || '';
-  const isIcon = typeof currencySymbol === 'string' && currencySymbol.toLowerCase().includes('<svg');
-
-  // Render SVG icon from IconLibrary
-  const CurrencyIcon = () => {
-    if (!currencySymbol || !isIcon) return null;
-    // sanitizeMarkup keeps the SVG icon but drops anything that can run script.
-    return <span className="currency-icon" dangerouslySetInnerHTML={{ __html: sanitizeMarkup(currencySymbol) }} />;
-  };
-
-  const formatValue = (val, showSymbol = true) => {
+  const formatValue = (val) => {
     const safeVal = Number.isFinite(val) ? val : 0;
-    const formattedNum = safeVal.toFixed(0);
-
-    if (mergedConfig.valueFormat === 'percentage') return `${formattedNum}%`;
-    if (mergedConfig.valueFormat === 'currency') {
-      if (!showSymbol) return formattedNum;
-      // If it's an icon, we don't return the symbol as text
-      if (isIcon) return formattedNum;
-      // Fallback to text symbol (default to $)
-      return `${currencySymbol || '$'}${formattedNum}`;
-    }
-    return formattedNum;
+    return safeVal.toFixed(0);
   };
 
   const renderArc = (startAngle, endAngle, color) => {
@@ -231,29 +205,6 @@ export function GaugeChart({ attributes, device }) {
       />
     );
   };
-  //download
-  const [downloadType, setDownloadType] = useState('');
-  const handleDownload = () => {
-    if (!downloadType) return;
-
-    switch (downloadType) {
-      case 'csv':
-        downloadCSV(gaugeChartData, themeStyle, 'gauge');
-        break;
-
-      case 'json':
-        downloadJSON(gaugeChartData, 'gauge');
-        break;
-
-      case 'png':
-        downloadPNG(svgRef, 'gauge');
-        break;
-
-      default:
-        break;
-    }
-  };
-
   return (
     <div ref={containerRef} className="bcGaugeChartWapper" style={{ maxWidth: size }}>
       {/* header  */}
@@ -261,23 +212,6 @@ export function GaugeChart({ attributes, device }) {
       {/* SUBTILE */}
       {options?.groupSubTitleShow && <h3 className="bpbcGaugeChatSubtitleH3">{options?.chartSubTitle}</h3>}
 
-      {/* Download  */}
-      {options?.downloadButton && (
-        <div className="chart-download-row">
-          <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-            <option disabled value="">
-              Select Format
-            </option>
-            <option value="csv">CSV</option>
-            <option value="png">PNG</option>
-            <option value="json">JSON</option>
-          </select>
-
-          <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-            Download
-          </button>
-        </div>
-      )}
 
       <svg
         ref={svgRef}
@@ -297,23 +231,6 @@ export function GaugeChart({ attributes, device }) {
         </g>
 
         {renderNeedle()}
-
-        {mergedConfig.showValue === 'inside' && (
-          <g>
-            {isIcon && mergedConfig.valueFormat === 'currency' ? (
-              <foreignObject x={chartDimensions.centerX - 100} y={chartDimensions.centerY + 25} width="200" height="60">
-                <div className="bcActualValue" style={{ height: '100%' }}>
-                  <CurrencyIcon />
-                  <span style={{ marginLeft: '4px' }}>{formatValue(animatedValue)}</span>
-                </div>
-              </foreignObject>
-            ) : (
-              <text x={chartDimensions.centerX} y={chartDimensions.centerY + 60} textAnchor="middle" className="bcActualValue">
-                {formatValue(animatedValue)}
-              </text>
-            )}
-          </g>
-        )}
 
         {mergedConfig.gaugeType === 'semicircular' ? (
           <>
@@ -346,14 +263,11 @@ export function GaugeChart({ attributes, device }) {
         )}
       </svg>
 
-      {mergedConfig.showValue === 'below' && (
-        <div className="bcGaugeChartAnimated">
-          <div className=" bcGaugeChartlegendAnimated">
-            {mergedConfig.valueFormat === 'currency' && <CurrencyIcon />}
-            {formatValue(animatedValue)}
-          </div>
+      <div className="bcGaugeChartAnimated">
+        <div className=" bcGaugeChartlegendAnimated">
+          {formatValue(animatedValue)}
         </div>
-      )}
+      </div>
 
       {mergedConfig.thresholds.length > 0 && (
         <div className="bcGaugeChartlegend">

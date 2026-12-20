@@ -21,7 +21,7 @@ const HorizontalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, max
     const maxChars = Math.max(tightHorizontal ? 4 : compactHorizontal ? 5 : 6, Math.floor(labelWidth / (tightHorizontal ? 5 : compactHorizontal ? 5.5 : 7)));
     const conversionRate = calculateConversionRate(index, columnBarData);
     const stageLineCount = wrapText(stage.label, maxChars).length;
-    const valueText = `${stage.value.toLocaleString()}${options?.funnelShowPercentages ? ` (${conversionRate.toFixed(1)}%)` : ''}`;
+    const valueText = `${stage.value.toLocaleString()} (${conversionRate.toFixed(1)}%)`;
     const valueLineCount = wrapText(valueText, Math.max(maxChars, 10)).length;
 
     return {
@@ -109,7 +109,7 @@ const HorizontalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, max
                 mousePos.current = { x: svgPoint.x, y: svgPoint.y };
 
                 if (tooltipRef.current) {
-                  const hasDrop = index > 0 && options?.funnelShowPercentages;
+                  const hasDrop = index > 0;
                   const tw = 140;
                   const th = hasDrop ? 66 : 50;
                   let ox = svgPoint.x + 20;
@@ -146,7 +146,7 @@ const HorizontalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, max
               options,
             })}
 
-            {options?.funnelShowPercentages && index > 0 && metrics.showDropRates && (
+            {index > 0 && metrics.showDropRates && (
               <text x={centerX} y={dropTextY} textAnchor="middle" className="funnel-drop-rate">
                 {`${options?.funnelDownText} ${dropRate.toFixed(1)}%`}
               </text>
@@ -161,7 +161,7 @@ const HorizontalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, max
       {/* Shared Smooth Responsive Tooltip */}
       {tooltip.data &&
         (() => {
-          const hasDrop = tooltip.data.index > 0 && options?.funnelShowPercentages;
+          const hasDrop = tooltip.data.index > 0;
           const tooltipWidth = 140;
           const tooltipHeight = hasDrop ? 66 : 50;
 
@@ -191,7 +191,7 @@ const HorizontalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, max
               </text>
               <text x={tooltipWidth / 2} y={38} textAnchor="middle" fill="#d1d5db" style={{ fontSize: '11px', fontWeight: 500 }}>
                 {tooltip.data.stage.value.toLocaleString()}
-                {options?.funnelShowPercentages ? ` (${tooltip.data.conversionRate.toFixed(1)}%)` : ''}
+                {` (${tooltip.data.conversionRate.toFixed(1)}%)`}
               </text>
               {hasDrop && (
                 <text

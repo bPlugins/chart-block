@@ -11,7 +11,7 @@ export default [
 	{
 		value: 'themeTen',
 		title: 'Combo Chart',
-		note: 'Bars + line together',
+		note: 'Line, bar, pie, radar, doughnut or polar area (Chart.js)',
 		icon: comboChartIcon,
 		demo: allDemos
 	},
@@ -25,7 +25,7 @@ export default [
 	{
 		value: 'themeTwo',
 		title: 'Pie Chart',
-		note: 'Pie, doughnut & polar area',
+		note: 'Labels, start angle, separated segments',
 		icon: pieChartIcon,
 		demo: 'https://bblockswp.com/demo/pie-chart/'
 	},

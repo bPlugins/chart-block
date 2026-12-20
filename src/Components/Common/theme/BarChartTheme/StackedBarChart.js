@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState, useEffect } from 'react';
 import { dedupeData, getFrontendDevice } from '../../../../utils/stackedFunction';
-import { downloadCSV, downloadJSON, downloadPNG } from '../../../../utils/groupchartFunction';
 
 const StackedBarChart = ({ attributes, device }) => {
   const { categories = [], series = [], dataPoints = [], options } = attributes;
@@ -63,31 +62,6 @@ const StackedBarChart = ({ attributes, device }) => {
   //stackBarGap
   const GapStackBar = options?.stackBarSpace ? 2 : 0;
 
-  //download
-  const [downloadType, setDownloadType] = useState('');
-  const handleDownload = () => {
-    if (!downloadType) return;
-
-    switch (downloadType) {
-      case 'csv':
-        downloadCSV(categories, series, dataPoints, 'stack');
-        break;
-
-      case 'png':
-        downloadPNG(svgRef.current, 'stack');
-        break;
-
-      case 'json':
-        downloadJSON({ categories, series, dataPoints }, 'stack');
-        break;
-
-      default:
-        break;
-    }
-    // reset dropdown after download
-    setDownloadType('');
-  };
-
   //Toostip
   const TOOLTIP_WIDTH = 180;
   const TOOLTIP_HEIGHT = 120;
@@ -145,33 +119,14 @@ const StackedBarChart = ({ attributes, device }) => {
       {/* SUBTILE */}
       {options?.groupSubTitleShow && <h3 className="stacked-subtitle-h3">{options?.chartSubTitle}</h3>}
       {/*LEGEND */}
-      {options?.groupShowLegend && (
-        <div className="stacked-chart-legend">
-          {series.map((s) => (
-            <div key={s.id} className="stacked-chart-legend-item">
-              <span className="stacked-chart-legend-color" style={{ backgroundColor: s.color }}></span>
-              <span className="stacked-chart-legend-label">{s.name}</span>
-            </div>
-          ))}
-        </div>
-      )}
-      {/* Download  */}
-      {options?.downloadButton && (
-        <div className="chart-download-row">
-          <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-            <option disabled value="">
-              Select Format
-            </option>
-            <option value="csv">CSV</option>
-            <option value="png">PNG</option>
-            <option value="json">JSON</option>
-          </select>
-
-          <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-            Download
-          </button>
-        </div>
-      )}
+      <div className="stacked-chart-legend">
+        {series.map((s) => (
+          <div key={s.id} className="stacked-chart-legend-item">
+            <span className="stacked-chart-legend-color" style={{ backgroundColor: s.color }}></span>
+            <span className="stacked-chart-legend-label">{s.name}</span>
+          </div>
+        ))}
+      </div>
       {/* Svg Wapper */}
       <div style={{ position: 'relative' }}>
         <div ref={wrapRef} className="stack-svg-wapper" style={{ maxWidth: `${chartWidthPercent}%` }}>
@@ -182,7 +137,7 @@ const StackedBarChart = ({ attributes, device }) => {
               const y = stackPadding.top + scaleY(value);
               return (
                 <g key={`grid-${i}`}>
-                  {options?.groupGridShow && value !== 0 && (
+                  {value !== 0 && (
                     <line
                       x1={stackPadding.left}
                       y1={y}
@@ -218,9 +173,6 @@ const StackedBarChart = ({ attributes, device }) => {
             {categories.map((c, i) => {
               let stack = 0;
               const x = stackPadding.left + stepX * i + (stepX - barWidth) / 2;
-              const categoryTotal = series.reduce((sum, s) => {
-                return sum + (valueMap[`${c.id}_${s.id}`] || 0);
-              }, 0);
 
               return (
                 <g key={c.id} onMouseLeave={() => setTooltip(null)} onMouseMove={(e) => handleTooltipMove(e, c, series, valueMap)}>
@@ -231,27 +183,19 @@ const StackedBarChart = ({ attributes, device }) => {
                     const rawHeight = scaleY(y0) - scaleY(stack);
                     const segHeight = Math.max(rawHeight - GapStackBar, 0);
                     const y = stackPadding.top + scaleY(stack) + GapStackBar / 2;
-                    const percent = categoryTotal > 0 ? Math.round((barValue / categoryTotal) * 100) : 0;
 
                     return (
                       <g key={s.id}>
                         <rect x={x} y={y} width={barWidth} height={segHeight} fill={s.color} ry={Number(options?.stackBorderRadius) || 0} />
 
                         {/* % INSIDE BAR SEGMENT */}
-                        {options?.valueDisplay === 'percent' && segHeight > 14 && options?.stackedValue && (
-                          <text x={x + barWidth / 2} y={y + segHeight / 2 + 4} textAnchor="middle" fontSize="11" fill="#fff" fontWeight="500" pointerEvents="none" className="stack-label">
-                            {percent}%
-                          </text>
-                        )}
                       </g>
                     );
                   })}
                   {/* TOTAL VALUE */}
-                  {options?.valueDisplay === 'number' && options?.stackedValue && (
-                    <text x={x + barWidth / 2} y={stackPadding.top + scaleY(stack) - 6} textAnchor="middle" fontSize="12" fill="#111" fontWeight="600" className="stack-value">
-                      {stack}
-                    </text>
-                  )}
+                  <text x={x + barWidth / 2} y={stackPadding.top + scaleY(stack) - 6} textAnchor="middle" fontSize="12" fill="#111" fontWeight="600" className="stack-value">
+                    {stack}
+                  </text>
                   {/* X label */}
                   <text x={x + barWidth / 2} y={height - stackPadding.bottom + 20} textAnchor="middle" fontSize="12" fill="#6b7280" className="stack-label" dy="10">
                     {c.name}

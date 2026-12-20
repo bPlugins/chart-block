@@ -1,5 +1,5 @@
 import { useRef, useState, useCallback, useMemo, useEffect } from 'react';
-import { downloadCSV, downloadJSON, downloadPNG, getNiceStep, useUnifiedDevice } from '../../../../utils/groupchartFunction';
+import { getNiceStep, useUnifiedDevice } from '../../../../utils/groupchartFunction';
 
 const GroupChart = ({ attributes, device }) => {
   const { options, categories = [], series = [], dataPoints = [] } = attributes;
@@ -13,15 +13,6 @@ const GroupChart = ({ attributes, device }) => {
 
   const sortedSeries = useMemo(() => [...series].sort((a, b) => a.order - b.order), [series]);
 
-  /*  DOWNLOAD  */
-  const [downloadType, setDownloadType] = useState('');
-  const handleDownload = () => {
-    if (!downloadType) return;
-
-    if (downloadType === 'csv') downloadCSV(sortedCategories, sortedSeries, dataPoints, 'group');
-    if (downloadType === 'png') downloadPNG(svgRef.current, 'group');
-    if (downloadType === 'json') downloadJSON({ categories, series, dataPoints }, 'group');
-  };
 
   /* DIMENSIONS  */
   const currentDevice = useUnifiedDevice(device);
@@ -78,23 +69,6 @@ const GroupChart = ({ attributes, device }) => {
     dataPoints.forEach((d) => (map[`${d.category_id}-${d.series_id}`] = d.value));
     return map;
   }, [dataPoints]);
-
-  const categoryTotals = useMemo(() => {
-    const totals = {};
-    dataPoints.forEach((d) => {
-      totals[d.category_id] = (totals[d.category_id] || 0) + d.value;
-    });
-    return totals;
-  }, [dataPoints]);
-
-  const formatDisplayValue = (value, categoryId) => {
-    const mode = options?.valueDisplay || 'number';
-    if (mode === 'percent') {
-      const total = categoryTotals[categoryId] || 0;
-      return total === 0 ? '0%' : `${((value / total) * 100).toFixed(1)}%`;
-    }
-    return value;
-  };
 
   /* TOOLTIP  */
   const [tooltip, setTooltip] = useState({
@@ -175,40 +149,21 @@ const GroupChart = ({ attributes, device }) => {
           {/* SUBTILE */}
           {options?.groupSubTitleShow && <h3 className="chart-subtitle-h3">{options?.chartSubTitle}</h3>}
           {/* LEGEND */}
-          {options?.groupShowLegend && (
-            <>
-              <div className="legend">
-                {sortedSeries.map((series) => (
-                  <div key={series.id} className="legend-item">
-                    <div
-                      className="legend-color"
-                      style={{
-                        backgroundColor: series.color,
-                      }}
-                    />
-                    <span className="legend-series-name">{series.name}</span>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-          {/* Download  */}
-          {options?.downloadButton && (
-            <div className="chart-download-row">
-              <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-                <option disabled value="">
-                  Select Format
-                </option>
-                <option value="csv">CSV</option>
-                <option value="png">PNG</option>
-                <option value="json">JSON</option>
-              </select>
-
-              <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-                Download
-              </button>
+          <>
+            <div className="legend">
+              {sortedSeries.map((series) => (
+                <div key={series.id} className="legend-item">
+                  <div
+                    className="legend-color"
+                    style={{
+                      backgroundColor: series.color,
+                    }}
+                  />
+                  <span className="legend-series-name">{series.name}</span>
+                </div>
+              ))}
             </div>
-          )}
+          </>
         </div>
 
         {/* SVG WRAPPER */}
@@ -237,7 +192,7 @@ const GroupChart = ({ attributes, device }) => {
               {/* GRID + Y LABEL */}
               {yTicks.map((v) => (
                 <g key={v}>
-                  {options?.groupGridShow && v !== 0 && (
+                  {v !== 0 && (
                     <line className="grid-line" x1="0" x2={innerWidth} y1={yScale(v)} y2={yScale(v)} stroke="#9da6b9" strokeDasharray="4 4" opacity="0.4" strokeWidth="1.5" />
                   )}
                   <text className="y-label" x={-6} y={yScale(v)} textAnchor="end" dominantBaseline="middle" fontSize="12">
@@ -290,11 +245,6 @@ const GroupChart = ({ attributes, device }) => {
                           />
 
                           {/* VALUE ON TOP */}
-                          {options?.groupValue && (
-                            <text className="group-value" x={x + barWidth / 2} y={yScale(value) - 6} textAnchor="middle" fontSize="12" fill="#111" fontWeight="500" pointerEvents="none">
-                              {formatDisplayValue(value, cat.id)}
-                            </text>
-                          )}
                         </>
                       );
                     })}
@@ -328,7 +278,7 @@ const GroupChart = ({ attributes, device }) => {
               </div>
 
               <span className="group-labelsValue">
-                {tooltip.label}: {formatDisplayValue(tooltip.value, tooltip.categoryId)}
+                {tooltip.label}: {tooltip.value}
               </span>
             </div>
           )}

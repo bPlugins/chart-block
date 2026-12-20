@@ -1326,7 +1326,7 @@ $secondaryColor: #FF7A00;
         }
         // Scatter Chart Tooltip
         .scatter-tooltip {
-          animation: tooltipFadeIn 0.15s ease-in-out;
+          animation: bcbTooltipFadeIn 0.15s ease-in-out;
           z-index: 1000;
 
           .scatter-tooltip-content {
@@ -1387,7 +1387,7 @@ $secondaryColor: #FF7A00;
           }
         }
 
-        @keyframes tooltipFadeIn {
+        @keyframes bcbTooltipFadeIn {
           from {
             opacity: 0;
             transform: translateY(-4px);
@@ -1825,7 +1825,7 @@ $secondaryColor: #FF7A00;
         z-index: 1000;
         font-family: Manrope, sans-serif;
         white-space: nowrap;
-        animation: heatmapTooltipFadeIn 0.15s ease-in-out;
+        animation: bcbHeatmapTooltipFadeIn 0.15s ease-in-out;
 
         .heatmap-tooltip-row {
           display: flex;
@@ -1852,7 +1852,7 @@ $secondaryColor: #FF7A00;
         }
       }
 
-      @keyframes heatmapTooltipFadeIn {
+      @keyframes bcbHeatmapTooltipFadeIn {
         from {
           opacity: 0;
           transform: translateY(-4px);

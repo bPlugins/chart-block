@@ -1,9 +1,8 @@
 import { useMemo, useRef, useState, useEffect } from 'react';
-import { downloadCSV, downloadJSON, downloadPNG } from '../../../utils/barchatFunction';
 import { getFrontendDevice } from '../../../utils/stackedFunction';
 
 const ScatterCharts = ({ attributes, device }) => {
-  const { options = {}, scatterData = [], themeStyle = '' } = attributes;
+  const { options = {}, scatterData = [] } = attributes;
   const containerRef = useRef(null);
   const svgRef = useRef(null);
   const [width, setWidth] = useState(0);
@@ -64,21 +63,6 @@ const ScatterCharts = ({ attributes, device }) => {
     }
     return innerHeight - ((value - yMin) / (yMax - yMin)) * innerHeight;
   };
-
-  //single Line Art
-  const combinedLineData = useMemo(() => {
-    if (!options?.showLines) return [];
-
-    return scatterData
-      .flatMap((s) =>
-        s.data.map((p) => ({
-          ...p,
-          seriesName: s.name,
-          seriesColor: s.color,
-        }))
-      )
-      .sort((a, b) => a.x - b.x);
-  }, [scatterData, options?.showLines]);
 
   //Point type Function
   const renderPoint = (x, y, singleColor, size) => {
@@ -154,28 +138,6 @@ const ScatterCharts = ({ attributes, device }) => {
     return value.toFixed(0);
   };
 
-  //Download Funtion
-  const [downloadType, setDownloadType] = useState('');
-  const handleDownload = () => {
-    if (!downloadType) return;
-
-    switch (downloadType) {
-      case 'csv':
-        downloadCSV(scatterData, themeStyle, 'scatter');
-        break;
-
-      case 'json':
-        downloadJSON(scatterData, 'scatter');
-        break;
-
-      case 'png':
-        downloadPNG(svgRef, 'scatter');
-        break;
-
-      default:
-        break;
-    }
-  };
 
   //Tooltip Position Calculator with Boundary Check
   const calculateTooltipPos = (mouseX, mouseY, tooltipWidth = 200, tooltipHeight = 100) => {
@@ -254,40 +216,21 @@ const ScatterCharts = ({ attributes, device }) => {
         {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
       </div>
 
-      {/* Download  */}
-      {options?.downloadButton && (
-        <div className="chart-download-row">
-          <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-            <option disabled value="">
-              Select Format
-            </option>
-            <option value="csv">CSV</option>
-            <option value="png">PNG</option>
-            <option value="json">JSON</option>
-          </select>
-
-          <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-            Download
-          </button>
-        </div>
-      )}
 
       {/* Legend */}
-      {options?.showLegend && (
-        <div className="bcScatterColumnlegend">
-          {scatterData?.map((item, index) => (
-            <div key={index} className="column-legend-item">
-              <div className="column-legend-color" style={{ backgroundColor: item.color }} />
-              <span className="column-legend-text">{item.name}</span>
-              {item?.data?.map((singleData, index) => (
-                <span key={index} className="column-legend-text">
-                  ({singleData.x}, {singleData.y})
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="bcScatterColumnlegend">
+        {scatterData?.map((item, index) => (
+          <div key={index} className="column-legend-item">
+            <div className="column-legend-color" style={{ backgroundColor: item.color }} />
+            <span className="column-legend-text">{item.name}</span>
+            {item?.data?.map((singleData, index) => (
+              <span key={index} className="column-legend-text">
+                ({singleData.x}, {singleData.y})
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
 
       <div ref={containerRef} className="bcSvgScatterMainWapper" style={{ position: 'relative' }}>
         <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} ref={svgRef} className="bcSvgSection">
@@ -297,7 +240,7 @@ const ScatterCharts = ({ attributes, device }) => {
               const y = scaleY(v);
               return (
                 <g key={i}>
-                  {options?.showGridY && <line className="bcScatterGridLine" x1={0} y1={y} x2={innerWidth} y2={y} stroke="#e5e7eb" />}
+                  <line className="bcScatterGridLine" x1={0} y1={y} x2={innerWidth} y2={y} stroke="#e5e7eb" />
 
                   <text x={-15} y={y} textAnchor="end" alignmentBaseline="middle" fontSize="12" className="bcScatterLabelText">
                     {/* {v.toFixed(0)} */}
@@ -313,7 +256,7 @@ const ScatterCharts = ({ attributes, device }) => {
               const x = scaleX(v);
               return (
                 <g key={i}>
-                  {options?.showGridX && <line className="bcScatterGridLine" x1={x} y1={0} x2={x} y2={innerHeight} stroke="#e5e7eb" />}
+                  <line className="bcScatterGridLine" x1={x} y1={0} x2={x} y2={innerHeight} stroke="#e5e7eb" />
                   <text x={x} y={innerHeight + 25} textAnchor="middle" fontSize="12" className="bcScatterLabelText">
                     {/* {v.toFixed(0)} */}
                     {formatNumber(v)}
@@ -324,20 +267,8 @@ const ScatterCharts = ({ attributes, device }) => {
             })}
 
             {scatterData?.map((s, si) => {
-              const data = options?.showLines ? [...s.data].sort((a, b) => a.x - b.x) : s.data;
               return (
                 <g key={si}>
-                  {/* showLines code  */}
-                  {options?.showLines === true && options?.lineShow === true && data.length > 1 && (
-                    <path
-                      d={data.map((p, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(p.x)} ${scaleY(p.y)}`).join(' ')}
-                      fill="none"
-                      stroke={s.color}
-                      strokeWidth={options?.lineWidth || 2}
-                      strokeOpacity={0.5}
-                    />
-                  )}
-
                   {/* Chart 🔹 Point code */}
                   {s?.data.map((p, pi) => (
                     <g
@@ -369,16 +300,6 @@ const ScatterCharts = ({ attributes, device }) => {
                 </g>
               );
             })}
-            {/* Combined line across all series */}
-            {options?.showLines === true && options?.lineShow === false && combinedLineData.length > 1 && (
-              <path
-                d={combinedLineData.map((p, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(p.x)} ${scaleY(p.y)}`).join(' ')}
-                fill="none"
-                stroke={options?.singleLinecolor}
-                strokeWidth={options?.lineWidth || 2}
-                strokeOpacity={0.5}
-              />
-            )}
           </g>
 
           {/* Y Axis Label */}

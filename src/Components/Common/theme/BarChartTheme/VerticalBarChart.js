@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { downloadCSV, downloadJSON, downloadPNG, formatValue, useChartDimensions, useFrontendDevice } from '../../../../utils/barchatFunction';
+import { formatValue, useChartDimensions, useFrontendDevice } from '../../../../utils/barchatFunction';
 
 const VerticalBarChart = ({ attributes, device }) => {
-  const { columnBarData = [], options = {}, styles = {}, themeStyle } = attributes;
+  const { columnBarData = [], options = {}, styles = {} } = attributes;
 
   const wrapperRef = useRef(null);
   const svgRef = useRef(null);
@@ -56,29 +56,6 @@ const VerticalBarChart = ({ attributes, device }) => {
     const y = padding.top + (chartHeight - (value / safeMaxValue) * chartHeight);
     return { y, value };
   });
-
-  //download
-  const [downloadType, setDownloadType] = useState('');
-  const handleDownload = () => {
-    if (!downloadType) return;
-
-    switch (downloadType) {
-      case 'csv':
-        downloadCSV(columnBarData, themeStyle, 'bar');
-        break;
-
-      case 'json':
-        downloadJSON(columnBarData, 'bar');
-        break;
-
-      case 'png':
-        downloadPNG(svgRef, 'bar');
-        break;
-
-      default:
-        break;
-    }
-  };
 
   //Tooltip Function
   const [tooltip, setTooltip] = useState({
@@ -139,33 +116,14 @@ const VerticalBarChart = ({ attributes, device }) => {
       {/* SUBTILE */}
       {options?.groupSubTitleShow && <h3 className="bar-subtitle-h3">{options?.chartSubTitle}</h3>}
       {/*label Show*/}
-      {options?.showLegend && (
-        <div className="column-legend">
-          {columnBarData?.map((data, index) => (
-            <div key={index} className="column-legend-item">
-              <div className="column-legend-color" style={{ backgroundColor: data.color }} />
-              <span className="column-legend-text">{data.label}</span>
-            </div>
-          ))}
-        </div>
-      )}
-      {/* Download  */}
-      {options?.downloadButton && (
-        <div className="chart-download-row">
-          <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-            <option disabled value="">
-              Select Format
-            </option>
-            <option value="csv">CSV</option>
-            <option value="png">PNG</option>
-            <option value="json">JSON</option>
-          </select>
-
-          <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-            Download
-          </button>
-        </div>
-      )}
+      <div className="column-legend">
+        {columnBarData?.map((data, index) => (
+          <div key={index} className="column-legend-item">
+            <div className="column-legend-color" style={{ backgroundColor: data.color }} />
+            <span className="column-legend-text">{data.label}</span>
+          </div>
+        ))}
+      </div>
       {/*Svg */}
       <div
         ref={wrapperRef}
@@ -183,7 +141,7 @@ const VerticalBarChart = ({ attributes, device }) => {
             {/* Horizontal Grid Lines */}
             {gridLines.map((g, i) => (
               <g key={i}>
-                {options.showGrid && g.value !== 0 && (
+                {g.value !== 0 && (
                   <line x1={padding.left} y1={g.y} x2={axisEndX + 20} y2={g.y} stroke={styles?.gridColor} strokeDasharray="4 4" opacity="0.4" strokeWidth="1" shapeRendering="crispEdges" />
                 )}
                 {/* Grid value */}
@@ -232,11 +190,9 @@ const VerticalBarChart = ({ attributes, device }) => {
                   <rect x={x} y={y} width={barWidth} height={barHeight} fill={item.color || '#4f46e5'} rx={Number(options?.borderRadius) || 0} />
 
                   {/* Value */}
-                  {options?.showValues && (
-                    <text x={centerX} y={y - 8} textAnchor="middle" fontSize="12" fill={styles?.valueColor} fontWeight="500">
-                      {formatValue(item?.value, maxValue, options?.valueDisplay)}
-                    </text>
-                  )}
+                  <text x={centerX} y={y - 8} textAnchor="middle" fontSize="12" fill={styles?.valueColor} fontWeight="500">
+                    {formatValue(item?.value, maxValue)}
+                  </text>
                   {/* Label */}
                   <text x={centerX} y={dimensions?.height - padding.bottom + 25} textAnchor="middle" fontSize="12" fill={styles?.valueColor} className="barchartLabel">
                     <title>{labelText}</title>
@@ -280,7 +236,7 @@ const VerticalBarChart = ({ attributes, device }) => {
           <div className="tools-top-label">{tooltip.label}</div>
           <div className="tools-top-value-section">
             <div className="tools-top-value-checkBox" style={{ backgroundColor: tooltip.color }} />
-            <div>{formatValue(tooltip?.value, maxValue, options?.valueDisplay)}</div>
+            <div>{formatValue(tooltip?.value, maxValue)}</div>
           </div>
         </div>
       </div>

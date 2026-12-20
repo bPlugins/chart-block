@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T11:35:09+00:00\n"
+"POT-Creation-Date: 2026-12-20T03:27:32+00:00\n"
 "Project-Id-Version: Chart Block 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chart-block\n"
 "X-Domain: chart-block\n"
@@ -539,15 +539,11 @@ msgid "All shortcode posts (chart_block post type)"
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Post view tracking data"
-msgstr ""
-
-#: build/admin/dashboard.js:1
 msgid "⚠️ This action cannot be undone. Your data will be safe if you only deactivate the plugin."
 msgstr ""
 
 #: build/admin/dashboard.js:1
-msgid "Are you sure? This will permanently delete all bChart shortcode posts and post view tracking data when the plugin is uninstalled."
+msgid "Are you sure? This will permanently delete all bChart shortcode posts when the plugin is uninstalled."
 msgstr ""
 
 #: build/admin/dashboard.js:1
@@ -1621,7 +1617,7 @@ msgid "Distance :"
 msgstr ""
 
 #: build/index.js:1
-msgid "Legend Show/Hide, Value Format, Semi Circle Mode, Legend Show/Hide, Donut Mode Show/Hide, Show Download Button are available in Premium Version."
+msgid "Legend Show/Hide, Label Show/Hide, Value Format, Semi Circle Mode, Donut Mode Show/Hide, Show Download Button are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1

@@ -182,51 +182,20 @@ const Style = ({ attributes, id }) => {
 ${googleFontImport(getTypoCSS('', styles?.titleTypo)?.googleFontLink)}
 		${googleFontImport(getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink)}
 		${localFontFaces(styles?.titleTypo, styles?.groupSubTitleTypo)}
-    ${getTypoCSS('', styles?.valueTypo)?.styles}
-    ${getTypoCSS('', styles?.valueTypo)?.styles}
-    ${getTypoCSS('', styles?.textTypo)?.styles}
-    ${getTypoCSS('', styles?.textTypo)?.styles}
-    ${getTypoCSS('', styles?.textTypo)?.styles}
-
-		${getTypoCSS('', styles?.titleTypo)?.styles}
-		${getTypoCSS('', styles?.groupSubTitleTypo)?.styles}
-		${getTypoCSS('', styles?.gridLabelTypo)?.styles}
-	  ${getTypoCSS('', styles?.gridLabelTypo)?.styles}
-	  ${getTypoCSS('', styles?.gridLabelTypo)?.styles}
-
-		${googleFontImport(getTypoCSS('', styles?.titleTypo)?.googleFontLink)}
-		${googleFontImport(getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink)}
-		${getTypoCSS('', styles?.gridLabelTypo)?.styles}
-		${getTypoCSS('', styles?.gridLabelTypo)?.styles}
-
-		${getTypoCSS('', styles?.pieLabelTypo)?.styles}
-		${getTypoCSS('', styles?.pieValueTypo)?.styles}
-		${getTypoCSS('', styles?.titleTypo)?.styles}
-	  ${getTypoCSS('', styles?.groupSubTitleTypo)?.styles}
-	  ${getTypoCSS('', styles?.gridLabelTypo)?.styles}
-	  ${getTypoCSS('', styles?.gridLabelTypo)?.styles}
 
 
 		${googleFontImport(getTypoCSS('', styles?.titleTypo)?.googleFontLink)}
 		${googleFontImport(getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink)}
-		${getTypoCSS('', styles?.legendLabelTypo)?.styles}
-    ${getTypoCSS('', styles?.gridLabelTypo)?.styles}
-
-		${getTypoCSS('', styles?.titleTypo)?.styles}
-	  ${getTypoCSS('', styles?.groupSubTitleTypo)?.styles}
-	  ${getTypoCSS('', styles?.legendLabelTypo)?.styles}
-		${getTypoCSS('', styles?.valueTypo)?.styles}
 
 
-		${getTypoCSS('', styles?.titleTypo)?.styles}
-	  ${getTypoCSS('', styles?.groupSubTitleTypo)?.styles}
-		${getTypoCSS('', styles?.legendLabelTypo)?.styles}
-    ${getTypoCSS('', styles?.valueTypo)?.styles}
-		${getTypoCSS('', styles?.legendValueTypo)?.styles}
+
+		${googleFontImport(getTypoCSS('', styles?.titleTypo)?.googleFontLink)}
+		${googleFontImport(getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink)}
 
 
-		${getTypoCSS('', styles?.statTextTypo)?.styles}
-		${getTypoCSS('', styles?.statValueTypo)?.styles}
+
+
+
 
 
 		${getTypoCSS(barchatTitle, styles?.titleTypo)?.styles}

@@ -82,13 +82,13 @@
 			<text x="58" y="55" font-size="11" fill="#64748b">On all 9 new chart types</text>
 		</g>
 
-		<!-- Advanced Data Editor -->
+		<!-- Currency & heatmap colors -->
 		<g transform="translate(458 158)">
 			<rect width="230" height="76" rx="12" fill="#f7f8fb" stroke="#eceef3"/>
 			<rect x="16" y="22" width="32" height="32" rx="9" fill="#8c74fd" opacity="0.12"/>
 			<text x="32" y="45" font-size="15" font-weight="700" fill="#8c74fd" text-anchor="middle">Aa</text>
-			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Advanced Data Editor</text>
-			<text x="58" y="55" font-size="11" fill="#64748b">Currency symbols &amp; more</text>
+			<text x="58" y="36" font-size="13" font-weight="600" fill="#16233d">Currency &amp; Colors</text>
+			<text x="58" y="55" font-size="11" fill="#64748b">Symbols &amp; heatmap colors</text>
 		</g>
 	</g>
 

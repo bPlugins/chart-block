@@ -1,6 +1,5 @@
 import { useMemo, useState, useEffect, useRef } from 'react';
 import { getFrontendDevice } from '../../../../utils/stackedFunction';
-import { downloadCSV, downloadJSON, downloadPNG } from '../../../../utils/groupchartFunction';
 
 const MultiLineChart = ({ categories, series, dataPoints, attributes, device }) => {
   const { options = {}, styles = {} } = attributes;
@@ -118,84 +117,7 @@ const MultiLineChart = ({ categories, series, dataPoints, attributes, device }) 
     return points.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
   };
 
-  //Area fill path Function
-  const generateFillPath = (values, seriesIndex) => {
-    if (options?.fillArea === 'none' || !values.length) return '';
-
-    const points = values.map((value, index) => ({
-      x: index * xScale,
-      y: innerHeight - (value - minValue) * yScale,
-    }));
-
-    const linePath = generatePath(values);
-    const lastX = points[points.length - 1].x;
-
-    if (options?.fillArea === 'start') {
-      return `${linePath} L ${lastX} ${innerHeight} L 0 ${innerHeight} Z`;
-    }
-
-    if (options?.fillArea === 'end') {
-      return `${linePath} L ${lastX} 0 L 0 0 Z`;
-    }
-    if (options?.fillArea === 'between' && seriesIndex > 0) {
-      const previousValues = processedData.map((d) => d.values[seriesIndex - 1]);
-      const previousPathPoints = previousValues.map((value, index) => ({
-        x: index * xScale,
-        y: innerHeight - (value - minValue) * yScale,
-      }));
-      const reversePath = previousPathPoints
-        .reverse()
-        .map((p) => `L ${p.x} ${p.y}`)
-        .join(' ');
-
-      return `${linePath} ${reversePath} Z`;
-    }
-
-    return '';
-  };
-
-  // renderPoint:(Circle/Square/Triangle/Cross/Star/None)
-  const renderPoint = (x, y, color, key) => {
-    if (options?.pointStyle === 'none') return null;
-
-    const size = options?.pointSize || 5;
-
-    switch (options?.pointStyle) {
-      case 'square':
-        return <rect key={key} x={x - size} y={y - size} width={size * 2} height={size * 2} fill={color} stroke="#fff" strokeWidth="2" />;
-
-      case 'triangle': {
-        const h = size * 1.5;
-        const trianglePoints = `${x},${y - h} ${x - size},${y + h / 2} ${x + size},${y + h / 2}`;
-        return <polygon key={key} points={trianglePoints} fill={color} stroke="#fff" strokeWidth="2" />;
-      }
-
-      case 'plus':
-        return (
-          <g key={key}>
-            <line x1={x - size} y1={y} x2={x + size} y2={y} stroke={color} strokeWidth="3" strokeLinecap="round" />
-            <line x1={x} y1={y - size} x2={x} y2={y + size} stroke={color} strokeWidth="3" strokeLinecap="round" />
-          </g>
-        );
-
-      case 'star': {
-        const outerRadius = size;
-        const innerRadius = size * 0.4;
-        const starPoints = Array.from({ length: 5 }, (_, i) => {
-          const outerAngle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
-          const innerAngle = outerAngle + Math.PI / 5;
-          return [`${x + outerRadius * Math.cos(outerAngle)},${y + outerRadius * Math.sin(outerAngle)}`, `${x + innerRadius * Math.cos(innerAngle)},${y + innerRadius * Math.sin(innerAngle)}`];
-        })
-          .flat()
-          .join(' ');
-        return <polygon key={key} points={starPoints} fill={color} stroke={color} strokeWidth="2" />;
-      }
-
-      case 'circle':
-      default:
-        return <circle key={key} cx={x} cy={y} r={size} fill={color} stroke="#fff" strokeWidth="2" />;
-    }
-  };
+  const renderPoint = (x, y, color, key) => <circle key={key} cx={x} cy={y} r={5} fill={color} stroke="#fff" strokeWidth="2" />;
 
   //Grid value
   const gridCount = 5;
@@ -207,15 +129,6 @@ const MultiLineChart = ({ categories, series, dataPoints, attributes, device }) 
     return Array.from({ length: gridCount + 1 }, (_, i) => minValue + step * i);
   }, [minValue, maxValue]);
 
-  /*  DOWNLOAD  */
-  const [downloadType, setDownloadType] = useState('');
-  const handleDownload = () => {
-    if (!downloadType) return;
-
-    if (downloadType === 'csv') downloadCSV(categories, series, dataPoints, 'multi');
-    if (downloadType === 'png') downloadPNG(svgRef.current, 'multi');
-    if (downloadType === 'json') downloadJSON({ categories, series, dataPoints }, 'multi');
-  };
 
   //ToolsTip
   const handleMouseMove = (e) => {
@@ -320,35 +233,16 @@ const MultiLineChart = ({ categories, series, dataPoints, attributes, device }) 
         {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
       </div>
 
-      {/* Download  */}
-      {options?.downloadButton && (
-        <div className="chart-download-row">
-          <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-            <option disabled value="">
-              Select Format
-            </option>
-            <option value="csv">CSV</option>
-            <option value="png">PNG</option>
-            <option value="json">JSON</option>
-          </select>
-
-          <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-            Download
-          </button>
-        </div>
-      )}
 
       {/* Legend */}
-      {options?.showLegend && (
-        <div className="line-column-legend">
-          {series?.map((data, index) => (
-            <div key={index} className="column-legend-item">
-              <div className="column-legend-color" style={{ backgroundColor: data.color }} />
-              <span className="column-legend-text">{data.name}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="line-column-legend">
+        {series?.map((data, index) => (
+          <div key={index} className="column-legend-item">
+            <div className="column-legend-color" style={{ backgroundColor: data.color }} />
+            <span className="column-legend-text">{data.name}</span>
+          </div>
+        ))}
+      </div>
 
       <div
         className="lineChartSvgWapper"
@@ -446,20 +340,6 @@ const MultiLineChart = ({ categories, series, dataPoints, attributes, device }) 
             )}
 
             {/* Data Series Drawing */}
-            {options?.fillArea !== 'none' &&
-              [...series]
-                .map((s, idx) => ({
-                  ...s,
-                  originalIdx: idx,
-                  totalValue: processedData.reduce((sum, d) => sum + d.values[idx], 0),
-                }))
-                .sort((a, b) => b.totalValue - a.totalValue)
-                .map((s) => {
-                  const seriesValues = processedData.map((d) => d.values[s.originalIdx]);
-                  const fillData = generateFillPath(seriesValues, s.originalIdx);
-                  return <path key={`fill-${s.id}`} d={fillData} fill={s.color} opacity={options?.fillOpacity} pointerEvents="none" />;
-                })}
-
             {series.map((s, sIdx) => {
               const seriesValues = processedData.map((d) => d.values[sIdx]);
               const pathData = generatePath(seriesValues);

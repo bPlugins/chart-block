@@ -697,9 +697,7 @@
     "html": false
   },
   "example": {
-    "attributes": {
-      "preview": true
-    }
+    "attributes": {}
   },
   "editorScript": [
     "file:./index.js",

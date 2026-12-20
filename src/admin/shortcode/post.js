@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import './post.scss';
 
 window.copyChartBlockAdminShortcode = (id) => {
@@ -11,9 +12,9 @@ window.copyChartBlockAdminShortcode = (id) => {
   input.setSelectionRange(0, 99999); // Improved range for modern browsers
   document.execCommand('copy');
   
-  tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'chart-block');
+  tooltip.innerHTML = __('Copied Successfully!', 'chart-block');
   setTimeout(() => {
-    tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'chart-block');
+    tooltip.innerHTML = __('Copy To Clipboard', 'chart-block');
   }, 1500);
 };
 

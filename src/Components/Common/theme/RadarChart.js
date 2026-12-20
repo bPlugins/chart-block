@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getFrontendDevice } from '../../../utils/stackedFunction';
-import { downloadCSV, downloadJSON, downloadPNG } from '../../../utils/barchatFunction';
 
 const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device }) => {
-  const { options = {}, themeStyle = '', styles } = attributes;
+  const { options = {}, styles } = attributes;
 
   const { polygonFill, radarChartSize, pointStyle, pointSize: radarPointSize, radarRotation = 0, concentricGridLines } = options;
 
@@ -250,27 +249,6 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
     [animated, dotR, pointStyle, radarPointSize]
   );
 
-  //Download Funtion
-  const [downloadType, setDownloadType] = useState('');
-  const handleDownload = () => {
-    if (!downloadType) return;
-    switch (downloadType) {
-      case 'csv':
-        downloadCSV(radarChartData, themeStyle, 'radar');
-        break;
-
-      case 'json':
-        downloadJSON(radarChartData, 'radar');
-        break;
-
-      case 'png':
-        downloadPNG(svgRef, 'radar');
-        break;
-
-      default:
-        break;
-    }
-  };
   /*** truncate + tooltip  ***/
 
   const truncateLabel = (text, max = 13) => {
@@ -293,23 +271,6 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
           {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
         </div>
 
-        {/* Download  */}
-        {options?.downloadButton && (
-          <div className="chart-download-row">
-            <select className="chart-download-select" value={downloadType} onChange={(e) => setDownloadType(e.target.value)}>
-              <option disabled value="">
-                Select Format
-              </option>
-              <option value="csv">CSV</option>
-              <option value="png">PNG</option>
-              <option value="json">JSON</option>
-            </select>
-
-            <button className="chart-download-btn" disabled={!downloadType} onClick={handleDownload}>
-              Download
-            </button>
-          </div>
-        )}
 
         <svg
           ref={svgRef}
@@ -335,33 +296,29 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
             ))}
           </defs>
           {/* -------------------- RINGS Line -------------------- */}
-          {options?.showGridY && (
-            <>
-              {ringData.map((ring, i) => (
-                <g key={i}>
-                  <path d={ring.path} fill={i % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.04)'} stroke={styles?.axisLineColor} strokeWidth={1} />
-                  <text
-                    x={center + ring.radius * Math.cos(getAngle(0)) + 4}
-                    y={center + ring.radius * Math.sin(getAngle(0)) - 3}
-                    fontSize={Math.max(7, fontSize - 2)}
-                    fill="rgba(9, 8, 8, 0.66)"
-                    textAnchor="start"
-                  >
-                    {ring.value}
-                  </text>
-                </g>
-              ))}
-            </>
-          )}
+          <>
+            {ringData.map((ring, i) => (
+              <g key={i}>
+                <path d={ring.path} fill={i % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.04)'} stroke={styles?.axisLineColor} strokeWidth={1} />
+                <text
+                  x={center + ring.radius * Math.cos(getAngle(0)) + 4}
+                  y={center + ring.radius * Math.sin(getAngle(0)) - 3}
+                  fontSize={Math.max(7, fontSize - 2)}
+                  fill="rgba(9, 8, 8, 0.66)"
+                  textAnchor="start"
+                >
+                  {ring.value}
+                </text>
+              </g>
+            ))}
+          </>
           {/* -------------------- Ring Line aer moddhe AXIS LINES  -------------------- */}
-          {options?.showGridX && (
-            <>
-              {labels.map((_, i) => {
-                const angle = getAngle(i);
-                return <line key={i} x1={center} y1={center} x2={center + radius * Math.cos(angle)} y2={center + radius * Math.sin(angle)} stroke={styles?.axisLineColor} strokeWidth={1} />;
-              })}
-            </>
-          )}
+          <>
+            {labels.map((_, i) => {
+              const angle = getAngle(i);
+              return <line key={i} x1={center} y1={center} x2={center + radius * Math.cos(angle)} y2={center + radius * Math.sin(angle)} stroke={styles?.axisLineColor} strokeWidth={1} />;
+            })}
+          </>
           {/* -------------------- Mian chart Rander SERIES -------------------- */}
           {filteredRadarData?.map((s, si) => {
             const isHov = hoveredSeries === si;

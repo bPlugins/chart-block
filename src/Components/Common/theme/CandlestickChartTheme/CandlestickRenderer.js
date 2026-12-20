@@ -50,14 +50,12 @@ export const drawChart = (cv, plotData, currentType, hoveredIdx, options = {}, s
   for (let i = 0; i <= 6; i++) {
     const y = top + i * (ph / 6);
 
-    // Draw Grid Lines if enabled
-    if (options?.showGrid !== false) {
-      ctx.strokeStyle = gridLineColor;
-      ctx.beginPath();
-      ctx.moveTo(left, y);
-      ctx.lineTo(right, y);
-      ctx.stroke();
-    }
+    // Draw Grid Lines
+    ctx.strokeStyle = gridLineColor;
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(right, y);
+    ctx.stroke();
 
     // Draw Labels if enabled
     if (options?.chartLabelShow !== false) {
@@ -74,14 +72,12 @@ export const drawChart = (cv, plotData, currentType, hoveredIdx, options = {}, s
     if (i % step === 0) {
       const x = left + i * bw + bw / 2;
 
-      // Draw Grid Lines if enabled
-      if (options?.showGrid !== false) {
-        ctx.strokeStyle = gridLineColor;
-        ctx.beginPath();
-        ctx.moveTo(x, top);
-        ctx.lineTo(x, bot);
-        ctx.stroke();
-      }
+      // Draw Grid Lines
+      ctx.strokeStyle = gridLineColor;
+      ctx.beginPath();
+      ctx.moveTo(x, top);
+      ctx.lineTo(x, bot);
+      ctx.stroke();
 
       // Draw Labels if enabled
       if (options?.chartLabelShow !== false) {

@@ -87,7 +87,7 @@ const VerticalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, maxVa
                 mousePos.current = { x: svgPoint.x, y: svgPoint.y };
 
                 if (tooltipRef.current) {
-                  const hasDrop = index > 0 && options?.funnelShowPercentages;
+                  const hasDrop = index > 0;
                   const tw = 140;
                   const th = hasDrop ? 66 : 50;
                   let ox = svgPoint.x + 20;
@@ -124,7 +124,7 @@ const VerticalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, maxVa
                 options,
               })}
 
-            {options?.funnelShowPercentages && index > 0 && metrics.showDropRates && currentDevice !== 'mobile' && (
+            {index > 0 && metrics.showDropRates && currentDevice !== 'mobile' && (
               <text x={dropTextX} y={currentY - 6} textAnchor="end" className="funnel-drop-rate">
                 {`${options?.funnelDownText} ${dropRate.toFixed(1)}%`}
               </text>
@@ -139,7 +139,7 @@ const VerticalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, maxVa
       {/* Shared Smooth Responsive Tooltip */}
       {tooltip.data &&
         (() => {
-          const hasDrop = tooltip.data.index > 0 && options?.funnelShowPercentages;
+          const hasDrop = tooltip.data.index > 0;
           const tooltipWidth = 140;
           const tooltipHeight = hasDrop ? 66 : 50;
 
@@ -169,7 +169,7 @@ const VerticalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, maxVa
               </text>
               <text x={tooltipWidth / 2} y={38} textAnchor="middle" fill="#d1d5db" style={{ fontSize: '11px', fontWeight: 500 }}>
                 {tooltip.data.stage.value.toLocaleString()}
-                {options?.funnelShowPercentages ? ` (${tooltip.data.conversionRate.toFixed(1)}%)` : ''}
+                {` (${tooltip.data.conversionRate.toFixed(1)}%)`}
               </text>
               {hasDrop && (
                 <text
