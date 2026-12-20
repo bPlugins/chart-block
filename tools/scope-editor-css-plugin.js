@@ -11,6 +11,7 @@
  * - `[data-align=full]` max-width only for this block's wrapper (`.wp-block-b-chart-chart`).
  * - The `.gap*` / `.mt*` / `.mb*` / `.ml*` / `.mr*` utilities and `.components-button.has-icon .dashicon`
  *   only inside the block's inspector tabs and bpl-tools popovers. `:where()` keeps their specificity.
+ * - bpl-tools' unused sale rules (`.bPlInspectorInfo` / `.onSale`) are dropped: nothing in this plugin renders them.
  * - SolidBackground's `.panel-custom-*` / `.custom-single-tab` / `.active` names get a `bcb` prefix; the
  *   same rename is applied to its markup by tools/rename-bpl-classes-loader.js.
  *
@@ -31,6 +32,7 @@ const scopeSelector = (sel) => {
 	const s = sel.trim();
 	if (/svg\.bPlBlockIcon$/.test(s)) return `${s}.bcChartBlockIcon`;
 	if (s === '.edit-post-visual-editor .editor-styles-wrapper') return null;
+	if (/\.bPlInspectorInfo\b|\.onSale\b/.test(s)) return null;
 	if (s === '.block-editor-block-list__block[data-align=full]' || s === '.wp-block[data-align=full]') return '.wp-block-b-chart-chart[data-align=full]';
 	if (UTILITY.test(s) || s === '.components-button.has-icon .dashicon') return `${INSIDE} ${s}`;
 	if (/\.panel-custom-color-control-container\b/.test(s)) {

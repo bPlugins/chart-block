@@ -17,11 +17,11 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 				wp_register_script( 'chart-block-chartjs', CHART_BLOCK_DIR_URL . 'assets/js/chart.min.js', [], '4.6.3', true );
 			}
 
-			// The old handle, kept as an alias for custom code that enqueues "chartJS". It is only
-			// added when nothing else registered that name, so another plugin's Chart.js is never replaced.
-			// Sites that do not need it can turn it off:
-			// add_filter( 'chart_block_register_chartjs_alias', '__return_false' );
-			if ( apply_filters( 'chart_block_register_chartjs_alias', true ) && ! wp_script_is( 'chartJS', 'registered' ) ) {
+			// The old unprefixed handle "chartJS" is off by default; the block uses "chart-block-chartjs".
+			// Custom code that still enqueues "chartJS" can turn the alias back on (it is only added when
+			// nothing else registered that name, so another plugin's Chart.js is never replaced):
+			// add_filter( 'chart_block_register_chartjs_alias', '__return_true' );
+			if ( apply_filters( 'chart_block_register_chartjs_alias', false ) && ! wp_script_is( 'chartJS', 'registered' ) ) {
 				wp_register_script( 'chartJS', false, [ 'chart-block-chartjs' ], '4.6.3', true );
 			}
 		}

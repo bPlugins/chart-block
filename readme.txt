@@ -36,7 +36,7 @@ This plugin can represent tabular numeric data, functions or some kinds of quali
 * **Advanced Controls:** Donut & Semi-circle mode on the Pie chart.
 * **Professional Styling:** Show/hide switches for the Legend on the Bar, Pie, multi-line, Scatter and Heatmap charts and for the Grid on the Bar, Scatter, Radar and Candlestick charts; show/hide switches for value labels, and a value format, on the Bar, Pie, Gauge and Heatmap charts; Scatter lines; show/hide switches for Funnel labels and percentages, plus Funnel gap and neck width; a show/hide switch for Candlestick stats.
 * **Enhanced Visuals:** Point Style, Point Size and Fill Area on the new single-line and multi-line charts; Line Color and Curve Type on the single-line chart.
-* **Download Button:** Show or hide it on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.
+* **Front-end Download Button:** A download button for visitors, shown or hidden on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.
 * **Animation Controls:** Turn the gauge needle and value animation on or off.
 * **Customization:** Currency Symbols, Heatmap color scales and custom Low/Medium/High heatmap colors.
 * **Live Data Hub:** Fill charts from Google Sheets (public or private sheets) or WooCommerce order reports, refreshed as often as you choose.
@@ -162,37 +162,37 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 1. Bar Chart Preview
 2. Bar Chart Settings One
-3. Bar Chart Settings Two (Pro: Value, Grid and Legend Show/Hide, Value Format, Download Button)
-4. Bar Chart Settings Three (Pro: Value, Grid and Legend Show/Hide, Download Button)
-5. Bar Chart Settings Four (Pro: Value, Grid and Legend Show/Hide, Value Format, Download Button)
+3. Bar Chart Settings Two (Pro: Value, Grid and Legend Show/Hide, Value Format, Front-end Download Button)
+4. Bar Chart Settings Three (Pro: Value, Grid and Legend Show/Hide, Front-end Download Button)
+5. Bar Chart Settings Four (Pro: Value, Grid and Legend Show/Hide, Value Format, Front-end Download Button)
 6. Pie Chart Preview
-7. Pie Chart Settings One (Pro: Value Format, Label Show/Hide, Legend Show/Hide, Semi Circle, Donut, Download Button)
+7. Pie Chart Settings One (Pro: Value Format, Label Show/Hide, Legend Show/Hide, Semi Circle, Donut, Front-end Download Button)
 8. Pie Chart Settings Two
 9. Line Chart Types: MultLine/Single
 10. Line Chart Settings One (Pro: Line Color, Curve Type, Point Style, Point Size, Fill Area)
-11. Line Chart Settings Two (Pro: Point Style, Point Size, Fill Area, Legend Show/Hide, Download Button)
+11. Line Chart Settings Two (Pro: Point Style, Point Size, Fill Area, Legend Show/Hide, Front-end Download Button)
 12. Line Chart Settings Three
 13. Scatter Chart Preview
-14. Scatter Chart Settings One (Pro: Legend Show/Hide, Download Button, Grid Lines Show/Hide, Show Line)
+14. Scatter Chart Settings One (Pro: Legend Show/Hide, Front-end Download Button, Grid Lines Show/Hide, Show Line)
 15. Scatter Chart Settings Two
 16. Radar Chart Preview
-17. Radar Chart Settings One (Pro: Download Button)
+17. Radar Chart Settings One (Pro: Front-end Download Button)
 18. Radar Chart Settings Two (Pro: Radial Grid Lines Show/Hide)
 19. Gauge Chart Types
-20. Gauge Chart Settings One (Pro: Download Button)
-21. Gauge Chart Settings Two (Pro: Show Value, Value Format, Animate Needle/Value)
+20. Gauge Chart Settings One (Pro: Front-end Download Button)
+21. Gauge Chart Settings Two (Pro: Value Position, Value Format, Needle/Value Animation On/Off)
 22. Funnel Chart Types: Horizantal/ Vertical
-23. Funnel Chart Settings One (Pro: Download Button, Neck Width, Funnel Gap, Show Percentages, Show Labels)
+23. Funnel Chart Settings One (Pro: Front-end Download Button, Neck Width, Funnel Gap, Percentages and Labels Show/Hide)
 24. Funnel Chart Settings Two
 25. Heatmap Chart Preview
-26. Heatmap Chart Settings One (Pro: Show Values, Value Format, Show Legend, Download Button)
+26. Heatmap Chart Settings One (Pro: Values and Legend Show/Hide, Value Format, Front-end Download Button)
 27. Heatmap Chart Settings Two
 28. Candlestick Chart Types: Candlestick/Hollow
 29. Candlestick Chart Types: HLC/OHLC
 30. Candlestick Chart Types: Heikin-Aswhi/Line
 31. Candlestick Chart Types: Area
-32. Candlestick Chart Settings One (Pro: Currency Symbol, Show Grids)
-33. Candlestick Chart Settings Two (Pro: Show Stats, Download Button)
+32. Candlestick Chart Settings One (Pro: Currency Symbol, Grids Show/Hide)
+33. Candlestick Chart Settings Two (Pro: Stats Show/Hide, Front-end Download Button)
 34. Line Chart
 35. Bar Chart with Subtitle
 36. Pie Chart with Text, Background and Grid line color
@@ -216,6 +216,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Update**: Chart.js updated from 3.5.1 to 4.6.3. Charts made with earlier versions look the same.
 * **Removed**: Freemius SDK, the promotional banner, the Black Friday deal page and the Our Plugins page.
 * **Fix**: The Free and Pro feature lists now match what each version includes.
+* **Update**: The unprefixed `chartJS` script handle is no longer registered. Chart Block uses `chart-block-chartjs`; custom code that still needs `chartJS` can turn it back on with `add_filter( 'chart_block_register_chartjs_alias', '__return_true' );`.
 * **Dev**: The source builds from a clean checkout (`npm ci && npm run build`).
 
 = 1.2.2 – 02 December 2026 =

@@ -177,7 +177,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Notice status="info" isIcon={true}>
-          {__('Show Download Button are available in Premium Version.', 'chart-block')}
+          {__('Front-end Download Button is available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 
@@ -248,7 +248,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Notice status="premium" isIcon={true}>
-          {__('Angular Grid Lines, Radial Grid Lines, Grid Lines are available in Premium Version.', 'chart-block')}
+          {__('Angular, Radial and Grid Lines Show/Hide are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 

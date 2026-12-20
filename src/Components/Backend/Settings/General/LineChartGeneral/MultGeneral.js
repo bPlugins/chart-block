@@ -92,7 +92,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         <Spacer marginTop={4} marginBottom={4} />
 
         <Notice status="premium" isIcon={true}>
-          {__('Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
+          {__('Legend Show/Hide, Front-end Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 

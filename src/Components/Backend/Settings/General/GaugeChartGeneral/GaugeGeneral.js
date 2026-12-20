@@ -349,7 +349,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Notice status="premium" isIcon={true}>
-          {__('Animate Needle/Value, Value Format, Show Value, Show Download Button are available in Premium Version.', 'chart-block')}
+          {__('Needle/Value Animation On/Off, Value Position, Value Format, Front-end Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 

@@ -171,7 +171,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
             />
             <Spacer marginTop={4} marginBottom={4} />
             <Notice status="premium" isIcon={true}>
-              {__('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'chart-block')}
+              {__('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Front-end Download Button are available in Premium Version.', 'chart-block')}
             </Notice>
           </PanelBody>
 

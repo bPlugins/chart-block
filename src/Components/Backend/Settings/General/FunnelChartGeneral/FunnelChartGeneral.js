@@ -126,7 +126,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
         />
         <Spacer marginTop={4} marginBottom={4} />
         <Notice status="premium" isIcon={true}>
-          {__('Show Labels, Show Percentages, Funnel Gap, Neck Width(%), Show Download Button are available in Premium Version.', 'chart-block')}
+          {__('Labels and Percentages Show/Hide, Funnel Gap, Neck Width(%), Front-end Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>
 

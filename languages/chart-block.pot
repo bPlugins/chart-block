@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T03:27:32+00:00\n"
+"POT-Creation-Date: 2026-12-20T06:21:35+00:00\n"
 "Project-Id-Version: Chart Block 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chart-block\n"
 "X-Domain: chart-block\n"
@@ -1323,7 +1323,7 @@ msgid "Y Axis Label :"
 msgstr ""
 
 #: build/index.js:1
-msgid "Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version."
+msgid "Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Front-end Download Button are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1
@@ -1617,7 +1617,7 @@ msgid "Distance :"
 msgstr ""
 
 #: build/index.js:1
-msgid "Legend Show/Hide, Label Show/Hide, Value Format, Semi Circle Mode, Donut Mode Show/Hide, Show Download Button are available in Premium Version."
+msgid "Legend Show/Hide, Label Show/Hide, Value Format, Semi Circle Mode, Donut Mode Show/Hide, Front-end Download Button are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1
@@ -1629,7 +1629,7 @@ msgid "Line Chart Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Legend Show/Hide, Show Download Button are available in Premium Version."
+msgid "Legend Show/Hide, Front-end Download Button are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1
@@ -1693,7 +1693,7 @@ msgid "Point Size :"
 msgstr ""
 
 #: build/index.js:1
-msgid "Show Line, Grid Line (Y), Grid Line(x) are available in Premium Version."
+msgid "Show Line, Grid Line (X/Y) Show/Hide are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1
@@ -1880,7 +1880,7 @@ msgid "Sub Title  :"
 msgstr ""
 
 #: build/index.js:1
-msgid "Show Download Button are available in Premium Version."
+msgid "Front-end Download Button is available in Premium Version."
 msgstr ""
 
 #: build/index.js:1
@@ -1900,7 +1900,7 @@ msgid "Polygon Fill"
 msgstr ""
 
 #: build/index.js:1
-msgid "Angular Grid Lines, Radial Grid Lines, Grid Lines are available in Premium Version."
+msgid "Angular, Radial and Grid Lines Show/Hide are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1
@@ -2033,7 +2033,7 @@ msgid "Actual Value:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Animate Needle/Value, Value Format, Show Value, Show Download Button are available in Premium Version."
+msgid "Needle/Value Animation On/Off, Value Position, Value Format, Front-end Download Button are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1
@@ -2129,7 +2129,7 @@ msgid "Orientation"
 msgstr ""
 
 #: build/index.js:1
-msgid "Show Labels, Show Percentages, Funnel Gap, Neck Width(%), Show Download Button are available in Premium Version."
+msgid "Labels and Percentages Show/Hide, Funnel Gap, Neck Width(%), Front-end Download Button are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1
@@ -2175,7 +2175,7 @@ msgid "Animate Cells"
 msgstr ""
 
 #: build/index.js:1
-msgid "Show Values, Value Format, Show Legend, Color Scale, Show Download Button are available in Premium Version."
+msgid "Values and Legend Show/Hide, Value Format, Color Scale, Front-end Download Button are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1
@@ -2289,7 +2289,7 @@ msgid "Height (Px):"
 msgstr ""
 
 #: build/index.js:1
-msgid "Show Stats, Show Grids, Currency Symbol, Show Download Button are available in Premium Version."
+msgid "Stats and Grids Show/Hide, Currency Symbol, Front-end Download Button are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1

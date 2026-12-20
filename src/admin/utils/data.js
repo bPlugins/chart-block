@@ -114,6 +114,7 @@ export const dashboardInfo = (info) => {
           'Update: Chart.js updated from 3.5.1 to 4.6.3; charts made with earlier versions look the same.',
           'Removed: Freemius SDK, the promotional banner, the Black Friday deal page and the Our Plugins page.',
           'Fix: The Free and Pro feature lists now match what each version includes.',
+      'Update: The unprefixed chartJS script handle is no longer registered (the block uses chart-block-chartjs); custom code can turn it back on with the chart_block_register_chartjs_alias filter.',
         ],
       },
           {
@@ -161,7 +162,7 @@ export const dashboardInfo = (info) => {
       'Advanced Controls: Donut & Semi-circle mode on the Pie chart.',
       'Professional Styling: Show/hide switches for the Legend, Grid and value labels, and a value format, on the new chart types.',
       'Enhanced Visuals: Point Style, Point Size and Fill Area on the new single-line and multi-line charts; Line Color and Curve Type on the single-line chart.',
-      'Download Button: Show or hide it on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.',
+      'Front-end Download Button: A download button for visitors, shown or hidden on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.',
       'Animation Controls: Turn the gauge needle and value animation on or off.',
       'Customization: Currency Symbols, Heatmap color scales and custom Low/Medium/High heatmap colors.',
       'Live Data Connecting (Google Sheets & WooCommerce Orders)'

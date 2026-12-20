@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="cbProTitle cbProDesc" font-family="'Poppins','Segoe UI',Arial,sans-serif">
 	<title id="cbProTitle">Chart Block Pro features</title>
-	<desc id="cbProDesc">Chart Block Pro adds donut and semi-circle modes for the Pie chart, legend and grid show/hide switches on the new chart types, gauge animation on/off, a download button on the 9 new chart types and an advanced data editor.</desc>
+	<desc id="cbProDesc">Chart Block Pro adds donut and semi-circle modes for the Pie chart, legend, grid, value and label show/hide switches on the new chart types, gauge animation on/off, a front-end download button for visitors on the 9 new chart types, currency symbols and custom heatmap colors.</desc>
 
 	<!-- ============================================================
 	     Sits inside the ProAds figure (lavender ground), so the artwork

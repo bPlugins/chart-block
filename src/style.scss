@@ -103,56 +103,6 @@ $secondaryColor: #FF7A00;
       }
     }
 
-    /* wrapper row */
-    .chart-download-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 16px;
-    }
-
-    /*  select  */
-    .chart-download-select {
-      min-width: 150px;
-      padding: 8px 12px;
-      font-size: 14px;
-      border-radius: 6px;
-      border: 1px solid #d1d5db;
-      background-color: #fff;
-      cursor: pointer;
-    }
-
-    /* select focus */
-    .chart-download-select:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-    }
-
-    /* button */
-    .chart-download-btn {
-      padding: 8px 16px;
-      font-size: 14px;
-      border-radius: 6px;
-      border: none;
-      background-color: #2563eb;
-      color: #fff;
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-    }
-
-    /* hover */
-    .chart-download-btn:hover {
-      background-color: #1d4ed8;
-    }
-
-    /* disabled state */
-    .chart-download-btn:disabled {
-      background-color: #9ca3af;
-      cursor: not-allowed;
-    }
-
     .bpl-vertical-wapper {
       border-radius: 5px;
       padding: 6px;
@@ -281,55 +231,6 @@ $secondaryColor: #FF7A00;
             }
           }
 
-          /* wrapper row */
-          .chart-download-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 16px;
-          }
-
-          /*  select  */
-          .chart-download-select {
-            min-width: 150px;
-            padding: 8px 12px;
-            font-size: 14px;
-            border-radius: 6px;
-            border: 1px solid #d1d5db;
-            background-color: #fff;
-            cursor: pointer;
-          }
-
-          /* select focus */
-          .chart-download-select:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-          }
-
-          /* button */
-          .chart-download-btn {
-            padding: 8px 16px;
-            font-size: 14px;
-            border-radius: 6px;
-            border: none;
-            background-color: #2563eb;
-            color: #fff;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-          }
-
-          /* hover */
-          .chart-download-btn:hover {
-            background-color: #1d4ed8;
-          }
-
-          /* disabled state */
-          .chart-download-btn:disabled {
-            background-color: #9ca3af;
-            cursor: not-allowed;
-          }
         }
 
         .group-svg-wrapper {
@@ -362,12 +263,6 @@ $secondaryColor: #FF7A00;
             .bar {
               opacity: 1;
               cursor: pointer;
-            }
-
-            .x-axis-title,
-            .y-axis-title {
-              fill: #374151;
-              font-weight: 700;
             }
 
             .category-label {
@@ -776,55 +671,6 @@ $secondaryColor: #FF7A00;
           }
         }
 
-        /* wrapper row */
-        .chart-download-row {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          justify-content: center;
-          margin-top: 16px;
-        }
-
-        /*  select  */
-        .chart-download-select {
-          min-width: 150px;
-          padding: 8px 12px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: 1px solid #d1d5db;
-          background-color: #fff;
-          cursor: pointer;
-        }
-
-        /* select focus */
-        .chart-download-select:focus {
-          outline: none;
-          border-color: #2563eb;
-          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-        }
-
-        /* button */
-        .chart-download-btn {
-          padding: 8px 16px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: none;
-          background-color: #2563eb;
-          color: #fff;
-          cursor: pointer;
-          transition: background-color 0.2s ease;
-        }
-
-        /* hover */
-        .chart-download-btn:hover {
-          background-color: #1d4ed8;
-        }
-
-        /* disabled state */
-        .chart-download-btn:disabled {
-          background-color: #9ca3af;
-          cursor: not-allowed;
-        }
       }
       //legend
       .line-column-legend {
@@ -851,50 +697,6 @@ $secondaryColor: #FF7A00;
             font-size: 14px;
             font-weight: 500;
           }
-        }
-      }
-
-      /* Download */
-      .chart-download-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        justify-content: center;
-        margin-top: 16px;
-        margin-bottom: 20px;
-
-        /*  select  */
-        .chart-download-select {
-          min-width: 150px;
-          padding: 8px 12px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: 1px solid #d1d5db;
-          background-color: #fff;
-          cursor: pointer;
-        }
-
-        /* button */
-        .chart-download-btn {
-          padding: 8px 16px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: none;
-          background-color: #2563eb;
-          color: #fff;
-          cursor: pointer;
-          transition: background-color 0.2s ease;
-        }
-
-        /* hover */
-        .chart-download-btn:hover {
-          background-color: #1d4ed8;
-        }
-
-        /* disabled state */
-        .chart-download-btn:disabled {
-          background-color: #9ca3af;
-          cursor: not-allowed;
         }
       }
 
@@ -943,9 +745,6 @@ $secondaryColor: #FF7A00;
             font-size: 12px;
             gap: 10px;
 
-            .bctoolsValue {
-              font-weight: 600;
-            }
           }
         }
       }
@@ -1002,55 +801,6 @@ $secondaryColor: #FF7A00;
           }
         }
 
-        /* wrapper row */
-        .chart-download-row {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          justify-content: center;
-          margin-top: 16px;
-        }
-
-        /*  select  */
-        .chart-download-select {
-          min-width: 150px;
-          padding: 8px 12px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: 1px solid #d1d5db;
-          background-color: #fff;
-          cursor: pointer;
-        }
-
-        /* select focus */
-        .chart-download-select:focus {
-          outline: none;
-          border-color: #2563eb;
-          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-        }
-
-        /* button */
-        .chart-download-btn {
-          padding: 8px 16px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: none;
-          background-color: #2563eb;
-          color: #fff;
-          cursor: pointer;
-          transition: background-color 0.2s ease;
-        }
-
-        /* hover */
-        .chart-download-btn:hover {
-          background-color: #1d4ed8;
-        }
-
-        /* disabled state */
-        .chart-download-btn:disabled {
-          background-color: #9ca3af;
-          cursor: not-allowed;
-        }
       }
       //legend
       .line-column-legend {
@@ -1077,50 +827,6 @@ $secondaryColor: #FF7A00;
             font-size: 14px;
             font-weight: 500;
           }
-        }
-      }
-
-      /* Download */
-      .chart-download-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        justify-content: center;
-        margin-top: 16px;
-        margin-bottom: 20px;
-
-        /*  select  */
-        .chart-download-select {
-          min-width: 150px;
-          padding: 8px 12px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: 1px solid #d1d5db;
-          background-color: #fff;
-          cursor: pointer;
-        }
-
-        /* button */
-        .chart-download-btn {
-          padding: 8px 16px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: none;
-          background-color: #2563eb;
-          color: #fff;
-          cursor: pointer;
-          transition: background-color 0.2s ease;
-        }
-
-        /* hover */
-        .chart-download-btn:hover {
-          background-color: #1d4ed8;
-        }
-
-        /* disabled state */
-        .chart-download-btn:disabled {
-          background-color: #9ca3af;
-          cursor: not-allowed;
         }
       }
 
@@ -1227,55 +933,6 @@ $secondaryColor: #FF7A00;
           }
         }
 
-        /* wrapper row */
-        .chart-download-row {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          justify-content: center;
-          margin-top: 16px;
-        }
-
-        /*  select  */
-        .chart-download-select {
-          min-width: 150px;
-          padding: 8px 12px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: 1px solid #d1d5db;
-          background-color: #fff;
-          cursor: pointer;
-        }
-
-        /* select focus */
-        .chart-download-select:focus {
-          outline: none;
-          border-color: #2563eb;
-          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-        }
-
-        /* button */
-        .chart-download-btn {
-          padding: 8px 16px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: none;
-          background-color: #2563eb;
-          color: #fff;
-          cursor: pointer;
-          transition: background-color 0.2s ease;
-        }
-
-        /* hover */
-        .chart-download-btn:hover {
-          background-color: #1d4ed8;
-        }
-
-        /* disabled state */
-        .chart-download-btn:disabled {
-          background-color: #9ca3af;
-          cursor: not-allowed;
-        }
       }
       //Legend
       .bcScatterColumnlegend {
@@ -1448,55 +1105,7 @@ $secondaryColor: #FF7A00;
               }
             }
           }
-          /* wrapper row */
-          .chart-download-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 16px;
-          }
 
-          /*  select  */
-          .chart-download-select {
-            min-width: 150px;
-            padding: 8px 12px;
-            font-size: 14px;
-            border-radius: 6px;
-            border: 1px solid #d1d5db;
-            background-color: #fff;
-            cursor: pointer;
-          }
-
-          /* select focus */
-          .chart-download-select:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-          }
-
-          /* button */
-          .chart-download-btn {
-            padding: 8px 16px;
-            font-size: 14px;
-            border-radius: 6px;
-            border: none;
-            background-color: #2563eb;
-            color: #fff;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-          }
-
-          /* hover */
-          .chart-download-btn:hover {
-            background-color: #1d4ed8;
-          }
-
-          /* disabled state */
-          .chart-download-btn:disabled {
-            background-color: #9ca3af;
-            cursor: not-allowed;
-          }
         }
         .bcSVGRanderMainWapper {
           display: block;
@@ -1577,11 +1186,6 @@ $secondaryColor: #FF7A00;
           display: flex;
           align-items: center;
           justify-content: center;
-        }
-        .bcGaugeChartlegendTitle {
-          font-size: 32px;
-          font-weight: 600;
-          fill: #374151;
         }
         .bcGaugeChartlegendText {
           font-size: 20px;
@@ -1692,56 +1296,6 @@ $secondaryColor: #FF7A00;
           margin-bottom: 12px;
         }
 
-        /* wrapper row */
-        .chart-download-row {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          justify-content: center;
-          margin-top: 16px;
-          margin-bottom: 12px;
-        }
-
-        /*  select  */
-        .chart-download-select {
-          min-width: 150px;
-          padding: 8px 12px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: 1px solid #d1d5db;
-          background-color: #fff;
-          cursor: pointer;
-        }
-
-        /* select focus */
-        .chart-download-select:focus {
-          outline: none;
-          border-color: #2563eb;
-          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-        }
-
-        /* button */
-        .chart-download-btn {
-          padding: 8px 16px;
-          font-size: 14px;
-          border-radius: 6px;
-          border: none;
-          background-color: #2563eb;
-          color: #fff;
-          cursor: pointer;
-          transition: background-color 0.2s ease;
-        }
-
-        /* hover */
-        .chart-download-btn:hover {
-          background-color: #1d4ed8;
-        }
-
-        /* disabled state */
-        .chart-download-btn:disabled {
-          background-color: #9ca3af;
-          cursor: not-allowed;
-        }
       }
 
       .heatmap-scroll-container {
@@ -1807,11 +1361,6 @@ $secondaryColor: #FF7A00;
           pointer-events: none;
         }
 
-        .heatmap-legend-label {
-          font-size: 11px;
-          fill: #6b7280;
-          font-family: Manrope, sans-serif;
-        }
       }
 
       .heatmap-tooltip {
@@ -1862,22 +1411,6 @@ $secondaryColor: #FF7A00;
           opacity: 1;
           transform: translateY(0);
         }
-      }
-    }
-
-    // Currency icon (SVG from IconLibrary) — shared by tooltip + stats
-    .currency-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      vertical-align: middle;
-      margin-right: 4px;
-      line-height: 0;
-      svg {
-        width: 1.1em;
-        height: 1.1em;
-        fill: currentColor;
-        display: block;
       }
     }
 
@@ -2040,18 +1573,6 @@ $secondaryColor: #FF7A00;
       flex-wrap: wrap;
       font-size: 12px;
       color: #666;
-    }
-
-    .leg-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .leg-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
     }
 
     .desc {
