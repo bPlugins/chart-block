@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       attributes = sanitizeColors(migrateAttributes(JSON.parse(chartEl.dataset.attributes)));
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Chart Block: a chart was skipped, its data could not be read.', error);
       return;
     }
