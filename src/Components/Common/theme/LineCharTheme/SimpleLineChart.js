@@ -123,23 +123,23 @@ const SimpleLineChart = ({ columnBarData, attributes, device }) => {
   return (
     <div className="bcSingleLineChartwapper" ref={containerRef}>
       {/* HEADER */}
-      <div className="line-chart-header">
+      <div className="line-chart-header bcb-line-chart-header">
         {options?.groupChartTitleShow && (
           <>
-            <h2 className="line-chart-h2">{options?.chartTitle}</h2>
+            <h2 className="line-chart-h2 bcb-line-chart-h2">{options?.chartTitle}</h2>
           </>
         )}
         {/* SUBTILE */}
-        {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
+        {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3 bcb-line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
       </div>
 
 
       {/* Legend */}
-      <div className="line-column-legend">
+      <div className="line-column-legend bcb-line-column-legend">
         {columnBarData?.map((data, index) => (
-          <div key={index} className="column-legend-item">
-            <div className="column-legend-color" style={{ backgroundColor: data.color }} />
-            <span className="column-legend-text">{data.label}</span>
+          <div key={index} className="column-legend-item bcb-column-legend-item">
+            <div className="column-legend-color bcb-column-legend-color" style={{ backgroundColor: data.color }} />
+            <span className="column-legend-text bcb-column-legend-text">{data.label}</span>
           </div>
         ))}
       </div>

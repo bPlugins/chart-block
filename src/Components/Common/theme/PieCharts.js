@@ -113,8 +113,8 @@ const PieCharts = ({ attributes }) => {
 
   return (
     <div className="bc-PieChartswrapper">
-      <div className="pieChartSection" style={{ maxWidth: `${totalSize}px` }}>
-        <svg ref={svgRef} viewBox={`0 0 ${totalSize} ${viewBoxHeight}`} className="pieChartSvg">
+      <div className="pieChartSection bcb-pieChartSection" style={{ maxWidth: `${totalSize}px` }}>
+        <svg ref={svgRef} viewBox={`0 0 ${totalSize} ${viewBoxHeight}`} className="pieChartSvg bcb-pieChartSvg">
           {segments.map((segment, index) => {
             return (
               <g
@@ -123,14 +123,14 @@ const PieCharts = ({ attributes }) => {
                 onMouseLeave={handleMouseLeave}
                 onTouchStart={(e) => handleMouseMove(e, segment)}
                 onTouchEnd={handleMouseLeave}
-                className="pieChartSvgbar"
+                className="pieChartSvgbar bcb-pieChartSvgbar"
               >
                 <path
                   d={createArc(segment.startAngle, segment.endAngle, radius, segment.offsetX, segment.offsetY)}
                   fill={segment.color}
                   stroke="#fff"
                   strokeWidth={options?.borderSpacing}
-                  className="pieChartPath"
+                  className="pieChartPath bcb-pieChartPath"
                 />
                 {options?.labelPosition !== 'none' && (
                   <g>
@@ -158,7 +158,7 @@ const PieCharts = ({ attributes }) => {
                               {segment.label}
                             </tspan>
                           )}
-                          <tspan x={labelPos.x} dy="1.2em" className="tspanValue">
+                          <tspan x={labelPos.x} dy="1.2em" className="tspanValue bcb-tspanValue">
                             {renderDisplayValue(segment.percentage)}
                           </tspan>
                         </text>
@@ -175,16 +175,16 @@ const PieCharts = ({ attributes }) => {
       {/* --- Tooltip UI --- */}
       {tooltip.show && (
         <div
-          className="pie-custom-tooltip"
+          className="pie-custom-tooltip bcb-pie-custom-tooltip"
           style={{
             top: tooltip.y - 10, // মাউসের ১০ পিক্সেল উপরে
             left: tooltip.x,
           }}
         >
-          <div className="pie-tooltip-data">{tooltip.data?.label}</div>
-          <div className="tools-top-value-section">
-            <div className="tools-top-value-pie-checkBox" style={{ backgroundColor: tooltip.color }} />
-            <div className="toolstip-value">
+          <div className="pie-tooltip-data bcb-pie-tooltip-data">{tooltip.data?.label}</div>
+          <div className="tools-top-value-section bcb-tools-top-value-section">
+            <div className="tools-top-value-pie-checkBox bcb-tools-top-value-pie-checkBox" style={{ backgroundColor: tooltip.color }} />
+            <div className="toolstip-value bcb-toolstip-value">
               {`${tooltip.data?.percentage.toFixed(1)}%`}
             </div>
           </div>

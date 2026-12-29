@@ -17,6 +17,7 @@
  *   built JS (index.js / admin/dashboard.js), so a class that starts being used keeps its rules.
  * - SolidBackground's `.panel-custom-*` / `.custom-single-tab` / `.active` names get a `bcb` prefix; the
  *   same rename is applied to its markup by tools/rename-bpl-classes-loader.js.
+ * - bpl-tools' keyframes get the plugin's `bcb` prefix (KEYFRAMES below), here and in admin/dashboard.css.
  *
  * Runs after minification and RTL generation (same stage as StripNoticeHidingRulePlugin).
  */
@@ -52,6 +53,14 @@ const RENAMES = [
 	['panel-custom-tab', 'bcbPanelColorTab'],
 	['custom-single-tab', 'bcbPanelColorSingleTab'],
 ];
+
+// bpl-tools keyframes, renamed together with the `animation` values that use them.
+const KEYFRAMES = {
+	bPlDeviceControlReveal: 'bcbDeviceControlReveal',
+	bplPricingSpin: 'bcbPricingSpin',
+	bplFeatureCompareSpin: 'bcbFeatureCompareSpin',
+};
+const renameKeyframes = (css) => css.replace(new RegExp(`\\b(${Object.keys(KEYFRAMES).join('|')})\\b`, 'g'), (name) => KEYFRAMES[name]);
 
 const scopeSelector = (sel) => {
 	const s = sel.trim();
@@ -94,7 +103,8 @@ class ScopeEditorCssPlugin {
 					Object.entries(UNUSED_FILES).filter(([name, jsName]) => assets[name] && assets[jsName]).forEach(([name, jsName]) => {
 						const css = assets[name].source().toString();
 						const cleaned = dropUnused(css, assets[jsName].source().toString(), UNUSED[jsName]);
-						if (cleaned !== css) compilation.updateAsset(name, new sources.RawSource(cleaned));
+						const renamed = renameKeyframes(cleaned);
+						if (renamed !== css) compilation.updateAsset(name, new sources.RawSource(renamed));
 					});
 				}
 			);

@@ -1,6 +1,7 @@
 @use "sass:meta";
 
-:root {
+// Only on this plugin's own dashboard page.
+body.chart_block_page_chart-block-dashboard {
 	--bpl-dashboard-primary-color: #0B81EE;
 	--bpl-dashboard-primary-color-rgb: 11, 129, 238;
 	--bpl-dashboard-secondary-color: #8C74FD;

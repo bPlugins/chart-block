@@ -206,25 +206,25 @@ const ScatterCharts = ({ attributes, device }) => {
   return (
     <div className="bcScatterChartMainWapper">
       {/* HEADER */}
-      <div className="scatter-chart-header">
+      <div className="scatter-chart-header bcb-scatter-chart-header">
         {options?.groupChartTitleShow && (
           <>
-            <h2 className="line-chart-h2">{options?.chartTitle}</h2>
+            <h2 className="line-chart-h2 bcb-line-chart-h2">{options?.chartTitle}</h2>
           </>
         )}
         {/* SUBTILE */}
-        {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
+        {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3 bcb-line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
       </div>
 
 
       {/* Legend */}
       <div className="bcScatterColumnlegend">
         {scatterData?.map((item, index) => (
-          <div key={index} className="column-legend-item">
-            <div className="column-legend-color" style={{ backgroundColor: item.color }} />
-            <span className="column-legend-text">{item.name}</span>
+          <div key={index} className="column-legend-item bcb-column-legend-item">
+            <div className="column-legend-color bcb-column-legend-color" style={{ backgroundColor: item.color }} />
+            <span className="column-legend-text bcb-column-legend-text">{item.name}</span>
             {item?.data?.map((singleData, index) => (
-              <span key={index} className="column-legend-text">
+              <span key={index} className="column-legend-text bcb-column-legend-text">
                 ({singleData.x}, {singleData.y})
               </span>
             ))}
@@ -322,7 +322,7 @@ const ScatterCharts = ({ attributes, device }) => {
         {/* Tooltip */}
         {hoveredPoint && (
           <div
-            className="scatter-tooltip"
+            className="scatter-tooltip bcb-scatter-tooltip"
             style={{
               position: 'absolute',
               left: `${tooltipPos.x + 10}px`,
@@ -330,25 +330,25 @@ const ScatterCharts = ({ attributes, device }) => {
               pointerEvents: 'none',
             }}
           >
-            <div className="scatter-tooltip-content">
-              <div className="scatter-tooltip-series">
+            <div className="scatter-tooltip-content bcb-scatter-tooltip-content">
+              <div className="scatter-tooltip-series bcb-scatter-tooltip-series">
                 <span
-                  className="scatter-tooltip-color"
+                  className="scatter-tooltip-color bcb-scatter-tooltip-color"
                   style={{
                     backgroundColor: hoveredPoint.seriesColor,
                   }}
                 />
-                <span className="scatter-tooltip-name"> {hoveredPoint.seriesName}</span>
-                <span className="scatter-tooltip-name">{hoveredPoint.label}</span>
+                <span className="scatter-tooltip-name bcb-scatter-tooltip-name"> {hoveredPoint.seriesName}</span>
+                <span className="scatter-tooltip-name bcb-scatter-tooltip-name">{hoveredPoint.label}</span>
               </div>
-              <div className="scatter-tooltip-values">
-                <div className="scatter-tooltip-row">
-                  <span className="scatter-tooltip-label">X:</span>
-                  <span className="scatter-tooltip-value">{formatNumber(hoveredPoint.x)}</span>
+              <div className="scatter-tooltip-values bcb-scatter-tooltip-values">
+                <div className="scatter-tooltip-row bcb-scatter-tooltip-row">
+                  <span className="scatter-tooltip-label bcb-scatter-tooltip-label">X:</span>
+                  <span className="scatter-tooltip-value bcb-scatter-tooltip-value">{formatNumber(hoveredPoint.x)}</span>
                 </div>
-                <div className="scatter-tooltip-row">
-                  <span className="scatter-tooltip-label">Y:</span>
-                  <span className="scatter-tooltip-value">{formatNumber(hoveredPoint.y)}</span>
+                <div className="scatter-tooltip-row bcb-scatter-tooltip-row">
+                  <span className="scatter-tooltip-label bcb-scatter-tooltip-label">Y:</span>
+                  <span className="scatter-tooltip-value bcb-scatter-tooltip-value">{formatNumber(hoveredPoint.y)}</span>
                 </div>
               </div>
             </div>

@@ -271,7 +271,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
             </div>
           ))}
           {/* Add Point */}
-          <div className="addItem mt10 mb10">
+          <div className="addItem mt10 mb10 bcb-addItem">
             <Button
               label={__('Add New Point', 'chart-block')}
               onClick={() =>
@@ -365,7 +365,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           })}
 
           {/* Add Point */}
-          <div className="addItem mt10 mb10">
+          <div className="addItem mt10 mb10 bcb-addItem">
             <Button
               label={__('Add New Axios', 'chart-block')}
               onClick={() =>

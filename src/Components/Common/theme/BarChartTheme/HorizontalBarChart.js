@@ -98,13 +98,13 @@ const HorizontalBarChart = ({ attributes }) => {
       {/* header  */}
       {options?.chartTitleShow && <h2 className="bpbc-barchat-title"> {options?.chartTitle}</h2>}
       {/* SUBTILE */}
-      {options?.groupSubTitleShow && <h3 className="bar-subtitle-h3">{options?.chartSubTitle}</h3>}
+      {options?.groupSubTitleShow && <h3 className="bar-subtitle-h3 bcb-bar-subtitle-h3">{options?.chartSubTitle}</h3>}
       {/*label Show*/}
-      <div className="column-legend">
+      <div className="column-legend bcb-column-legend">
         {columnBarData?.map((data, index) => (
-          <div key={index} className="column-legend-item">
-            <div className="column-legend-color" style={{ backgroundColor: data.color }} />
-            <span className="column-legend-text">{data.label}</span>
+          <div key={index} className="column-legend-item bcb-column-legend-item">
+            <div className="column-legend-color bcb-column-legend-color" style={{ backgroundColor: data.color }} />
+            <span className="column-legend-text bcb-column-legend-text">{data.label}</span>
           </div>
         ))}
       </div>
@@ -117,8 +117,8 @@ const HorizontalBarChart = ({ attributes }) => {
 
             return (
               <g key={i}>
-                <line x1={x} y1={padding.top} x2={x} y2={chartHeight - padding.bottom} stroke={styles?.gridColor} opacity="0.4" strokeWidth="1" strokeDasharray="4 4" className="barchartLabel" />
-                <text x={x} y={chartHeight - padding.bottom + 18} textAnchor="middle" fontSize={axisTickFontSize} fill={styles?.valueColor} className="barchartLabel">
+                <line x1={x} y1={padding.top} x2={x} y2={chartHeight - padding.bottom} stroke={styles?.gridColor} opacity="0.4" strokeWidth="1" strokeDasharray="4 4" className="barchartLabel bcb-barchartLabel" />
+                <text x={x} y={chartHeight - padding.bottom + 18} textAnchor="middle" fontSize={axisTickFontSize} fill={styles?.valueColor} className="barchartLabel bcb-barchartLabel">
                   {Math.round(value)}
                 </text>
               </g>
@@ -142,7 +142,7 @@ const HorizontalBarChart = ({ attributes }) => {
             return (
               <g key={index} onMouseMove={(e) => handleMouseMove(e, item)} onMouseLeave={handleMouseLeave}>
                 {/* LABEL */}
-                <text x={padding.left - 10} y={y + barThickness / 2} textAnchor="end" dominantBaseline="middle" fontSize="12" fill={styles?.valueColor} className="barchartLabel">
+                <text x={padding.left - 10} y={y + barThickness / 2} textAnchor="end" dominantBaseline="middle" fontSize="12" fill={styles?.valueColor} className="barchartLabel bcb-barchartLabel">
                   <title>{labelText}</title>
                   {categoryLabel}
                 </text>
@@ -151,7 +151,7 @@ const HorizontalBarChart = ({ attributes }) => {
                 <rect x={padding.left} y={y} width={barLength} height={barThickness} fill={item.color} rx={Number(options?.borderRadius) || 0} />
 
                 {/* VALUE */}
-                <text x={valueX} y={y + barThickness / 2} textAnchor={valueAnchor} dominantBaseline="middle" fontSize="12" fontWeight="500" className="barchartLabel" fill={styles?.valueColor}>
+                <text x={valueX} y={y + barThickness / 2} textAnchor={valueAnchor} dominantBaseline="middle" fontSize="12" fontWeight="500" className="barchartLabel bcb-barchartLabel" fill={styles?.valueColor}>
                   {formatValue(item.value, maxValue)}
                 </text>
               </g>
@@ -185,16 +185,16 @@ const HorizontalBarChart = ({ attributes }) => {
         {/* TOOLTIP */}
         <div
           ref={tooltipRef}
-          className={`tools-tip-wapper ${!tooltip.visible ? 'hiding' : ''}`}
+          className={`tools-tip-wapper bcb-tools-tip-wapper ${!tooltip.visible ? 'hiding bcb-hiding' : ''}`}
           style={{
             left: tooltip.x,
             top: tooltip.y,
             transform: tooltip.flipped ? 'translate(-50%, 0)' : 'translate(-50%, -100%)',
           }}
         >
-          <div className="tools-top-label">{tooltip.label}</div>
-          <div className="tools-top-value-section">
-            <div className="tools-top-value-checkBox" style={{ backgroundColor: tooltip.color }} />
+          <div className="tools-top-label bcb-tools-top-label">{tooltip.label}</div>
+          <div className="tools-top-value-section bcb-tools-top-value-section">
+            <div className="tools-top-value-checkBox bcb-tools-top-value-checkBox" style={{ backgroundColor: tooltip.color }} />
             <div>{formatValue(tooltip?.value, maxValue)}</div>
           </div>
         </div>

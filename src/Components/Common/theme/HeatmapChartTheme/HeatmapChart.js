@@ -157,7 +157,7 @@ const HeatmapChart = ({ attributes = {}, device }) => {
       height={svgHeightTotal}
       viewBox={`0 0 ${svgWidth} ${svgHeightTotal}`}
       preserveAspectRatio="xMinYMid meet"
-      className="heatmap-chart-svg"
+      className="heatmap-chart-svg bcb-heatmap-chart-svg"
       style={{ minWidth: svgWidth }}
     >
       <defs>
@@ -172,7 +172,7 @@ const HeatmapChart = ({ attributes = {}, device }) => {
         {/* Y-Axis Labels */}
         {options?.showYAxis !== false &&
           yCategories.map((yCat, yi) => (
-            <text key={`y-${yi}`} x={-10} y={yi * cellHeight + cellHeight / 2} textAnchor="end" dominantBaseline="central" className="heatmap-y-label">
+            <text key={`y-${yi}`} x={-10} y={yi * cellHeight + cellHeight / 2} textAnchor="end" dominantBaseline="central" className="heatmap-y-label bcb-heatmap-y-label">
               {yCat}
             </text>
           ))}
@@ -194,7 +194,7 @@ const HeatmapChart = ({ attributes = {}, device }) => {
                 dx={isRotated ? '5' : '0'}
                 dy={isRotated ? '-5' : '0'}
                 textAnchor={isRotated ? 'start' : 'middle'}
-                className="heatmap-x-label"
+                className="heatmap-x-label bcb-heatmap-x-label"
                 transform={isRotated ? `rotate(-45, ${xPos}, ${yPos})` : undefined}
               >
                 {xCat}
@@ -226,7 +226,7 @@ const HeatmapChart = ({ attributes = {}, device }) => {
             return (
               <g
                 key={`cell-${xi}-${yi}`}
-                className="heatmap-cell-group"
+                className="heatmap-cell-group bcb-heatmap-cell-group"
                 style={{
                   opacity: options?.animation === false || animate ? 1 : 0,
                   transition: options?.animation !== false ? `opacity 0.4s ease ${cellIndex * 15}ms` : 'none',
@@ -235,14 +235,14 @@ const HeatmapChart = ({ attributes = {}, device }) => {
                 onMouseMove={(e) => handleCellEnter(xCat, yCat, dataPoint.value, e)}
                 onMouseLeave={handleCellLeave}
               >
-                <rect x={xi * cellWidth + spacing / 2} y={yi * cellHeight + spacing / 2} width={Math.max(rectW, 1)} height={Math.max(rectH, 1)} rx={rx} fill={bgColor} className="heatmap-cell" />
+                <rect x={xi * cellWidth + spacing / 2} y={yi * cellHeight + spacing / 2} width={Math.max(rectW, 1)} height={Math.max(rectH, 1)} rx={rx} fill={bgColor} className="heatmap-cell bcb-heatmap-cell" />
                 {rectW > fontW && rectH > fontH + 4 && (
                   <text
                     x={xi * cellWidth + cellWidth / 2}
                     y={yi * cellHeight + cellHeight / 2}
                     textAnchor="middle"
                     dominantBaseline="central"
-                    className="heatmap-cell-value"
+                    className="heatmap-cell-value bcb-heatmap-cell-value"
                     style={{ fill: textColor }}
                   >
                     {displayValue}
@@ -255,11 +255,11 @@ const HeatmapChart = ({ attributes = {}, device }) => {
 
         {/* Legend */}
         <g transform={`translate(0, ${yCategories.length * cellHeight + 40})`}>
-          <text x={0} y={15} className="heatmap-x-label" textAnchor="start">
+          <text x={0} y={15} className="heatmap-x-label bcb-heatmap-x-label" textAnchor="start">
             {minValue}
           </text>
           <rect x={40} y={0} width={Math.max(svgWidth - yLabelWidth - 120, 100)} height={15} fill={`url(#${gradientId})`} rx={2} />
-          <text x={Math.max(svgWidth - yLabelWidth - 75, 145)} y={15} className="heatmap-x-label" textAnchor="start">
+          <text x={Math.max(svgWidth - yLabelWidth - 75, 145)} y={15} className="heatmap-x-label bcb-heatmap-x-label" textAnchor="start">
             {maxValue}
           </text>
         </g>
@@ -277,14 +277,14 @@ const HeatmapChart = ({ attributes = {}, device }) => {
         padding: currentDevice === 'mobile' ? '20px' : currentDevice === 'tablet' ? '16px' : '24px',
       }}
     >
-      <div className="chart-header">
-        {options?.groupChartTitleShow && <h2 className="chart-h2">{options?.chartTitle}</h2>}
-        {options?.groupSubTitleShow && <h3 className="chart-subtitle-h3">{options?.chartSubTitle}</h3>}
+      <div className="chart-header bcb-chart-header">
+        {options?.groupChartTitleShow && <h2 className="chart-h2 bcb-chart-h2">{options?.chartTitle}</h2>}
+        {options?.groupSubTitleShow && <h3 className="chart-subtitle-h3 bcb-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
 
       </div>
 
       {needsScroll ? (
-        <div ref={scrollRef} className="heatmap-scroll-container">
+        <div ref={scrollRef} className="heatmap-scroll-container bcb-heatmap-scroll-container">
           {svgContent}
         </div>
       ) : (
@@ -293,7 +293,7 @@ const HeatmapChart = ({ attributes = {}, device }) => {
 
       {tooltip && (
         <div
-          className="heatmap-tooltip"
+          className="heatmap-tooltip bcb-heatmap-tooltip"
           style={{
             left: tooltip.x,
             top: tooltip.y,
@@ -302,12 +302,12 @@ const HeatmapChart = ({ attributes = {}, device }) => {
             }px)`,
           }}
         >
-          <div className="heatmap-tooltip-row">
-            <span className="heatmap-tooltip-label">{tooltip.xCat}</span>
-            <span className="heatmap-tooltip-sep">×</span>
-            <span className="heatmap-tooltip-label">{tooltip.yCat}</span>
+          <div className="heatmap-tooltip-row bcb-heatmap-tooltip-row">
+            <span className="heatmap-tooltip-label bcb-heatmap-tooltip-label">{tooltip.xCat}</span>
+            <span className="heatmap-tooltip-sep bcb-heatmap-tooltip-sep">×</span>
+            <span className="heatmap-tooltip-label bcb-heatmap-tooltip-label">{tooltip.yCat}</span>
           </div>
-          <div className="heatmap-tooltip-value">{tooltip.value}</div>
+          <div className="heatmap-tooltip-value bcb-heatmap-tooltip-value">{tooltip.value}</div>
         </div>
       )}
     </div>

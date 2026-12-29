@@ -31,8 +31,8 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 		}
 
 		function chart_block_enqueueBlockEditorAssets(){
-			wp_add_inline_script( 'wp-data', sprintf(
-					'const chart_block_pricing_url = %s;',
+			wp_add_inline_script( 'b-chart-chart-editor-script', sprintf(
+					'window.chart_block_pricing_url = %s;',
 					wp_json_encode( admin_url( 'edit.php?post_type=chart_block&page=chart-block-dashboard#/pricing' ) )
 			), 'before' );
 		}

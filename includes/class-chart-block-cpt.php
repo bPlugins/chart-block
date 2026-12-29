@@ -61,7 +61,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			if ( 'shortcode' === $column_name ) {
 				echo '<div class="chartBlockAdminShortcode" id="chartBlockAdminShortcode-' . esc_attr( $post_id ) . '">
 						<input value="[chart_block id=' . esc_attr( $post_id ) . ']" readonly>
-						<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'chart-block' ) . '</span>
+						<span class="tooltip chartBlockAdminTooltip">' . esc_html__( 'Copy To Clipboard', 'chart-block' ) . '</span>
 					 </div>';
 			}
 		}

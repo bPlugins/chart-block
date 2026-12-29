@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { getFrontendDevice } from '../../../utils/stackedFunction';
 
 const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device }) => {
@@ -50,7 +50,8 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
   const fontSize = Math.max(9, Math.min(13, Math.round(size * 0.03)));
   const dotR = size < 320 ? 2.5 : 3.5;
   const angleStep = n > 0 ? (2 * Math.PI) / n : 0;
-  const uid = useMemo(() => title.replace(/\W/g, ''), [title]);
+  // Unique per chart: two radar charts on one page used to share the same filter ids.
+  const uid = `${title.replace(/\W/g, '')}-${useId().replace(/\W/g, '')}`;
   const ringCount = useMemo(() => {
     const parsed = Number(concentricGridLines);
     return Math.max(1, Math.min(10, Math.round(parsed)));
@@ -261,14 +262,14 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
     <div className="bcRadarChartMainWapper">
       <div ref={containerRef} className="bcSVGMainWapper" style={{ padding: size < 360 ? '6px' : '10px 12px' }}>
         {/* HEADER */}
-        <div className="radarScatter-chart-header">
+        <div className="radarScatter-chart-header bcb-radarScatter-chart-header">
           {options?.groupChartTitleShow && (
             <>
-              <h2 className="line-chart-h2">{options?.chartTitle}</h2>
+              <h2 className="line-chart-h2 bcb-line-chart-h2">{options?.chartTitle}</h2>
             </>
           )}
           {/* SUBTILE */}
-          {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
+          {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3 bcb-line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
         </div>
 
 
@@ -286,7 +287,7 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
         >
           <defs>
             {filteredRadarData?.map((s, i) => (
-              <filter key={i} id={`glow-${i}-${uid}`} x="-40%" y="-40%" width="180%" height="180%">
+              <filter key={i} id={`bcb-glow-${i}-${uid}`} x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="3" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
@@ -354,7 +355,7 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
                   style={{
                     transition: 'opacity 0.6s',
                     transitionDelay: animated ? `${Math.min((si * n + i) * 5, 250)}ms` : '0ms',
-                    filter: isActive ? `url(#glow-${si}-${uid})` : 'none',
+                    filter: isActive ? `url(#bcb-glow-${si}-${uid})` : 'none',
                   }}
                 >
                   {renderPointShape(s, p, isActive, `${si}-${i}`)}

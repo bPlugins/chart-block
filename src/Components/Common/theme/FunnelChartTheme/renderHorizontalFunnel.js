@@ -147,7 +147,7 @@ const HorizontalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, max
             })}
 
             {index > 0 && metrics.showDropRates && (
-              <text x={centerX} y={dropTextY} textAnchor="middle" className="funnel-drop-rate">
+              <text x={centerX} y={dropTextY} textAnchor="middle" className="funnel-drop-rate bcb-funnel-drop-rate">
                 {`${options?.funnelDownText} ${dropRate.toFixed(1)}%`}
               </text>
             )}

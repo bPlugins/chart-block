@@ -118,18 +118,18 @@ const ChartExplorer = ({ attributes, device }) => {
 
 
   return (
-    <div className="chart-candlestick-wrap" ref={containerRef}>
-      <div className="chart-header">
-        {options?.groupChartTitleShow !== false && <h2 className="chart-h2">{options?.chartTitle || 'Product Sales Comparison'}</h2>}
-        {options?.groupSubTitleShow !== false && <h3 className="chart-subtitle-h3">{options?.chartSubTitle || 'Comparison of Electronics, Clothing, and Home products'}</h3>}
+    <div className="chart-candlestick-wrap bcb-chart-candlestick-wrap" ref={containerRef}>
+      <div className="chart-header bcb-chart-header">
+        {options?.groupChartTitleShow !== false && <h2 className="chart-h2 bcb-chart-h2">{options?.chartTitle || 'Product Sales Comparison'}</h2>}
+        {options?.groupSubTitleShow !== false && <h3 className="chart-subtitle-h3 bcb-chart-subtitle-h3">{options?.chartSubTitle || 'Comparison of Electronics, Clothing, and Home products'}</h3>}
       </div>
 
       {/* canvas */}
-      <div className="chart-area" style={{ height: `${chartHeight}px`, width: chartWidth }}>
-        <div className="canvas-wapper" style={{ width: `${minCanvasWidth}px` }}>
+      <div className="chart-area bcb-chart-area" style={{ height: `${chartHeight}px`, width: chartWidth }}>
+        <div className="canvas-wapper bcb-canvas-wapper" style={{ width: `${minCanvasWidth}px` }}>
           <canvas
             ref={canvasRef}
-            className="canvas-svg"
+            className="canvas-svg bcb-canvas-svg"
             onMouseMove={handleMouseMove}
             onMouseLeave={() => {
               setHoveredIdx(-1);
@@ -138,54 +138,54 @@ const ChartExplorer = ({ attributes, device }) => {
           />
           {/* tooltip */}
           {tooltip.show && (
-            <div className="tooltip" style={{ left: tooltip.x, top: tooltip.y, display: 'block' }}>
-              <div className="tt-date">{tooltip.d.t.toLocaleDateString()}</div>
-              <div className="tt-row">
-                <span className="tt-label">Open</span>
-                <span className="tt-val">{tooltip.d.o}</span>
+            <div className="tooltip bcb-tooltip" style={{ left: tooltip.x, top: tooltip.y, display: 'block' }}>
+              <div className="tt-date bcb-tt-date">{tooltip.d.t.toLocaleDateString()}</div>
+              <div className="tt-row bcb-tt-row">
+                <span className="tt-label bcb-tt-label">Open</span>
+                <span className="tt-val bcb-tt-val">{tooltip.d.o}</span>
               </div>
-              <div className="tt-row">
-                <span className="tt-label">High</span>
-                <span className="tt-val" style={{ color: upCol }}>
+              <div className="tt-row bcb-tt-row">
+                <span className="tt-label bcb-tt-label">High</span>
+                <span className="tt-val bcb-tt-val" style={{ color: upCol }}>
                   {tooltip.d.h}
                 </span>
               </div>
-              <div className="tt-row">
-                <span className="tt-label">Low</span>
-                <span className="tt-val" style={{ color: downCol }}>
+              <div className="tt-row bcb-tt-row">
+                <span className="tt-label bcb-tt-label">Low</span>
+                <span className="tt-val bcb-tt-val" style={{ color: downCol }}>
                   {tooltip.d.l}
                 </span>
               </div>
-              <div className="tt-row">
-                <span className="tt-label">Close</span>
-                <span className="tt-val">{tooltip.d.c}</span>
+              <div className="tt-row bcb-tt-row">
+                <span className="tt-label bcb-tt-label">Close</span>
+                <span className="tt-val bcb-tt-val">{tooltip.d.c}</span>
               </div>
             </div>
           )}
         </div>
       </div>
 
-      <div className="stats">
-        <div className="stat">
-          <div className="stat-label">Open</div>
-          <div className="stat-val">{last.o}</div>
+      <div className="stats bcb-stats">
+        <div className="stat bcb-stat">
+          <div className="stat-label bcb-stat-label">Open</div>
+          <div className="stat-val bcb-stat-val">{last.o}</div>
         </div>
-        <div className="stat">
-          <div className="stat-label">High</div>
-          <div className="stat-val" style={{ color: upCol }}>
+        <div className="stat bcb-stat">
+          <div className="stat-label bcb-stat-label">High</div>
+          <div className="stat-val bcb-stat-val" style={{ color: upCol }}>
             {last.h}
           </div>
         </div>
-        <div className="stat">
-          <div className="stat-label">Low</div>
-          <div className="stat-val" style={{ color: downCol }}>
+        <div className="stat bcb-stat">
+          <div className="stat-label bcb-stat-label">Low</div>
+          <div className="stat-val bcb-stat-val" style={{ color: downCol }}>
             {last.l}
           </div>
         </div>
-        <div className="stat">
-          <div className="stat-label">Close / Change</div>
-          <div className="stat-val" style={{ color: last.c >= last.o ? upCol : downCol }}>
-            {last.c} <span className="closeChangeValue">({change}%)</span>
+        <div className="stat bcb-stat">
+          <div className="stat-label bcb-stat-label">Close / Change</div>
+          <div className="stat-val bcb-stat-val" style={{ color: last.c >= last.o ? upCol : downCol }}>
+            {last.c} <span className="closeChangeValue bcb-closeChangeValue">({change}%)</span>
           </div>
         </div>
       </div>

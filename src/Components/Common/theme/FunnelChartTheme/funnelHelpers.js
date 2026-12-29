@@ -127,14 +127,14 @@ export const renderLabel = ({ stage, value, conversionRate, x, y, maxChars = 18,
 
   return (
     <React.Fragment>
-      <text x={x} y={y} textAnchor={anchor} fill="#111827" className="funnel-label">
+      <text x={x} y={y} textAnchor={anchor} fill="#111827" className="funnel-label bcb-funnel-label">
         {stageLines.map((line, index) => (
           <tspan key={`${stage}-${index}`} x={x} dy={index === 0 ? 0 : labelLineHeight}>
             {line}
           </tspan>
         ))}
       </text>
-      <text x={x} y={valueY} textAnchor={anchor} fill="#374151" className="funnel-value">
+      <text x={x} y={valueY} textAnchor={anchor} fill="#374151" className="funnel-value bcb-funnel-value">
         {valueLines.map((line, index) => (
           <tspan key={`${valueText}-${index}`} x={x} dy={index === 0 ? 0 : valueLineHeight}>
             {line}

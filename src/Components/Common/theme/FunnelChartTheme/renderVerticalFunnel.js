@@ -125,7 +125,7 @@ const VerticalFunnel = ({ columnBarData, metrics, innerHeight, innerWidth, maxVa
               })}
 
             {index > 0 && metrics.showDropRates && currentDevice !== 'mobile' && (
-              <text x={dropTextX} y={currentY - 6} textAnchor="end" className="funnel-drop-rate">
+              <text x={dropTextX} y={currentY - 6} textAnchor="end" className="funnel-drop-rate bcb-funnel-drop-rate">
                 {`${options?.funnelDownText} ${dropRate.toFixed(1)}%`}
               </text>
             )}

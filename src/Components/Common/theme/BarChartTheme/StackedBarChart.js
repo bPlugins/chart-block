@@ -115,21 +115,21 @@ const StackedBarChart = ({ attributes, device }) => {
   return (
     <div className="bchart-stacked-main-wapper">
       {/* TITLE */}
-      {options?.groupChartTitleShow && <h3 className="stacked-chart-title">{options?.chartTitle}</h3>}
+      {options?.groupChartTitleShow && <h3 className="stacked-chart-title bcb-stacked-chart-title">{options?.chartTitle}</h3>}
       {/* SUBTILE */}
-      {options?.groupSubTitleShow && <h3 className="stacked-subtitle-h3">{options?.chartSubTitle}</h3>}
+      {options?.groupSubTitleShow && <h3 className="stacked-subtitle-h3 bcb-stacked-subtitle-h3">{options?.chartSubTitle}</h3>}
       {/*LEGEND */}
-      <div className="stacked-chart-legend">
+      <div className="stacked-chart-legend bcb-stacked-chart-legend">
         {series.map((s) => (
-          <div key={s.id} className="stacked-chart-legend-item">
-            <span className="stacked-chart-legend-color" style={{ backgroundColor: s.color }}></span>
-            <span className="stacked-chart-legend-label">{s.name}</span>
+          <div key={s.id} className="stacked-chart-legend-item bcb-stacked-chart-legend-item">
+            <span className="stacked-chart-legend-color bcb-stacked-chart-legend-color" style={{ backgroundColor: s.color }}></span>
+            <span className="stacked-chart-legend-label bcb-stacked-chart-legend-label">{s.name}</span>
           </div>
         ))}
       </div>
       {/* Svg Wapper */}
       <div style={{ position: 'relative' }}>
-        <div ref={wrapRef} className="stack-svg-wapper" style={{ maxWidth: `${chartWidthPercent}%` }}>
+        <div ref={wrapRef} className="stack-svg-wapper bcb-stack-svg-wapper" style={{ maxWidth: `${chartWidthPercent}%` }}>
           <svg ref={svgRef} width={svgWidth} height={height} xmlns="http://www.w3.org/2000/svg">
             {/* Grid + Y labels */}
             {[...Array(gridCount + 1)].map((_, i) => {
@@ -146,11 +146,11 @@ const StackedBarChart = ({ attributes, device }) => {
                       stroke="#e5e7eb"
                       strokeDasharray="4 4"
                       vectorEffect="non-scaling-stroke"
-                      className="stack-grid-line"
+                      className="stack-grid-line bcb-stack-grid-line"
                       opacity="0.5"
                     />
                   )}
-                  <text x={stackPadding.left - 8} y={y + 4} textAnchor="end" fontSize="12" fill="#6b7280" className="stack-axios">
+                  <text x={stackPadding.left - 8} y={y + 4} textAnchor="end" fontSize="12" fill="#6b7280" className="stack-axios bcb-stack-axios">
                     {Math.round(value)}
                   </text>
                 </g>
@@ -158,7 +158,7 @@ const StackedBarChart = ({ attributes, device }) => {
             })}
 
             {/* Axis */}
-            <line x1={stackPadding.left} y1={stackPadding.top - 1} x2={stackPadding.left} y2={height - stackPadding.bottom + 1} stroke="#111" strokeWidth="2" className="stack-axios-line" />
+            <line x1={stackPadding.left} y1={stackPadding.top - 1} x2={stackPadding.left} y2={height - stackPadding.bottom + 1} stroke="#111" strokeWidth="2" className="stack-axios-line bcb-stack-axios-line" />
             <line
               x1={stackPadding.left}
               y1={height - stackPadding.bottom}
@@ -166,7 +166,7 @@ const StackedBarChart = ({ attributes, device }) => {
               y2={height - stackPadding.bottom}
               stroke="#111"
               strokeWidth="2"
-              className="stack-axios-line"
+              className="stack-axios-line bcb-stack-axios-line"
             />
 
             {/* Bars */}
@@ -193,11 +193,11 @@ const StackedBarChart = ({ attributes, device }) => {
                     );
                   })}
                   {/* TOTAL VALUE */}
-                  <text x={x + barWidth / 2} y={stackPadding.top + scaleY(stack) - 6} textAnchor="middle" fontSize="12" fill="#111" fontWeight="600" className="stack-value">
+                  <text x={x + barWidth / 2} y={stackPadding.top + scaleY(stack) - 6} textAnchor="middle" fontSize="12" fill="#111" fontWeight="600" className="stack-value bcb-stack-value">
                     {stack}
                   </text>
                   {/* X label */}
-                  <text x={x + barWidth / 2} y={height - stackPadding.bottom + 20} textAnchor="middle" fontSize="12" fill="#6b7280" className="stack-label" dy="10">
+                  <text x={x + barWidth / 2} y={height - stackPadding.bottom + 20} textAnchor="middle" fontSize="12" fill="#6b7280" className="stack-label bcb-stack-label" dy="10">
                     {c.name}
                   </text>
                 </g>
@@ -210,19 +210,19 @@ const StackedBarChart = ({ attributes, device }) => {
           {tooltip && (
             <div
               ref={tooltipRef}
-              className="stack-tooltip"
+              className="stack-tooltip bcb-stack-tooltip"
               style={{
                 left: tooltip.x,
                 top: tooltip.y,
               }}
             >
-              <div className="stack-tooltip-title">{tooltip.category}</div>
+              <div className="stack-tooltip-title bcb-stack-tooltip-title">{tooltip.category}</div>
 
               {tooltip.rows.map((r, i) => (
-                <div key={i} className="stack-tooltip-row">
-                  <span className="stack-tooltip-dot" style={{ background: r.color }} />
-                  <span className="stack-tooltip-name">{r.name}</span>
-                  <strong className="stack-tooltip-value">{r.value}</strong>
+                <div key={i} className="stack-tooltip-row bcb-stack-tooltip-row">
+                  <span className="stack-tooltip-dot bcb-stack-tooltip-dot" style={{ background: r.color }} />
+                  <span className="stack-tooltip-name bcb-stack-tooltip-name">{r.name}</span>
+                  <strong className="stack-tooltip-value bcb-stack-tooltip-value">{r.value}</strong>
                 </div>
               ))}
             </div>

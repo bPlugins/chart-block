@@ -552,7 +552,7 @@ const CommonData = ({ attributes, setAttributes }) => {
           </>
         ))}
 
-        <div className="addItem mt10 mb10">
+        <div className="addItem mt10 mb10 bcb-addItem">
           <Button label={__('Add New Dataset', 'chart-block')} onClick={addNewCategory}>
             <Dashicon icon="plus" />
             {__('Add New Dataset', 'chart-block')}
@@ -623,7 +623,7 @@ const CommonData = ({ attributes, setAttributes }) => {
             <Spacer marginTop={4} marginBottom={4} />
           </div>
         ))}
-        <div className="addItem mt10 mb10">
+        <div className="addItem mt10 mb10 bcb-addItem">
           <Button label={__('Add New Dataset', 'chart-block')} onClick={addNewSeries}>
             <Dashicon icon="plus" />
             {__('Add New Series', 'chart-block')}

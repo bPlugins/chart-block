@@ -137,29 +137,29 @@ const GroupChart = ({ attributes, device }) => {
   const onLeave = () => setTooltip({ visible: false });
 
   return (
-    <div className="group-two-wrapper">
-      <div className="chart-container">
+    <div className="group-two-wrapper bcb-group-two-wrapper">
+      <div className="chart-container bcb-chart-container">
         {/* HEADER */}
-        <div className="chart-header">
+        <div className="chart-header bcb-chart-header">
           {options?.groupChartTitleShow && (
             <>
-              <h2 className="chart-h2">{options?.chartTitle}</h2>
+              <h2 className="chart-h2 bcb-chart-h2">{options?.chartTitle}</h2>
             </>
           )}
           {/* SUBTILE */}
-          {options?.groupSubTitleShow && <h3 className="chart-subtitle-h3">{options?.chartSubTitle}</h3>}
+          {options?.groupSubTitleShow && <h3 className="chart-subtitle-h3 bcb-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
           {/* LEGEND */}
           <>
-            <div className="legend">
+            <div className="legend bcb-legend">
               {sortedSeries.map((series) => (
-                <div key={series.id} className="legend-item">
+                <div key={series.id} className="legend-item bcb-legend-item">
                   <div
-                    className="legend-color"
+                    className="legend-color bcb-legend-color"
                     style={{
                       backgroundColor: series.color,
                     }}
                   />
-                  <span className="legend-series-name">{series.name}</span>
+                  <span className="legend-series-name bcb-legend-series-name">{series.name}</span>
                 </div>
               ))}
             </div>
@@ -169,7 +169,7 @@ const GroupChart = ({ attributes, device }) => {
         {/* SVG WRAPPER */}
         <div
           ref={wrapperRef}
-          className="group-svg-wrapper"
+          className="group-svg-wrapper bcb-group-svg-wrapper"
           style={{
             height: svgHeight,
             overflowX: isScrollable ? 'auto' : 'hidden',
@@ -186,16 +186,16 @@ const GroupChart = ({ attributes, device }) => {
           >
             <g transform={`translate(${padding.left},${padding.top})`}>
               {/* AXIS */}
-              <line className="axis-line" x1="0" y1={innerHeight} x2={innerWidth} y2={innerHeight} stroke="#e5e7eb" strokeWidth="2" />
-              <line className="axis-line" x1="0" y1="0" x2="0" y2={innerHeight} stroke="#e5e7eb" strokeWidth="2" />
+              <line className="axis-line bcb-axis-line" x1="0" y1={innerHeight} x2={innerWidth} y2={innerHeight} stroke="#e5e7eb" strokeWidth="2" />
+              <line className="axis-line bcb-axis-line" x1="0" y1="0" x2="0" y2={innerHeight} stroke="#e5e7eb" strokeWidth="2" />
 
               {/* GRID + Y LABEL */}
               {yTicks.map((v) => (
                 <g key={v}>
                   {v !== 0 && (
-                    <line className="grid-line" x1="0" x2={innerWidth} y1={yScale(v)} y2={yScale(v)} stroke="#9da6b9" strokeDasharray="4 4" opacity="0.4" strokeWidth="1.5" />
+                    <line className="grid-line bcb-grid-line" x1="0" x2={innerWidth} y1={yScale(v)} y2={yScale(v)} stroke="#9da6b9" strokeDasharray="4 4" opacity="0.4" strokeWidth="1.5" />
                   )}
-                  <text className="y-label" x={-6} y={yScale(v)} textAnchor="end" dominantBaseline="middle" fontSize="12">
+                  <text className="y-label bcb-y-label" x={-6} y={yScale(v)} textAnchor="end" dominantBaseline="middle" fontSize="12">
                     {v}
                   </text>
                 </g>
@@ -250,7 +250,7 @@ const GroupChart = ({ attributes, device }) => {
                     })}
 
                     {/* CATEGORY LABEL */}
-                    <text className="category-label" x={ci * categoryWidth + categoryWidth / 2} y={innerHeight + 28} textAnchor="middle" fontSize="13">
+                    <text className="category-label bcb-category-label" x={ci * categoryWidth + categoryWidth / 2} y={innerHeight + 28} textAnchor="middle" fontSize="13">
                       <title>{labelText}</title>
                       {truncatedLabel}
                     </text>
@@ -263,7 +263,7 @@ const GroupChart = ({ attributes, device }) => {
           {tooltip.visible && (
             <div
               ref={tooltipRef}
-              className="group-tooltip"
+              className="group-tooltip bcb-group-tooltip"
               style={{
                 position: 'absolute',
                 left: tooltip.x,
@@ -272,12 +272,12 @@ const GroupChart = ({ attributes, device }) => {
                 zIndex: 999,
               }}
             >
-              <div className="group-tools-wapper">
-                <span className="group-tooltip-checkbox" style={{ background: tooltip.color }} />
-                <span className="group-tooltip-title">{tooltip.category}</span>
+              <div className="group-tools-wapper bcb-group-tools-wapper">
+                <span className="group-tooltip-checkbox bcb-group-tooltip-checkbox" style={{ background: tooltip.color }} />
+                <span className="group-tooltip-title bcb-group-tooltip-title">{tooltip.category}</span>
               </div>
 
-              <span className="group-labelsValue">
+              <span className="group-labelsValue bcb-group-labelsValue">
                 {tooltip.label}: {tooltip.value}
               </span>
             </div>

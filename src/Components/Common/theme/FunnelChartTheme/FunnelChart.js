@@ -117,14 +117,14 @@ const FunnelChart = ({ attributes = {}, device }) => {
       }}
     >
       {/* HEADER */}
-      <div className="chart-header">
+      <div className="chart-header bcb-chart-header">
         {options?.groupChartTitleShow && (
           <>
-            <h2 className="chart-h2">{options?.chartTitle}</h2>
+            <h2 className="chart-h2 bcb-chart-h2">{options?.chartTitle}</h2>
           </>
         )}
         {/* SUBTILE */}
-        {options?.groupSubTitleShow && <h3 className="chart-subtitle-h3">{options?.chartSubTitle}</h3>}
+        {options?.groupSubTitleShow && <h3 className="chart-subtitle-h3 bcb-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
       </div>
       <svg
         ref={svgRef}
@@ -132,7 +132,7 @@ const FunnelChart = ({ attributes = {}, device }) => {
         height={chartDimensions.height}
         viewBox={`0 0 ${chartDimensions.width} ${chartDimensions.height}`}
         preserveAspectRatio="xMinYMid meet"
-        className="funnel-chart-svg"
+        className="funnel-chart-svg bcb-funnel-chart-svg"
       >
         <g transform={`translate(${chartDimensions.padding.left}, ${chartDimensions.padding.top})`}>
           {funnelOrientation === 'horizontal' ? (

@@ -149,7 +149,7 @@ const ChartGeneral = ({ attributes, setAttributes }) => {
           </PanelRow>
         ))}
 
-        <div className="addItem mt10 mb10">
+        <div className="addItem mt10 mb10 bcb-addItem">
           <Button label={__('Add New Dataset', 'chart-block')} onClick={addDataset}>
             <Dashicon icon="plus" />
             {__('Add New Dataset', 'chart-block')}
@@ -250,7 +250,7 @@ const ChartGeneral = ({ attributes, setAttributes }) => {
           </PanelBody>
         ))}
 
-        <div className="addItem">
+        <div className="addItem bcb-addItem">
           <Button label={__('Add Dataset Value', 'chart-block')} onClick={addDatasetValue}>
             <Dashicon icon="plus" />
             {__('Add Dataset Value', 'chart-block')}

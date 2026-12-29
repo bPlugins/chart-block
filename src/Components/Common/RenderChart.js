@@ -56,8 +56,8 @@ const RenderChart = ({ attributes, isBackend = false }) => {
   return (
     <>
       {isDownload && (
-        <div className="downloadArea">
-          <div className="downloadChart" ref={downloadChart}>
+        <div className="downloadArea bcb-downloadArea">
+          <div className="downloadChart bcb-downloadChart" ref={downloadChart}>
             Download Chart
           </div>
         </div>

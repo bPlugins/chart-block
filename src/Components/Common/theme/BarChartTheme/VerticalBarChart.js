@@ -114,13 +114,13 @@ const VerticalBarChart = ({ attributes, device }) => {
       {/* header  */}
       {options?.chartTitleShow && <h2 className="bpbc-barchat-title"> {options?.chartTitle}</h2>}
       {/* SUBTILE */}
-      {options?.groupSubTitleShow && <h3 className="bar-subtitle-h3">{options?.chartSubTitle}</h3>}
+      {options?.groupSubTitleShow && <h3 className="bar-subtitle-h3 bcb-bar-subtitle-h3">{options?.chartSubTitle}</h3>}
       {/*label Show*/}
-      <div className="column-legend">
+      <div className="column-legend bcb-column-legend">
         {columnBarData?.map((data, index) => (
-          <div key={index} className="column-legend-item">
-            <div className="column-legend-color" style={{ backgroundColor: data.color }} />
-            <span className="column-legend-text">{data.label}</span>
+          <div key={index} className="column-legend-item bcb-column-legend-item">
+            <div className="column-legend-color bcb-column-legend-color" style={{ backgroundColor: data.color }} />
+            <span className="column-legend-text bcb-column-legend-text">{data.label}</span>
           </div>
         ))}
       </div>
@@ -145,7 +145,7 @@ const VerticalBarChart = ({ attributes, device }) => {
                   <line x1={padding.left} y1={g.y} x2={axisEndX + 20} y2={g.y} stroke={styles?.gridColor} strokeDasharray="4 4" opacity="0.4" strokeWidth="1" shapeRendering="crispEdges" />
                 )}
                 {/* Grid value */}
-                <text x={padding.left - 10} y={g.y + 4} textAnchor="end" fontSize="11" fill={styles?.valueColor} className="grid-value">
+                <text x={padding.left - 10} y={g.y + 4} textAnchor="end" fontSize="11" fill={styles?.valueColor} className="grid-value bcb-grid-value">
                   {Math.round(g.value)}
                 </text>
               </g>
@@ -194,7 +194,7 @@ const VerticalBarChart = ({ attributes, device }) => {
                     {formatValue(item?.value, maxValue)}
                   </text>
                   {/* Label */}
-                  <text x={centerX} y={dimensions?.height - padding.bottom + 25} textAnchor="middle" fontSize="12" fill={styles?.valueColor} className="barchartLabel">
+                  <text x={centerX} y={dimensions?.height - padding.bottom + 25} textAnchor="middle" fontSize="12" fill={styles?.valueColor} className="barchartLabel bcb-barchartLabel">
                     <title>{labelText}</title>
                     {truncatedLabel}
                   </text>
@@ -226,16 +226,16 @@ const VerticalBarChart = ({ attributes, device }) => {
         {/* frontend Show  Toolstip */}
         <div
           ref={tooltipRef}
-          className={`tools-tip-wapper ${!tooltip.visible ? 'hiding' : ''}`}
+          className={`tools-tip-wapper bcb-tools-tip-wapper ${!tooltip.visible ? 'hiding bcb-hiding' : ''}`}
           style={{
             left: tooltip.x,
             top: tooltip.y,
             transform: tooltip.flipped ? 'translate(-50%, 0)' : 'translate(-50%, -100%)',
           }}
         >
-          <div className="tools-top-label">{tooltip.label}</div>
-          <div className="tools-top-value-section">
-            <div className="tools-top-value-checkBox" style={{ backgroundColor: tooltip.color }} />
+          <div className="tools-top-label bcb-tools-top-label">{tooltip.label}</div>
+          <div className="tools-top-value-section bcb-tools-top-value-section">
+            <div className="tools-top-value-checkBox bcb-tools-top-value-checkBox" style={{ backgroundColor: tooltip.color }} />
             <div>{formatValue(tooltip?.value, maxValue)}</div>
           </div>
         </div>

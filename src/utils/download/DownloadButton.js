@@ -190,9 +190,9 @@ const DownloadButton = ({ columnBarData, categories, series, dataPoints, themeSt
   };
 
   return (
-    <div className="download-dropdown-container" ref={dropdownRef}>
-      <button className="download-button" onClick={() => setIsOpen(!isOpen)}>
-        <div className="button-flex">
+    <div className="download-dropdown-container bcb-download-dropdown-container" ref={dropdownRef}>
+      <button className="download-button bcb-download-button" onClick={() => setIsOpen(!isOpen)}>
+        <div className="button-flex bcb-button-flex">
           <span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -200,23 +200,23 @@ const DownloadButton = ({ columnBarData, categories, series, dataPoints, themeSt
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
           </span>
-          <span className="download-text">Download Sample</span>
+          <span className="download-text bcb-download-text">Download Sample</span>
         </div>
-        <svg className={`download-icon ${isOpen ? 'open' : ''}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg className={`download-icon bcb-download-icon ${isOpen ? 'open bcb-open' : ''}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
       </button>
 
       {isOpen && (
-        <div className="dropdown-menu">
-          <button className="dropdown-item" onClick={handleDownloadCSV}>
-            <span className="item-text">CSV</span>
+        <div className="dropdown-menu bcb-dropdown-menu">
+          <button className="dropdown-item bcb-dropdown-item" onClick={handleDownloadCSV}>
+            <span className="item-text bcb-item-text">CSV</span>
           </button>
-          <button className="dropdown-item" onClick={handleDownloadJSON}>
-            <span className="item-text">JSON</span>
+          <button className="dropdown-item bcb-dropdown-item" onClick={handleDownloadJSON}>
+            <span className="item-text bcb-item-text">JSON</span>
           </button>
-          <button className="dropdown-item" onClick={handleDownloadPNG}>
-            <span className="item-text">PNG</span>
+          <button className="dropdown-item bcb-dropdown-item" onClick={handleDownloadPNG}>
+            <span className="item-text bcb-item-text">PNG</span>
           </button>
         </div>
       )}

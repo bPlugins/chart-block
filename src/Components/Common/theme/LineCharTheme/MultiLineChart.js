@@ -223,29 +223,29 @@ const MultiLineChart = ({ categories, series, dataPoints, attributes, device }) 
   return (
     <div className="bclineChartMinWapper" ref={containerRef}>
       {/* HEADER */}
-      <div className="line-chart-header">
+      <div className="line-chart-header bcb-line-chart-header">
         {options?.groupChartTitleShow && (
           <>
-            <h2 className="line-chart-h2">{options?.chartTitle}</h2>
+            <h2 className="line-chart-h2 bcb-line-chart-h2">{options?.chartTitle}</h2>
           </>
         )}
         {/* SUBTILE */}
-        {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
+        {options?.groupSubTitleShow && <h3 className="line-chart-subtitle-h3 bcb-line-chart-subtitle-h3">{options?.chartSubTitle}</h3>}
       </div>
 
 
       {/* Legend */}
-      <div className="line-column-legend">
+      <div className="line-column-legend bcb-line-column-legend">
         {series?.map((data, index) => (
-          <div key={index} className="column-legend-item">
-            <div className="column-legend-color" style={{ backgroundColor: data.color }} />
-            <span className="column-legend-text">{data.name}</span>
+          <div key={index} className="column-legend-item bcb-column-legend-item">
+            <div className="column-legend-color bcb-column-legend-color" style={{ backgroundColor: data.color }} />
+            <span className="column-legend-text bcb-column-legend-text">{data.name}</span>
           </div>
         ))}
       </div>
 
       <div
-        className="lineChartSvgWapper"
+        className="lineChartSvgWapper bcb-lineChartSvgWapper"
         style={{
           position: 'relative',
           WebkitOverflowScrolling: 'touch',
@@ -257,7 +257,7 @@ const MultiLineChart = ({ categories, series, dataPoints, attributes, device }) 
           width={finalSvgWidth}
           height={height}
           preserveAspectRatio="xMidYMid meet"
-          className="lineChartSvg"
+          className="lineChartSvg bcb-lineChartSvg"
           // Mouse event
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
@@ -281,9 +281,9 @@ const MultiLineChart = ({ categories, series, dataPoints, attributes, device }) 
                     opacity="1"
                     vectorEffect="non-scaling-stroke"
                     shapeRendering="crispEdges"
-                    className="lineChartAxios"
+                    className="lineChartAxios bcb-lineChartAxios"
                   />
-                  <text x={-15} y={y} textAnchor="end" alignmentBaseline="middle" className="lineChartAxisText">
+                  <text x={-15} y={y} textAnchor="end" alignmentBaseline="middle" className="lineChartAxisText bcb-lineChartAxisText">
                     {Math.round(val)}
                   </text>
                 </g>
@@ -304,7 +304,7 @@ const MultiLineChart = ({ categories, series, dataPoints, attributes, device }) 
                     stroke="#a7acb0"
                     strokeWidth="1"
                     opacity="1"
-                    className="lineChartAxios"
+                    className="lineChartAxios bcb-lineChartAxios"
                     vectorEffect="non-scaling-stroke"
                     shapeRendering="crispEdges"
                   />
@@ -313,7 +313,7 @@ const MultiLineChart = ({ categories, series, dataPoints, attributes, device }) 
                     y={innerHeight + 30}
                     textAnchor={shouldRotate ? 'end' : 'middle'}
                     transform={shouldRotate ? `rotate(-45, ${x}, ${innerHeight + 20})` : ''}
-                    className="lineChartAxisText"
+                    className="lineChartAxisText bcb-lineChartAxisText"
                   >
                     {shouldRotate && d.categoryName.length > 12 //12 word aer basi hole ... hobe
                       ? `${d.categoryName.substring(0, 15)}...`
