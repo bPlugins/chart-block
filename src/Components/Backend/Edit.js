@@ -85,11 +85,12 @@ const Edit = (props) => {
   );
 };
 export default withSelect((select) => {
-  const { getDeviceType } = select('core/editor');
-  const currentPostId = select('core/editor').getCurrentPostId();
-  const bpivbType = select('core/editor').getCurrentPostType?.();
+  // The Widgets screen and the Customizer have no core/editor store.
+  const editor = select('core/editor');
+  const currentPostId = editor?.getCurrentPostId?.();
+  const bpivbType = editor?.getCurrentPostType?.();
   return {
-    device: getDeviceType()?.toLowerCase(),
+    device: editor ? editor.getDeviceType()?.toLowerCase() : 'desktop',
     currentPostId,
     bpivbType,
   };

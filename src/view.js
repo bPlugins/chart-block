@@ -23,8 +23,15 @@ document.addEventListener('DOMContentLoaded', () => {
   chartEls.forEach((chartEl) => {
     // const attributes = JSON.parse(chartEl.dataset.attributes);
 
-    const rawAttributes = JSON.parse(chartEl.dataset.attributes);
-    const attributes = sanitizeColors(migrateAttributes(rawAttributes));
+    // One unreadable data-attributes value must not stop the other charts on the page.
+    let attributes;
+    try {
+      attributes = sanitizeColors(migrateAttributes(JSON.parse(chartEl.dataset.attributes)));
+    } catch (error) {
+      console.error('Chart Block: a chart was skipped, its data could not be read.', error);
+      return;
+    }
+
     createRoot(chartEl).render(
       <>
         <Style attributes={attributes} id={chartEl.id} />

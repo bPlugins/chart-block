@@ -11,7 +11,9 @@ const css = (value) => sanitizeCSSValue(value);
 const Style = ({ attributes, id }) => {
   const { background, width, height, alignment, styles, options } = attributes;
 
-  const mainSl = `#${id}`;
+  // The id comes from the page's HTML, so it is escaped before it becomes a selector: a hand-typed
+  // wrapper id can't add CSS rules. The ids render.php and the editor print stay exactly the same.
+  const mainSl = `#${CSS.escape(id)}`;
   const chartSl = `${mainSl} .bChart`;
 
   const blockSl = `${mainSl} .bp-bchart-block`;
