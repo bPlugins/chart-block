@@ -143,7 +143,6 @@ const Style = ({ attributes, id }) => {
   const bcGaugeChartAnimated = `${bcGaugeChartWapper} .bcGaugeChartAnimated`;
   const bcGaugeChartlegendAnimated = `${bcGaugeChartAnimated} .bcGaugeChartlegendAnimated`;
   const bcGaugeChartSvg = `${bcGaugeChartWapper} .bcGaugeChartSvg`;
-  const bcActualValue = `${bcGaugeChartSvg} .bcActualValue`;
   const bcGaugeChartlegendText = `${bcGaugeChartSvg} .bcGaugeChartlegendText`;
 
   //Funnel Chart CSS
@@ -263,7 +262,6 @@ ${googleFontImport(getTypoCSS('', styles?.titleTypo)?.googleFontLink)}
     ${getTypoCSS(bcGaugeChartlegend, styles?.legendLabelTypo)?.styles}
 		${getTypoCSS(bcGaugeChartlegendText, styles?.legendValueTypo)?.styles}
 		${getTypoCSS(bcGaugeChartlegendAnimated, styles?.valueTypo)?.styles}
-		${getTypoCSS(bcActualValue, styles?.valueTypo)?.styles}
 
 
 
@@ -502,9 +500,6 @@ ${googleFontImport(getTypoCSS('', styles?.titleTypo)?.googleFontLink)}
 		}
     ${bcGaugeChartlegendAnimated}{
 		 color: ${css(styles?.valueColor)};
-		}
-    ${bcActualValue}{
-		 fill: ${css(styles?.valueColor)};
 		}
 
     ${bcGaugeChartlegendText}{
