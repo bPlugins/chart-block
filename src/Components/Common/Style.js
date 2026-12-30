@@ -11,9 +11,10 @@ const css = (value) => sanitizeCSSValue(value);
 const Style = ({ attributes, id }) => {
   const { background, width, height, alignment, styles, options } = attributes;
 
-  // The id comes from the page's HTML, so it is escaped before it becomes a selector: a hand-typed
-  // wrapper id can't add CSS rules. The ids render.php and the editor print stay exactly the same.
-  const mainSl = `#${CSS.escape(id)}`;
+  // The id comes from the page's HTML and becomes a selector, so only a plain CSS name is used: a hand-typed
+  // wrapper id can't add CSS rules. The ids render.php and the editor print are plain names.
+  // Any other id never matched its own rules. It keeps that look: `:not(*)` matches nothing.
+  const mainSl = CSS.escape(id) === id ? `#${id}` : ':not(*)';
   const chartSl = `${mainSl} .bChart`;
 
   const blockSl = `${mainSl} .bp-bchart-block`;
