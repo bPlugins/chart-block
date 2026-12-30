@@ -303,10 +303,6 @@ body.chart_block_page_chart-block-dashboard {
 		fill: none;
 	}
 
-	svg:first-child {
-		color: #f59e0b;
-	}
-
 	&:hover,
 	&:focus {
 		color: var(--bpl-dashboard-primary-color, #0b81ee);

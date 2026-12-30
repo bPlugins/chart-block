@@ -87,7 +87,7 @@ const GroupChartGeneral = ({ attributes, setAttributes, device }) => {
           __nextHasNoMarginBottom
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
+        <Notice status="premium" isIcon={false}>
           {__('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Front-end Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>

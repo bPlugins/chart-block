@@ -171,7 +171,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
           __nextHasNoMarginBottom
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
+        <Notice status="premium" isIcon={false}>
           {__('Stats and Grids Show/Hide, Currency Symbol, Front-end Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>

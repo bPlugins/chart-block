@@ -176,7 +176,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           max={1200}
         />
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
+        <Notice status="premium" isIcon={false}>
           {__('Values and Legend Show/Hide, Value Format, Color Scale, Front-end Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>

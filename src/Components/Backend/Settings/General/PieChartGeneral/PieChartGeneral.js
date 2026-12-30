@@ -183,7 +183,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
           />
         )}
         <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
+        <Notice status="premium" isIcon={false}>
           {__('Legend Show/Hide, Label Show/Hide, Value Format, Semi Circle Mode, Donut Mode Show/Hide, Front-end Download Button are available in Premium Version.', 'chart-block')}
         </Notice>
       </PanelBody>

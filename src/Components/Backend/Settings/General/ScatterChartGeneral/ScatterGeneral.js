@@ -262,7 +262,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           />
         )}
       <Spacer marginTop={4} marginBottom={4} />
-      <Notice status="premium" isIcon={true}>
+      <Notice status="premium" isIcon={false}>
         {__('Show Line, Grid Line (X/Y) Show/Hide are available in Premium Version.', 'chart-block')}
       </Notice>
       </PanelBody>
