@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useMemo, useState, useEffect, useRef } from 'react';
 import { getFrontendDevice } from '../../../../utils/stackedFunction';
 
@@ -244,7 +245,7 @@ const SimpleLineChart = ({ columnBarData, attributes, device }) => {
                   background: tooltip.data.color || '#4f46e5',
                 }}
               ></div>
-              <span className="bcSingleToolsValue">Value:</span>
+              <span className="bcSingleToolsValue">{__('Value:', 'chart-block')}</span>
               <strong className="bcSingleToolsValueText">{tooltip.data.value}</strong>
             </div>
           </div>

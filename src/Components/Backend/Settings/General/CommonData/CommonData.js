@@ -530,7 +530,7 @@ const CommonData = ({ attributes, setAttributes }) => {
           />
           {/* Download button */}
           <DownloadButton categories={categories} series={series} dataPoints={dataPoints} themeStyle={themeStyle} options={options} />
-          <Notice status="info">You can edit the sample file and re upload above.</Notice>
+          <Notice status="info">{__('You can edit the sample file and re upload above.', 'chart-block')}</Notice>
         </div>
 
         <Spacer marginTop={4} marginBottom={4} />

@@ -12,6 +12,9 @@ const getDeviceByWidth = () => {
 
 /* ---------- helpers ---------- */
 export const getNiceStep = (rawStep) => {
+  // All values zero: there is no step to work out, and 0 would never end the tick loop.
+  if (!(rawStep > 0)) return 1;
+
   const exponent = Math.floor(Math.log10(rawStep));
   const fraction = rawStep / Math.pow(10, exponent);
 
@@ -20,6 +23,9 @@ export const getNiceStep = (rawStep) => {
   if (fraction <= 5) return 5 * Math.pow(10, exponent);
   return 10 * Math.pow(10, exponent);
 };
+
+// Sums of decimals carry rounding noise (0.1 + 0.2 = 0.30000000000000004). It is dropped for display only.
+export const cleanNumber = (value) => (Number.isFinite(value) && !Number.isInteger(value) ? parseFloat(value.toPrecision(14)) : value);
 
 export const useUnifiedDevice = (editorDevice) => {
   const [device, setDevice] = useState(editorDevice || getDeviceByWidth());

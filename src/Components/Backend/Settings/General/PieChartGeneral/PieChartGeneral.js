@@ -59,7 +59,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label="Sub Title Show/Hide"
+          label={__('Sub Title Show/Hide', 'chart-block')}
           checked={options?.groupSubTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -100,7 +100,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
           <Device />
         </PanelRow>
         <UnitControl
-          value={options?.pieWidth[device]}
+          value={options?.pieWidth?.[device]}
           min={0}
           units={[perUnit(), pxUnit(), vhUnit(), remUnit(), vwUnit()]}
           onChange={(val) =>
@@ -200,7 +200,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
           {/* Download */}
           <DownloadButton columnBarData={columnBarData} themeStyle={themeStyle} />
 
-          <Notice status="info">You can edit the sample file and re upload above.</Notice>
+          <Notice status="info">{__('You can edit the sample file and re upload above.', 'chart-block')}</Notice>
         </div>
         <ItemsPanel
           {...{ attributes, setAttributes }}
@@ -212,7 +212,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
           }}
           ItemSettings={Panelitems}
           activeIndex={activeIndex}
-          itemLabel="Pie"
+          itemLabel={__('Pie', 'chart-block')}
           design="sortable"
         />
       </PanelBody>

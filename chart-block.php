@@ -26,6 +26,55 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 			}
 		}
 
+		/**
+		 * The saved settings of a chart as the value of its data-attributes attribute, escaped.
+		 *
+		 * Two kinds of text inside a chart used to break this value, and the chart was left out of the page:
+		 * - A typed entity such as &quot;. The browser turns it into a real quote, which ends the JSON text.
+		 *   Entities for a quote, a backslash or a control character are written the JSON way. Others stay.
+		 * - A shortcode that prints HTML ([caption], [audio], [chart_block id=6]): WordPress runs shortcodes
+		 *   inside the value. Then "[" is written as an entity, so that none runs. A shortcode that prints plain
+		 *   text, such as a year, keeps working in a chart title.
+		 *
+		 * @param array $attributes Block attributes.
+		 * @return string
+		 */
+		public static function chart_block_data_attribute( $attributes ) {
+			$json = preg_replace_callback( '/&(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);/i', static function ( $match ) {
+				$char = html_entity_decode( $match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+				return preg_match( '/^["\\\\\x00-\x1F]$/', $char ) ? substr( wp_json_encode( $char ), 1, -1 ) : $match[0];
+			}, (string) wp_json_encode( $attributes ) );
+			$value = esc_attr( $json );
+
+			return self::chart_block_shortcodes_break( $value ) ? str_replace( '[', '&#091;', $value ) : $value;
+		}
+
+		/**
+		 * Whether running the shortcodes found in an escaped data-attributes value makes its JSON unreadable.
+		 *
+		 * @param string $value Escaped attribute value.
+		 * @return bool
+		 */
+		private static function chart_block_shortcodes_break( $value ) {
+			static $is_checking = false;
+
+			if ( empty( $GLOBALS['shortcode_tags'] ) || ! preg_match( '/' . get_shortcode_regex() . '/', $value ) ) {
+				return false;
+			}
+
+			// A chart inside the text of a chart.
+			if ( $is_checking ) {
+				return true;
+			}
+
+			$is_checking = true;
+			$tags        = new WP_HTML_Tag_Processor( do_shortcode( "<div data-attributes='" . $value . "'></div>" ) );
+			$is_checking = false;
+			$result      = $tags->next_tag( 'div' ) ? $tags->get_attribute( 'data-attributes' ) : null;
+
+			return ! is_string( $result ) || null === json_decode( $result );
+		}
+
 		function chart_block_enqueueBlockAssets(){
 			$this->chart_block_registerChartJS();
 		}

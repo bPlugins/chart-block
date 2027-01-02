@@ -4,8 +4,12 @@ import VerticalFunnel from './renderVerticalFunnel';
 import HorizontalFunnel from './renderHorizontalFunnel';
 import { getFrontendDevice } from '../../../../utils/stackedFunction';
 
+// One shared list, so the effects below do not run again on every render.
+const NO_STAGES = [];
+
 const FunnelChart = ({ attributes = {}, device }) => {
-  const { columnBarData, options, styles } = attributes;
+  const { options, styles } = attributes;
+  const columnBarData = attributes.columnBarData || NO_STAGES;
   const { valueColor } = styles;
 
   const currentDevice = device ? device.toLowerCase() : getFrontendDevice();
@@ -50,12 +54,6 @@ const FunnelChart = ({ attributes = {}, device }) => {
 
   const chartWidth = useMemo(() => (funnelOrientation === 'horizontal' ? getHorizontalMinWidth(size.width || 500, columnBarData) : size.width || 500), [funnelOrientation, size.width, columnBarData]);
 
-  if (!columnBarData || columnBarData.length === 0) {
-    return null;
-  }
-
-  const maxValue = Math.max(...columnBarData.map((d) => d.value));
-
   const chartDimensions = useMemo(() => {
     let rawPadding =
       funnelOrientation === 'vertical' && currentDevice === 'mobile'
@@ -97,6 +95,13 @@ const FunnelChart = ({ attributes = {}, device }) => {
     funnelOrientation,
     userHeight,
   ]);
+
+  // After the hooks: React needs the same hooks on every render, also when the list gets empty.
+  if (columnBarData.length === 0) {
+    return null;
+  }
+
+  const maxValue = Math.max(...columnBarData.map((d) => d.value)) || 1;
 
   const innerWidth = Math.max(chartDimensions.width - chartDimensions.padding.left - chartDimensions.padding.right, 20);
   const innerHeight = Math.max(chartDimensions.height - chartDimensions.padding.top - chartDimensions.padding.bottom, 20);

@@ -177,7 +177,9 @@ export function GaugeChart({ attributes, device }) {
     return safeVal.toFixed(0);
   };
 
-  const renderArc = (startAngle, endAngle, color) => {
+  const renderArc = (startAngle, rangeEnd, color) => {
+    // An arc that ends where it starts draws nothing, so a full range stops a hair before the full circle.
+    const endAngle = Math.min(rangeEnd, startAngle + 359.99);
     const startRad = angleToRadians(startAngle);
     const endRad = angleToRadians(endAngle);
     const outerRadius = chartDimensions.radius;

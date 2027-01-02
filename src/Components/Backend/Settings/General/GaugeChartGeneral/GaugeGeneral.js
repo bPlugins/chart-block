@@ -375,7 +375,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
 
           {/* Download */}
           <DownloadButton gaugeChartData={gaugeChartData} themeStyle={themeStyle} />
-          <Notice status="info">You can edit the sample file and re upload above.</Notice>
+          <Notice status="info">{__('You can edit the sample file and re upload above.', 'chart-block')}</Notice>
         </div>
 
         <Spacer marginTop={4} marginBottom={4} />
@@ -391,7 +391,7 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
           }}
           ItemSettings={Panelitems}
           activeIndex={activeIndex}
-          itemLabel="Threshold"
+          itemLabel={__('Threshold', 'chart-block')}
           design="all"
         />
       </PanelBody>

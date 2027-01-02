@@ -34,6 +34,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 				],
 				'public'             => true,
 				'publicly_queryable' => false,
+				// A chart has no page of its own: its search result only led to the front page.
+				'exclude_from_search' => true,
 				'has_archive'        => false,
 				'show_in_rest'       => true,
 				'template_lock'      => 'all',

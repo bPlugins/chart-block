@@ -1109,6 +1109,7 @@ export const allStyles = {
       showGrid: true,
       upColor: '#16a34a',
       downColor: '#dc2626',
+      candlestickResponsive: true,
       candlestickChartWidth: {
         desktop: '',
         tablet: '',

@@ -31,76 +31,76 @@ export const pointStyles = [
 
 //my code 
 export const themeOptions = [
-  { label: 'Combo Chart', value: 'themeTen' },
-  { label: 'Bar Chart', value: 'themeOne' },
-  { label: 'Pie Chart', value: 'themeTwo' },
-  { label: 'Line Chart', value: 'themeThree' },
-  { label: 'Scatter Chart', value: 'themeFour' },
-  { label: 'Radar Chart', value: 'themeFive' },
-  { label: 'Gauge Chart', value: 'themeSix' },
-  { label: 'Funnel Chart', value: 'themeSeven' },
-  { label: 'Heatmap Chart', value: 'themeEight' },
-  { label: 'Candlestick Chart', value: 'themeNine' },
+  { label: __('Combo Chart', 'chart-block'), value: 'themeTen' },
+  { label: __('Bar Chart', 'chart-block'), value: 'themeOne' },
+  { label: __('Pie Chart', 'chart-block'), value: 'themeTwo' },
+  { label: __('Line Chart', 'chart-block'), value: 'themeThree' },
+  { label: __('Scatter Chart', 'chart-block'), value: 'themeFour' },
+  { label: __('Radar Chart', 'chart-block'), value: 'themeFive' },
+  { label: __('Gauge Chart', 'chart-block'), value: 'themeSix' },
+  { label: __('Funnel Chart', 'chart-block'), value: 'themeSeven' },
+  { label: __('Heatmap Chart', 'chart-block'), value: 'themeEight' },
+  { label: __('Candlestick Chart', 'chart-block'), value: 'themeNine' },
 ];
 
 // ThemePreview
 export const themePreview = [
   {
-    label: 'Combo Chart',
+    label: __('Combo Chart', 'chart-block'),
     value: 'themeTen',
     height: 'auto',
     width: '160px',
   },
   {
-    label: 'Bar Chart',
+    label: __('Bar Chart', 'chart-block'),
     value: 'themeOne',
     height: 'auto',
     width: '160px',
   },
   {
-    label: 'Pie Chart',
+    label: __('Pie Chart', 'chart-block'),
     value: 'themeTwo',
     height: 'auto',
     width: '160px',
   },
   {
-    label: 'Line Chart',
+    label: __('Line Chart', 'chart-block'),
     value: 'themeThree',
     height: 'auto',
     width: '160px',
   },
   {
-    label: 'Scatter Chart',
+    label: __('Scatter Chart', 'chart-block'),
     value: 'themeFour',
     height: 'auto',
     width: '160px',
   },
   {
-    label: 'Radar Chart',
+    label: __('Radar Chart', 'chart-block'),
     value: 'themeFive',
     height: 'auto',
     width: '160px',
   },
   {
-    label: 'Gauge Chart',
+    label: __('Gauge Chart', 'chart-block'),
     value: 'themeSix',
     height: 'auto',
     width: '160px',
   },
   {
-    label: 'Funnel Chart',
+    label: __('Funnel Chart', 'chart-block'),
     value: 'themeSeven',
     height: 'auto',
     width: '160px',
   },
   {
-    label: 'Heatmap Chart',
+    label: __('Heatmap Chart', 'chart-block'),
     value: 'themeEight',
     height: 'auto',
     width: '160px',
   },
   {
-    label: 'Candlestick Chart',
+    label: __('Candlestick Chart', 'chart-block'),
     value: 'themeNine',
     height: 'auto',
     width: '160px',
@@ -109,120 +109,120 @@ export const themePreview = [
 
 // BarChat Option
 export const barChartType = [
-	{ label: 'Column ', value: 'column' },
-	{ label: 'Grouped ', value: 'grouped' },
-	{ label: 'Stacked ', value: 'stacked' },
+	{ label: __('Column ', 'chart-block'), value: 'column' },
+	{ label: __('Grouped ', 'chart-block'), value: 'grouped' },
+	{ label: __('Stacked ', 'chart-block'), value: 'stacked' },
 ];
 // BarChat Option
 export const barChartOptions = [
-	{ label: 'Vertical', value: 'vertical' },
-	{ label: 'Horizontal', value: 'horizontal' },
+	{ label: __('Vertical', 'chart-block'), value: 'vertical' },
+	{ label: __('Horizontal', 'chart-block'), value: 'horizontal' },
 ];
 // BarChat "Value Format"
 export const barChartValueFormat = [
-	{ label: 'Number', value: 'number' },
-	{ label: 'Percent (%)', value: 'percent' },
+	{ label: __('Number', 'chart-block'), value: 'number' },
+	{ label: __('Percent (%)', 'chart-block'), value: 'percent' },
 ];
 
 export const pieChartValueFormat = [
-	{ label: 'Inside', value: 'inside' },
-	{ label: 'Outside', value: 'outside' },
+	{ label: __('Inside', 'chart-block'), value: 'inside' },
+	{ label: __('Outside', 'chart-block'), value: 'outside' },
 ];
 
 export const pieValueDisplayOptions = [
-	{ label: 'Number', value: 'number' },
-	{ label: 'Percentage', value: 'percentage' }
+	{ label: __('Number', 'chart-block'), value: 'number' },
+	{ label: __('Percentage', 'chart-block'), value: 'percentage' }
 ];
 
 // LineChat Option
 export const lineChartType = [
-	{ label: 'Simple', value: 'simple' },
-	{ label: 'Multi', value: 'multi' },
+	{ label: __('Simple', 'chart-block'), value: 'simple' },
+	{ label: __('Multi', 'chart-block'), value: 'multi' },
 ];
 export const lineChartStyle = [
-	{ label: 'Solid', value: 'solid' },
-	{ label: 'Dashed', value: 'dashed' },
-	{ label: 'Dotted', value: 'dotted' },
+	{ label: __('Solid', 'chart-block'), value: 'solid' },
+	{ label: __('Dashed', 'chart-block'), value: 'dashed' },
+	{ label: __('Dotted', 'chart-block'), value: 'dotted' },
 ];
 export const curveType = [
-	{ label: 'Linear', value: 'linear' },
-	{ label: 'Smooth', value: 'smooth' },
-	{ label: 'Step', value: 'step' },
+	{ label: __('Linear', 'chart-block'), value: 'linear' },
+	{ label: __('Smooth', 'chart-block'), value: 'smooth' },
+	{ label: __('Step', 'chart-block'), value: 'step' },
 ];
 export const pointStyle = [
-	{ label: 'Circle', value: 'circle' },
-	{ label: 'Square', value: 'square' },
-	{ label: 'Triangle', value: 'triangle' },
-	{ label: 'Plus', value: 'plus' },
-	{ label: 'Star', value: 'star' },
-	{ label: 'None', value: 'none' },
+	{ label: __('Circle', 'chart-block'), value: 'circle' },
+	{ label: __('Square', 'chart-block'), value: 'square' },
+	{ label: __('Triangle', 'chart-block'), value: 'triangle' },
+	{ label: __('Plus', 'chart-block'), value: 'plus' },
+	{ label: __('Star', 'chart-block'), value: 'star' },
+	{ label: __('None', 'chart-block'), value: 'none' },
 ];
 export const fillAreaType = [
-	{ label: 'None', value: 'none' },
-	{ label: 'Start - Fill To Bottom', value: 'start' },
-	{ label: 'End - Fill To Top', value: 'end' },
-	{ label: 'Between - Fill Between', value: 'between' },
+	{ label: __('None', 'chart-block'), value: 'none' },
+	{ label: __('Start - Fill To Bottom', 'chart-block'), value: 'start' },
+	{ label: __('End - Fill To Top', 'chart-block'), value: 'end' },
+	{ label: __('Between - Fill Between', 'chart-block'), value: 'between' },
 ];
 export const singleFillAreaType = [
-	{ label: 'None', value: 'none' },
-	{ label: 'Start - Fill To Bottom', value: 'start' },
-	{ label: 'End - Fill To Top', value: 'end' },
+	{ label: __('None', 'chart-block'), value: 'none' },
+	{ label: __('Start - Fill To Bottom', 'chart-block'), value: 'start' },
+	{ label: __('End - Fill To Top', 'chart-block'), value: 'end' },
 ];
 
 export const scatterPointStyle = [
-	{ label: 'Circle', value: 'circle' },
-	{ label: 'Square', value: 'square' },
-	{ label: 'Triangle', value: 'triangle' },
-	{ label: 'Plus', value: 'plus' },
-	{ label: 'Star', value: 'star' },
-	{ label: 'Diamond', value: 'diamond' },
+	{ label: __('Circle', 'chart-block'), value: 'circle' },
+	{ label: __('Square', 'chart-block'), value: 'square' },
+	{ label: __('Triangle', 'chart-block'), value: 'triangle' },
+	{ label: __('Plus', 'chart-block'), value: 'plus' },
+	{ label: __('Star', 'chart-block'), value: 'star' },
+	{ label: __('Diamond', 'chart-block'), value: 'diamond' },
 ];
 
 export const radarPointStyle = [
-	{ label: 'Circle', value: 'circle' },
-	{ label: 'Square', value: 'square' },
-	{ label: 'Triangle', value: 'triangle' },
-	{ label: 'Star', value: 'star' },
+	{ label: __('Circle', 'chart-block'), value: 'circle' },
+	{ label: __('Square', 'chart-block'), value: 'square' },
+	{ label: __('Triangle', 'chart-block'), value: 'triangle' },
+	{ label: __('Star', 'chart-block'), value: 'star' },
 ];
 
 // GaugeChart Option
 export const gaugeChartType = [
-	{ label: 'Full', value: 'full' },
-	{ label: 'Half', value: 'half' },
-	{ label: 'Quarter', value: 'quarter' },
-	{ label: 'Semi Circular', value: 'semicircular' },
+	{ label: __('Full', 'chart-block'), value: 'full' },
+	{ label: __('Half', 'chart-block'), value: 'half' },
+	{ label: __('Quarter', 'chart-block'), value: 'quarter' },
+	{ label: __('Semi Circular', 'chart-block'), value: 'semicircular' },
 ];
 // GaugeChart Option
 export const needleStyle = [
-	{ label: 'Line', value: 'line' },
-	{ label: 'Arrow', value: 'arrow' },
-	{ label: 'Triangle', value: 'triangle' },
+	{ label: __('Line', 'chart-block'), value: 'line' },
+	{ label: __('Arrow', 'chart-block'), value: 'arrow' },
+	{ label: __('Triangle', 'chart-block'), value: 'triangle' },
 ];
 // GaugeChart Option
 export const showValue = [
-	{ label: 'Inside Gauge', value: 'inside' },
-	{ label: 'Below Gauge', value: 'below' },
+	{ label: __('Inside Gauge', 'chart-block'), value: 'inside' },
+	{ label: __('Below Gauge', 'chart-block'), value: 'below' },
 ];
 
 //GaugeChart Label Format
 export const gaugeChartValueFormat = [
-	{ label: 'Number', value: 'number' },
-	{ label: 'Percentage', value: 'percentage' },
-	{ label: 'Currency', value: 'currency' },
+	{ label: __('Number', 'chart-block'), value: 'number' },
+	{ label: __('Percentage', 'chart-block'), value: 'percentage' },
+	{ label: __('Currency', 'chart-block'), value: 'currency' },
 ];
 
 // HeatmapChart Option
 export const cellShape = [
-	{ label: 'Square', value: 'square' },
-	{ label: 'Circle', value: 'circle' },
-	{ label: 'Rounded', value: 'rounded' },
+	{ label: __('Square', 'chart-block'), value: 'square' },
+	{ label: __('Circle', 'chart-block'), value: 'circle' },
+	{ label: __('Rounded', 'chart-block'), value: 'rounded' },
 ];
 export const colorScale = [
-	{ label: 'Sequential', value: 'sequential' },
-	{ label: 'Diverging', value: 'diverging' },
-	{ label: 'Custom', value: 'custom' },
+	{ label: __('Sequential', 'chart-block'), value: 'sequential' },
+	{ label: __('Diverging', 'chart-block'), value: 'diverging' },
+	{ label: __('Custom', 'chart-block'), value: 'custom' },
 ];
 export const heatmapValueFormat = [
-	{ label: 'Number', value: 'number' },
-	{ label: 'Percent (%)', value: 'percent' },
+	{ label: __('Number', 'chart-block'), value: 'number' },
+	{ label: __('Percent (%)', 'chart-block'), value: 'percent' },
 ];

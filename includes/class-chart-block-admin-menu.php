@@ -84,6 +84,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					$asset['version'],
 					true
 				);
+				wp_set_script_translations( 'chart-block-admin-dashboard-script', 'chart-block', CHART_BLOCK_DIR_PATH . 'languages' );
 			}
 		}
 	}

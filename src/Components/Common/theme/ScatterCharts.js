@@ -34,6 +34,9 @@ const ScatterCharts = ({ attributes, device }) => {
   //xMin, xMax, yMin, yMax Function
   const { xMin, xMax, yMin, yMax } = useMemo(() => {
     const allPoints = scatterData?.flatMap((s) => s.data);
+    // Nothing to measure yet: plain 0 to 100 axes.
+    if (!allPoints?.length) return { xMin: 0, xMax: 100, yMin: 0, yMax: 100 };
+
     return {
       xMin: Math.min(...allPoints.map((p) => p.x)),
       xMax: Math.max(...allPoints.map((p) => p.x)),
@@ -128,7 +131,9 @@ const ScatterCharts = ({ attributes, device }) => {
   }, [yMin, yMax]);
 
   //FormatNumber
-  const formatNumber = (value) => {
+  // The editor saves a typed number as text, so make it a number first.
+  const formatNumber = (rawValue) => {
+    const value = Number(rawValue) || 0;
     if (value >= 1_000_000) {
       return (value / 1_000_000).toFixed(0) + 'M';
     }

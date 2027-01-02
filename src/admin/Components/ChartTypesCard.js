@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { arrowRightIcon } from '../utils/icons';
 
 /**
@@ -11,17 +12,17 @@ import { arrowRightIcon } from '../utils/icons';
  * @param {string}   [props.cardTitle='Chart Types']
  * @param {string}   [props.seeAllLink='#/demos']  - Target of the "View All" link.
  */
-const ChartTypesCard = ({ chartTypes, cardTitle = 'Chart Types', seeAllLink = '#/demos' }) => {
+const ChartTypesCard = ({ chartTypes, cardTitle = __('Chart Types', 'chart-block'), seeAllLink = '#/demos' }) => {
 	if (!chartTypes?.length) return null;
 
 	return <div className='bcDashChartTypesCard bPlDashboardCard'>
 		<div className='bcDashChartTypesHeader'>
 			<div>
 				<h3>{cardTitle}</h3>
-				<p>Every chart type the Chart block can render — pick one from the block sidebar and feed it your data.</p>
+				<p>{__('Every chart type the Chart block can render — pick one from the block sidebar and feed it your data.', 'chart-block')}</p>
 			</div>
 
-			<a href={seeAllLink}>View All</a>
+			<a href={seeAllLink}>{__('View All', 'chart-block')}</a>
 		</div>
 
 		<div className='bcDashChartTypesGrid'>

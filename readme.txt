@@ -168,7 +168,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 6. Pie Chart Preview
 7. Pie Chart Settings One (Pro: Value Format, Label Show/Hide, Legend Show/Hide, Semi Circle, Donut, Front-end Download Button)
 8. Pie Chart Settings Two
-9. Line Chart Types: MultLine/Single
+9. Line Chart Types: MultiLine/Single
 10. Line Chart Settings One (Pro: Line Color, Curve Type, Point Style, Point Size, Fill Area)
 11. Line Chart Settings Two (Pro: Point Style, Point Size, Fill Area, Legend Show/Hide, Front-end Download Button)
 12. Line Chart Settings Three
@@ -181,7 +181,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 19. Gauge Chart Types
 20. Gauge Chart Settings One (Pro: Front-end Download Button)
 21. Gauge Chart Settings Two (Pro: Value Position, Value Format, Needle/Value Animation On/Off)
-22. Funnel Chart Types: Horizantal/ Vertical
+22. Funnel Chart Types: Horizontal/ Vertical
 23. Funnel Chart Settings One (Pro: Front-end Download Button, Neck Width, Funnel Gap, Percentages and Labels Show/Hide)
 24. Funnel Chart Settings Two
 25. Heatmap Chart Preview
@@ -189,14 +189,14 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 27. Heatmap Chart Settings Two
 28. Candlestick Chart Types: Candlestick/Hollow
 29. Candlestick Chart Types: HLC/OHLC
-30. Candlestick Chart Types: Heikin-Aswhi/Line
+30. Candlestick Chart Types: Heikin-Ashi/Line
 31. Candlestick Chart Types: Area
 32. Candlestick Chart Settings One (Pro: Currency Symbol, Grids Show/Hide)
 33. Candlestick Chart Settings Two (Pro: Stats Show/Hide, Front-end Download Button)
 34. Line Chart
 35. Bar Chart with Subtitle
 36. Pie Chart with Text, Background and Grid line color
-37. Rader Chart without Title
+37. Radar Chart without Title
 38. Doughnut Chart
 39. Polar Area Chart
 40. (Pro) Live Data Hub – Google Sheets: connect a public sheet

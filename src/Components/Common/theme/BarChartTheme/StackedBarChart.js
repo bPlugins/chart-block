@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, useEffect } from 'react';
 import { dedupeData, getFrontendDevice } from '../../../../utils/stackedFunction';
+import { cleanNumber } from '../../../../utils/groupchartFunction';
 
 const StackedBarChart = ({ attributes, device }) => {
   const { categories = [], series = [], dataPoints = [], options } = attributes;
@@ -29,12 +30,16 @@ const StackedBarChart = ({ attributes, device }) => {
     return map;
   }, [data]);
 
-  const maxTotal = useMemo(() => {
+  // Positive values stack up from zero, negative ones down. Without negative values minTotal is 0.
+  const { maxTotal, minTotal } = useMemo(() => {
     const totals = {};
+    const below = {};
     dataPoints.forEach((p) => {
-      totals[p.category_id] = (totals[p.category_id] || 0) + (Number(p.value) || 0);
+      const value = Number(p.value) || 0;
+      const side = value < 0 ? below : totals;
+      side[p.category_id] = (side[p.category_id] || 0) + value;
     });
-    return Math.max(...Object.values(totals), 0);
+    return { maxTotal: Math.max(...Object.values(totals), 0), minTotal: Math.min(...Object.values(below), 0) };
   }, [dataPoints]);
 
   const stackPadding = { top: 20, right: 20, bottom: 60, left: 50 };
@@ -54,8 +59,9 @@ const StackedBarChart = ({ attributes, device }) => {
   const stepX = innerWidth / safeCategoryCount;
 
   const barWidth = stepX * 0.6;
-  const safeMaxTotal = maxTotal > 0 ? maxTotal : 1;
-  const scaleY = (value) => innerHeight - (value / safeMaxTotal) * innerHeight;
+  const totalRange = maxTotal - minTotal;
+  const safeRange = totalRange > 0 ? totalRange : 1;
+  const scaleY = (value) => innerHeight - ((value - minTotal) / safeRange) * innerHeight;
 
   const gridCount = 5;
 
@@ -133,7 +139,7 @@ const StackedBarChart = ({ attributes, device }) => {
           <svg ref={svgRef} width={svgWidth} height={height} xmlns="http://www.w3.org/2000/svg">
             {/* Grid + Y labels */}
             {[...Array(gridCount + 1)].map((_, i) => {
-              const value = (maxTotal / gridCount) * i;
+              const value = minTotal + (totalRange / gridCount) * i;
               const y = stackPadding.top + scaleY(value);
               return (
                 <g key={`grid-${i}`}>
@@ -169,20 +175,32 @@ const StackedBarChart = ({ attributes, device }) => {
               className="stack-axios-line bcb-stack-axios-line"
             />
 
+            {/* Zero line, when values hang below it */}
+            {minTotal < 0 && (
+              <line x1={stackPadding.left} y1={stackPadding.top + scaleY(0)} x2={svgWidth - stackPadding.right} y2={stackPadding.top + scaleY(0)} stroke="#111" strokeWidth="1" className="stack-axios-line bcb-stack-axios-line" />
+            )}
+
             {/* Bars */}
             {categories.map((c, i) => {
               let stack = 0;
+              let stackBelow = 0;
               const x = stackPadding.left + stepX * i + (stepX - barWidth) / 2;
 
               return (
                 <g key={c.id} onMouseLeave={() => setTooltip(null)} onMouseMove={(e) => handleTooltipMove(e, c, series, valueMap)}>
                   {series.map((s) => {
                     const barValue = valueMap[`${c.id}_${s.id}`] || 0;
-                    const y0 = stack;
-                    stack += barValue;
-                    const rawHeight = scaleY(y0) - scaleY(stack);
+                    const isBelow = barValue < 0;
+                    const y0 = isBelow ? stackBelow : stack;
+                    const y1 = y0 + barValue;
+                    if (isBelow) {
+                      stackBelow = y1;
+                    } else {
+                      stack = y1;
+                    }
+                    const rawHeight = Math.abs(scaleY(y0) - scaleY(y1));
                     const segHeight = Math.max(rawHeight - GapStackBar, 0);
-                    const y = stackPadding.top + scaleY(stack) + GapStackBar / 2;
+                    const y = stackPadding.top + scaleY(Math.max(y0, y1)) + GapStackBar / 2;
 
                     return (
                       <g key={s.id}>
@@ -194,7 +212,7 @@ const StackedBarChart = ({ attributes, device }) => {
                   })}
                   {/* TOTAL VALUE */}
                   <text x={x + barWidth / 2} y={stackPadding.top + scaleY(stack) - 6} textAnchor="middle" fontSize="12" fill="#111" fontWeight="600" className="stack-value bcb-stack-value">
-                    {stack}
+                    {cleanNumber(stack + stackBelow)}
                   </text>
                   {/* X label */}
                   <text x={x + barWidth / 2} y={height - stackPadding.bottom + 20} textAnchor="middle" fontSize="12" fill="#6b7280" className="stack-label bcb-stack-label" dy="10">

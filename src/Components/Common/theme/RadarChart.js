@@ -199,8 +199,6 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
     [getSVGCoords, findClosestThrottled]
   );
 
-  if (!radarChartData.length) return null;
-
   /* -------------------- Dot Point Style -------------------- */
   const renderPointShape = useCallback(
     (s, p, isActive, key) => {
@@ -249,6 +247,9 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
     },
     [animated, dotR, pointStyle, radarPointSize]
   );
+
+  // After the hooks: React needs the same hooks on every render, also when the list gets empty.
+  if (!radarChartData.length) return null;
 
   /*** truncate + tooltip  ***/
 

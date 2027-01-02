@@ -82,7 +82,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
           <Device />
         </PanelRow>
         <RangeControl
-          value={options?.multiChartWidth[device]}
+          value={options?.multiChartWidth?.[device]}
           min={0}
           max={100}
           onChange={(val) =>
@@ -97,7 +97,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
           <Device />
         </PanelRow>
         <RangeControl
-          value={options?.multChartHeight[device]}
+          value={options?.multChartHeight?.[device]}
           min={300}
           max={2000}
           onChange={(val) =>
@@ -113,8 +113,8 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
           label={__('Orientation', 'chart-block')}
           value={options?.funnelOrientation}
           options={[
-            { label: 'Vertical', value: 'vertical' },
-            { label: 'Horizantal', value: 'horizontal' },
+            { label: __('Vertical', 'chart-block'), value: 'vertical' },
+            { label: __('Horizantal', 'chart-block'), value: 'horizontal' },
           ]}
           onChange={(val) =>
             setAttributes({
@@ -143,7 +143,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
           {/* Download */}
           <DownloadButton columnBarData={columnBarData} themeStyle={themeStyle} options={options} />
 
-          <Notice status="info">You can edit the sample file and re upload above.</Notice>
+          <Notice status="info">{__('You can edit the sample file and re upload above.', 'chart-block')}</Notice>
         </div>
         <ItemsPanel
           {...{ attributes, setAttributes }}
@@ -155,7 +155,7 @@ const FunnelChartGeneral = ({ attributes, setAttributes, activeIndex, device }) 
           }}
           ItemSettings={Panelitems}
           activeIndex={activeIndex}
-          itemLabel="Stages"
+          itemLabel={__('Stages', 'chart-block')}
           design="sortable"
         />
       </PanelBody>

@@ -1,4 +1,5 @@
 /* eslint-disable no-console */
+import { __ } from '@wordpress/i18n';
 import { useRef, useState } from 'react';
 import './ClipBoard.scss';
 
@@ -21,13 +22,13 @@ const ClipBoard = ({ shortCode }) => {
     const feedback = () => {
       setCopied(true);
       if (tooltip.current) {
-        tooltip.current.innerHTML = 'Copied Successfully!';
+        tooltip.current.textContent = __('Copied Successfully!', 'chart-block');
         tooltip.current.classList.add('copied');
       }
       setTimeout(() => {
         setCopied(false);
         if (tooltip.current) {
-          tooltip.current.innerHTML = 'Copy To Clipboard';
+          tooltip.current.textContent = __('Copy To Clipboard', 'chart-block');
           tooltip.current.classList.remove('copied');
         }
       }, 1500);
@@ -70,7 +71,7 @@ const ClipBoard = ({ shortCode }) => {
       <div className="chartBlockFrontShortCodeInner">
         <div className="chartBlockFrontShortCodeInputWrapper">
           <span ref={tooltip} className="chartBlockFrontShortCodeTooltip">
-            Copy To Clipboard
+            {__('Copy To Clipboard', 'chart-block')}
           </span>
 
           <div className="chartBlockFrontShortCodeInput">
@@ -89,7 +90,7 @@ const ClipBoard = ({ shortCode }) => {
           </div>
         </div>
         <div className="chartBlockFrontShortCodeHeader">
-          <span>Copy the shortcode and use it anywhere.</span>
+          <span>{__('Copy the shortcode and use it anywhere.', 'chart-block')}</span>
         </div>
       </div>
     </div>

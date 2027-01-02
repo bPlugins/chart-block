@@ -187,7 +187,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
           <Device />
         </PanelRow>
         <RangeControl
-          value={options?.radarChartSize[device] ?? undefined}
+          value={options?.radarChartSize?.[device] ?? undefined}
           initialPosition={0}
           max={1000}
           onChange={(val) =>
@@ -273,7 +273,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
           </div>
           {/* Download */}
           <DownloadButton scatterData={scatterData} themeStyle={themeStyle} />
-          <Notice status="info">You can edit the sample file and re upload above.</Notice>
+          <Notice status="info">{__('You can edit the sample file and re upload above.', 'chart-block')}</Notice>
         </div>
         <ItemsPanel
           {...{ attributes, setAttributes }}
@@ -293,7 +293,7 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex }) =
           }}
           ItemSettings={Panelitems}
           activeIndex={activeIndex}
-          itemLabel="Feature"
+          itemLabel={__('Feature', 'chart-block')}
           design="sortable"
         />
       </PanelBody>

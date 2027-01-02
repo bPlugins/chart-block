@@ -109,14 +109,17 @@ export const getResponsiveMetrics = (device, columnBarData, funnelGap) => {
   };
 };
 
+// A share of 0 can't be worked out (Infinity or NaN): show 0%.
+const finite = (rate) => (Number.isFinite(rate) ? rate : 0);
+
 export const calculateConversionRate = (index, columnBarData) => {
   if (index === 0) return 100;
-  return (columnBarData[index].value / columnBarData[0].value) * 100;
+  return finite((columnBarData[index].value / columnBarData[0].value) * 100);
 };
 
 export const calculateDropRate = (index, columnBarData) => {
   if (index === 0) return 0;
-  return ((columnBarData[index - 1].value - columnBarData[index].value) / columnBarData[index - 1].value) * 100;
+  return finite(((columnBarData[index - 1].value - columnBarData[index].value) / columnBarData[index - 1].value) * 100);
 };
 
 export const renderLabel = ({ stage, value, conversionRate, x, y, maxChars = 18, reservedStageLines, labelLineHeight, valueLineHeight, anchor = 'middle' }) => {

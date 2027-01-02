@@ -1,4 +1,6 @@
 import { withSelect } from '@wordpress/data';
+import { createInterpolateElement } from '@wordpress/element';
+import { __, sprintf } from '@wordpress/i18n';
 import Button from '../../../../bpl-tools/Components/Button/Button';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
 import ProAds from '../../../../bpl-tools/Admin/Welcome/ProAds';
@@ -30,32 +32,32 @@ const FACEBOOK_ICON = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 292 5
  * Default `helpItems` factory — used when the consumer doesn't pass its own.
  * Mirrors the four CTAs every bPlugins V4 dashboard ships with.
  */
-const defaultHelpItems = ({ slug, name = 'this plugin' }) => [
+const defaultHelpItems = ({ slug, name = __('this plugin', 'chart-block') }) => [
     {
-        title: 'Need any Assistance?',
-        description: 'Our Expert Support Team is always ready to help you out promptly.',
+        title: __('Need any Assistance?', 'chart-block'),
+        description: __('Our Expert Support Team is always ready to help you out promptly.', 'chart-block'),
         link: 'https://bplugins.com/support',
-        linkText: 'Contact Support',
+        linkText: __('Contact Support', 'chart-block'),
         image: supportThumbnail
     },
     {
         titleIcon: FACEBOOK_ICON,
-        title: 'Join Our Community',
-        description: 'Get tutorials, plugin updates, feature announcements, and support from other WordPress users.',
+        title: __('Join Our Community', 'chart-block'),
+        description: __('Get tutorials, plugin updates, feature announcements, and support from other WordPress users.', 'chart-block'),
         link: 'https://facebook.com/groups/1828495198556137',
-        linkText: 'Join Now →'
+        linkText: __('Join Now →', 'chart-block')
     },
     {
-        title: 'Request A Feature',
-        description: `Have an idea that would make ${name} even better? Let us know — we love hearing from you.`,
+        title: __('Request A Feature', 'chart-block'),
+        description: sprintf(/* translators: %s: plugin name. */ __('Have an idea that would make %s even better? Let us know — we love hearing from you.', 'chart-block'), name),
         link: 'https://bplugins.com/support/',
-        linkText: 'Submit Request →'
+        linkText: __('Submit Request →', 'chart-block')
     },
     {
-        title: `Loving ${name}? ⭐`,
-        description: "We're a small team pouring our heart into this plugin — your honest review keeps us going and helps other WordPress creators discover it. It only takes 30 seconds, and it means the world to us. 🙏",
+        title: sprintf(/* translators: %s: plugin name. */ __('Loving %s? ⭐', 'chart-block'), name),
+        description: __("We're a small team pouring our heart into this plugin — your honest review keeps us going and helps other WordPress creators discover it. It only takes 30 seconds, and it means the world to us. 🙏", 'chart-block'),
         link: slug ? `https://wordpress.org/support/plugin/${slug}/reviews/#new-post` : '',
-        linkText: 'Leave a Review'
+        linkText: __('Leave a Review', 'chart-block')
     }
 ];
 
@@ -75,10 +77,10 @@ const Welcome = (props) => {
         pages,
         chartTypes,
         startButton,
-        primaryCtaLabel = 'Get Started',
+        primaryCtaLabel = __('Get Started', 'chart-block'),
         tagline,
         layouts,
-        layoutsLabel = 'Layouts',
+        layoutsLabel = __('Layouts', 'chart-block'),
         gettingStartedTabs,
         helpItems,
         children,
@@ -90,7 +92,7 @@ const Welcome = (props) => {
     const firstName = currentUser?.name ? currentUser.name.split(/\s+/)[0] : '';
 
     const resolvedTagline = (() => {
-        const fallback = `Build faster in WordPress with ${name || 'this plugin'} — no code required.`;
+        const fallback = sprintf(/* translators: %s: plugin name. */ __('Build faster in WordPress with %s — no code required.', 'chart-block'), name || __('this plugin', 'chart-block'));
         const template = tagline || fallback;
         return template.replace('{firstName}', firstName);
     })();
@@ -106,20 +108,20 @@ const Welcome = (props) => {
                     <div className='bcDashWelcomeStatusRow'>
                         <span className='bcDashWelcomeStatus'>
                             <span className='bcDashWelcomeStatusDot' aria-hidden='true' />
-                            Plugin active
+                            {__('Plugin active', 'chart-block')}
                         </span>
 
                         <span className='bcDashWelcomePlan isFree'>
-                            Free Plan
+                            {__('Free Plan', 'chart-block')}
                         </span>
 
                         {version && <span className='bcDashWelcomeVer'>v{version}</span>}
                     </div>
 
-                    {name && <h2>Welcome to {name}</h2>}
+                    {name && <h2>{sprintf(/* translators: %s: plugin name. */ __('Welcome to %s', 'chart-block'), name)}</h2>}
 
                     <p className='bcDashWelcomeTagline'>
-                        {firstName ? <>Hi <strong>{firstName}</strong>, {resolvedTagline}</> : resolvedTagline}
+                        {firstName ? <>{createInterpolateElement(__('Hi <name />,', 'chart-block'), { name: <strong>{firstName}</strong> })} {resolvedTagline}</> : resolvedTagline}
                     </p>
 
                     {(BannerArt || thumbnail) && <div className='bcDashWelcomeBanner'>
@@ -146,11 +148,11 @@ const Welcome = (props) => {
 
                         <Button className='bcDashWelcomeBtn bcDashWelcomeBtnSecondary' href='#/demos'>
                             <GridIcon />
-                            View Demos
+                            {__('View Demos', 'chart-block')}
                         </Button>
 
                         <a className='bcDashWelcomeBtnGhost' href='#pricing'>
-                            Upgrade to Pro
+                            {__('Upgrade to Pro', 'chart-block')}
                             <ArrowRightIcon />
                         </a>
                     </div>

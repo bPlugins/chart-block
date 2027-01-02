@@ -38,8 +38,7 @@
 	<!-- ============================================================ LAYER: Pro badge -->
 	<g id="cbPro-badge" data-name="Pro badge">
 		<rect x="596" y="26" width="90" height="28" rx="14" fill="url(#cbProBadge)"/>
-		<path d="M609.6 45.4 L608.2 35.4 L613.1 39 L617 33.4 L620.9 39 L625.8 35.4 L624.4 45.4 Z" fill="#ffd25c"/>
-		<text x="658" y="45" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">PRO</text>
+		<text x="641" y="45" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">PRO</text>
 	</g>
 
 	<!-- ============================================================ LAYER: Feature tiles (2 x 2) -->

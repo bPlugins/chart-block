@@ -12,9 +12,9 @@ window.copyChartBlockAdminShortcode = (id) => {
   input.setSelectionRange(0, 99999); // Improved range for modern browsers
   document.execCommand('copy');
   
-  tooltip.innerHTML = __('Copied Successfully!', 'chart-block');
+  tooltip.textContent = __('Copied Successfully!', 'chart-block');
   setTimeout(() => {
-    tooltip.innerHTML = __('Copy To Clipboard', 'chart-block');
+    tooltip.textContent = __('Copy To Clipboard', 'chart-block');
   }, 1500);
 };
 

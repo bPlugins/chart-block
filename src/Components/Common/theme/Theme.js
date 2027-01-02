@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import Condition from './BarChartTheme/Condition';
 import CandlestickChart from './CandlestickChartTheme/CandlestickChart';
 import FunnelChart from './FunnelChartTheme/FunnelChart';
@@ -35,7 +36,7 @@ const Theme = (props) => {
     case 'themeTen':
       return <RenderChart {...props} />;
     default:
-      return <h2>Select a theme</h2>;
+      return <h2>{__('Select a theme', 'chart-block')}</h2>;
   }
 };
 

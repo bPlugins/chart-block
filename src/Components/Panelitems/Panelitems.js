@@ -72,7 +72,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           <TextControl
             value={columnBarData?.[index]?.label}
             label={__('Name :', 'chart-block')}
-            placeholder="Enter Your Label"
+            placeholder={__('Enter Your Label', 'chart-block')}
             onChange={(vl) =>
               setAttributes({
                 columnBarData: updateData(columnBarData, vl, index, 'label'),
@@ -88,7 +88,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               <TextControl
                 label={__('Group :', 'chart-block')}
                 value={columnBarData?.[index]?.group}
-                placeholder="Enter Group Name"
+                placeholder={__('Enter Group Name', 'chart-block')}
                 onChange={(vl) =>
                   setAttributes({
                     columnBarData: updateData(columnBarData, vl, index, 'group'),
@@ -135,7 +135,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
           <TextControl
             value={scatterData?.[index]?.name}
             label={__('Name :', 'chart-block')}
-            placeholder="Enter Your Name"
+            placeholder={__('Enter Your Name', 'chart-block')}
             onChange={(vl) =>
               setAttributes({
                 scatterData: updateData(scatterData, vl, index, 'name'),
@@ -244,7 +244,7 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               <TextControl
                 value={point?.label}
                 label={__('Label :', 'chart-block')}
-                placeholder="Enter Your Label"
+                placeholder={__('Enter Your Label', 'chart-block')}
                 onChange={(vl) =>
                   setAttributes({
                     scatterData: updateData(scatterData, vl, index, 'data', pointIndex, 'label'),
@@ -258,12 +258,12 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
               <div className="scatter-action-buttons">
                 <Tooltip text={__('Duplicate this Point ', 'chart-block')} placement="top" position="top">
                   <Button className="category-duplicate-button" icon={copyIcon} onClick={() => duplicatePoint(pointIndex, 'scatter')}>
-                    Duplicate
+                    {__('Duplicate', 'chart-block')}
                   </Button>
                 </Tooltip>
                 <Tooltip text={__('Remove this Point', 'chart-block')} placement="top" position="top">
                   <Button icon={closeIcon} className="removeDataset" onClick={() => removePoint(pointIndex, 'scatter')}>
-                    Remove
+                    {__('Remove', 'chart-block')}
                   </Button>
                 </Tooltip>
               </div>
@@ -349,12 +349,12 @@ const Panelitems = ({ attributes, setAttributes, arrKey, index }) => {
                   <div className="scatter-action-buttons">
                     <Tooltip text={__('Duplicate this Point ', 'chart-block')} placement="top" position="top">
                       <Button className="category-duplicate-button" icon={copyIcon} onClick={() => duplicatePoint(radarIndex, 'radar')}>
-                        Duplicate
+                        {__('Duplicate', 'chart-block')}
                       </Button>
                     </Tooltip>
                     <Tooltip text={__('Remove this Point', 'chart-block')} placement="top" position="top">
                       <Button icon={closeIcon} className="removeDataset" onClick={() => removePoint(radarIndex, 'radar')}>
-                        Remove
+                        {__('Remove', 'chart-block')}
                       </Button>
                     </Tooltip>
                   </div>

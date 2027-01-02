@@ -16,7 +16,7 @@ const GroupChartGeneral = ({ attributes, setAttributes, device }) => {
           <Device />
         </PanelRow>
         <RangeControl
-          value={options?.groupChartWidth[device]}
+          value={options?.groupChartWidth?.[device]}
           min={0}
           max={100}
           onChange={(val) =>
@@ -31,7 +31,7 @@ const GroupChartGeneral = ({ attributes, setAttributes, device }) => {
           <Device />
         </PanelRow>
         <RangeControl
-          value={options?.groupChartHeight[device]}
+          value={options?.groupChartHeight?.[device]}
           min={0}
           max={2000}
           onChange={(val) =>
@@ -54,7 +54,7 @@ const GroupChartGeneral = ({ attributes, setAttributes, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label="Title Show/Hide"
+          label={__('Title Show/Hide', 'chart-block')}
           checked={options?.groupChartTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -77,7 +77,7 @@ const GroupChartGeneral = ({ attributes, setAttributes, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label="Sub Title Show/Hide"
+          label={__('Sub Title Show/Hide', 'chart-block')}
           checked={options?.groupSubTitleShow}
           onChange={(val) =>
             setAttributes({

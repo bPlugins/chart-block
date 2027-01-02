@@ -18,9 +18,9 @@ function migrateAttributes(attributes) {
 }
 
 
-document.addEventListener('DOMContentLoaded', () => {
+const renderCharts = () => {
   const chartEls = document.querySelectorAll('.wp-block-b-chart-chart');
-  chartEls.forEach((chartEl) => {
+  chartEls.forEach((chartEl, index) => {
     // const attributes = JSON.parse(chartEl.dataset.attributes);
 
     // One unreadable data-attributes value must not stop the other charts on the page.
@@ -33,9 +33,14 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    // The styles hang on a class this script gives to this one element, not on the id found in the HTML: a typed
+    // id such as "page" can belong to another part of the page.
+    const scope = `bchart-scope-${index + 1}`;
+    chartEl.classList.add(scope);
+
     createRoot(chartEl).render(
       <>
-        <Style attributes={attributes} id={chartEl.id} />
+        <Style attributes={attributes} id={chartEl.id} scope={scope} />
 
         <div className="bp-bchart-block">
           <Theme attributes={attributes} />
@@ -45,4 +50,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     chartEl?.removeAttribute('data-attributes');
   });
-});
+};
+
+// An optimisation plugin can load this script after the page is ready, when DOMContentLoaded has already fired.
+if ('loading' === document.readyState) {
+  document.addEventListener('DOMContentLoaded', renderCharts);
+} else {
+  renderCharts();
+}

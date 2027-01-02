@@ -1,36 +1,36 @@
-# Copyright (C) 2026 bPlugins
+# Copyright (C) 2027 bPlugins
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T06:21:35+00:00\n"
 "Project-Id-Version: Chart Block 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chart-block\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2027-01-02T03:32:49+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: chart-block\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: plugin.php:5
+#: plugin.php
 msgid "Chart Block"
 msgstr ""
 
 #. Description of the plugin
-#: plugin.php:7
+#: plugin.php
 msgid "Represent your data by symbols, such as bars, lines, or pie charts."
 msgstr ""
 
 #. Author of the plugin
-#: plugin.php:15
+#: plugin.php
 msgid "bPlugins"
 msgstr ""
 
 #. Author URI of the plugin
-#: plugin.php:17
+#: plugin.php
 msgid "https://bplugins.com"
 msgstr ""
 
@@ -49,6 +49,7 @@ msgid "Add New "
 msgstr ""
 
 #: includes/class-chart-block-cpt.php:25
+#: build/admin/dashboard.js:1
 msgid "Add New Chart"
 msgstr ""
 
@@ -84,16 +85,17 @@ msgstr ""
 msgid "Chart updated"
 msgstr ""
 
-#: includes/class-chart-block-cpt.php:54
+#: includes/class-chart-block-cpt.php:56
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-chart-block-cpt.php:55
+#: includes/class-chart-block-cpt.php:57
 msgid "Date"
 msgstr ""
 
-#: includes/class-chart-block-cpt.php:64
+#: includes/class-chart-block-cpt.php:66
 #: build/admin-post.js:1
+#: build/index.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
@@ -131,10 +133,12 @@ msgid "This chart is password protected."
 msgstr ""
 
 #: plugin.php:73
+#: build/admin/dashboard.js:1
 msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/admin-post.js:1
+#: build/index.js:1
 msgid "Copied Successfully!"
 msgstr ""
 
@@ -461,6 +465,7 @@ msgid "Clear filter"
 msgstr ""
 
 #: build/admin/dashboard.js:1
+#: build/index.js:1
 msgid "Feature"
 msgstr ""
 
@@ -505,6 +510,22 @@ msgid "Upgrade Pro"
 msgstr ""
 
 #: build/admin/dashboard.js:1
+msgid "Welcome"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Demos"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Settings"
+msgstr ""
+
+#: build/admin/dashboard.js:1
 msgid "Release Notes(Changelog)..."
 msgstr ""
 
@@ -520,6 +541,558 @@ msgstr ""
 #: build/admin/dashboard.js:1
 #, js-format
 msgid "%s Pro features"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Chart Types"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Every chart type the Chart block can render — pick one from the block sidebar and feed it your data."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "View All"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "ShortCode"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Add a New Item"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create your saved entry from your plugin's admin list — set the source, options, and design."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Each saved entry exposes a shortcode you can copy from the list table."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Paste It Anywhere"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Drop the shortcode into any post, page, widget area, or theme template to render it."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Open the Block Editor"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Edit any post or page where you want this plugin's output to appear."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Insert the Block"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Click + (Add block), search for the plugin's block, and insert it."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Configure Inline"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Tune options from the sidebar — every change previews live."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pick how you'd like to embed your output — the steps below adapt to your editor."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Open Documentation →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get Started"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Layouts"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Build faster in WordPress with %s — no code required."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "this plugin"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Request A Feature"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Have an idea that would make %s even better? Let us know — we love hearing from you."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Loving %s? ⭐"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "We're a small team pouring our heart into this plugin — your honest review keeps us going and helps other WordPress creators discover it. It only takes 30 seconds, and it means the world to us. 🙏"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Plugin active"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Free Plan"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Hi <name />,"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "View Demos"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Combo Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Line, bar, pie, radar, doughnut or polar area (Chart.js)"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Bar Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Vertical, grouped & stacked"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Pie Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Labels, start angle, separated segments"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Line Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Single & multi-series"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Scatter Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Plot X/Y data points"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Radar Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Compare multiple metrics"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Gauge Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Full, half & quarter circle"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Funnel Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Vertical & horizontal"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Heatmap Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Density across a matrix"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Candlestick Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "OHLC, HLC & Heikin-Ashi"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Chart Block is a powerful and flexible chart plugin for WordPress that transforms your data into beautiful, interactive visualizations. Chart Block offers over 9 chart types, responsive design, and deep customization—all within the native Gutenberg block editor."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Turn any dataset into a beautiful, interactive chart — right inside the block editor, no code required."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Combo"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Bar"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Pie"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Line"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Scatter"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Radar"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Gauge"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Funnel"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Heatmap"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#: build/index.js:1
+msgid "Candlestick"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create a Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Go to <code>Chart → Add New</code>, build your chart with the Chart block, and publish."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "From the Chart list, copy the <code>[chart_block id=\"…\"]</code> shortcode for your chart."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "View All Charts"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Drop the shortcode into any post, page, widget area, or theme template to render your chart."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Edit any post or page where you want your chart to appear."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Click <strong>+</strong> (Add block), search for <code>Chart</code>, and insert it."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Add Your Data"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pick a chart type, then edit labels, datasets and colors from the sidebar — every change previews live."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Elementor"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create a Chart first"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Build the chart as a ShortCode entry — it carries the data and design across editors."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Open the Elementor Editor"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Edit any page in Elementor where you want the chart."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Use the ShortCode Widget"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Drop Elementor's ShortCode widget into a section and paste <code>[chart_block id=\"X\"]</code> — your chart renders instantly."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Theme / PHP"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Build the Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create the ShortCode entry as usual, then copy its ID."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Manage Charts"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Drop into a Template File"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "In any theme template, call <code>echo do_shortcode('[chart_block id=\"123\"]');</code> where you want the chart."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Style if Needed"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Wrap the call in your own container to control width, spacing, or background per template."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Advanced Controls: Donut & Semi-circle mode on the Pie chart."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Professional Styling: Show/hide switches for the Legend, Grid and value labels, and a value format, on the new chart types."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Enhanced Visuals: Point Style, Point Size and Fill Area on the new single-line and multi-line charts; Line Color and Curve Type on the single-line chart."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Front-end Download Button: A download button for visitors, shown or hidden on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Animation Controls: Turn the gauge needle and value animation on or off."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Customization: Currency Symbols, Heatmap color scales and custom Low/Medium/High heatmap colors."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Live Data Connecting (Google Sheets & WooCommerce Orders)"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Create Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "See All Demos"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Bar Charts"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Vertical Bar Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Horizontal Bar Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Grouped Bar Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Stacked Bar Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Line Charts"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Multiple Line Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Single Line Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Full Gauge Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Half Circle Gauge Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Quarter Circle Gauge Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Semi Circle Gauge Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Vertical Funnel Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Horizontal Funnel Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Hollow Candlestick Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "OHLC Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Heikin-Ashi Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "HLC Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Area Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Line-chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Rader Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid " Doughnut Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Polar Area Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Buy Now ➜"
 msgstr ""
 
 #: build/admin/dashboard.js:1
@@ -571,27 +1144,51 @@ msgid "Google Fonts are off: nothing is loaded from Google"
 msgstr ""
 
 #: build/index.js:1
+#: build/view.js:1
+msgid "Open"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "High"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Low"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Close"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Close / Change"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Download Chart"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Value:"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Select a theme"
+msgstr ""
+
+#: build/index.js:1
 msgid "General"
 msgstr ""
 
 #: build/index.js:1
 msgid "Style"
-msgstr ""
-
-#: build/index.js:1
-msgid "Line"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bar"
-msgstr ""
-
-#: build/index.js:1
-msgid "Pie"
-msgstr ""
-
-#: build/index.js:1
-msgid "Radar"
 msgstr ""
 
 #: build/index.js:1
@@ -639,11 +1236,155 @@ msgid "Triangle"
 msgstr ""
 
 #: build/index.js:1
-msgid "Palette"
+msgid "Column "
+msgstr ""
+
+#: build/index.js:1
+msgid "Grouped "
+msgstr ""
+
+#: build/index.js:1
+msgid "Stacked "
+msgstr ""
+
+#: build/index.js:1
+msgid "Vertical"
+msgstr ""
+
+#: build/index.js:1
+msgid "Horizontal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Number"
+msgstr ""
+
+#: build/index.js:1
+msgid "Percent (%)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Inside"
+msgstr ""
+
+#: build/index.js:1
+msgid "Outside"
+msgstr ""
+
+#: build/index.js:1
+msgid "Percentage"
+msgstr ""
+
+#: build/index.js:1
+msgid "Simple"
+msgstr ""
+
+#: build/index.js:1
+msgid "Multi"
+msgstr ""
+
+#: build/index.js:1
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js:1
+msgid "Linear"
+msgstr ""
+
+#: build/index.js:1
+msgid "Smooth"
+msgstr ""
+
+#: build/index.js:1
+msgid "Step"
+msgstr ""
+
+#: build/index.js:1
+msgid "Square"
+msgstr ""
+
+#: build/index.js:1
+msgid "Plus"
+msgstr ""
+
+#: build/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+msgid "Start - Fill To Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "End - Fill To Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Between - Fill Between"
+msgstr ""
+
+#: build/index.js:1
+msgid "Diamond"
+msgstr ""
+
+#: build/index.js:1
+msgid "Full"
+msgstr ""
+
+#: build/index.js:1
+msgid "Half"
+msgstr ""
+
+#: build/index.js:1
+msgid "Quarter"
+msgstr ""
+
+#: build/index.js:1
+msgid "Semi Circular"
+msgstr ""
+
+#: build/index.js:1
+msgid "Arrow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Inside Gauge"
+msgstr ""
+
+#: build/index.js:1
+msgid "Below Gauge"
+msgstr ""
+
+#: build/index.js:1
+msgid "Currency"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rounded"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sequential"
+msgstr ""
+
+#: build/index.js:1
+msgid "Diverging"
 msgstr ""
 
 #: build/index.js:1
 msgid "Custom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Palette"
 msgstr ""
 
 #: build/index.js:1
@@ -668,10 +1409,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Enter URL"
-msgstr ""
-
-#: build/index.js:1
-msgid "Solid"
 msgstr ""
 
 #: build/index.js:1
@@ -806,14 +1543,6 @@ msgid "Hover"
 msgstr ""
 
 #: build/index.js:1
-msgid "Dashed"
-msgstr ""
-
-#: build/index.js:1
-msgid "Dotted"
-msgstr ""
-
-#: build/index.js:1
 msgid "Double"
 msgstr ""
 
@@ -923,10 +1652,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Visible"
-msgstr ""
-
-#: build/index.js:1
-msgid "None"
 msgstr ""
 
 #: build/index.js:1
@@ -1114,7 +1839,15 @@ msgid "Name :"
 msgstr ""
 
 #: build/index.js:1
+msgid "Enter Your Label"
+msgstr ""
+
+#: build/index.js:1
 msgid "Group :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter Group Name"
 msgstr ""
 
 #: build/index.js:1
@@ -1123,6 +1856,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter Your Name"
 msgstr ""
 
 #: build/index.js:1
@@ -1279,6 +2016,14 @@ msgid "Row %d: Invalid CSS color"
 msgstr ""
 
 #: build/index.js:1
+msgid "Download Sample"
+msgstr ""
+
+#: build/index.js:1
+msgid "Chart SVG not found! Make sure the chart is rendering in the editor."
+msgstr ""
+
+#: build/index.js:1
 msgid "Bar Chart Type"
 msgstr ""
 
@@ -1311,6 +2056,10 @@ msgid "Sub Title Name :"
 msgstr ""
 
 #: build/index.js:1
+msgid "Sub Title Show/Hide"
+msgstr ""
+
+#: build/index.js:1
 msgid "Axios Show/Hide"
 msgstr ""
 
@@ -1335,6 +2084,10 @@ msgid ""
 "❌ Missing data in file:\n"
 "Example fields: label, value, color \n"
 "New Product, 50, #f63b95ff "
+msgstr ""
+
+#: build/index.js:1
+msgid "You can edit the sample file and re upload above."
 msgstr ""
 
 #: build/index.js:1
@@ -1451,7 +2204,15 @@ msgid "Title Name :"
 msgstr ""
 
 #: build/index.js:1
+msgid "Title Show/Hide"
+msgstr ""
+
+#: build/index.js:1
 msgid "Stack Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stack Space Show/Hide"
 msgstr ""
 
 #: build/index.js:1
@@ -1670,14 +2431,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Scatter Chart Header"
-msgstr ""
-
-#: build/index.js:1
-msgid "Title Show/Hide"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sub Title Show/Hide"
 msgstr ""
 
 #: build/index.js:1
@@ -2117,6 +2870,10 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
+msgid "Threshold"
+msgstr ""
+
+#: build/index.js:1
 msgid "Funnel Chart Settings"
 msgstr ""
 
@@ -2129,11 +2886,19 @@ msgid "Orientation"
 msgstr ""
 
 #: build/index.js:1
+msgid "Horizantal"
+msgstr ""
+
+#: build/index.js:1
 msgid "Labels and Percentages Show/Hide, Funnel Gap, Neck Width(%), Front-end Download Button are available in Premium Version."
 msgstr ""
 
 #: build/index.js:1
 msgid "Funnel Chart Stages"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stages"
 msgstr ""
 
 #: build/index.js:1
@@ -2197,6 +2962,10 @@ msgid ""
 "❌ Missing data in file:\n"
 "Example fields: label, group, value\n"
 "Mon, Jan, 12"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cells"
 msgstr ""
 
 #: build/index.js:1
@@ -2273,6 +3042,30 @@ msgid "Chart Type"
 msgstr ""
 
 #: build/index.js:1
+msgid "Hollow"
+msgstr ""
+
+#: build/index.js:1
+msgid "OHLC"
+msgstr ""
+
+#: build/index.js:1
+msgid "Heikin-Ashi"
+msgstr ""
+
+#: build/index.js:1
+msgid "HLC"
+msgstr ""
+
+#: build/index.js:1
+msgid "Area"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show Axis Labels"
+msgstr ""
+
+#: build/index.js:1
 msgid "Up Candle Color :"
 msgstr ""
 
@@ -2341,6 +3134,10 @@ msgid ""
 "❌ Missing data in file:\n"
 "Example fields: d, o, h, l, c\n"
 "2026-03-01, 150, 155, 148, 152"
+msgstr ""
+
+#: build/index.js:1
+msgid "Candle"
 msgstr ""
 
 #: build/index.js:1
@@ -2585,6 +3382,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Chart in right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/block.json

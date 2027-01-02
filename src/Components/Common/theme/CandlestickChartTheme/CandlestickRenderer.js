@@ -1,4 +1,5 @@
 import { UP, DOWN, PAD } from './CandlestickUtils';
+import { resolveCanvasColor } from '../../../../utils/canvasColor';
 
 const GRID = 'rgba(0,0,0,0.15)';
 const TEXT = '#666';
@@ -38,8 +39,8 @@ export const drawChart = (cv, plotData, currentType, hoveredIdx, options = {}, s
 
   ctx.clearRect(0, 0, W, H);
 
-  const gridLineColor = styles?.gridColor || GRID;
-  const axisColor = styles?.candlestickLabelColor || TEXT;
+  const gridLineColor = resolveCanvasColor(cv, styles?.gridColor) || GRID;
+  const axisColor = resolveCanvasColor(cv, styles?.candlestickLabelColor) || TEXT;
   const fontSize = 12;
   const fontFamily = 'Manrope, sans-serif';
 
@@ -116,8 +117,8 @@ export const drawChart = (cv, plotData, currentType, hoveredIdx, options = {}, s
     });
     ctx.stroke();
   } else {
-    const upCol = options?.upColor || UP;
-    const downCol = options?.downColor || DOWN;
+    const upCol = resolveCanvasColor(cv, options?.upColor) || UP;
+    const downCol = resolveCanvasColor(cv, options?.downColor) || DOWN;
 
     plotData.forEach((d, i) => {
       const x = left + i * bw + bw / 2;

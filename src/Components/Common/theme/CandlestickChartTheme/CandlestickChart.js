@@ -1,6 +1,8 @@
+import { __ } from '@wordpress/i18n';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { generateDummyData, getHeikinAshiData, UP, DOWN, PAD } from './CandlestickUtils';
 import { drawChart } from './CandlestickRenderer';
+import { useUnifiedDevice } from '../../../../utils/groupchartFunction';
 
 const ChartExplorer = ({ attributes, device }) => {
   const canvasRef = useRef(null);
@@ -16,7 +18,11 @@ const ChartExplorer = ({ attributes, device }) => {
   const [containerWidth, setContainerWidth] = useState(0);
 
   // Dynamic Height based on device
-  const currentDevice = device ? device.toLowerCase() : 'desktop';
+  // Charts saved before `candlestickResponsive` existed always used their desktop size on the page. They keep that
+  // look until their author sets a tablet or mobile size (or picks the chart again) in the editor.
+  const visitorDevice = useUnifiedDevice();
+  const pageDevice = options.candlestickResponsive ? visitorDevice : 'desktop';
+  const currentDevice = device ? device.toLowerCase() : pageDevice;
   const defaultHeight = currentDevice === 'mobile' ? 300 : currentDevice === 'tablet' ? 400 : 500;
   const chartHeight = options?.candlestickChartHeight?.[currentDevice] || defaultHeight;
   const chartWidth = options?.candlestickChartWidth?.[currentDevice] || '100%';
@@ -63,7 +69,8 @@ const ChartExplorer = ({ attributes, device }) => {
       }));
       setData(parsedData);
     } else {
-      setData(generateDummyData(40));
+      // Made-up prices are only an example for the editor, never for visitors.
+      setData(device ? generateDummyData(40) : []);
     }
   }, [candlestickData]);
 
@@ -114,14 +121,14 @@ const ChartExplorer = ({ attributes, device }) => {
 
   const last = plotData[plotData.length - 1] || {};
   const prev = plotData[plotData.length - 2] || {};
-  const change = last.c ? (((last.c - prev.c) / prev.c) * 100).toFixed(2) : 0;
+  const change = last.c && prev.c ? (((last.c - prev.c) / prev.c) * 100).toFixed(2) : 0;
 
 
   return (
     <div className="chart-candlestick-wrap bcb-chart-candlestick-wrap" ref={containerRef}>
       <div className="chart-header bcb-chart-header">
-        {options?.groupChartTitleShow !== false && <h2 className="chart-h2 bcb-chart-h2">{options?.chartTitle || 'Product Sales Comparison'}</h2>}
-        {options?.groupSubTitleShow !== false && <h3 className="chart-subtitle-h3 bcb-chart-subtitle-h3">{options?.chartSubTitle || 'Comparison of Electronics, Clothing, and Home products'}</h3>}
+        {options?.groupChartTitleShow !== false && <h2 className="chart-h2 bcb-chart-h2">{options?.chartTitle ?? 'Product Sales Comparison'}</h2>}
+        {options?.groupSubTitleShow !== false && <h3 className="chart-subtitle-h3 bcb-chart-subtitle-h3">{options?.chartSubTitle ?? 'Comparison of Electronics, Clothing, and Home products'}</h3>}
       </div>
 
       {/* canvas */}
@@ -141,23 +148,23 @@ const ChartExplorer = ({ attributes, device }) => {
             <div className="tooltip bcb-tooltip" style={{ left: tooltip.x, top: tooltip.y, display: 'block' }}>
               <div className="tt-date bcb-tt-date">{tooltip.d.t.toLocaleDateString()}</div>
               <div className="tt-row bcb-tt-row">
-                <span className="tt-label bcb-tt-label">Open</span>
+                <span className="tt-label bcb-tt-label">{__('Open', 'chart-block')}</span>
                 <span className="tt-val bcb-tt-val">{tooltip.d.o}</span>
               </div>
               <div className="tt-row bcb-tt-row">
-                <span className="tt-label bcb-tt-label">High</span>
+                <span className="tt-label bcb-tt-label">{__('High', 'chart-block')}</span>
                 <span className="tt-val bcb-tt-val" style={{ color: upCol }}>
                   {tooltip.d.h}
                 </span>
               </div>
               <div className="tt-row bcb-tt-row">
-                <span className="tt-label bcb-tt-label">Low</span>
+                <span className="tt-label bcb-tt-label">{__('Low', 'chart-block')}</span>
                 <span className="tt-val bcb-tt-val" style={{ color: downCol }}>
                   {tooltip.d.l}
                 </span>
               </div>
               <div className="tt-row bcb-tt-row">
-                <span className="tt-label bcb-tt-label">Close</span>
+                <span className="tt-label bcb-tt-label">{__('Close', 'chart-block')}</span>
                 <span className="tt-val bcb-tt-val">{tooltip.d.c}</span>
               </div>
             </div>
@@ -167,23 +174,23 @@ const ChartExplorer = ({ attributes, device }) => {
 
       <div className="stats bcb-stats">
         <div className="stat bcb-stat">
-          <div className="stat-label bcb-stat-label">Open</div>
+          <div className="stat-label bcb-stat-label">{__('Open', 'chart-block')}</div>
           <div className="stat-val bcb-stat-val">{last.o}</div>
         </div>
         <div className="stat bcb-stat">
-          <div className="stat-label bcb-stat-label">High</div>
+          <div className="stat-label bcb-stat-label">{__('High', 'chart-block')}</div>
           <div className="stat-val bcb-stat-val" style={{ color: upCol }}>
             {last.h}
           </div>
         </div>
         <div className="stat bcb-stat">
-          <div className="stat-label bcb-stat-label">Low</div>
+          <div className="stat-label bcb-stat-label">{__('Low', 'chart-block')}</div>
           <div className="stat-val bcb-stat-val" style={{ color: downCol }}>
             {last.l}
           </div>
         </div>
         <div className="stat bcb-stat">
-          <div className="stat-label bcb-stat-label">Close / Change</div>
+          <div className="stat-label bcb-stat-label">{__('Close / Change', 'chart-block')}</div>
           <div className="stat-val bcb-stat-val" style={{ color: last.c >= last.o ? upCol : downCol }}>
             {last.c} <span className="closeChangeValue bcb-closeChangeValue">({change}%)</span>
           </div>

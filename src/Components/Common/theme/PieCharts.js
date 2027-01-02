@@ -86,7 +86,9 @@ const PieCharts = ({ attributes }) => {
     });
   }, [columnBarData, total, options?.startAngle, options?.explodeDistance, options?.explodedSegments]);
 
-  const createArc = (startAngle, endAngle, outerR, offsetX, offsetY) => {
+  const createArc = (startAngle, segmentEnd, outerR, offsetX, offsetY) => {
+    // An arc that ends where it starts draws nothing, so a 100% part stops a hair before the full circle.
+    const endAngle = Math.min(segmentEnd, startAngle + 2 * Math.PI - 0.0001);
     const cx = chartDimensions.centerX + offsetX;
     const cy = chartDimensions.centerY + offsetY;
 

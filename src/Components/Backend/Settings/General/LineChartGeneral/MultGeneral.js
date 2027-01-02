@@ -57,7 +57,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label="Title Show/Hide"
+          label={__('Title Show/Hide', 'chart-block')}
           checked={options?.groupChartTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -80,7 +80,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
         <ToggleControl
-          label="Sub Title Show/Hide"
+          label={__('Sub Title Show/Hide', 'chart-block')}
           checked={options?.groupSubTitleShow}
           onChange={(val) =>
             setAttributes({
@@ -102,7 +102,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           <Device />
         </PanelRow>
         <RangeControl
-          value={options?.multiChartWidth[device]}
+          value={options?.multiChartWidth?.[device]}
           min={0}
           max={100}
           onChange={(val) =>
@@ -117,7 +117,7 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           <Device />
         </PanelRow>
         <RangeControl
-          value={options?.multChartHeight[device]}
+          value={options?.multChartHeight?.[device]}
           min={300}
           max={2000}
           onChange={(val) =>

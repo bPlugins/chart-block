@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useState, useRef, useEffect, useMemo } from 'react';
 import './Dowload.scss';
 import { downloadCSV, downloadJSON, downloadPNG } from '../barchatFunction';
@@ -149,7 +150,7 @@ const DownloadButton = ({ columnBarData, categories, series, dataPoints, themeSt
     const svgElement = targetDoc.querySelector(selector);
 
     if (!svgElement) {
-      alert('Chart SVG not found! Make sure the chart is rendering in the editor.');
+      alert(__('Chart SVG not found! Make sure the chart is rendering in the editor.', 'chart-block'));
       return;
     }
 
@@ -200,7 +201,7 @@ const DownloadButton = ({ columnBarData, categories, series, dataPoints, themeSt
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
           </span>
-          <span className="download-text bcb-download-text">Download Sample</span>
+          <span className="download-text bcb-download-text">{__('Download Sample', 'chart-block')}</span>
         </div>
         <svg className={`download-icon bcb-download-icon ${isOpen ? 'open bcb-open' : ''}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <polyline points="6 9 12 15 18 9"></polyline>

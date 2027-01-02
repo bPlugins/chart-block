@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { createInterpolateElement } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 
 
 const ShortcodeIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width={16} height={16} fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round'>
@@ -16,25 +18,28 @@ const ThemeIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' wi
     <line x1='12' y1='19' x2='20' y2='19' />
 </svg>;
 
+// The only markup a step text can hold.
+const BODY_TAGS = { code: <code />, strong: <strong /> };
+
 const DEFAULT_TABS = [
     {
         key: 'shortcode',
-        label: 'ShortCode',
+        label: __('ShortCode', 'chart-block'),
         icon: ShortcodeIcon,
         steps: [
-            { num: 1, title: 'Add a New Item', body: 'Create your saved entry from your plugin\'s admin list — set the source, options, and design.' },
-            { num: 2, title: 'Copy the Shortcode', body: 'Each saved entry exposes a shortcode you can copy from the list table.' },
-            { num: 3, title: 'Paste It Anywhere', body: 'Drop the shortcode into any post, page, widget area, or theme template to render it.' }
+            { num: 1, title: __('Add a New Item', 'chart-block'), body: __('Create your saved entry from your plugin\'s admin list — set the source, options, and design.', 'chart-block') },
+            { num: 2, title: __('Copy the Shortcode', 'chart-block'), body: __('Each saved entry exposes a shortcode you can copy from the list table.', 'chart-block') },
+            { num: 3, title: __('Paste It Anywhere', 'chart-block'), body: __('Drop the shortcode into any post, page, widget area, or theme template to render it.', 'chart-block') }
         ]
     },
     {
         key: 'gutenberg',
-        label: 'Gutenberg',
+        label: __('Gutenberg', 'chart-block'),
         icon: GutenbergIcon,
         steps: [
-            { num: 1, title: 'Open the Block Editor', body: 'Edit any post or page where you want this plugin\'s output to appear.' },
-            { num: 2, title: 'Insert the Block', body: 'Click + (Add block), search for the plugin\'s block, and insert it.' },
-            { num: 3, title: 'Configure Inline', body: 'Tune options from the sidebar — every change previews live.' }
+            { num: 1, title: __('Open the Block Editor', 'chart-block'), body: __('Edit any post or page where you want this plugin\'s output to appear.', 'chart-block') },
+            { num: 2, title: __('Insert the Block', 'chart-block'), body: __('Click + (Add block), search for the plugin\'s block, and insert it.', 'chart-block') },
+            { num: 3, title: __('Configure Inline', 'chart-block'), body: __('Tune options from the sidebar — every change previews live.', 'chart-block') }
         ]
     }
 ];
@@ -52,14 +57,14 @@ const DEFAULT_TABS = [
  * @param {string}   [props.title='Getting Started']
  * @param {string}   [props.subtitle="Pick how you'd like to embed your output — the steps below adapt to your editor."]
  * @param {Array}    [props.tabs]    - Array of { key, label, icon, steps:[{ num, title, body, link?:{ url, label } }] }.
- *                                     Step `body` is rendered with dangerouslySetInnerHTML so it can include inline <code>.
+ *                                     Step `body` can include <code> and <strong>; any other markup (a bad translation) stays text.
  * @returns {JSX.Element}
  */
 const GettingStartedTabs = ({
     // pages,
     // docsUrl,
-    title = 'Getting Started',
-    subtitle = "Pick how you'd like to embed your output — the steps below adapt to your editor.",
+    title = __('Getting Started', 'chart-block'),
+    subtitle = __("Pick how you'd like to embed your output — the steps below adapt to your editor.", 'chart-block'),
     tabs = DEFAULT_TABS
 }) => {
     const [active, setActive] = useState(0);
@@ -100,7 +105,7 @@ const GettingStartedTabs = ({
 
                                     <div className='bcDashGsStepBody'>
                                         <h3>{step.title}</h3>
-                                        <p dangerouslySetInnerHTML={{ __html: step.body }} />
+                                        <p>{createInterpolateElement(step.body, BODY_TAGS)}</p>
                                         {step.link && <a className='bcDashGsLink' href={step.link.url}>{step.link.label} →</a>}
                                     </div>
                                 </div>
@@ -113,11 +118,11 @@ const GettingStartedTabs = ({
 
         <div className='bcDashGsDocs'>
             <div>
-                <h3>Read the Full Documentation</h3>
-                <p>Browse guides, settings reference, and examples for every feature.</p>
+                <h3>{__('Read the Full Documentation', 'chart-block')}</h3>
+                <p>{__('Browse guides, settings reference, and examples for every feature.', 'chart-block')}</p>
             </div>
 
-            <a className='bcDashGsDocsBtn' href={resolvedDocs} target='_blank' rel='noopener noreferrer'>Open Documentation →</a>
+            <a className='bcDashGsDocsBtn' href={resolvedDocs} target='_blank' rel='noopener noreferrer'>{__('Open Documentation →', 'chart-block')}</a>
         </div>
     </div>;
 };

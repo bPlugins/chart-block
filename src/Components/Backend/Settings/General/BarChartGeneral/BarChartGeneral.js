@@ -41,7 +41,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
               <Device />
             </PanelRow>
             <UnitControl
-              value={options?.barChartWidth[device]}
+              value={options?.barChartWidth?.[device]}
               min={0}
               units={[perUnit(), pxUnit(), vhUnit(), remUnit(), vwUnit()]}
               onChange={(val) =>
@@ -56,7 +56,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
               <Device />
             </PanelRow>
             <RangeControl
-              value={options?.barChartHeight[device]}
+              value={options?.barChartHeight?.[device]}
               min={200}
               max={1400}
               onChange={(val) =>
@@ -125,7 +125,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
             />
             <Spacer marginTop={4} marginBottom={4} />
             <ToggleControl
-              label="Sub Title Show/Hide"
+              label={__('Sub Title Show/Hide', 'chart-block')}
               checked={options?.groupSubTitleShow}
               onChange={(val) =>
                 setAttributes({
@@ -194,7 +194,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
                 series={[]}
                 dataPoints={[]}
               />
-              <Notice status="info">You can edit the sample file and re upload above.</Notice>
+              <Notice status="info">{__('You can edit the sample file and re upload above.', 'chart-block')}</Notice>
             </div>
 
             <ItemsPanel
@@ -207,7 +207,7 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device }) => 
               }}
               ItemSettings={Panelitems}
               activeIndex={activeIndex}
-              itemLabel="Bar"
+              itemLabel={__('Bar', 'chart-block')}
               design="sortable"
             />
           </PanelBody>

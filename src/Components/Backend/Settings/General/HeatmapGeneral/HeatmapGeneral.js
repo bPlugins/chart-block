@@ -193,7 +193,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
 
           {/* Download */}
           <DownloadButton columnBarData={columnBarData} themeStyle={themeStyle} options={options} />
-          <Notice status="info">You can edit the sample file and re upload above.</Notice>
+          <Notice status="info">{__('You can edit the sample file and re upload above.', 'chart-block')}</Notice>
         </div>
         <ItemsPanel
           {...{ attributes, setAttributes }}
@@ -201,7 +201,7 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           newItem={{ label: 'new', group: 'group', value: 20 }}
           ItemSettings={Panelitems}
           activeIndex={activeIndex}
-          itemLabel="Cells"
+          itemLabel={__('Cells', 'chart-block')}
           design="sortable"
         />
       </PanelBody>

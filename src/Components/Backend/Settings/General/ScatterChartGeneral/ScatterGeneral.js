@@ -132,7 +132,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           <Device />
         </PanelRow>
         <RangeControl
-          value={options?.multiChartWidth[device]}
+          value={options?.multiChartWidth?.[device]}
           min={0}
           max={100}
           onChange={(val) =>
@@ -147,7 +147,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           <Device />
         </PanelRow>
         <RangeControl
-          value={options?.multChartHeight[device]}
+          value={options?.multChartHeight?.[device]}
           min={300}
           max={2000}
           onChange={(val) =>
@@ -289,7 +289,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
 
           {/* Download */}
           <DownloadButton scatterData={scatterData} themeStyle={themeStyle} />
-          <Notice status="info">You can edit the sample file and re upload above.</Notice>
+          <Notice status="info">{__('You can edit the sample file and re upload above.', 'chart-block')}</Notice>
         </div>
 
         <ItemsPanel
@@ -319,7 +319,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
           }}
           ItemSettings={Panelitems}
           activeIndex={activeIndex}
-          itemLabel="Scatter"
+          itemLabel={__('Scatter', 'chart-block')}
           design="sortable"
         />
       </PanelBody>

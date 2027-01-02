@@ -8,13 +8,16 @@ import { googleFontImport, localFontFaces } from '../../utils/localFonts';
 // Valid colours, gradients and sizes contain none of these, so their output is unchanged.
 const css = (value) => sanitizeCSSValue(value);
 
-const Style = ({ attributes, id }) => {
+const Style = ({ attributes, id, scope }) => {
   const { background, width, height, alignment, styles, options } = attributes;
 
-  // The id comes from the page's HTML and becomes a selector, so only a plain CSS name is used: a hand-typed
-  // wrapper id can't add CSS rules. The ids render.php and the editor print are plain names.
-  // Any other id never matched its own rules. It keeps that look: `:not(*)` matches nothing.
-  const mainSl = CSS.escape(id) === id ? `#${id}` : ':not(*)';
+  // On the page the rules hang on the class view.js gives to this one element, never on the id in the HTML.
+  // `:where()` weighs nothing and `:not(#bchart-none)` weighs as much as an id, so customers' own CSS for
+  // these charts keeps winning or losing exactly as it did with the `#bChart-1` selectors used before.
+  // A wrapper id that is not a plain CSS name never matched its own rules. It keeps that look: `:not(*)` matches nothing.
+  // In the editor the id is the block's own (`block-` and its client id).
+  const pageSl = id && CSS.escape(id) === id ? `:where(.${scope}):not(#bchart-none)` : ':not(*)';
+  const mainSl = scope ? pageSl : `#${id}`;
   const chartSl = `${mainSl} .bChart`;
 
   const blockSl = `${mainSl} .bp-bchart-block`;

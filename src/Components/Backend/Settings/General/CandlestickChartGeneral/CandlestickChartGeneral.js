@@ -12,6 +12,13 @@ import DownloadButton from '../../../../../utils/download/DownloadButton';
 const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeIndex }) => {
   const { options, candlestickData, themeStyle } = attributes;
 
+  // A tablet or mobile size set here is meant for visitors too: from then on the page uses the size of each screen.
+  // (Charts saved earlier stay at their desktop size until then, see CandlestickChart.js.)
+  const updateSize = (val, key) => {
+    const sized = updateData(options, val !== undefined ? val : '', key, device);
+    return device && 'desktop' !== device ? updateData(sized, true, 'candlestickResponsive') : sized;
+  };
+
 
   const handleDataUpdate = (data) => {
     setAttributes({ ...attributes, candlestickData: data });
@@ -24,13 +31,13 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
           label={__('Chart Type', 'chart-block')}
           value={options?.candlestickChartType || 'candlestick'}
           options={[
-            { label: 'Candlestick', value: 'candlestick' },
-            { label: 'Hollow', value: 'hollow' },
-            { label: 'OHLC', value: 'ohlc' },
-            { label: 'Heikin-Ashi', value: 'heikinashi' },
-            { label: 'HLC', value: 'hlc' },
-            { label: 'Line', value: 'line' },
-            { label: 'Area', value: 'area' },
+            { label: __('Candlestick', 'chart-block'), value: 'candlestick' },
+            { label: __('Hollow', 'chart-block'), value: 'hollow' },
+            { label: __('OHLC', 'chart-block'), value: 'ohlc' },
+            { label: __('Heikin-Ashi', 'chart-block'), value: 'heikinashi' },
+            { label: __('HLC', 'chart-block'), value: 'hlc' },
+            { label: __('Line', 'chart-block'), value: 'line' },
+            { label: __('Area', 'chart-block'), value: 'area' },
           ]}
           onChange={(value) =>
             setAttributes({
@@ -56,7 +63,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
         <Spacer marginTop={4} marginBottom={4} />
         {/* Title Show/Hide Control */}
         <ToggleControl
-          label="Title Show/Hide"
+          label={__('Title Show/Hide', 'chart-block')}
           checked={options?.groupChartTitleShow !== false}
           onChange={(val) =>
             setAttributes({
@@ -81,7 +88,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
         <Spacer marginTop={4} marginBottom={4} />
         {/* Sub Title Show/Hide Control */}
         <ToggleControl
-          label="Sub Title Show/Hide"
+          label={__('Sub Title Show/Hide', 'chart-block')}
           checked={options?.groupSubTitleShow !== false}
           onChange={(val) =>
             setAttributes({
@@ -93,7 +100,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
         <Spacer marginTop={4} marginBottom={4} />
         {/* Show Axis Labels Control */}
         <ToggleControl
-          label="Show Axis Labels"
+          label={__('Show Axis Labels', 'chart-block')}
           checked={options?.chartLabelShow !== false}
           onChange={(val) =>
             setAttributes({
@@ -138,7 +145,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
           units={[perUnit(), pxUnit(), vhUnit(), remUnit(), vwUnit()]}
           onChange={(val) => {
             setAttributes({
-              options: updateData(options, val !== undefined ? val : '', 'candlestickChartWidth', device),
+              options: updateSize(val, 'candlestickChartWidth'),
             });
           }}
           __next40pxDefaultSize
@@ -162,7 +169,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
           }
           onChange={(val) => {
             setAttributes({
-              options: updateData(options, val !== undefined ? val : '', 'candlestickChartHeight', device),
+              options: updateSize(val, 'candlestickChartHeight'),
             });
           }}
           min={200}
@@ -189,7 +196,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
           {/* Download */}
           <DownloadButton candlestickData={candlestickData} themeStyle={themeStyle} />
 
-          <Notice status="info">You can edit the sample file and re upload above.</Notice>
+          <Notice status="info">{__('You can edit the sample file and re upload above.', 'chart-block')}</Notice>
         </div>
         <ItemsPanel
           {...{ attributes, setAttributes }}
@@ -203,7 +210,7 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
           }}
           ItemSettings={CandlestickPanelItems}
           activeIndex={activeIndex}
-          itemLabel="Candle"
+          itemLabel={__('Candle', 'chart-block')}
           design="sortable"
         />
       </PanelBody>

@@ -1,5 +1,5 @@
 import { useRef, useState, useCallback, useMemo, useEffect } from 'react';
-import { getNiceStep, useUnifiedDevice } from '../../../../utils/groupchartFunction';
+import { cleanNumber, getNiceStep, useUnifiedDevice } from '../../../../utils/groupchartFunction';
 
 const GroupChart = ({ attributes, device }) => {
   const { options, categories = [], series = [], dataPoints = [] } = attributes;
@@ -52,16 +52,20 @@ const GroupChart = ({ attributes, device }) => {
   /* SCALE */
   const safeBarsPerCategory = Math.max(barsPerCategory || 0, 1);
   const maxValue = dataPoints.length > 0 ? Math.max(...dataPoints.map((d) => d.value)) : 100;
-  const tickStep = getNiceStep(maxValue / 10);
-  const yAxisMax = maxValue === 0 ? tickStep : Math.ceil(maxValue / tickStep) * tickStep;
+  // Negative values hang below the zero line. Without any, yAxisMin is 0 and the axis starts at the bottom.
+  const minValue = Math.min(0, ...dataPoints.map((d) => d.value));
+  const tickStep = getNiceStep(Math.max(maxValue, -minValue) / 10);
+  const yAxisMin = minValue < 0 ? Math.floor(minValue / tickStep) * tickStep : 0;
+  const yAxisTop = maxValue > 0 ? Math.ceil(maxValue / tickStep) * tickStep : 0;
+  const yAxisMax = yAxisTop === yAxisMin ? tickStep : yAxisTop;
 
-  const yScale = (v) => innerHeight - (v / yAxisMax) * innerHeight;
+  const yScale = (v) => innerHeight - ((v - yAxisMin) / (yAxisMax - yAxisMin)) * innerHeight;
 
   const yTicks = useMemo(() => {
     const t = [];
-    for (let v = 0; v <= yAxisMax; v += tickStep) t.push(v);
+    for (let v = yAxisMin; v <= yAxisMax; v += tickStep) t.push(v);
     return t;
-  }, [yAxisMax, tickStep]);
+  }, [yAxisMin, yAxisMax, tickStep]);
 
   /* DATA MAP */
   const dataMap = useMemo(() => {
@@ -196,10 +200,13 @@ const GroupChart = ({ attributes, device }) => {
                     <line className="grid-line bcb-grid-line" x1="0" x2={innerWidth} y1={yScale(v)} y2={yScale(v)} stroke="#9da6b9" strokeDasharray="4 4" opacity="0.4" strokeWidth="1.5" />
                   )}
                   <text className="y-label bcb-y-label" x={-6} y={yScale(v)} textAnchor="end" dominantBaseline="middle" fontSize="12">
-                    {v}
+                    {cleanNumber(v)}
                   </text>
                 </g>
               ))}
+
+              {/* ZERO LINE, when bars hang below it */}
+              {yAxisMin < 0 && <line className="axis-line bcb-axis-line" x1="0" y1={yScale(0)} x2={innerWidth} y2={yScale(0)} stroke="#e5e7eb" strokeWidth="2" />}
 
               {/* BARS */}
               {sortedCategories.map((cat, ci) => {
@@ -226,9 +233,9 @@ const GroupChart = ({ attributes, device }) => {
                           <rect
                             key={s.id}
                             x={x}
-                            y={yScale(value)}
+                            y={yScale(Math.max(value, 0))}
                             width={barWidth}
-                            height={innerHeight - yScale(value)}
+                            height={Math.abs(yScale(0) - yScale(value))}
                             fill={s.color}
                             style={{ cursor: 'pointer' }}
                             rx={options?.groupBorderRadius}

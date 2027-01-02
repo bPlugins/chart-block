@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import chartTypes from './chartTypes';
 import { gsIcons } from '../Components/GettingStartedTabs';
 import { ReactComponent as BannerArt } from '../assets/banner.svg';
@@ -24,66 +25,68 @@ export const dashboardInfo = (info) => {
     },
     name: `Chart Block `,
     displayName: `Chart Block - Interactive Data Visualization `,
-    description:
+    description: __(
       'Chart Block is a powerful and flexible chart plugin for WordPress that transforms your data into beautiful, interactive visualizations. Chart Block offers over 9 chart types, responsive design, and deep customization—all within the native Gutenberg block editor.',
-    tagline: 'Turn any dataset into a beautiful, interactive chart — right inside the block editor, no code required.',
+      'chart-block'
+    ),
+    tagline: __('Turn any dataset into a beautiful, interactive chart — right inside the block editor, no code required.', 'chart-block'),
     chartTypes,
-    layoutsLabel: 'Chart Types',
-    layouts: ['Combo', 'Bar', 'Pie', 'Line', 'Scatter', 'Radar', 'Gauge', 'Funnel', 'Heatmap', 'Candlestick'],
+    layoutsLabel: __('Chart Types', 'chart-block'),
+    layouts: [__('Combo', 'chart-block'), __('Bar', 'chart-block'), __('Pie', 'chart-block'), __('Line', 'chart-block'), __('Scatter', 'chart-block'), __('Radar', 'chart-block'), __('Gauge', 'chart-block'), __('Funnel', 'chart-block'), __('Heatmap', 'chart-block'), __('Candlestick', 'chart-block')],
     gettingStartedTabs: [
       {
         key: 'shortcode',
-        label: 'ShortCode',
+        label: __('ShortCode', 'chart-block'),
         icon: gsIcons.shortcode,
         steps: [
           {
             num: 1,
-            title: 'Create a Chart',
-            body: 'Go to <code>Chart &rarr; Add New</code>, build your chart with the Chart block, and publish.',
-            link: { url: 'post-new.php?post_type=chart_block', label: 'Add New Chart' },
+            title: __('Create a Chart', 'chart-block'),
+            body: __('Go to <code>Chart → Add New</code>, build your chart with the Chart block, and publish.', 'chart-block'),
+            link: { url: 'post-new.php?post_type=chart_block', label: __('Add New Chart', 'chart-block') },
           },
           {
             num: 2,
-            title: 'Copy the Shortcode',
-            body: 'From the Chart list, copy the <code>[chart_block id="…"]</code> shortcode for your chart.',
-            link: { url: 'edit.php?post_type=chart_block', label: 'View All Charts' },
+            title: __('Copy the Shortcode', 'chart-block'),
+            body: __('From the Chart list, copy the <code>[chart_block id="…"]</code> shortcode for your chart.', 'chart-block'),
+            link: { url: 'edit.php?post_type=chart_block', label: __('View All Charts', 'chart-block') },
           },
-          { num: 3, title: 'Paste It Anywhere', body: 'Drop the shortcode into any post, page, widget area, or theme template to render your chart.' },
+          { num: 3, title: __('Paste It Anywhere', 'chart-block'), body: __('Drop the shortcode into any post, page, widget area, or theme template to render your chart.', 'chart-block') },
         ],
       },
       {
         key: 'gutenberg',
-        label: 'Gutenberg',
+        label: __('Gutenberg', 'chart-block'),
         icon: gsIcons.gutenberg,
         steps: [
-          { num: 1, title: 'Open the Block Editor', body: 'Edit any post or page where you want your chart to appear.', link: { url: 'post-new.php?post_type=page', label: 'Open Editor' } },
-          { num: 2, title: 'Insert the Block', body: 'Click <strong>+</strong> (Add block), search for <code>Chart</code>, and insert it.' },
-          { num: 3, title: 'Add Your Data', body: 'Pick a chart type, then edit labels, datasets and colors from the sidebar — every change previews live.' },
+          { num: 1, title: __('Open the Block Editor', 'chart-block'), body: __('Edit any post or page where you want your chart to appear.', 'chart-block'), link: { url: 'post-new.php?post_type=page', label: __('Open Editor', 'chart-block') } },
+          { num: 2, title: __('Insert the Block', 'chart-block'), body: __('Click <strong>+</strong> (Add block), search for <code>Chart</code>, and insert it.', 'chart-block') },
+          { num: 3, title: __('Add Your Data', 'chart-block'), body: __('Pick a chart type, then edit labels, datasets and colors from the sidebar — every change previews live.', 'chart-block') },
         ],
       },
       {
         key: 'elementor',
-        label: 'Elementor',
+        label: __('Elementor', 'chart-block'),
         icon: gsIcons.elementor,
         steps: [
           {
             num: 1,
-            title: 'Create a Chart first',
-            body: 'Build the chart as a ShortCode entry — it carries the data and design across editors.',
-            link: { url: 'post-new.php?post_type=chart_block', label: 'Add New Chart' },
+            title: __('Create a Chart first', 'chart-block'),
+            body: __('Build the chart as a ShortCode entry — it carries the data and design across editors.', 'chart-block'),
+            link: { url: 'post-new.php?post_type=chart_block', label: __('Add New Chart', 'chart-block') },
           },
-          { num: 2, title: 'Open the Elementor Editor', body: 'Edit any page in Elementor where you want the chart.' },
-          { num: 3, title: 'Use the ShortCode Widget', body: 'Drop Elementor\'s ShortCode widget into a section and paste <code>[chart_block id="X"]</code> — your chart renders instantly.' },
+          { num: 2, title: __('Open the Elementor Editor', 'chart-block'), body: __('Edit any page in Elementor where you want the chart.', 'chart-block') },
+          { num: 3, title: __('Use the ShortCode Widget', 'chart-block'), body: __('Drop Elementor\'s ShortCode widget into a section and paste <code>[chart_block id="X"]</code> — your chart renders instantly.', 'chart-block') },
         ],
       },
       {
         key: 'theme',
-        label: 'Theme / PHP',
+        label: __('Theme / PHP', 'chart-block'),
         icon: gsIcons.theme,
         steps: [
-          { num: 1, title: 'Build the Chart', body: 'Create the ShortCode entry as usual, then copy its ID.', link: { url: 'edit.php?post_type=chart_block', label: 'Manage Charts' } },
-          { num: 2, title: 'Drop into a Template File', body: 'In any theme template, call <code>echo do_shortcode(\'[chart_block id="123"]\');</code> where you want the chart.' },
-          { num: 3, title: 'Style if Needed', body: 'Wrap the call in your own container to control width, spacing, or background per template.' },
+          { num: 1, title: __('Build the Chart', 'chart-block'), body: __('Create the ShortCode entry as usual, then copy its ID.', 'chart-block'), link: { url: 'edit.php?post_type=chart_block', label: __('Manage Charts', 'chart-block') } },
+          { num: 2, title: __('Drop into a Template File', 'chart-block'), body: __('In any theme template, call <code>echo do_shortcode(\'[chart_block id="123"]\');</code> where you want the chart.', 'chart-block') },
+          { num: 3, title: __('Style if Needed', 'chart-block'), body: __('Wrap the call in your own container to control width, spacing, or background per template.', 'chart-block') },
         ],
       },
     ],
@@ -159,182 +162,182 @@ export const dashboardInfo = (info) => {
       },
     ],
     proFeatures: [
-      'Advanced Controls: Donut & Semi-circle mode on the Pie chart.',
-      'Professional Styling: Show/hide switches for the Legend, Grid and value labels, and a value format, on the new chart types.',
-      'Enhanced Visuals: Point Style, Point Size and Fill Area on the new single-line and multi-line charts; Line Color and Curve Type on the single-line chart.',
-      'Front-end Download Button: A download button for visitors, shown or hidden on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.',
-      'Animation Controls: Turn the gauge needle and value animation on or off.',
-      'Customization: Currency Symbols, Heatmap color scales and custom Low/Medium/High heatmap colors.',
-      'Live Data Connecting (Google Sheets & WooCommerce Orders)'
+      __('Advanced Controls: Donut & Semi-circle mode on the Pie chart.', 'chart-block'),
+      __('Professional Styling: Show/hide switches for the Legend, Grid and value labels, and a value format, on the new chart types.', 'chart-block'),
+      __('Enhanced Visuals: Point Style, Point Size and Fill Area on the new single-line and multi-line charts; Line Color and Curve Type on the single-line chart.', 'chart-block'),
+      __('Front-end Download Button: A download button for visitors, shown or hidden on the Bar, Pie, multi-line, Scatter, Radar, Gauge, Funnel, Heatmap and Candlestick charts.', 'chart-block'),
+      __('Animation Controls: Turn the gauge needle and value animation on or off.', 'chart-block'),
+      __('Customization: Currency Symbols, Heatmap color scales and custom Low/Medium/High heatmap colors.', 'chart-block'),
+      __('Live Data Connecting (Google Sheets & WooCommerce Orders)', 'chart-block')
     ],
 
     //Dashboard aer Stat now button ta
     startButton: {
-      label: 'Create Chart',
+      label: __('Create Chart', 'chart-block'),
       // Built from the admin URL WordPress gives (works in sub-folder installs and on multisite).
       url: `${adminUrl}post-new.php?post_type=chart_block`,
     },
-    primaryCtaLabel: 'Create Chart',
+    primaryCtaLabel: __('Create Chart', 'chart-block'),
   };
 };
 
 export const demoInfo = {
-  allInOneLabel: 'See All Demos',
+  allInOneLabel: __('See All Demos', 'chart-block'),
   allInOneLink: 'https://bblockswp.com/demo/chart-block-all-demo/',
   demos: [
     {
       icon: '',
-      title: 'Bar Charts',
+      title: __('Bar Charts', 'chart-block'),
       children: [
         {
-          title: 'Vertical Bar Chart',
+          title: __('Vertical Bar Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/b-chart/',
         },
         {
-          title: 'Horizontal Bar Chart',
+          title: __('Horizontal Bar Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/horizontal-bar-chart/',
         },
         {
-          title: 'Grouped Bar Chart',
+          title: __('Grouped Bar Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/grouped-bar-chart/',
         },
         {
-          title: 'Stacked Bar Chart',
+          title: __('Stacked Bar Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/stacked-bar-chart/',
         },
       ],
     },
     {
       icon: '',
-      title: 'Pie Chart',
+      title: __('Pie Chart', 'chart-block'),
       url: 'https://bblockswp.com/demo/pie-chart/',
     },
     {
       icon: '',
-      title: 'Line Charts',
+      title: __('Line Charts', 'chart-block'),
       children: [
         {
-          title: 'Multiple Line Chart',
+          title: __('Multiple Line Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/multiple-line-chart/',
         },
         {
-          title: 'Single Line Chart',
+          title: __('Single Line Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/single-line-chart/',
         },
       ],
     },
     {
       icon: '',
-      title: 'Scatter Chart',
+      title: __('Scatter Chart', 'chart-block'),
       url: 'https://bblockswp.com/demo/scatter-chart/',
     },
     {
       icon: '',
-      title: 'Radar Chart',
+      title: __('Radar Chart', 'chart-block'),
       url: 'https://bblockswp.com/demo/radar-chart/',
     },
     {
       icon: '',
-      title: 'Gauge Chart',
+      title: __('Gauge Chart', 'chart-block'),
       children: [
         {
-          title: 'Full Gauge Chart',
+          title: __('Full Gauge Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/full-gauge-chart/',
         },
         {
-          title: 'Half Circle Gauge Chart',
+          title: __('Half Circle Gauge Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/half-circle-gauge-chart/',
         },
         {
-          title: 'Quarter Circle Gauge Chart',
+          title: __('Quarter Circle Gauge Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/quarter-circle-gauge-chart/',
         },
         {
-          title: 'Semi Circle Gauge Chart',
+          title: __('Semi Circle Gauge Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/semi-circle-gauge-chart/',
         },
       ],
     },
     {
       icon: '',
-      title: 'Funnel Chart',
+      title: __('Funnel Chart', 'chart-block'),
       children: [
         {
-          title: 'Vertical Funnel Chart',
+          title: __('Vertical Funnel Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/vertical-funnel-chart/',
         },
         {
-          title: 'Horizontal Funnel Chart',
+          title: __('Horizontal Funnel Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/horizontal-funnel-chart/',
         },
       ],
     },
     {
       icon: '',
-      title: 'Heatmap Chart',
+      title: __('Heatmap Chart', 'chart-block'),
       url: 'https://bblockswp.com/demo/heatmap-chart/',
     },
     {
       icon: '',
-      title: 'Candlestick Chart',
+      title: __('Candlestick Chart', 'chart-block'),
       children: [
         {
-          title: 'Candlestick Chart',
+          title: __('Candlestick Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/candlestick-chart/',
         },
         {
-          title: 'Hollow Candlestick Chart',
+          title: __('Hollow Candlestick Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/hollow-candlestick-chart/',
         },
         {
-          title: 'OHLC Chart',
+          title: __('OHLC Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/ohlc-chart/',
         },
         {
-          title: 'Heikin-Ashi Chart',
+          title: __('Heikin-Ashi Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/heikin-ashi-chart/',
         },
         {
-          title: 'HLC Chart',
+          title: __('HLC Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/hlc-chart/',
         },
         {
-          title: 'Line Chart',
+          title: __('Line Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/line-chart/',
         },
         {
-          title: 'Area Chart',
+          title: __('Area Chart', 'chart-block'),
           url: 'https://bblockswp.com/demo/area-chart/',
         },
       ],
     },
     {
       icon: '',
-      title: 'Line-chart',
+      title: __('Line-chart', 'chart-block'),
       url: 'https://bblockswp.com/demo/line-chart-2/',
     },
     {
       icon: '',
-      title: 'Bar Chart',
+      title: __('Bar Chart', 'chart-block'),
       url: 'https://bblockswp.com/demo/bar-chart/',
     },
     {
       icon: '',
-      title: 'Pie Chart',
+      title: __('Pie Chart', 'chart-block'),
       url: 'https://bblockswp.com/demo/pie-chart-2/',
     },
     {
       icon: '',
-      title: 'Rader Chart',
+      title: __('Rader Chart', 'chart-block'),
       url: 'https://bblockswp.com/demo/radar-chart-2/',
     },
     {
-      title: ' Doughnut Chart',
+      title: __(' Doughnut Chart', 'chart-block'),
       url: 'https://bblockswp.com/demo/doughnut-chart/',
     },
     {
       icon: '',
-      title: 'Polar Area Chart',
+      title: __('Polar Area Chart', 'chart-block'),
       url: 'https://bblockswp.com/demo/polar-area-chart/',
     },
   ],
@@ -345,7 +348,7 @@ export const pricingInfo = {
   planId: 29466,
   licenses: [1, 3, null],
   button: {
-    label: 'Buy Now ➜',
+    label: __('Buy Now ➜', 'chart-block'),
   },
   featured: {
     selected: 3, // choose from licenses item

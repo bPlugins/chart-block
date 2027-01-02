@@ -63,7 +63,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			check_ajax_referer( 'chart_block_uninstall_nonce', 'nonce' );
 
 			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_send_json_error( __( 'Permission denied.', 'chart-block' ) );
+				wp_send_json_error( __( 'Permission denied.', 'chart-block' ), 403 );
 			}
 
 			$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
